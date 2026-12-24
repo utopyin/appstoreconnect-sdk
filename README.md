@@ -121,6 +121,25 @@ const group = BetaGroups.createBetaGroup({
 
 Rate limits, 5xx responses and network failures are retried up to twice. That includes creates, so one that Apple processed before it answered with a 5xx can run twice. Change that for a whole program with `AppStoreConnect.Retry.policy(...)`, or turn it off with `AppStoreConnect.Retry.none`.
 
+## Response checking
+
+Apple's responses do not always match its own document. By default the SDK does not check them: you get what Apple sent, so a field can hold something other than its type says. To check every response against its type, provide a mode:
+
+```ts
+import * as AppStoreConnect from "@utopyin/appstoreconnect";
+import * as Effect from "effect/Effect";
+
+program.pipe(Effect.provide(AppStoreConnect.ResponseValidation.additionalProperties));
+```
+
+| Mode | A field of the wrong type, or a missing one | A field the SDK does not know |
+| --- | --- | --- |
+| `lenient`, the default | passed on | passed on |
+| `additionalProperties` | fails with `AppStoreConnectParseError` | passed on |
+| `strict` | fails with `AppStoreConnectParseError` | fails with `AppStoreConnectParseError` |
+
+`strict` suits tests that call Apple. It also fails when Apple adds a field, so do not use it in production.
+
 ## Reports
 
 Sales and finance reports arrive as a stream of the bytes Apple sends, a gzip file:
