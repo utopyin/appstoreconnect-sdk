@@ -657,7 +657,7 @@ export const createRetentionOffer: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7, __c0, 7) as any as S.Schema<CreateRetentionOfferRequest>,
-  output: __S(39, __c4, 7) as any as S.Schema<RetentionOfferResponse>,
+  output: __S(75, __c4, 11) as any as S.Schema<RetentionOfferResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -674,8 +674,8 @@ export const deleteRetentionOffer: API.OperationMethod<
   DeleteRetentionOfferError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteRetentionOfferRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<DeleteRetentionOfferResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<DeleteRetentionOfferRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<DeleteRetentionOfferResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -692,8 +692,8 @@ export const getRetentionOffer: API.OperationMethod<
   GetRetentionOfferError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetRetentionOfferRequest>,
-  output: __S(39, __c4, 7) as any as S.Schema<RetentionOfferResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetRetentionOfferRequest>,
+  output: __S(75, __c4, 11) as any as S.Schema<RetentionOfferResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -712,8 +712,8 @@ export const listRetentionOfferPriceLinkages: API.PaginatedOperationMethod<
   RetentionOfferPricesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListRetentionOfferPriceLinkagesRequest>,
-    output: __S(65, __c8, 1) as any as S.Schema<RetentionOfferPricesLinkagesResponse>,
+    input: __S(112, __c7, 0) as any as S.Schema<ListRetentionOfferPriceLinkagesRequest>,
+    output: __S(113, __c7, 1) as any as S.Schema<RetentionOfferPricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -741,8 +741,8 @@ export const listRetentionOfferPrices: API.PaginatedOperationMethod<
   RetentionOfferPrice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(83, __c10, 3) as any as S.Schema<ListRetentionOfferPricesRequest>,
-    output: __S(86, __c10, 6) as any as S.Schema<RetentionOfferPricesResponse>,
+    input: __S(145, __c9, 1) as any as S.Schema<ListRetentionOfferPricesRequest>,
+    output: __S(154, __c9, 10) as any as S.Schema<RetentionOfferPricesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -768,8 +768,8 @@ export const updateRetentionOffer: API.OperationMethod<
   UpdateRetentionOfferError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(90, __c11, 2) as any as S.Schema<UpdateRetentionOfferRequest>,
-  output: __S(39, __c4, 7) as any as S.Schema<RetentionOfferResponse>,
+  input: __S(162, __c10, 2) as any as S.Schema<UpdateRetentionOfferRequest>,
+  output: __S(75, __c4, 11) as any as S.Schema<RetentionOfferResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -797,13 +797,13 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(8, __c1, 0),
+          data: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "CreateRetentionOfferRequestDataRelationshipsSubscription" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
+          data: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "CreateRetentionOfferRequestDataRelationshipsPrices" });
     case 3:
@@ -859,7 +859,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(9, __c1, 1),
+          paging: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -867,7 +867,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8, __c1, 0));
+      return S.Array(__S(16, __c1, 0));
   }
 }
 function __c3(j: number): any {
@@ -875,15 +875,46 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(8, __c1, 0))),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "RetentionOfferRelationshipsSubscription" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(48, __c3, 0))),
+          subscriptionPricePoint: S.optional(S.NullOr(__S(48, __c3, 0))),
+        }),
+      ).annotate({ identifier: "RetentionOfferPriceRelationships" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          relationships: S.optional(S.NullOr(__S(51, __c3, 3))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
+        }),
+      ).annotate({ identifier: "RetentionOfferPrice" });
+    case 5:
+      return S.Array(S.String);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionRelationshipsPricePoints" });
   }
 }
 function __c4(j: number): any {
@@ -904,49 +935,97 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-          related: S.optional(S.NullOr(S.String)),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
-      ).annotate({ identifier: "RelationshipLinks" });
+      ).annotate({ identifier: "RetentionOfferRelationshipsPrices" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(33, __c4, 1))),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
-        }),
-      ).annotate({ identifier: "RetentionOfferRelationshipsPrices" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          subscription: S.optional(S.NullOr(__S(24, __c3, 0))),
-          prices: S.optional(S.NullOr(__S(34, __c4, 2))),
+          subscription: S.optional(S.NullOr(__S(48, __c3, 0))),
+          prices: S.optional(S.NullOr(__S(65, __c4, 1))),
         }),
       ).annotate({ identifier: "RetentionOfferRelationships" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(32, __c4, 0))),
-          relationships: S.optional(S.NullOr(__S(35, __c4, 3))),
-          links: S.optional(S.NullOr(__S(25, __c3, 1))),
+          attributes: S.optional(S.NullOr(__S(64, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(66, __c4, 2))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "RetentionOffer" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          productId: S.optional(S.NullOr(S.String)),
+          familySharable: S.optional(S.NullOr(S.Boolean)),
+          state: S.optional(S.NullOr(S.String)),
+          subscriptionPeriod: S.optional(S.NullOr(S.String)),
+          reviewNote: S.optional(S.NullOr(S.String)),
+          groupLevel: S.optional(S.NullOr(S.Number)),
+          multiSeatStatus: S.optional(S.NullOr(S.String)),
+          marketSettings: S.optional(S.NullOr(__S(53, __c3, 5))),
+        }),
+      ).annotate({ identifier: "SubscriptionAttributes" });
     case 5:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionRelationshipsAppStoreReviewScreenshot" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionLocalizations: S.optional(S.NullOr(__S(65, __c4, 1))),
+          appStoreReviewScreenshot: S.optional(S.NullOr(__S(69, __c4, 5))),
+          group: S.optional(S.NullOr(__S(48, __c3, 0))),
+          introductoryOffers: S.optional(S.NullOr(__S(65, __c4, 1))),
+          promotionalOffers: S.optional(S.NullOr(__S(65, __c4, 1))),
+          offerCodes: S.optional(S.NullOr(__S(65, __c4, 1))),
+          prices: S.optional(S.NullOr(__S(65, __c4, 1))),
+          pricePoints: S.optional(S.NullOr(__S(54, __c3, 6))),
+          promotedPurchase: S.optional(S.NullOr(__S(69, __c4, 5))),
+          subscriptionAvailability: S.optional(S.NullOr(__S(69, __c4, 5))),
+          winBackOffers: S.optional(S.NullOr(__S(65, __c4, 1))),
+          images: S.optional(S.NullOr(__S(65, __c4, 1))),
+          planAvailabilities: S.optional(S.NullOr(__S(65, __c4, 1))),
+          versions: S.optional(S.NullOr(__S(65, __c4, 1))),
+          retentionOffers: S.optional(S.NullOr(__S(65, __c4, 1))),
+          retentionMessage: S.optional(S.NullOr(__S(69, __c4, 5))),
+          retentionMessageOffers: S.optional(S.NullOr(__S(65, __c4, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionRelationships" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(68, __c4, 4))),
+          relationships: S.optional(S.NullOr(__S(70, __c4, 6))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
+        }),
+      ).annotate({ identifier: "Subscription" });
+    case 8:
+      return S.Union([__S(52, __c3, 4), __S(71, __c4, 7)]);
+    case 9:
+      return S.Array(__S(72, __c4, 8));
+    case 10:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 7:
+    case 11:
       return S.suspend(() =>
         S.Struct({
-          data: __S(36, __c4, 4),
-          included: S.optional(S.NullOr(__S(37, __c4, 5))),
-          links: __S(38, __c4, 6),
+          data: __S(67, __c4, 3),
+          included: S.optional(S.NullOr(__S(73, __c4, 9))),
+          links: __S(74, __c4, 10),
         }),
       ).annotate({ identifier: "RetentionOfferResponse" });
   }
@@ -970,25 +1049,19 @@ function __c6(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[retentionOffers]": S.optional(
-            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(53, __c3, 5).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[subscriptions]": S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptions]": S.optional(__S(53, __c3, 5).pipe(T.Query(), T.CommaDelimited())),
           "fields[retentionOfferPrices]": S.optional(
-            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(53, __c3, 5).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(53, __c3, 5).pipe(T.Query(), T.CommaDelimited())),
           "limit[prices]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/retentionOffers/{id}", code: 200 })),
       ).annotate({ identifier: "GetRetentionOfferRequest" });
   }
 }
 function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1007,14 +1080,14 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
-          links: __S(72, __c9, 0),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
+          data: __S(32, __c2, 0),
+          links: __S(128, __c8, 0),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "RetentionOfferPricesLinkagesResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1026,59 +1099,86 @@ function __c9(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(S.NullOr(__S(24, __c3, 0))),
-          subscriptionPricePoint: S.optional(S.NullOr(__S(24, __c3, 0))),
+          id: S.String.pipe(T.Label()),
+          "filter[territory]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[retentionOfferPrices]": S.optional(
+            __S(53, __c3, 5).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[territories]": S.optional(__S(53, __c3, 5).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionPricePoints]": S.optional(
+            __S(53, __c3, 5).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(53, __c3, 5).pipe(T.Query(), T.CommaDelimited())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/retentionOffers/{id}/prices", code: 200 })),
+      ).annotate({ identifier: "ListRetentionOfferPricesRequest" });
+    case 2:
+      return S.Array(__S(52, __c3, 4));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
+          proceedsYear2: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "RetentionOfferPriceRelationships" });
-    case 1:
+      ).annotate({ identifier: "SubscriptionPricePointAttributes" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(48, __c3, 0))),
+          equalizations: S.optional(S.NullOr(__S(54, __c3, 6))),
+          adjustedEqualizations: S.optional(S.NullOr(__S(54, __c3, 6))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointRelationships" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(S.NullOr(__S(80, __c10, 0))),
-          links: S.optional(S.NullOr(__S(25, __c3, 1))),
+          attributes: S.optional(S.NullOr(__S(147, __c9, 3))),
+          relationships: S.optional(S.NullOr(__S(148, __c9, 4))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
-      ).annotate({ identifier: "RetentionOfferPrice" });
-    case 2:
-      return S.Array(S.String);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(82, __c10, 2).pipe(T.Query(), T.CommaDelimited())),
-          "fields[retentionOfferPrices]": S.optional(
-            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[territories]": S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionPricePoints]": S.optional(
-            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/retentionOffers/{id}/prices", code: 200 })),
-      ).annotate({ identifier: "ListRetentionOfferPricesRequest" });
-    case 4:
-      return S.Array(__S(81, __c10, 1));
-    case 5:
-      return S.Array(S.Unknown);
+      ).annotate({ identifier: "SubscriptionPricePoint" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(84, __c10, 4),
-          included: S.optional(S.NullOr(__S(85, __c10, 5))),
-          links: __S(72, __c9, 0),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(150, __c9, 6))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
+        }),
+      ).annotate({ identifier: "Territory" });
+    case 8:
+      return S.Union([__S(149, __c9, 5), __S(151, __c9, 7)]);
+    case 9:
+      return S.Array(__S(152, __c9, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(146, __c9, 2),
+          included: S.optional(S.NullOr(__S(153, __c9, 9))),
+          links: __S(128, __c8, 0),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "RetentionOfferPricesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1092,14 +1192,14 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(88, __c11, 0)),
+          attributes: S.optional(__S(160, __c10, 0)),
         }),
       ).annotate({ identifier: "UpdateRetentionOfferRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(89, __c11, 1),
+          data: __S(161, __c10, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/retentionOffers/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateRetentionOfferRequest" });
   }

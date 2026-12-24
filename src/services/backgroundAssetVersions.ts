@@ -575,7 +575,7 @@ export const createBackgroundAssetVersion: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<CreateBackgroundAssetVersionRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<BackgroundAssetVersionResponse>,
+  output: __S(48, __c1, 16) as any as S.Schema<BackgroundAssetVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -592,8 +592,8 @@ export const getBackgroundAssetVersion: API.OperationMethod<
   GetBackgroundAssetVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetBackgroundAssetVersionRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<BackgroundAssetVersionResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetBackgroundAssetVersionRequest>,
+  output: __S(48, __c1, 16) as any as S.Schema<BackgroundAssetVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -614,12 +614,12 @@ export const listBackgroundAssetVersionBackgroundAssetUploadFileLinkages: API.Pa
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      80,
+      160,
       __c5,
       0,
     ) as any as S.Schema<ListBackgroundAssetVersionBackgroundAssetUploadFileLinkagesRequest>,
     output: __S(
-      82,
+      162,
       __c5,
       2,
     ) as any as S.Schema<BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponse>,
@@ -651,11 +651,11 @@ export const listBackgroundAssetVersionBackgroundAssetUploadFiles: API.Paginated
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      121,
+      224,
       __c7,
-      9,
+      0,
     ) as any as S.Schema<ListBackgroundAssetVersionBackgroundAssetUploadFilesRequest>,
-    output: __S(123, __c7, 11) as any as S.Schema<BackgroundAssetUploadFilesResponse>,
+    output: __S(226, __c7, 2) as any as S.Schema<BackgroundAssetUploadFilesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -679,7 +679,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(32, __c2, 0),
+          data: __S(64, __c2, 0),
         }),
       ).annotate({
         identifier: "CreateBackgroundAssetVersionRequestDataRelationshipsBackgroundAsset",
@@ -710,18 +710,18 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(50, __c3, 2))),
-          warnings: S.optional(S.NullOr(__S(50, __c3, 2))),
-          infos: S.optional(S.NullOr(__S(50, __c3, 2))),
+          errors: S.optional(S.NullOr(__S(98, __c3, 2))),
+          warnings: S.optional(S.NullOr(__S(98, __c3, 2))),
+          infos: S.optional(S.NullOr(__S(98, __c3, 2))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionAttributesStateDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           createdDate: S.optional(S.NullOr(S.String)),
-          platforms: S.optional(S.NullOr(__S(48, __c3, 0))),
+          platforms: S.optional(S.NullOr(__S(96, __c3, 0))),
           state: S.optional(S.NullOr(S.String)),
-          stateDetails: S.optional(S.NullOr(__S(16, __c1, 0))),
+          stateDetails: S.optional(S.NullOr(__S(32, __c1, 0))),
           version: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
         }),
@@ -729,7 +729,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(32, __c2, 0))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionRelationshipsBackgroundAsset" });
     case 3:
@@ -742,19 +742,19 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(19, __c1, 3))),
+          links: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionRelationshipsBackgroundAssetUploadFiles" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          backgroundAsset: S.optional(S.NullOr(__S(18, __c1, 2))),
-          internalBetaRelease: S.optional(S.NullOr(__S(18, __c1, 2))),
-          externalBetaRelease: S.optional(S.NullOr(__S(18, __c1, 2))),
-          appStoreRelease: S.optional(S.NullOr(__S(18, __c1, 2))),
-          assetFile: S.optional(S.NullOr(__S(18, __c1, 2))),
-          manifestFile: S.optional(S.NullOr(__S(18, __c1, 2))),
-          backgroundAssetUploadFiles: S.optional(S.NullOr(__S(20, __c1, 4))),
+          backgroundAsset: S.optional(S.NullOr(__S(34, __c1, 2))),
+          internalBetaRelease: S.optional(S.NullOr(__S(34, __c1, 2))),
+          externalBetaRelease: S.optional(S.NullOr(__S(34, __c1, 2))),
+          appStoreRelease: S.optional(S.NullOr(__S(34, __c1, 2))),
+          assetFile: S.optional(S.NullOr(__S(34, __c1, 2))),
+          manifestFile: S.optional(S.NullOr(__S(34, __c1, 2))),
+          backgroundAssetUploadFiles: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionRelationships" });
     case 6:
@@ -762,25 +762,84 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
-          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
-          links: S.optional(S.NullOr(__S(51, __c3, 3))),
+          attributes: S.optional(S.NullOr(__S(33, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(37, __c1, 5))),
+          links: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersion" });
     case 7:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BackgroundAssetVersionAppStoreReleaseAttributes" });
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          backgroundAssetVersion: S.optional(S.NullOr(__S(34, __c1, 2))),
+        }),
+      ).annotate({ identifier: "BackgroundAssetVersionAppStoreReleaseRelationships" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(39, __c1, 7))),
+          relationships: S.optional(S.NullOr(__S(40, __c1, 8))),
+          links: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "BackgroundAssetVersionAppStoreRelease" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          archived: S.optional(S.NullOr(S.Boolean)),
+          assetPackIdentifier: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          usedBytes: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "BackgroundAssetAttributes" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.optional(S.NullOr(__S(34, __c1, 2))),
+          versions: S.optional(S.NullOr(__S(36, __c1, 4))),
+          appStoreVersion: S.optional(S.NullOr(__S(34, __c1, 2))),
+          internalBetaVersion: S.optional(S.NullOr(__S(34, __c1, 2))),
+          externalBetaVersion: S.optional(S.NullOr(__S(34, __c1, 2))),
+        }),
+      ).annotate({ identifier: "BackgroundAssetRelationships" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(42, __c1, 10))),
+          relationships: S.optional(S.NullOr(__S(43, __c1, 11))),
+          links: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "BackgroundAsset" });
+    case 13:
+      return S.Union([
+        __S(108, __c3, 12),
+        __S(41, __c1, 9),
+        __S(41, __c1, 9),
+        __S(41, __c1, 9),
+        __S(44, __c1, 12),
+      ]);
+    case 14:
+      return S.Array(__S(45, __c1, 13));
+    case 15:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 9:
+    case 16:
       return S.suspend(() =>
         S.Struct({
-          data: __S(22, __c1, 6),
-          included: S.optional(S.NullOr(__S(23, __c1, 7))),
-          links: __S(24, __c1, 8),
+          data: __S(38, __c1, 6),
+          included: S.optional(S.NullOr(__S(46, __c1, 14))),
+          links: __S(47, __c1, 15),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionResponse" });
   }
@@ -810,13 +869,81 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "StateDetail" });
     case 2:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(97, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(98, __c3, 2))),
+          warnings: S.optional(S.NullOr(__S(98, __c3, 2))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaAssetState" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChecksumsFile" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          file: S.optional(S.NullOr(__S(101, __c3, 5))),
+          composite: S.optional(S.NullOr(__S(101, __c3, 5))),
+        }),
+      ).annotate({ identifier: "Checksums" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpHeader" });
+    case 8:
+      return S.Array(__S(103, __c3, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(104, __c3, 8))),
+          expiration: S.optional(S.NullOr(S.String)),
+          partNumber: S.optional(S.NullOr(S.Number)),
+          entityTag: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DeliveryFileUploadOperation" });
+    case 10:
+      return S.Array(__S(105, __c3, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          assetDeliveryState: S.optional(S.NullOr(__S(100, __c3, 4))),
+          assetToken: S.optional(S.NullOr(S.String)),
+          assetType: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          sourceFileChecksums: S.optional(S.NullOr(__S(102, __c3, 6))),
+          uploadOperations: S.optional(S.NullOr(__S(106, __c3, 10))),
+        }),
+      ).annotate({ identifier: "BackgroundAssetUploadFileAttributes" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(107, __c3, 11))),
+          links: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "BackgroundAssetUploadFile" });
   }
 }
 function __c4(j: number): any {
@@ -826,24 +953,24 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[backgroundAssetVersions]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[backgroundAssets]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[backgroundAssetVersionInternalBetaReleases]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[backgroundAssetVersionExternalBetaReleases]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[backgroundAssetVersionAppStoreReleases]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[backgroundAssetUploadFiles]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/backgroundAssetVersions/{id}", code: 200 })),
       ).annotate({ identifier: "GetBackgroundAssetVersionRequest" });
   }
@@ -867,13 +994,13 @@ function __c5(j: number): any {
         identifier: "ListBackgroundAssetVersionBackgroundAssetUploadFileLinkagesRequest",
       });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(64, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(81, __c5, 1),
-          links: __S(96, __c6, 0),
-          meta: S.optional(S.NullOr(__S(98, __c6, 2))),
+          data: __S(161, __c5, 1),
+          links: __S(192, __c6, 0),
+          meta: S.optional(S.NullOr(__S(194, __c6, 2))),
         }),
       ).annotate({
         identifier: "BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponse",
@@ -901,7 +1028,7 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(97, __c6, 1),
+          paging: __S(193, __c6, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -911,77 +1038,9 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(50, __c3, 2))),
-          warnings: S.optional(S.NullOr(__S(50, __c3, 2))),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppMediaAssetState" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          hash: S.optional(S.NullOr(S.String)),
-          algorithm: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ChecksumsFile" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          file: S.optional(S.NullOr(__S(113, __c7, 1))),
-          composite: S.optional(S.NullOr(__S(113, __c7, 1))),
-        }),
-      ).annotate({ identifier: "Checksums" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "HttpHeader" });
-    case 4:
-      return S.Array(__S(115, __c7, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
-          length: S.optional(S.NullOr(S.Number)),
-          offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(116, __c7, 4))),
-          expiration: S.optional(S.NullOr(S.String)),
-          partNumber: S.optional(S.NullOr(S.Number)),
-          entityTag: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DeliveryFileUploadOperation" });
-    case 6:
-      return S.Array(__S(117, __c7, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          assetDeliveryState: S.optional(S.NullOr(__S(112, __c7, 0))),
-          assetToken: S.optional(S.NullOr(S.String)),
-          assetType: S.optional(S.NullOr(S.String)),
-          fileName: S.optional(S.NullOr(S.String)),
-          fileSize: S.optional(S.NullOr(S.Number)),
-          sourceFileChecksum: S.optional(S.NullOr(S.String)),
-          sourceFileChecksums: S.optional(S.NullOr(__S(114, __c7, 2))),
-          uploadOperations: S.optional(S.NullOr(__S(118, __c7, 6))),
-        }),
-      ).annotate({ identifier: "BackgroundAssetUploadFileAttributes" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(119, __c7, 7))),
-          links: S.optional(S.NullOr(__S(51, __c3, 3))),
-        }),
-      ).annotate({ identifier: "BackgroundAssetUploadFile" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[backgroundAssetUploadFiles]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -993,14 +1052,14 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListBackgroundAssetVersionBackgroundAssetUploadFilesRequest" });
-    case 10:
-      return S.Array(__S(120, __c7, 8));
-    case 11:
+    case 1:
+      return S.Array(__S(108, __c3, 12));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(122, __c7, 10),
-          links: __S(96, __c6, 0),
-          meta: S.optional(S.NullOr(__S(98, __c6, 2))),
+          data: __S(225, __c7, 1),
+          links: __S(192, __c6, 0),
+          meta: S.optional(S.NullOr(__S(194, __c6, 2))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFilesResponse" });
   }

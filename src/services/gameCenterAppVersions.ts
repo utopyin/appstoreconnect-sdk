@@ -1805,7 +1805,7 @@ export const addGameCenterAppVersionCompatibilityVersions: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddGameCenterAppVersionCompatibilityVersionsRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<AddGameCenterAppVersionCompatibilityVersionsResponse>,
+  output: __S(96, __c3, 0) as any as S.Schema<AddGameCenterAppVersionCompatibilityVersionsResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1822,8 +1822,8 @@ export const createGameCenterAppVersion: API.OperationMethod<
   CreateGameCenterAppVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(35, __c4, 3) as any as S.Schema<CreateGameCenterAppVersionRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<GameCenterAppVersionResponse>,
+  input: __S(131, __c4, 3) as any as S.Schema<CreateGameCenterAppVersionRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<GameCenterAppVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1840,8 +1840,8 @@ export const getGameCenterAppVersion: API.OperationMethod<
   GetGameCenterAppVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetGameCenterAppVersionRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<GameCenterAppVersionResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetGameCenterAppVersionRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<GameCenterAppVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1858,8 +1858,8 @@ export const getGameCenterAppVersionAppStoreVersion: API.OperationMethod<
   GetGameCenterAppVersionAppStoreVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(101, __c12, 5) as any as S.Schema<GetGameCenterAppVersionAppStoreVersionRequest>,
-  output: __S(103, __c12, 7) as any as S.Schema<GetGameCenterAppVersionAppStoreVersionResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetGameCenterAppVersionAppStoreVersionRequest>,
+  output: __S(425, __c13, 9) as any as S.Schema<GetGameCenterAppVersionAppStoreVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1877,13 +1877,13 @@ export const getGameCenterAppVersionAppStoreVersionLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    104,
-    __c13,
+    448,
+    __c14,
     0,
   ) as any as S.Schema<GetGameCenterAppVersionAppStoreVersionLinkageRequest>,
   output: __S(
-    105,
-    __c13,
+    449,
+    __c14,
     1,
   ) as any as S.Schema<GetGameCenterAppVersionAppStoreVersionLinkageResponse>,
   errors: [],
@@ -1905,13 +1905,13 @@ export const listGameCenterAppVersionCompatibilityVersionLinkages: API.Paginated
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      112,
-      __c14,
+      480,
+      __c15,
       0,
     ) as any as S.Schema<ListGameCenterAppVersionCompatibilityVersionLinkagesRequest>,
     output: __S(
-      113,
-      __c14,
+      481,
+      __c15,
       1,
     ) as any as S.Schema<GameCenterAppVersionCompatibilityVersionsLinkagesResponse>,
     errors: [],
@@ -1942,11 +1942,11 @@ export const listGameCenterAppVersionCompatibilityVersions: API.PaginatedOperati
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      129,
-      __c16,
+      545,
+      __c17,
       1,
     ) as any as S.Schema<ListGameCenterAppVersionCompatibilityVersionsRequest>,
-    output: __S(132, __c16, 4) as any as S.Schema<GameCenterAppVersionsResponse>,
+    output: __S(547, __c17, 3) as any as S.Schema<GameCenterAppVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1973,12 +1973,12 @@ export const removeGameCenterAppVersionCompatibilityVersions: API.OperationMetho
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    136,
-    __c17,
+    576,
+    __c18,
     0,
   ) as any as S.Schema<RemoveGameCenterAppVersionCompatibilityVersionsRequest>,
   output: __S(
-    24,
+    96,
     __c3,
     0,
   ) as any as S.Schema<RemoveGameCenterAppVersionCompatibilityVersionsResponse>,
@@ -1998,8 +1998,8 @@ export const updateGameCenterAppVersion: API.OperationMethod<
   UpdateGameCenterAppVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(145, __c18, 1) as any as S.Schema<UpdateGameCenterAppVersionRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<GameCenterAppVersionResponse>,
+  input: __S(609, __c19, 1) as any as S.Schema<UpdateGameCenterAppVersionRequest>,
+  output: __S(288, __c9, 0) as any as S.Schema<GameCenterAppVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -2015,7 +2015,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(16, __c2, 0),
+          data: __S(64, __c2, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2040,7 +2040,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8, __c1, 0));
+      return S.Array(__S(32, __c1, 0));
   }
 }
 function __c3(j: number): any {
@@ -2056,7 +2056,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(8, __c1, 0),
+          data: __S(32, __c1, 0),
         }),
       ).annotate({
         identifier: "CreateGameCenterAppVersionRequestDataRelationshipsAppStoreVersion",
@@ -2064,20 +2064,20 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersion: __S(32, __c4, 0),
+          appStoreVersion: __S(128, __c4, 0),
         }),
       ).annotate({ identifier: "CreateGameCenterAppVersionRequestDataRelationships" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          relationships: __S(33, __c4, 1),
+          relationships: __S(129, __c4, 1),
         }),
       ).annotate({ identifier: "CreateGameCenterAppVersionRequestData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(34, __c4, 2),
+          data: __S(130, __c4, 2),
         }).pipe(T.Http({ method: "POST", uri: "/v1/gameCenterAppVersions", code: 200 })),
       ).annotate({ identifier: "CreateGameCenterAppVersionRequest" });
   }
@@ -2105,44 +2105,12 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(48, __c6, 0),
+          paging: __S(192, __c6, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
 }
 function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-          related: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RelationshipLinks" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(56, __c7, 0))),
-          meta: S.optional(S.NullOr(__S(49, __c6, 1))),
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
-        }),
-      ).annotate({ identifier: "GameCenterAppVersionRelationshipsCompatibilityVersions" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(56, __c7, 0))),
-          data: S.optional(S.NullOr(__S(8, __c1, 0))),
-        }),
-      ).annotate({ identifier: "GameCenterAppVersionRelationshipsAppStoreVersion" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ResourceLinks" });
-  }
-}
-function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2153,32 +2121,122 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compatibilityVersions: S.optional(S.NullOr(__S(57, __c7, 1))),
-          appStoreVersion: S.optional(S.NullOr(__S(58, __c7, 2))),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(225, __c7, 1))),
+          meta: S.optional(S.NullOr(__S(193, __c6, 1))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }),
+      ).annotate({ identifier: "GameCenterAppVersionRelationshipsCompatibilityVersions" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(225, __c7, 1))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "GameCenterAppVersionRelationshipsAppStoreVersion" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          compatibilityVersions: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appStoreVersion: S.optional(S.NullOr(__S(227, __c7, 3))),
         }),
       ).annotate({ identifier: "GameCenterAppVersionRelationships" });
-    case 2:
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ResourceLinks" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(64, __c8, 0))),
-          relationships: S.optional(S.NullOr(__S(65, __c8, 1))),
-          links: S.optional(S.NullOr(__S(59, __c7, 3))),
+          attributes: S.optional(S.NullOr(__S(224, __c7, 0))),
+          relationships: S.optional(S.NullOr(__S(228, __c7, 4))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
         }),
       ).annotate({ identifier: "GameCenterAppVersion" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          platform: S.optional(S.NullOr(S.String)),
+          versionString: S.optional(S.NullOr(S.String)),
+          appStoreState: S.optional(S.NullOr(S.String)),
+          appVersionState: S.optional(S.NullOr(S.String)),
+          copyright: S.optional(S.NullOr(S.String)),
+          reviewType: S.optional(S.NullOr(S.String)),
+          releaseType: S.optional(S.NullOr(S.String)),
+          earliestReleaseDate: S.optional(S.NullOr(S.String)),
+          usesIdfa: S.optional(S.NullOr(S.Boolean)),
+          downloadable: S.optional(S.NullOr(S.Boolean)),
+          createdDate: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionAttributes" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionRelationshipsApp" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(225, __c7, 1))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionRelationshipsCustomerReviews" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.optional(S.NullOr(__S(232, __c7, 8))),
+          appStoreVersionLocalizations: S.optional(S.NullOr(__S(226, __c7, 2))),
+          build: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appStoreVersionPhasedRelease: S.optional(S.NullOr(__S(227, __c7, 3))),
+          gameCenterAppVersion: S.optional(S.NullOr(__S(227, __c7, 3))),
+          routingAppCoverage: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appStoreReviewDetail: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appStoreVersionSubmission: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appClipDefaultExperience: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appStoreVersionExperiments: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(226, __c7, 2))),
+          customerReviews: S.optional(S.NullOr(__S(233, __c7, 9))),
+          alternativeDistributionPackage: S.optional(S.NullOr(__S(227, __c7, 3))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionRelationships" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(231, __c7, 7))),
+          relationships: S.optional(S.NullOr(__S(234, __c7, 10))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "AppStoreVersion" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(235, __c7, 11), __S(230, __c7, 6)]);
+    case 1:
+      return S.Array(__S(256, __c8, 0));
   }
 }
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(66, __c8, 2),
-          included: S.optional(S.NullOr(__S(72, __c9, 0))),
-          links: __S(40, __c5, 0),
+          data: __S(230, __c7, 6),
+          included: S.optional(S.NullOr(__S(257, __c8, 1))),
+          links: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "GameCenterAppVersionResponse" });
   }
@@ -2190,12 +2248,12 @@ function __c10(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterAppVersions]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[compatibilityVersions]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/gameCenterAppVersions/{id}", code: 200 })),
       ).annotate({ identifier: "GetGameCenterAppVersionRequest" });
@@ -2212,96 +2270,40 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          platform: S.optional(S.NullOr(S.String)),
-          versionString: S.optional(S.NullOr(S.String)),
-          appStoreState: S.optional(S.NullOr(S.String)),
-          appVersionState: S.optional(S.NullOr(S.String)),
-          copyright: S.optional(S.NullOr(S.String)),
-          reviewType: S.optional(S.NullOr(S.String)),
-          releaseType: S.optional(S.NullOr(S.String)),
-          earliestReleaseDate: S.optional(S.NullOr(S.String)),
-          usesIdfa: S.optional(S.NullOr(S.Boolean)),
-          downloadable: S.optional(S.NullOr(S.Boolean)),
-          createdDate: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppStoreVersionAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(8, __c1, 0))),
-        }),
-      ).annotate({ identifier: "AppStoreVersionRelationshipsApp" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(56, __c7, 0))),
-        }),
-      ).annotate({ identifier: "AppStoreVersionRelationshipsCustomerReviews" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          app: S.optional(S.NullOr(__S(97, __c12, 1))),
-          appStoreVersionLocalizations: S.optional(S.NullOr(__S(57, __c7, 1))),
-          build: S.optional(S.NullOr(__S(58, __c7, 2))),
-          appStoreVersionPhasedRelease: S.optional(S.NullOr(__S(58, __c7, 2))),
-          gameCenterAppVersion: S.optional(S.NullOr(__S(58, __c7, 2))),
-          routingAppCoverage: S.optional(S.NullOr(__S(58, __c7, 2))),
-          appStoreReviewDetail: S.optional(S.NullOr(__S(58, __c7, 2))),
-          appStoreVersionSubmission: S.optional(S.NullOr(__S(58, __c7, 2))),
-          appClipDefaultExperience: S.optional(S.NullOr(__S(58, __c7, 2))),
-          appStoreVersionExperiments: S.optional(S.NullOr(__S(57, __c7, 1))),
-          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(57, __c7, 1))),
-          customerReviews: S.optional(S.NullOr(__S(98, __c12, 2))),
-          alternativeDistributionPackage: S.optional(S.NullOr(__S(58, __c7, 2))),
-        }),
-      ).annotate({ identifier: "AppStoreVersionRelationships" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(96, __c12, 0))),
-          relationships: S.optional(S.NullOr(__S(99, __c12, 3))),
-          links: S.optional(S.NullOr(__S(59, __c7, 3))),
-        }),
-      ).annotate({ identifier: "AppStoreVersion" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appStoreVersions]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionLocalizations]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionPhasedReleases]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAppVersions]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[routingAppCoverages]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreReviewDetails]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionSubmissions]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appClipDefaultExperiences]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackages]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appStoreVersionLocalizations]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperiments]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperimentsV2]": S.optional(S.Number.pipe(T.Query())),
@@ -2313,19 +2315,419 @@ function __c12(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetGameCenterAppVersionAppStoreVersionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChecksumsFile" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          file: S.optional(S.NullOr(__S(385, __c12, 1))),
+          composite: S.optional(S.NullOr(__S(385, __c12, 1))),
+        }),
+      ).annotate({ identifier: "Checksums" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sourceFileChecksum: S.optional(S.NullOr(__S(386, __c12, 2))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageAttributes" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          versions: S.optional(S.NullOr(__S(226, __c7, 2))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageRelationships" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(387, __c12, 3))),
+          relationships: S.optional(S.NullOr(__S(388, __c12, 4))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackage" });
     case 6:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppClipDefaultExperienceAttributes" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(100, __c12, 4)),
-          included: S.optional(S.NullOr(__S(102, __c12, 6))),
-          links: __S(40, __c5, 0),
+          appClip: S.optional(S.NullOr(__S(232, __c7, 8))),
+          releaseWithAppStoreVersion: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appClipDefaultExperienceLocalizations: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appClipAppStoreReviewDetail: S.optional(S.NullOr(__S(227, __c7, 3))),
+        }),
+      ).annotate({ identifier: "AppClipDefaultExperienceRelationships" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(390, __c12, 6))),
+          relationships: S.optional(S.NullOr(__S(391, __c12, 7))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "AppClipDefaultExperience" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          contactFirstName: S.optional(S.NullOr(S.String)),
+          contactLastName: S.optional(S.NullOr(S.String)),
+          contactPhone: S.optional(S.NullOr(S.String)),
+          contactEmail: S.optional(S.NullOr(S.String)),
+          demoAccountName: S.optional(S.NullOr(S.String)),
+          demoAccountPassword: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          demoAccountRequired: S.optional(S.NullOr(S.Boolean)),
+          notes: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreReviewDetailAttributes" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersion: S.optional(S.NullOr(__S(232, __c7, 8))),
+          appStoreReviewAttachments: S.optional(S.NullOr(__S(226, __c7, 2))),
+        }),
+      ).annotate({ identifier: "AppStoreReviewDetailRelationships" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(393, __c12, 9))),
+          relationships: S.optional(S.NullOr(__S(394, __c12, 10))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "AppStoreReviewDetail" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          trafficProportion: S.optional(S.NullOr(S.Number)),
+          state: S.optional(S.NullOr(S.String)),
+          reviewRequired: S.optional(S.NullOr(S.Boolean)),
+          startDate: S.optional(S.NullOr(S.String)),
+          endDate: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentAttributes" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersion: S.optional(S.NullOr(__S(232, __c7, 8))),
+          appStoreVersionExperimentTreatments: S.optional(S.NullOr(__S(226, __c7, 2))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentRelationships" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(396, __c12, 12))),
+          relationships: S.optional(S.NullOr(__S(397, __c12, 13))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperiment" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          keywords: S.optional(S.NullOr(S.String)),
+          marketingUrl: S.optional(S.NullOr(S.String)),
+          promotionalText: S.optional(S.NullOr(S.String)),
+          supportUrl: S.optional(S.NullOr(S.String)),
+          whatsNew: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalizationAttributes" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersion: S.optional(S.NullOr(__S(232, __c7, 8))),
+          appScreenshotSets: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appPreviewSets: S.optional(S.NullOr(__S(226, __c7, 2))),
+          searchKeywords: S.optional(S.NullOr(__S(226, __c7, 2))),
+          placements: S.optional(S.NullOr(__S(226, __c7, 2))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalizationRelationships" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(399, __c12, 15))),
+          relationships: S.optional(S.NullOr(__S(400, __c12, 16))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalization" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          phasedReleaseState: S.optional(S.NullOr(S.String)),
+          startDate: S.optional(S.NullOr(S.String)),
+          totalPauseDuration: S.optional(S.NullOr(S.Number)),
+          currentDayNumber: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionPhasedReleaseAttributes" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(402, __c12, 18))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionPhasedRelease" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersion: S.optional(S.NullOr(__S(232, __c7, 8))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionSubmissionRelationships" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          relationships: S.optional(S.NullOr(__S(404, __c12, 20))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionSubmission" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityUrl: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          bundleId: S.optional(S.NullOr(S.String)),
+          sku: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          isOrEverWasMadeForKids: S.optional(S.NullOr(S.Boolean)),
+          subscriptionStatusUrl: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersion: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlForSandbox: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersionForSandbox: S.optional(S.NullOr(S.String)),
+          contentRightsDeclaration: S.optional(S.NullOr(S.String)),
+          streamlinedPurchasingEnabled: S.optional(S.NullOr(S.Boolean)),
+          groupPurchaseInvitationMode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppAttributes" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityDeclarations: S.optional(S.NullOr(__S(233, __c7, 9))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appStoreIcon: S.optional(S.NullOr(__S(232, __c7, 8))),
+          ciProduct: S.optional(S.NullOr(__S(227, __c7, 3))),
+          betaTesters: S.optional(S.NullOr(__S(233, __c7, 9))),
+          betaGroups: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appStoreVersions: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appTags: S.optional(S.NullOr(__S(233, __c7, 9))),
+          preReleaseVersions: S.optional(S.NullOr(__S(226, __c7, 2))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(226, __c7, 2))),
+          builds: S.optional(S.NullOr(__S(226, __c7, 2))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(227, __c7, 3))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appInfos: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appClips: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appPricePoints: S.optional(S.NullOr(__S(233, __c7, 9))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appPriceSchedule: S.optional(S.NullOr(__S(233, __c7, 9))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(233, __c7, 9))),
+          inAppPurchases: S.optional(S.NullOr(__S(226, __c7, 2))),
+          subscriptionGroups: S.optional(S.NullOr(__S(226, __c7, 2))),
+          retentionMessages: S.optional(S.NullOr(__S(226, __c7, 2))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(226, __c7, 2))),
+          performanceOverviews: S.optional(S.NullOr(__S(233, __c7, 9))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(233, __c7, 9))),
+          appCustomProductPages: S.optional(S.NullOr(__S(226, __c7, 2))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(226, __c7, 2))),
+          promotedPurchases: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appEvents: S.optional(S.NullOr(__S(226, __c7, 2))),
+          reviewSubmissions: S.optional(S.NullOr(__S(226, __c7, 2))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(227, __c7, 3))),
+          customerReviews: S.optional(S.NullOr(__S(233, __c7, 9))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(233, __c7, 9))),
+          gameCenterDetail: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(226, __c7, 2))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(233, __c7, 9))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(233, __c7, 9))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(233, __c7, 9))),
+          buildUploads: S.optional(S.NullOr(__S(233, __c7, 9))),
+          backgroundAssets: S.optional(S.NullOr(__S(233, __c7, 9))),
+          assetLibrary: S.optional(S.NullOr(__S(233, __c7, 9))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(233, __c7, 9))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(233, __c7, 9))),
+          searchKeywords: S.optional(S.NullOr(__S(233, __c7, 9))),
+          webhooks: S.optional(S.NullOr(__S(233, __c7, 9))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(226, __c7, 2))),
+        }),
+      ).annotate({ identifier: "AppRelationships" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(406, __c12, 22))),
+          relationships: S.optional(S.NullOr(__S(407, __c12, 23))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "App" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(409, __c12, 25))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BuildAttributes" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          meta: S.optional(S.NullOr(__S(193, __c6, 1))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          preReleaseVersion: S.optional(S.NullOr(__S(227, __c7, 3))),
+          individualTesters: S.optional(S.NullOr(__S(226, __c7, 2))),
+          betaGroups: S.optional(S.NullOr(__S(226, __c7, 2))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(226, __c7, 2))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(227, __c7, 3))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(227, __c7, 3))),
+          app: S.optional(S.NullOr(__S(227, __c7, 3))),
+          buildBetaDetail: S.optional(S.NullOr(__S(227, __c7, 3))),
+          appStoreVersion: S.optional(S.NullOr(__S(227, __c7, 3))),
+          icons: S.optional(S.NullOr(__S(226, __c7, 2))),
+          buildBundles: S.optional(S.NullOr(__S(411, __c12, 27))),
+          buildUpload: S.optional(S.NullOr(__S(232, __c7, 8))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(233, __c7, 9))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(233, __c7, 9))),
+        }),
+      ).annotate({ identifier: "BuildRelationships" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(410, __c12, 26))),
+          relationships: S.optional(S.NullOr(__S(412, __c12, 28))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "Build" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpHeader" });
+    case 31:
+      return S.Array(__S(414, __c12, 30));
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(415, __c12, 31))),
+        }),
+      ).annotate({ identifier: "UploadOperation" });
+    case 1:
+      return S.Array(__S(416, __c13, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaStateError" });
+    case 3:
+      return S.Array(__S(418, __c13, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(419, __c13, 3))),
+          warnings: S.optional(S.NullOr(__S(419, __c13, 3))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaAssetState" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(417, __c13, 1))),
+          assetDeliveryState: S.optional(S.NullOr(__S(420, __c13, 4))),
+        }),
+      ).annotate({ identifier: "RoutingAppCoverageAttributes" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(421, __c13, 5))),
+          relationships: S.optional(S.NullOr(__S(404, __c12, 20))),
+          links: S.optional(S.NullOr(__S(229, __c7, 5))),
+        }),
+      ).annotate({ identifier: "RoutingAppCoverage" });
+    case 7:
+      return S.Union([
+        __S(389, __c12, 5),
+        __S(392, __c12, 8),
+        __S(395, __c12, 11),
+        __S(398, __c12, 14),
+        __S(401, __c12, 17),
+        __S(403, __c12, 19),
+        __S(405, __c12, 21),
+        __S(408, __c12, 24),
+        __S(413, __c12, 29),
+        __S(230, __c7, 6),
+        __S(422, __c13, 6),
+      ]);
+    case 8:
+      return S.Array(__S(423, __c13, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(235, __c7, 11)),
+          included: S.optional(S.NullOr(__S(424, __c13, 8))),
+          links: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "GetGameCenterAppVersionAppStoreVersionResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2342,13 +2744,13 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(8, __c1, 0)),
-          links: __S(40, __c5, 0),
+          data: S.NullOr(__S(32, __c1, 0)),
+          links: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "GetGameCenterAppVersionAppStoreVersionLinkageResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2367,14 +2769,14 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
-          links: __S(120, __c15, 0),
-          meta: S.optional(S.NullOr(__S(49, __c6, 1))),
+          data: __S(64, __c2, 0),
+          links: __S(512, __c16, 0),
+          meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "GameCenterAppVersionCompatibilityVersionsLinkagesResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2386,7 +2788,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -2394,15 +2796,15 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[enabled]": S.optional(__S(128, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[enabled]": S.optional(__S(544, __c17, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[gameCenterAppVersions]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(88, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[compatibilityVersions]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -2414,27 +2816,25 @@ function __c16(j: number): any {
         ),
       ).annotate({ identifier: "ListGameCenterAppVersionCompatibilityVersionsRequest" });
     case 2:
-      return S.Array(__S(66, __c8, 2));
+      return S.Array(__S(230, __c7, 6));
     case 3:
-      return S.Array(S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(130, __c16, 2),
-          included: S.optional(S.NullOr(__S(131, __c16, 3))),
-          links: __S(120, __c15, 0),
-          meta: S.optional(S.NullOr(__S(49, __c6, 1))),
+          data: __S(546, __c17, 2),
+          included: S.optional(S.NullOr(__S(257, __c8, 1))),
+          links: __S(512, __c16, 0),
+          meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "GameCenterAppVersionsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(16, __c2, 0),
+          data: __S(64, __c2, 0),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2445,21 +2845,21 @@ function __c17(j: number): any {
       ).annotate({ identifier: "RemoveGameCenterAppVersionCompatibilityVersionsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(64, __c8, 0)),
+          attributes: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "UpdateGameCenterAppVersionRequestData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(144, __c18, 0),
+          data: __S(608, __c19, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/gameCenterAppVersions/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateGameCenterAppVersionRequest" });
   }

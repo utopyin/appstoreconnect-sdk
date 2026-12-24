@@ -1595,7 +1595,7 @@ export const getAppInfo: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetAppInfoRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<AppInfoResponse>,
+  output: __S(101, __c6, 5) as any as S.Schema<AppInfoResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1612,8 +1612,8 @@ export const getAppInfoAgeRatingDeclaration: API.OperationMethod<
   GetAppInfoAgeRatingDeclarationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(178, __c11, 2) as any as S.Schema<GetAppInfoAgeRatingDeclarationRequest>,
-  output: __S(179, __c11, 3) as any as S.Schema<GetAppInfoAgeRatingDeclarationResponse>,
+  input: __S(192, __c12, 0) as any as S.Schema<GetAppInfoAgeRatingDeclarationRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GetAppInfoAgeRatingDeclarationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1630,8 +1630,8 @@ export const getAppInfoAgeRatingDeclarationLinkage: API.OperationMethod<
   GetAppInfoAgeRatingDeclarationLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetAppInfoAgeRatingDeclarationLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoAgeRatingDeclarationLinkageResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetAppInfoAgeRatingDeclarationLinkageRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetAppInfoAgeRatingDeclarationLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1648,8 +1648,8 @@ export const getAppInfoPrimaryCategory: API.OperationMethod<
   GetAppInfoPrimaryCategoryError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetAppInfoPrimaryCategoryRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoPrimaryCategoryResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetAppInfoPrimaryCategoryRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<GetAppInfoPrimaryCategoryResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1666,8 +1666,8 @@ export const getAppInfoPrimaryCategoryLinkage: API.OperationMethod<
   GetAppInfoPrimaryCategoryLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetAppInfoPrimaryCategoryLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoPrimaryCategoryLinkageResponse>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetAppInfoPrimaryCategoryLinkageRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetAppInfoPrimaryCategoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1684,8 +1684,8 @@ export const getAppInfoPrimarySubcategoryOne: API.OperationMethod<
   GetAppInfoPrimarySubcategoryOneError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoPrimarySubcategoryOneResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<GetAppInfoPrimarySubcategoryOneResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1702,8 +1702,8 @@ export const getAppInfoPrimarySubcategoryOneLinkage: API.OperationMethod<
   GetAppInfoPrimarySubcategoryOneLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneLinkageResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneLinkageRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1720,8 +1720,8 @@ export const getAppInfoPrimarySubcategoryTwo: API.OperationMethod<
   GetAppInfoPrimarySubcategoryTwoError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoResponse>,
+  input: __S(512, __c32, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1738,8 +1738,8 @@ export const getAppInfoPrimarySubcategoryTwoLinkage: API.OperationMethod<
   GetAppInfoPrimarySubcategoryTwoLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c32, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoLinkageResponse>,
+  input: __S(528, __c33, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoLinkageRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1756,8 +1756,8 @@ export const getAppInfoSecondaryCategory: API.OperationMethod<
   GetAppInfoSecondaryCategoryError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c33, 0) as any as S.Schema<GetAppInfoSecondaryCategoryRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoSecondaryCategoryResponse>,
+  input: __S(544, __c34, 0) as any as S.Schema<GetAppInfoSecondaryCategoryRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<GetAppInfoSecondaryCategoryResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1774,8 +1774,8 @@ export const getAppInfoSecondaryCategoryLinkage: API.OperationMethod<
   GetAppInfoSecondaryCategoryLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<GetAppInfoSecondaryCategoryLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoSecondaryCategoryLinkageResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<GetAppInfoSecondaryCategoryLinkageRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetAppInfoSecondaryCategoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1792,8 +1792,8 @@ export const getAppInfoSecondarySubcategoryOne: API.OperationMethod<
   GetAppInfoSecondarySubcategoryOneError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoSecondarySubcategoryOneResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<GetAppInfoSecondarySubcategoryOneResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1810,8 +1810,8 @@ export const getAppInfoSecondarySubcategoryOneLinkage: API.OperationMethod<
   GetAppInfoSecondarySubcategoryOneLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneLinkageResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneLinkageRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1828,8 +1828,8 @@ export const getAppInfoSecondarySubcategoryTwo: API.OperationMethod<
   GetAppInfoSecondarySubcategoryTwoError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1846,8 +1846,8 @@ export const getAppInfoSecondarySubcategoryTwoLinkage: API.OperationMethod<
   GetAppInfoSecondarySubcategoryTwoLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoLinkageResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoLinkageRequest>,
+  output: __S(416, __c26, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1866,8 +1866,8 @@ export const listAppInfoAppInfoLocalizationLinkages: API.PaginatedOperationMetho
   AppInfoAppInfoLocalizationsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListAppInfoAppInfoLocalizationLinkagesRequest>,
-    output: __S(304, __c19, 0) as any as S.Schema<AppInfoAppInfoLocalizationsLinkagesResponse>,
+    input: __S(288, __c18, 0) as any as S.Schema<ListAppInfoAppInfoLocalizationLinkagesRequest>,
+    output: __S(320, __c20, 0) as any as S.Schema<AppInfoAppInfoLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1895,8 +1895,8 @@ export const listAppInfoAppInfoLocalizations: API.PaginatedOperationMethod<
   AppInfoLocalization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(324, __c20, 4) as any as S.Schema<ListAppInfoAppInfoLocalizationsRequest>,
-    output: __S(327, __c20, 7) as any as S.Schema<AppInfoLocalizationsResponse>,
+    input: __S(337, __c21, 1) as any as S.Schema<ListAppInfoAppInfoLocalizationsRequest>,
+    output: __S(340, __c21, 4) as any as S.Schema<AppInfoLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1924,8 +1924,8 @@ export const listAppInfoTerritoryAgeRatingLinkages: API.PaginatedOperationMethod
   AppInfoTerritoryAgeRatingsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c21, 0) as any as S.Schema<ListAppInfoTerritoryAgeRatingLinkagesRequest>,
-    output: __S(304, __c19, 0) as any as S.Schema<AppInfoTerritoryAgeRatingsLinkagesResponse>,
+    input: __S(352, __c22, 0) as any as S.Schema<ListAppInfoTerritoryAgeRatingLinkagesRequest>,
+    output: __S(320, __c20, 0) as any as S.Schema<AppInfoTerritoryAgeRatingsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1953,8 +1953,8 @@ export const listAppInfoTerritoryAgeRatings: API.PaginatedOperationMethod<
   TerritoryAgeRating
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c22, 0) as any as S.Schema<ListAppInfoTerritoryAgeRatingsRequest>,
-    output: __S(360, __c22, 8) as any as S.Schema<TerritoryAgeRatingsResponse>,
+    input: __S(368, __c23, 0) as any as S.Schema<ListAppInfoTerritoryAgeRatingsRequest>,
+    output: __S(376, __c23, 8) as any as S.Schema<TerritoryAgeRatingsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1980,8 +1980,8 @@ export const updateAppInfo: API.OperationMethod<
   UpdateAppInfoError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(371, __c23, 3) as any as S.Schema<UpdateAppInfoRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<AppInfoResponse>,
+  input: __S(387, __c24, 3) as any as S.Schema<UpdateAppInfoRequest>,
+  output: __S(101, __c6, 5) as any as S.Schema<AppInfoResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1997,16 +1997,16 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[appInfos]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[apps]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appInfos]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[ageRatingDeclarations]": S.optional(
-            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appInfoLocalizations]": S.optional(
-            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appCategories]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appCategories]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appInfoLocalizations]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/appInfos/{id}", code: 200 })),
       ).annotate({ identifier: "GetAppInfoRequest" });
@@ -2017,20 +2017,66 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
+          advertising: S.optional(S.NullOr(S.Boolean)),
+          alcoholTobaccoOrDrugUseOrReferences: S.optional(S.NullOr(S.String)),
+          contests: S.optional(S.NullOr(S.String)),
+          datingAndRelationships: S.optional(S.NullOr(S.Boolean)),
+          gambling: S.optional(S.NullOr(S.Boolean)),
+          gamblingSimulated: S.optional(S.NullOr(S.String)),
+          gunsOrOtherWeapons: S.optional(S.NullOr(S.String)),
+          healthOrWellnessTopics: S.optional(S.NullOr(S.Boolean)),
+          kidsAgeBand: S.optional(S.NullOr(S.String)),
+          lootBox: S.optional(S.NullOr(S.Boolean)),
+          medicalOrTreatmentInformation: S.optional(S.NullOr(S.String)),
+          messagingAndChat: S.optional(S.NullOr(S.Boolean)),
+          parentalControls: S.optional(S.NullOr(S.Boolean)),
+          profanityOrCrudeHumor: S.optional(S.NullOr(S.String)),
+          ageAssurance: S.optional(S.NullOr(S.Boolean)),
+          sexualContentGraphicAndNudity: S.optional(S.NullOr(S.String)),
+          sexualContentOrNudity: S.optional(S.NullOr(S.String)),
+          sharedLocation: S.optional(S.NullOr(S.Boolean)),
+          socialMedia: S.optional(S.NullOr(S.Boolean)),
+          socialMediaAgeRestricted: S.optional(S.NullOr(S.Boolean)),
+          horrorOrFearThemes: S.optional(S.NullOr(S.String)),
+          matureOrSuggestiveThemes: S.optional(S.NullOr(S.String)),
+          unrestrictedWebAccess: S.optional(S.NullOr(S.Boolean)),
+          userGeneratedContent: S.optional(S.NullOr(S.Boolean)),
+          violenceCartoonOrFantasy: S.optional(S.NullOr(S.String)),
+          violenceRealisticProlongedGraphicOrSadistic: S.optional(S.NullOr(S.String)),
+          violenceRealistic: S.optional(S.NullOr(S.String)),
+          ageRatingOverride: S.optional(S.NullOr(S.String)),
+          ageRatingOverrideV2: S.optional(S.NullOr(S.String)),
+          koreaAgeRatingOverride: S.optional(S.NullOr(S.String)),
+          gracRatingClassificationNumber: S.optional(S.NullOr(S.String)),
+          developerAgeRatingInfoUrl: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DocumentLinks" });
+      ).annotate({ identifier: "AgeRatingDeclarationAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(16, __c1, 0))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "AgeRatingDeclaration" });
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
       return S.suspend(() =>
         S.Struct({
           self: S.optional(S.NullOr(S.String)),
@@ -2091,21 +2137,129 @@ function __c5(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(80, __c5, 0))),
           relationships: S.optional(S.NullOr(__S(82, __c5, 2))),
-          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "AppInfo" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          subtitle: S.optional(S.NullOr(S.String)),
+          privacyPolicyUrl: S.optional(S.NullOr(S.String)),
+          privacyChoicesUrl: S.optional(S.NullOr(S.String)),
+          privacyPolicyText: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppInfoLocalizationAttributes" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          appInfo: S.optional(S.NullOr(__S(64, __c4, 0))),
+        }),
+      ).annotate({ identifier: "AppInfoLocalizationRelationships" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(84, __c5, 4))),
+          relationships: S.optional(S.NullOr(__S(85, __c5, 5))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "AppInfoLocalization" });
   }
 }
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityUrl: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          bundleId: S.optional(S.NullOr(S.String)),
+          sku: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          isOrEverWasMadeForKids: S.optional(S.NullOr(S.Boolean)),
+          subscriptionStatusUrl: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersion: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlForSandbox: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersionForSandbox: S.optional(S.NullOr(S.String)),
+          contentRightsDeclaration: S.optional(S.NullOr(S.String)),
+          streamlinedPurchasingEnabled: S.optional(S.NullOr(S.Boolean)),
+          groupPurchaseInvitationMode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          accessibilityDeclarations: S.optional(S.NullOr(__S(81, __c5, 1))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(162, __c10, 2))),
+          appStoreIcon: S.optional(S.NullOr(__S(64, __c4, 0))),
+          ciProduct: S.optional(S.NullOr(__S(161, __c10, 1))),
+          betaTesters: S.optional(S.NullOr(__S(81, __c5, 1))),
+          betaGroups: S.optional(S.NullOr(__S(162, __c10, 2))),
+          appStoreVersions: S.optional(S.NullOr(__S(162, __c10, 2))),
+          appTags: S.optional(S.NullOr(__S(81, __c5, 1))),
+          preReleaseVersions: S.optional(S.NullOr(__S(162, __c10, 2))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(162, __c10, 2))),
+          builds: S.optional(S.NullOr(__S(162, __c10, 2))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(161, __c10, 1))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(161, __c10, 1))),
+          appInfos: S.optional(S.NullOr(__S(162, __c10, 2))),
+          appClips: S.optional(S.NullOr(__S(162, __c10, 2))),
+          appPricePoints: S.optional(S.NullOr(__S(81, __c5, 1))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(161, __c10, 1))),
+          appPriceSchedule: S.optional(S.NullOr(__S(81, __c5, 1))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(81, __c5, 1))),
+          inAppPurchases: S.optional(S.NullOr(__S(162, __c10, 2))),
+          subscriptionGroups: S.optional(S.NullOr(__S(162, __c10, 2))),
+          retentionMessages: S.optional(S.NullOr(__S(162, __c10, 2))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(162, __c10, 2))),
+          performanceOverviews: S.optional(S.NullOr(__S(81, __c5, 1))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(81, __c5, 1))),
+          appCustomProductPages: S.optional(S.NullOr(__S(162, __c10, 2))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(162, __c10, 2))),
+          promotedPurchases: S.optional(S.NullOr(__S(162, __c10, 2))),
+          appEvents: S.optional(S.NullOr(__S(162, __c10, 2))),
+          reviewSubmissions: S.optional(S.NullOr(__S(162, __c10, 2))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(161, __c10, 1))),
+          customerReviews: S.optional(S.NullOr(__S(81, __c5, 1))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(81, __c5, 1))),
+          gameCenterDetail: S.optional(S.NullOr(__S(161, __c10, 1))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(162, __c10, 2))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(81, __c5, 1))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(81, __c5, 1))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(81, __c5, 1))),
+          buildUploads: S.optional(S.NullOr(__S(81, __c5, 1))),
+          backgroundAssets: S.optional(S.NullOr(__S(81, __c5, 1))),
+          assetLibrary: S.optional(S.NullOr(__S(81, __c5, 1))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(81, __c5, 1))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(81, __c5, 1))),
+          searchKeywords: S.optional(S.NullOr(__S(81, __c5, 1))),
+          webhooks: S.optional(S.NullOr(__S(81, __c5, 1))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(162, __c10, 2))),
+        }),
+      ).annotate({ identifier: "AppRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(96, __c6, 0))),
+          relationships: S.optional(S.NullOr(__S(97, __c6, 1))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "App" });
+    case 3:
+      return S.Union([__S(17, __c1, 1), __S(178, __c11, 2), __S(86, __c5, 6), __S(98, __c6, 2)]);
+    case 4:
+      return S.Array(__S(99, __c6, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(83, __c5, 3),
-          included: S.optional(S.NullOr(__S(96, __c6, 0))),
-          links: __S(16, __c1, 0),
+          included: S.optional(S.NullOr(__S(100, __c6, 4))),
+          links: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "AppInfoResponse" });
   }
@@ -2176,70 +2330,51 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          advertising: S.optional(S.NullOr(S.Boolean)),
-          alcoholTobaccoOrDrugUseOrReferences: S.optional(S.NullOr(S.String)),
-          contests: S.optional(S.NullOr(S.String)),
-          datingAndRelationships: S.optional(S.NullOr(S.Boolean)),
-          gambling: S.optional(S.NullOr(S.Boolean)),
-          gamblingSimulated: S.optional(S.NullOr(S.String)),
-          gunsOrOtherWeapons: S.optional(S.NullOr(S.String)),
-          healthOrWellnessTopics: S.optional(S.NullOr(S.Boolean)),
-          kidsAgeBand: S.optional(S.NullOr(S.String)),
-          lootBox: S.optional(S.NullOr(S.Boolean)),
-          medicalOrTreatmentInformation: S.optional(S.NullOr(S.String)),
-          messagingAndChat: S.optional(S.NullOr(S.Boolean)),
-          parentalControls: S.optional(S.NullOr(S.Boolean)),
-          profanityOrCrudeHumor: S.optional(S.NullOr(S.String)),
-          ageAssurance: S.optional(S.NullOr(S.Boolean)),
-          sexualContentGraphicAndNudity: S.optional(S.NullOr(S.String)),
-          sexualContentOrNudity: S.optional(S.NullOr(S.String)),
-          sharedLocation: S.optional(S.NullOr(S.Boolean)),
-          socialMedia: S.optional(S.NullOr(S.Boolean)),
-          socialMediaAgeRestricted: S.optional(S.NullOr(S.Boolean)),
-          horrorOrFearThemes: S.optional(S.NullOr(S.String)),
-          matureOrSuggestiveThemes: S.optional(S.NullOr(S.String)),
-          unrestrictedWebAccess: S.optional(S.NullOr(S.Boolean)),
-          userGeneratedContent: S.optional(S.NullOr(S.Boolean)),
-          violenceCartoonOrFantasy: S.optional(S.NullOr(S.String)),
-          violenceRealisticProlongedGraphicOrSadistic: S.optional(S.NullOr(S.String)),
-          violenceRealistic: S.optional(S.NullOr(S.String)),
-          ageRatingOverride: S.optional(S.NullOr(S.String)),
-          ageRatingOverrideV2: S.optional(S.NullOr(S.String)),
-          koreaAgeRatingOverride: S.optional(S.NullOr(S.String)),
-          gracRatingClassificationNumber: S.optional(S.NullOr(S.String)),
-          developerAgeRatingInfoUrl: S.optional(S.NullOr(S.String)),
+          platforms: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
-      ).annotate({ identifier: "AgeRatingDeclarationAttributes" });
+      ).annotate({ identifier: "AppCategoryAttributes" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subcategories: S.optional(S.NullOr(__S(162, __c10, 2))),
+          parent: S.optional(S.NullOr(__S(161, __c10, 1))),
+        }),
+      ).annotate({ identifier: "AppCategoryRelationships" });
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(176, __c11, 0))),
-          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(177, __c11, 1))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
-      ).annotate({ identifier: "AgeRatingDeclaration" });
-    case 2:
+      ).annotate({ identifier: "AppCategory" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[ageRatingDeclarations]": S.optional(
-            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appInfos/{id}/ageRatingDeclaration", code: 200 }),
         ),
       ).annotate({ identifier: "GetAppInfoAgeRatingDeclarationRequest" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(177, __c11, 1)),
-          links: __S(16, __c1, 0),
+          data: S.NullOr(__S(17, __c1, 1)),
+          links: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "GetAppInfoAgeRatingDeclarationResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2255,14 +2390,14 @@ function __c12(j: number): any {
       ).annotate({ identifier: "GetAppInfoSecondaryCategoryLinkageRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[appCategories]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appCategories]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[subcategories]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appInfos/{id}/secondarySubcategoryOne", code: 200 }),
@@ -2270,7 +2405,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "GetAppInfoSecondarySubcategoryOneRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2286,14 +2421,14 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetAppInfoSecondarySubcategoryOneLinkageRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[appCategories]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appCategories]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[subcategories]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appInfos/{id}/secondarySubcategoryTwo", code: 200 }),
@@ -2301,7 +2436,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetAppInfoSecondarySubcategoryTwoRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2317,7 +2452,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetAppInfoSecondarySubcategoryTwoLinkageRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2335,7 +2470,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListAppInfoAppInfoLocalizationLinkagesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2347,81 +2482,54 @@ function __c18(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(144, __c9, 0),
-          links: __S(288, __c18, 0),
-          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
-        }),
-      ).annotate({ identifier: "AppInfoAppInfoLocalizationsLinkagesResponse" });
-  }
-}
 function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-          subtitle: S.optional(S.NullOr(S.String)),
-          privacyPolicyUrl: S.optional(S.NullOr(S.String)),
-          privacyChoicesUrl: S.optional(S.NullOr(S.String)),
-          privacyPolicyText: S.optional(S.NullOr(S.String)),
+          data: __S(144, __c9, 0),
+          links: __S(304, __c19, 0),
+          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
-      ).annotate({ identifier: "AppInfoLocalizationAttributes" });
+      ).annotate({ identifier: "AppInfoAppInfoLocalizationsLinkagesResponse" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appInfo: S.optional(S.NullOr(__S(64, __c4, 0))),
-        }),
-      ).annotate({ identifier: "AppInfoLocalizationRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(320, __c20, 0))),
-          relationships: S.optional(S.NullOr(__S(321, __c20, 1))),
-          links: S.optional(S.NullOr(__S(48, __c3, 0))),
-        }),
-      ).annotate({ identifier: "AppInfoLocalization" });
-    case 3:
-      return S.Array(S.String);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[locale]": S.optional(__S(323, __c20, 3).pipe(T.Query(), T.CommaDelimited())),
+          "filter[locale]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appInfoLocalizations]": S.optional(
-            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appInfos]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appInfos]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appInfos/{id}/appInfoLocalizations", code: 200 }),
         ),
       ).annotate({ identifier: "ListAppInfoAppInfoLocalizationsRequest" });
-    case 5:
-      return S.Array(__S(322, __c20, 2));
-    case 6:
+    case 2:
+      return S.Array(__S(86, __c5, 6));
+    case 3:
       return S.Array(__S(83, __c5, 3));
-    case 7:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(325, __c20, 5),
-          included: S.optional(S.NullOr(__S(326, __c20, 6))),
-          links: __S(288, __c18, 0),
+          data: __S(338, __c21, 2),
+          included: S.optional(S.NullOr(__S(339, __c21, 3))),
+          links: __S(304, __c19, 0),
           meta: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
       ).annotate({ identifier: "AppInfoLocalizationsResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2439,18 +2547,18 @@ function __c21(j: number): any {
       ).annotate({ identifier: "ListAppInfoTerritoryAgeRatingLinkagesRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[territoryAgeRatings]": S.optional(
-            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/appInfos/{id}/territoryAgeRatings", code: 200 })),
       ).annotate({ identifier: "ListAppInfoTerritoryAgeRatingsRequest" });
@@ -2471,13 +2579,13 @@ function __c22(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(353, __c22, 1))),
-          relationships: S.optional(S.NullOr(__S(354, __c22, 2))),
-          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          attributes: S.optional(S.NullOr(__S(369, __c23, 1))),
+          relationships: S.optional(S.NullOr(__S(370, __c23, 2))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "TerritoryAgeRating" });
     case 4:
-      return S.Array(__S(355, __c22, 3));
+      return S.Array(__S(371, __c23, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2489,24 +2597,24 @@ function __c22(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(357, __c22, 5))),
-          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          attributes: S.optional(S.NullOr(__S(373, __c23, 5))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "Territory" });
     case 7:
-      return S.Array(__S(358, __c22, 6));
+      return S.Array(__S(374, __c23, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(356, __c22, 4),
-          included: S.optional(S.NullOr(__S(359, __c22, 7))),
-          links: __S(288, __c18, 0),
+          data: __S(372, __c23, 4),
+          included: S.optional(S.NullOr(__S(375, __c23, 7))),
+          links: __S(304, __c19, 0),
           meta: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
       ).annotate({ identifier: "TerritoryAgeRatingsResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2517,12 +2625,12 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          primaryCategory: S.optional(__S(368, __c23, 0)),
-          primarySubcategoryOne: S.optional(__S(368, __c23, 0)),
-          primarySubcategoryTwo: S.optional(__S(368, __c23, 0)),
-          secondaryCategory: S.optional(__S(368, __c23, 0)),
-          secondarySubcategoryOne: S.optional(__S(368, __c23, 0)),
-          secondarySubcategoryTwo: S.optional(__S(368, __c23, 0)),
+          primaryCategory: S.optional(__S(384, __c24, 0)),
+          primarySubcategoryOne: S.optional(__S(384, __c24, 0)),
+          primarySubcategoryTwo: S.optional(__S(384, __c24, 0)),
+          secondaryCategory: S.optional(__S(384, __c24, 0)),
+          secondarySubcategoryOne: S.optional(__S(384, __c24, 0)),
+          secondarySubcategoryTwo: S.optional(__S(384, __c24, 0)),
         }),
       ).annotate({ identifier: "UpdateAppInfoRequestDataRelationships" });
     case 2:
@@ -2530,19 +2638,19 @@ function __c23(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(__S(369, __c23, 1)),
+          relationships: S.optional(__S(385, __c24, 1)),
         }),
       ).annotate({ identifier: "UpdateAppInfoRequestData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(370, __c23, 2),
+          data: __S(386, __c24, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appInfos/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppInfoRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2558,28 +2666,15 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetAppInfoAgeRatingDeclarationLinkageRequest" });
   }
 }
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(112, __c7, 0)),
-          links: __S(16, __c1, 0),
-        }),
-      ).annotate({ identifier: "GetAppInfoAgeRatingDeclarationLinkageResponse" });
-  }
-}
 function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[appCategories]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[subcategories]": S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/appInfos/{id}/primaryCategory", code: 200 })),
-      ).annotate({ identifier: "GetAppInfoPrimaryCategoryRequest" });
+          data: S.NullOr(__S(112, __c7, 0)),
+          links: __S(32, __c2, 0),
+        }),
+      ).annotate({ identifier: "GetAppInfoAgeRatingDeclarationLinkageResponse" });
   }
 }
 function __c27(j: number): any {
@@ -2587,39 +2682,29 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          platforms: S.optional(S.NullOr(__S(32, __c2, 0))),
-        }),
-      ).annotate({ identifier: "AppCategoryAttributes" });
+          id: S.String.pipe(T.Label()),
+          "fields[appCategories]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[subcategories]": S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/appInfos/{id}/primaryCategory", code: 200 })),
+      ).annotate({ identifier: "GetAppInfoPrimaryCategoryRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(178, __c11, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subcategories: S.optional(S.NullOr(__S(162, __c10, 2))),
-          parent: S.optional(S.NullOr(__S(161, __c10, 1))),
-        }),
-      ).annotate({ identifier: "AppCategoryRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(432, __c27, 0))),
-          relationships: S.optional(S.NullOr(__S(433, __c27, 1))),
-          links: S.optional(S.NullOr(__S(48, __c3, 0))),
-        }),
-      ).annotate({ identifier: "AppCategory" });
-    case 3:
-      return S.Array(__S(434, __c27, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(434, __c27, 2)),
-          included: S.optional(S.NullOr(__S(435, __c27, 3))),
-          links: __S(16, __c1, 0),
+          data: S.NullOr(__S(178, __c11, 2)),
+          included: S.optional(S.NullOr(__S(448, __c28, 0))),
+          links: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "GetAppInfoPrimaryCategoryResponse" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2635,14 +2720,14 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetAppInfoPrimaryCategoryLinkageRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[appCategories]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appCategories]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[subcategories]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appInfos/{id}/primarySubcategoryOne", code: 200 }),
@@ -2650,7 +2735,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetAppInfoPrimarySubcategoryOneRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2666,14 +2751,14 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetAppInfoPrimarySubcategoryOneLinkageRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[appCategories]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appCategories]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[subcategories]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appInfos/{id}/primarySubcategoryTwo", code: 200 }),
@@ -2681,7 +2766,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetAppInfoPrimarySubcategoryTwoRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2697,14 +2782,14 @@ function __c32(j: number): any {
       ).annotate({ identifier: "GetAppInfoPrimarySubcategoryTwoLinkageRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[appCategories]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appCategories]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[subcategories]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/appInfos/{id}/secondaryCategory", code: 200 })),
       ).annotate({ identifier: "GetAppInfoSecondaryCategoryRequest" });

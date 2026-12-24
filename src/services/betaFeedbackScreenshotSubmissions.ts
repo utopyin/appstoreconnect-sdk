@@ -479,8 +479,8 @@ export const getBetaFeedbackScreenshotSubmission: API.OperationMethod<
   GetBetaFeedbackScreenshotSubmissionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(17, __c1, 1) as any as S.Schema<GetBetaFeedbackScreenshotSubmissionRequest>,
-  output: __S(28, __c1, 12) as any as S.Schema<BetaFeedbackScreenshotSubmissionResponse>,
+  input: __S(33, __c1, 1) as any as S.Schema<GetBetaFeedbackScreenshotSubmissionRequest>,
+  output: __S(62, __c1, 30) as any as S.Schema<BetaFeedbackScreenshotSubmissionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -519,11 +519,11 @@ function __c1(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaFeedbackScreenshotSubmissions]": S.optional(
-            __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[betaTesters]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaTesters]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/betaFeedbackScreenshotSubmissions/{id}", code: 200 }),
         ),
@@ -538,7 +538,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "BetaFeedbackScreenshotImage" });
     case 3:
-      return S.Array(__S(18, __c1, 2));
+      return S.Array(__S(34, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -562,7 +562,7 @@ function __c1(j: number): any {
           devicePlatform: S.optional(S.NullOr(S.String)),
           deviceFamily: S.optional(S.NullOr(S.String)),
           buildBundleId: S.optional(S.NullOr(S.String)),
-          screenshots: S.optional(S.NullOr(__S(19, __c1, 3))),
+          screenshots: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "BetaFeedbackScreenshotSubmissionAttributes" });
     case 5:
@@ -575,14 +575,14 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(21, __c1, 5))),
+          data: S.optional(S.NullOr(__S(37, __c1, 5))),
         }),
       ).annotate({ identifier: "BetaFeedbackScreenshotSubmissionRelationshipsBuild" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          build: S.optional(S.NullOr(__S(22, __c1, 6))),
-          tester: S.optional(S.NullOr(__S(22, __c1, 6))),
+          build: S.optional(S.NullOr(__S(38, __c1, 6))),
+          tester: S.optional(S.NullOr(__S(38, __c1, 6))),
         }),
       ).annotate({ identifier: "BetaFeedbackScreenshotSubmissionRelationships" });
     case 8:
@@ -596,25 +596,172 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(20, __c1, 4))),
-          relationships: S.optional(S.NullOr(__S(23, __c1, 7))),
-          links: S.optional(S.NullOr(__S(24, __c1, 8))),
+          attributes: S.optional(S.NullOr(__S(36, __c1, 4))),
+          relationships: S.optional(S.NullOr(__S(39, __c1, 7))),
+          links: S.optional(S.NullOr(__S(40, __c1, 8))),
         }),
       ).annotate({ identifier: "BetaFeedbackScreenshotSubmission" });
     case 10:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          model: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          osVersion: S.optional(S.NullOr(S.String)),
+          appBuildVersion: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaTesterAttributesAppDevicesItem" });
     case 11:
+      return S.Array(__S(42, __c1, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          firstName: S.optional(S.NullOr(S.String)),
+          lastName: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
+          inviteType: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          appDevices: S.optional(S.NullOr(__S(43, __c1, 11))),
+        }),
+      ).annotate({ identifier: "BetaTesterAttributes" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(46, __c1, 14),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
+    case 16:
+      return S.Array(__S(37, __c1, 5));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(45, __c1, 13))),
+          meta: S.optional(S.NullOr(__S(47, __c1, 15))),
+          data: S.optional(S.NullOr(__S(48, __c1, 16))),
+        }),
+      ).annotate({ identifier: "BetaTesterRelationshipsApps" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          apps: S.optional(S.NullOr(__S(49, __c1, 17))),
+          betaGroups: S.optional(S.NullOr(__S(49, __c1, 17))),
+          builds: S.optional(S.NullOr(__S(49, __c1, 17))),
+        }),
+      ).annotate({ identifier: "BetaTesterRelationships" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(44, __c1, 12))),
+          relationships: S.optional(S.NullOr(__S(50, __c1, 18))),
+          links: S.optional(S.NullOr(__S(40, __c1, 8))),
+        }),
+      ).annotate({ identifier: "BetaTester" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(52, __c1, 20))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BuildAttributes" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(45, __c1, 13))),
+          data: S.optional(S.NullOr(__S(37, __c1, 5))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsPreReleaseVersion" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          meta: S.optional(S.NullOr(__S(47, __c1, 15))),
+          data: S.optional(S.NullOr(__S(48, __c1, 16))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(45, __c1, 13))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsPerfPowerMetrics" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          preReleaseVersion: S.optional(S.NullOr(__S(54, __c1, 22))),
+          individualTesters: S.optional(S.NullOr(__S(49, __c1, 17))),
+          betaGroups: S.optional(S.NullOr(__S(49, __c1, 17))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(49, __c1, 17))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(54, __c1, 22))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(54, __c1, 22))),
+          app: S.optional(S.NullOr(__S(54, __c1, 22))),
+          buildBetaDetail: S.optional(S.NullOr(__S(54, __c1, 22))),
+          appStoreVersion: S.optional(S.NullOr(__S(54, __c1, 22))),
+          icons: S.optional(S.NullOr(__S(49, __c1, 17))),
+          buildBundles: S.optional(S.NullOr(__S(55, __c1, 23))),
+          buildUpload: S.optional(S.NullOr(__S(38, __c1, 6))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(56, __c1, 24))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(56, __c1, 24))),
+        }),
+      ).annotate({ identifier: "BuildRelationships" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(53, __c1, 21))),
+          relationships: S.optional(S.NullOr(__S(57, __c1, 25))),
+          links: S.optional(S.NullOr(__S(40, __c1, 8))),
+        }),
+      ).annotate({ identifier: "Build" });
+    case 27:
+      return S.Union([__S(51, __c1, 19), __S(58, __c1, 26)]);
+    case 28:
+      return S.Array(__S(59, __c1, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 12:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          data: __S(25, __c1, 9),
-          included: S.optional(S.NullOr(__S(26, __c1, 10))),
-          links: __S(27, __c1, 11),
+          data: __S(41, __c1, 9),
+          included: S.optional(S.NullOr(__S(60, __c1, 28))),
+          links: __S(61, __c1, 29),
         }),
       ).annotate({ identifier: "BetaFeedbackScreenshotSubmissionResponse" });
   }

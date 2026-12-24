@@ -1137,7 +1137,7 @@ export const createBundleId: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2, __c0, 2) as any as S.Schema<CreateBundleIdRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<BundleIdResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<BundleIdResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1154,8 +1154,8 @@ export const deleteBundleId: API.OperationMethod<
   DeleteBundleIdError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<DeleteBundleIdRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<DeleteBundleIdResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<DeleteBundleIdRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<DeleteBundleIdResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1172,8 +1172,8 @@ export const getBundleId: API.OperationMethod<
   GetBundleIdError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<GetBundleIdRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<BundleIdResponse>,
+  input: __S(112, __c14, 0) as any as S.Schema<GetBundleIdRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<BundleIdResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1190,8 +1190,8 @@ export const getBundleIdApp: API.OperationMethod<
   GetBundleIdAppError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(213, __c13, 5) as any as S.Schema<GetBundleIdAppRequest>,
-  output: __S(214, __c13, 6) as any as S.Schema<GetBundleIdAppResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetBundleIdAppRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<GetBundleIdAppResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1208,8 +1208,8 @@ export const getBundleIdAppLinkage: API.OperationMethod<
   GetBundleIdAppLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<GetBundleIdAppLinkageRequest>,
-  output: __S(225, __c14, 1) as any as S.Schema<GetBundleIdAppLinkageResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<GetBundleIdAppLinkageRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<GetBundleIdAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1228,8 +1228,8 @@ export const listBundleIdBundleIdCapabilities: API.PaginatedOperationMethod<
   BundleIdCapability
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(246, __c15, 6) as any as S.Schema<ListBundleIdBundleIdCapabilitiesRequest>,
-    output: __S(248, __c15, 8) as any as S.Schema<BundleIdCapabilitiesWithoutIncludesResponse>,
+    input: __S(144, __c18, 0) as any as S.Schema<ListBundleIdBundleIdCapabilitiesRequest>,
+    output: __S(146, __c18, 2) as any as S.Schema<BundleIdCapabilitiesWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1257,8 +1257,8 @@ export const listBundleIdBundleIdCapabilityLinkages: API.PaginatedOperationMetho
   BundleIdBundleIdCapabilitiesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListBundleIdBundleIdCapabilityLinkagesRequest>,
-    output: __S(288, __c18, 0) as any as S.Schema<BundleIdBundleIdCapabilitiesLinkagesResponse>,
+    input: __S(160, __c20, 0) as any as S.Schema<ListBundleIdBundleIdCapabilityLinkagesRequest>,
+    output: __S(168, __c21, 0) as any as S.Schema<BundleIdBundleIdCapabilitiesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1286,8 +1286,8 @@ export const listBundleIdProfileLinkages: API.PaginatedOperationMethod<
   BundleIdProfilesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c19, 0) as any as S.Schema<ListBundleIdProfileLinkagesRequest>,
-    output: __S(288, __c18, 0) as any as S.Schema<BundleIdProfilesLinkagesResponse>,
+    input: __S(176, __c22, 0) as any as S.Schema<ListBundleIdProfileLinkagesRequest>,
+    output: __S(168, __c21, 0) as any as S.Schema<BundleIdProfilesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1315,8 +1315,8 @@ export const listBundleIdProfiles: API.PaginatedOperationMethod<
   Profile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(323, __c20, 3) as any as S.Schema<ListBundleIdProfilesRequest>,
-    output: __S(325, __c20, 5) as any as S.Schema<ProfilesWithoutIncludesResponse>,
+    input: __S(184, __c23, 0) as any as S.Schema<ListBundleIdProfilesRequest>,
+    output: __S(186, __c23, 2) as any as S.Schema<ProfilesWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1344,8 +1344,8 @@ export const listBundleIds: API.PaginatedOperationMethod<
   BundleId
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(337, __c21, 1) as any as S.Schema<ListBundleIdsRequest>,
-    output: __S(340, __c21, 4) as any as S.Schema<BundleIdsResponse>,
+    input: __S(193, __c24, 1) as any as S.Schema<ListBundleIdsRequest>,
+    output: __S(195, __c24, 3) as any as S.Schema<BundleIdsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1371,8 +1371,8 @@ export const updateBundleId: API.OperationMethod<
   UpdateBundleIdError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(162, __c10, 2) as any as S.Schema<UpdateBundleIdRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<BundleIdResponse>,
+  input: __S(106, __c13, 2) as any as S.Schema<UpdateBundleIdRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<BundleIdResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1411,13 +1411,11 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(130, __c8, 2),
-          included: S.optional(S.NullOr(__S(16, __c1, 0))),
-          links: __S(32, __c2, 0),
+          data: __S(90, __c11, 2),
+          included: S.optional(S.NullOr(__S(92, __c11, 4))),
+          links: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "BundleIdResponse" });
   }
@@ -1456,7 +1454,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(64, __c4, 0),
+          paging: __S(32, __c4, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -1474,7 +1472,7 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(48, __c3, 0));
+      return S.Array(__S(24, __c3, 0));
   }
 }
 function __c7(j: number): any {
@@ -1489,114 +1487,21 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(112, __c7, 0))),
-          meta: S.optional(S.NullOr(__S(65, __c4, 1))),
-          data: S.optional(S.NullOr(__S(96, __c6, 0))),
+          links: S.optional(S.NullOr(__S(56, __c7, 0))),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
+          data: S.optional(S.NullOr(__S(48, __c6, 0))),
         }),
       ).annotate({ identifier: "BundleIdRelationshipsProfiles" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(112, __c7, 0))),
-          data: S.optional(S.NullOr(__S(48, __c3, 0))),
+          links: S.optional(S.NullOr(__S(56, __c7, 0))),
+          data: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "BundleIdRelationshipsApp" });
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          platform: S.optional(S.NullOr(S.String)),
-          identifier: S.optional(S.NullOr(S.String)),
-          seedId: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BundleIdAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          profiles: S.optional(S.NullOr(__S(113, __c7, 1))),
-          bundleIdCapabilities: S.optional(S.NullOr(__S(113, __c7, 1))),
-          app: S.optional(S.NullOr(__S(114, __c7, 2))),
-        }),
-      ).annotate({ identifier: "BundleIdRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(128, __c8, 0))),
-          relationships: S.optional(S.NullOr(__S(129, __c8, 1))),
-          links: S.optional(S.NullOr(__S(80, __c5, 0))),
-        }),
-      ).annotate({ identifier: "BundleId" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/bundleIds/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteBundleIdRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteBundleIdResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "UpdateBundleIdRequestDataAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(__S(160, __c10, 0)),
-        }),
-      ).annotate({ identifier: "UpdateBundleIdRequestData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          data: __S(161, __c10, 1),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/bundleIds/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateBundleIdRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[bundleIds]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[profiles]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[bundleIdCapabilities]": S.optional(
-            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[apps]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[bundleIdCapabilities]": S.optional(S.Number.pipe(T.Query())),
-          "limit[profiles]": S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/bundleIds/{id}", code: 200 })),
-      ).annotate({ identifier: "GetBundleIdRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1619,64 +1524,64 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(112, __c7, 0))),
+          links: S.optional(S.NullOr(__S(56, __c7, 0))),
         }),
       ).annotate({ identifier: "AppRelationshipsAccessibilityDeclarations" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(48, __c3, 0))),
+          data: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "AppRelationshipsAppStoreIcon" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accessibilityDeclarations: S.optional(S.NullOr(__S(209, __c13, 1))),
-          appEncryptionDeclarations: S.optional(S.NullOr(__S(113, __c7, 1))),
-          appStoreIcon: S.optional(S.NullOr(__S(210, __c13, 2))),
-          ciProduct: S.optional(S.NullOr(__S(114, __c7, 2))),
-          betaTesters: S.optional(S.NullOr(__S(209, __c13, 1))),
-          betaGroups: S.optional(S.NullOr(__S(113, __c7, 1))),
-          appStoreVersions: S.optional(S.NullOr(__S(113, __c7, 1))),
-          appTags: S.optional(S.NullOr(__S(209, __c13, 1))),
-          preReleaseVersions: S.optional(S.NullOr(__S(113, __c7, 1))),
-          betaAppLocalizations: S.optional(S.NullOr(__S(113, __c7, 1))),
-          builds: S.optional(S.NullOr(__S(113, __c7, 1))),
-          betaLicenseAgreement: S.optional(S.NullOr(__S(114, __c7, 2))),
-          betaAppReviewDetail: S.optional(S.NullOr(__S(114, __c7, 2))),
-          appInfos: S.optional(S.NullOr(__S(113, __c7, 1))),
-          appClips: S.optional(S.NullOr(__S(113, __c7, 1))),
-          appPricePoints: S.optional(S.NullOr(__S(209, __c13, 1))),
-          endUserLicenseAgreement: S.optional(S.NullOr(__S(114, __c7, 2))),
-          appPriceSchedule: S.optional(S.NullOr(__S(209, __c13, 1))),
-          appAvailabilityV2: S.optional(S.NullOr(__S(209, __c13, 1))),
-          inAppPurchases: S.optional(S.NullOr(__S(113, __c7, 1))),
-          subscriptionGroups: S.optional(S.NullOr(__S(113, __c7, 1))),
-          retentionMessages: S.optional(S.NullOr(__S(113, __c7, 1))),
-          gameCenterEnabledVersions: S.optional(S.NullOr(__S(113, __c7, 1))),
-          performanceOverviews: S.optional(S.NullOr(__S(209, __c13, 1))),
-          perfPowerMetrics: S.optional(S.NullOr(__S(209, __c13, 1))),
-          appCustomProductPages: S.optional(S.NullOr(__S(113, __c7, 1))),
-          inAppPurchasesV2: S.optional(S.NullOr(__S(113, __c7, 1))),
-          promotedPurchases: S.optional(S.NullOr(__S(113, __c7, 1))),
-          appEvents: S.optional(S.NullOr(__S(113, __c7, 1))),
-          reviewSubmissions: S.optional(S.NullOr(__S(113, __c7, 1))),
-          subscriptionGracePeriod: S.optional(S.NullOr(__S(114, __c7, 2))),
-          customerReviews: S.optional(S.NullOr(__S(209, __c13, 1))),
-          customerReviewSummarizations: S.optional(S.NullOr(__S(209, __c13, 1))),
-          gameCenterDetail: S.optional(S.NullOr(__S(114, __c7, 2))),
-          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(113, __c7, 1))),
-          alternativeDistributionKey: S.optional(S.NullOr(__S(209, __c13, 1))),
-          analyticsReportRequests: S.optional(S.NullOr(__S(209, __c13, 1))),
-          marketplaceSearchDetail: S.optional(S.NullOr(__S(209, __c13, 1))),
-          buildUploads: S.optional(S.NullOr(__S(209, __c13, 1))),
-          backgroundAssets: S.optional(S.NullOr(__S(209, __c13, 1))),
-          assetLibrary: S.optional(S.NullOr(__S(209, __c13, 1))),
-          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(209, __c13, 1))),
-          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(209, __c13, 1))),
-          searchKeywords: S.optional(S.NullOr(__S(209, __c13, 1))),
-          webhooks: S.optional(S.NullOr(__S(209, __c13, 1))),
-          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(113, __c7, 1))),
+          accessibilityDeclarations: S.optional(S.NullOr(__S(65, __c8, 1))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(57, __c7, 1))),
+          appStoreIcon: S.optional(S.NullOr(__S(66, __c8, 2))),
+          ciProduct: S.optional(S.NullOr(__S(58, __c7, 2))),
+          betaTesters: S.optional(S.NullOr(__S(65, __c8, 1))),
+          betaGroups: S.optional(S.NullOr(__S(57, __c7, 1))),
+          appStoreVersions: S.optional(S.NullOr(__S(57, __c7, 1))),
+          appTags: S.optional(S.NullOr(__S(65, __c8, 1))),
+          preReleaseVersions: S.optional(S.NullOr(__S(57, __c7, 1))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(57, __c7, 1))),
+          builds: S.optional(S.NullOr(__S(57, __c7, 1))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(58, __c7, 2))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(58, __c7, 2))),
+          appInfos: S.optional(S.NullOr(__S(57, __c7, 1))),
+          appClips: S.optional(S.NullOr(__S(57, __c7, 1))),
+          appPricePoints: S.optional(S.NullOr(__S(65, __c8, 1))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(58, __c7, 2))),
+          appPriceSchedule: S.optional(S.NullOr(__S(65, __c8, 1))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(65, __c8, 1))),
+          inAppPurchases: S.optional(S.NullOr(__S(57, __c7, 1))),
+          subscriptionGroups: S.optional(S.NullOr(__S(57, __c7, 1))),
+          retentionMessages: S.optional(S.NullOr(__S(57, __c7, 1))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(57, __c7, 1))),
+          performanceOverviews: S.optional(S.NullOr(__S(65, __c8, 1))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(65, __c8, 1))),
+          appCustomProductPages: S.optional(S.NullOr(__S(57, __c7, 1))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(57, __c7, 1))),
+          promotedPurchases: S.optional(S.NullOr(__S(57, __c7, 1))),
+          appEvents: S.optional(S.NullOr(__S(57, __c7, 1))),
+          reviewSubmissions: S.optional(S.NullOr(__S(57, __c7, 1))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(58, __c7, 2))),
+          customerReviews: S.optional(S.NullOr(__S(65, __c8, 1))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(65, __c8, 1))),
+          gameCenterDetail: S.optional(S.NullOr(__S(58, __c7, 2))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(57, __c7, 1))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(65, __c8, 1))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(65, __c8, 1))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(65, __c8, 1))),
+          buildUploads: S.optional(S.NullOr(__S(65, __c8, 1))),
+          backgroundAssets: S.optional(S.NullOr(__S(65, __c8, 1))),
+          assetLibrary: S.optional(S.NullOr(__S(65, __c8, 1))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(65, __c8, 1))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(65, __c8, 1))),
+          searchKeywords: S.optional(S.NullOr(__S(65, __c8, 1))),
+          webhooks: S.optional(S.NullOr(__S(65, __c8, 1))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(57, __c7, 1))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 4:
@@ -1684,45 +1589,14 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(208, __c13, 0))),
-          relationships: S.optional(S.NullOr(__S(211, __c13, 3))),
-          links: S.optional(S.NullOr(__S(80, __c5, 0))),
+          attributes: S.optional(S.NullOr(__S(64, __c8, 0))),
+          relationships: S.optional(S.NullOr(__S(67, __c8, 3))),
+          links: S.optional(S.NullOr(__S(40, __c5, 0))),
         }),
       ).annotate({ identifier: "App" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[apps]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/app", code: 200 })),
-      ).annotate({ identifier: "GetBundleIdAppRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(212, __c13, 4)),
-          links: __S(32, __c2, 0),
-        }),
-      ).annotate({ identifier: "GetBundleIdAppResponse" });
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/relationships/app", code: 200 })),
-      ).annotate({ identifier: "GetBundleIdAppLinkageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(48, __c3, 0)),
-          links: __S(32, __c2, 0),
-        }),
-      ).annotate({ identifier: "GetBundleIdAppLinkageResponse" });
-  }
-}
-function __c15(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1736,7 +1610,7 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "CapabilityOption" });
     case 1:
-      return S.Array(__S(240, __c15, 0));
+      return S.Array(__S(72, __c9, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1747,16 +1621,16 @@ function __c15(j: number): any {
           visible: S.optional(S.NullOr(S.Boolean)),
           allowedInstances: S.optional(S.NullOr(S.String)),
           minInstances: S.optional(S.NullOr(S.Number)),
-          options: S.optional(S.NullOr(__S(241, __c15, 1))),
+          options: S.optional(S.NullOr(__S(73, __c9, 1))),
         }),
       ).annotate({ identifier: "CapabilitySetting" });
     case 3:
-      return S.Array(__S(242, __c15, 2));
+      return S.Array(__S(74, __c9, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           capabilityType: S.optional(S.NullOr(S.String)),
-          settings: S.optional(S.NullOr(__S(243, __c15, 3))),
+          settings: S.optional(S.NullOr(__S(75, __c9, 3))),
         }),
       ).annotate({ identifier: "BundleIdCapabilityAttributes" });
     case 5:
@@ -1764,92 +1638,13 @@ function __c15(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(244, __c15, 4))),
-          links: S.optional(S.NullOr(__S(80, __c5, 0))),
+          attributes: S.optional(S.NullOr(__S(76, __c9, 4))),
+          links: S.optional(S.NullOr(__S(40, __c5, 0))),
         }),
       ).annotate({ identifier: "BundleIdCapability" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[bundleIdCapabilities]": S.optional(
-            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/bundleIdCapabilities", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListBundleIdBundleIdCapabilitiesRequest" });
-    case 7:
-      return S.Array(__S(245, __c15, 5));
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(247, __c15, 7),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(65, __c4, 1))),
-        }),
-      ).annotate({ identifier: "BundleIdCapabilitiesWithoutIncludesResponse" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/bundleIds/{id}/relationships/bundleIdCapabilities",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListBundleIdBundleIdCapabilityLinkagesRequest" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(96, __c6, 0),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(65, __c4, 1))),
-        }),
-      ).annotate({ identifier: "BundleIdBundleIdCapabilitiesLinkagesResponse" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/relationships/profiles", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListBundleIdProfileLinkagesRequest" });
-  }
-}
-function __c20(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1867,9 +1662,9 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bundleId: S.optional(S.NullOr(__S(114, __c7, 2))),
-          devices: S.optional(S.NullOr(__S(113, __c7, 1))),
-          certificates: S.optional(S.NullOr(__S(113, __c7, 1))),
+          bundleId: S.optional(S.NullOr(__S(58, __c7, 2))),
+          devices: S.optional(S.NullOr(__S(57, __c7, 1))),
+          certificates: S.optional(S.NullOr(__S(57, __c7, 1))),
         }),
       ).annotate({ identifier: "ProfileRelationships" });
     case 2:
@@ -1877,69 +1672,286 @@ function __c20(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(320, __c20, 0))),
-          relationships: S.optional(S.NullOr(__S(321, __c20, 1))),
-          links: S.optional(S.NullOr(__S(80, __c5, 0))),
+          attributes: S.optional(S.NullOr(__S(80, __c10, 0))),
+          relationships: S.optional(S.NullOr(__S(81, __c10, 1))),
+          links: S.optional(S.NullOr(__S(40, __c5, 0))),
         }),
       ).annotate({ identifier: "Profile" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          identifier: S.optional(S.NullOr(S.String)),
+          seedId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BundleIdAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          profiles: S.optional(S.NullOr(__S(57, __c7, 1))),
+          bundleIdCapabilities: S.optional(S.NullOr(__S(57, __c7, 1))),
+          app: S.optional(S.NullOr(__S(58, __c7, 2))),
+        }),
+      ).annotate({ identifier: "BundleIdRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(88, __c11, 0))),
+          relationships: S.optional(S.NullOr(__S(89, __c11, 1))),
+          links: S.optional(S.NullOr(__S(40, __c5, 0))),
+        }),
+      ).annotate({ identifier: "BundleId" });
     case 3:
+      return S.Union([__S(68, __c8, 4), __S(77, __c9, 5), __S(82, __c10, 2)]);
+    case 4:
+      return S.Array(__S(91, __c11, 3));
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[profiles]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/bundleIds/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteBundleIdRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteBundleIdResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "UpdateBundleIdRequestDataAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(__S(104, __c13, 0)),
+        }),
+      ).annotate({ identifier: "UpdateBundleIdRequestData" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          data: __S(105, __c13, 1),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/bundleIds/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateBundleIdRequest" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[bundleIds]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[profiles]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[bundleIdCapabilities]": S.optional(
+            __S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[apps]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[bundleIdCapabilities]": S.optional(S.Number.pipe(T.Query())),
+          "limit[profiles]": S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/bundleIds/{id}", code: 200 })),
+      ).annotate({ identifier: "GetBundleIdRequest" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[apps]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/app", code: 200 })),
+      ).annotate({ identifier: "GetBundleIdAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(68, __c8, 4)),
+          links: __S(16, __c2, 0),
+        }),
+      ).annotate({ identifier: "GetBundleIdAppResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/relationships/app", code: 200 })),
+      ).annotate({ identifier: "GetBundleIdAppLinkageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(24, __c3, 0)),
+          links: __S(16, __c2, 0),
+        }),
+      ).annotate({ identifier: "GetBundleIdAppLinkageResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[bundleIdCapabilities]": S.optional(
+            __S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/bundleIdCapabilities", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListBundleIdBundleIdCapabilitiesRequest" });
+    case 1:
+      return S.Array(__S(77, __c9, 5));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(145, __c18, 1),
+          links: __S(152, __c19, 0),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
+        }),
+      ).annotate({ identifier: "BundleIdCapabilitiesWithoutIncludesResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/bundleIds/{id}/relationships/bundleIdCapabilities",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListBundleIdBundleIdCapabilityLinkagesRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(48, __c6, 0),
+          links: __S(152, __c19, 0),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
+        }),
+      ).annotate({ identifier: "BundleIdBundleIdCapabilitiesLinkagesResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/relationships/profiles", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListBundleIdProfileLinkagesRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[profiles]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/bundleIds/{id}/profiles", code: 200 })),
       ).annotate({ identifier: "ListBundleIdProfilesRequest" });
-    case 4:
-      return S.Array(__S(322, __c20, 2));
-    case 5:
+    case 1:
+      return S.Array(__S(82, __c10, 2));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(324, __c20, 4),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(65, __c4, 1))),
+          data: __S(185, __c23, 1),
+          links: __S(152, __c19, 0),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "ProfilesWithoutIncludesResponse" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          "filter[name]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[platform]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[identifier]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[seedId]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[id]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          sort: S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[bundleIds]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[profiles]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[name]": S.optional(__S(192, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[platform]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[identifier]": S.optional(__S(192, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[seedId]": S.optional(__S(192, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[id]": S.optional(__S(192, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[bundleIds]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[profiles]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[bundleIdCapabilities]": S.optional(
-            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(120, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[bundleIdCapabilities]": S.optional(S.Number.pipe(T.Query())),
           "limit[profiles]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/bundleIds", code: 200 })),
       ).annotate({ identifier: "ListBundleIdsRequest" });
     case 2:
-      return S.Array(__S(130, __c8, 2));
+      return S.Array(__S(90, __c11, 2));
     case 3:
-      return S.Array(S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(338, __c21, 2),
-          included: S.optional(S.NullOr(__S(339, __c21, 3))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(65, __c4, 1))),
+          data: __S(194, __c24, 2),
+          included: S.optional(S.NullOr(__S(92, __c11, 4))),
+          links: __S(152, __c19, 0),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "BundleIdsResponse" });
   }

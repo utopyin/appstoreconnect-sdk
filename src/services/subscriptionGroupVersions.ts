@@ -344,7 +344,7 @@ export const createSubscriptionGroupVersion: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<CreateSubscriptionGroupVersionRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<SubscriptionGroupVersionResponse>,
+  output: __S(22, __c1, 6) as any as S.Schema<SubscriptionGroupVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -361,8 +361,8 @@ export const getSubscriptionGroupVersion: API.OperationMethod<
   GetSubscriptionGroupVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetSubscriptionGroupVersionRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<SubscriptionGroupVersionResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetSubscriptionGroupVersionRequest>,
+  output: __S(22, __c1, 6) as any as S.Schema<SubscriptionGroupVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -382,12 +382,12 @@ export const listSubscriptionGroupVersionLocalizationLinkages: API.PaginatedOper
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      48,
+      96,
       __c6,
       0,
     ) as any as S.Schema<ListSubscriptionGroupVersionLocalizationLinkagesRequest>,
     output: __S(
-      49,
+      97,
       __c6,
       1,
     ) as any as S.Schema<SubscriptionGroupVersionLocalizationsLinkagesResponse>,
@@ -418,8 +418,8 @@ export const listSubscriptionGroupVersionLocalizations: API.PaginatedOperationMe
   SubscriptionGroupLocalizationV2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(67, __c8, 3) as any as S.Schema<ListSubscriptionGroupVersionLocalizationsRequest>,
-    output: __S(70, __c8, 6) as any as S.Schema<SubscriptionGroupLocalizationsV2Response>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListSubscriptionGroupVersionLocalizationsRequest>,
+    output: __S(131, __c8, 3) as any as S.Schema<SubscriptionGroupLocalizationsV2Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -443,7 +443,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
+          data: __S(32, __c2, 0),
         }),
       ).annotate({
         identifier: "CreateSubscriptionGroupVersionRequestDataRelationshipsSubscriptionGroup",
@@ -472,19 +472,45 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          referenceName: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionGroupAttributes" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptions: S.optional(S.NullOr(__S(51, __c3, 3))),
+          subscriptionGroupLocalizations: S.optional(S.NullOr(__S(51, __c3, 3))),
+          versions: S.optional(S.NullOr(__S(51, __c3, 3))),
+        }),
+      ).annotate({ identifier: "SubscriptionGroupRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(16, __c1, 0))),
+          relationships: S.optional(S.NullOr(__S(17, __c1, 1))),
+          links: S.optional(S.NullOr(__S(53, __c3, 5))),
+        }),
+      ).annotate({ identifier: "SubscriptionGroup" });
+    case 3:
+      return S.Union([__S(57, __c3, 9), __S(18, __c1, 2)]);
+    case 4:
+      return S.Array(__S(19, __c1, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 2:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(30, __c3, 6),
-          included: S.optional(S.NullOr(__S(8, __c1, 0))),
-          links: __S(9, __c1, 1),
+          data: __S(54, __c3, 6),
+          included: S.optional(S.NullOr(__S(20, __c1, 4))),
+          links: __S(21, __c1, 5),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersionResponse" });
   }
@@ -511,11 +537,11 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(17, __c2, 1),
+          paging: __S(33, __c2, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 3:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(32, __c2, 0));
   }
 }
 function __c3(j: number): any {
@@ -530,7 +556,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersionRelationshipsSubscriptionGroup" });
     case 2:
@@ -543,16 +569,16 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(26, __c3, 2))),
-          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
-          data: S.optional(S.NullOr(__S(19, __c2, 3))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
+          data: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersionRelationshipsLocalizations" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subscriptionGroup: S.optional(S.NullOr(__S(25, __c3, 1))),
-          localizations: S.optional(S.NullOr(__S(27, __c3, 3))),
+          subscriptionGroup: S.optional(S.NullOr(__S(49, __c3, 1))),
+          localizations: S.optional(S.NullOr(__S(51, __c3, 3))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersionRelationships" });
     case 5:
@@ -566,11 +592,35 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(24, __c3, 0))),
-          relationships: S.optional(S.NullOr(__S(28, __c3, 4))),
-          links: S.optional(S.NullOr(__S(29, __c3, 5))),
+          attributes: S.optional(S.NullOr(__S(48, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(52, __c3, 4))),
+          links: S.optional(S.NullOr(__S(53, __c3, 5))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersion" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          customAppName: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionGroupLocalizationV2Attributes" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionGroupLocalizationV2Relationships" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(55, __c3, 7))),
+          relationships: S.optional(S.NullOr(__S(56, __c3, 8))),
+          links: S.optional(S.NullOr(__S(53, __c3, 5))),
+        }),
+      ).annotate({ identifier: "SubscriptionGroupLocalizationV2" });
   }
 }
 function __c4(j: number): any {
@@ -580,15 +630,15 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[subscriptionGroupVersions]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionGroups]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionGroupLocalizations]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptionGroupVersions/{id}", code: 200 })),
       ).annotate({ identifier: "GetSubscriptionGroupVersionRequest" });
@@ -619,9 +669,9 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(19, __c2, 3),
-          links: __S(56, __c7, 0),
-          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
+          data: __S(35, __c2, 3),
+          links: __S(112, __c7, 0),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersionLocalizationsLinkagesResponse" });
   }
@@ -643,39 +693,15 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          customAppName: S.optional(S.NullOr(S.String)),
-          locale: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SubscriptionGroupLocalizationV2Attributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.optional(S.NullOr(__S(25, __c3, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionGroupLocalizationV2Relationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(64, __c8, 0))),
-          relationships: S.optional(S.NullOr(__S(65, __c8, 1))),
-          links: S.optional(S.NullOr(__S(29, __c3, 5))),
-        }),
-      ).annotate({ identifier: "SubscriptionGroupLocalizationV2" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[subscriptionGroupLocalizations]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionGroupVersions]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -685,17 +711,17 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListSubscriptionGroupVersionLocalizationsRequest" });
-    case 4:
-      return S.Array(__S(66, __c8, 2));
-    case 5:
-      return S.Array(__S(30, __c3, 6));
-    case 6:
+    case 1:
+      return S.Array(__S(57, __c3, 9));
+    case 2:
+      return S.Array(__S(54, __c3, 6));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(68, __c8, 4),
-          included: S.optional(S.NullOr(__S(69, __c8, 5))),
-          links: __S(56, __c7, 0),
-          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
+          data: __S(129, __c8, 1),
+          included: S.optional(S.NullOr(__S(130, __c8, 2))),
+          links: __S(112, __c7, 0),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationsV2Response" });
   }

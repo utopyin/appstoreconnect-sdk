@@ -375,7 +375,7 @@ export const getAlternativeDistributionPackageVersion: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetAlternativeDistributionPackageVersionRequest>,
-  output: __S(9, __c0, 9) as any as S.Schema<AlternativeDistributionPackageVersionResponse>,
+  output: __S(15, __c0, 15) as any as S.Schema<AlternativeDistributionPackageVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -436,7 +436,7 @@ export const listAlternativeDistributionPackageVersionDeltas: API.PaginatedOpera
       __c7,
       0,
     ) as any as S.Schema<ListAlternativeDistributionPackageVersionDeltasRequest>,
-    output: __S(131, __c8, 3) as any as S.Schema<AlternativeDistributionPackageDeltasResponse>,
+    output: __S(129, __c8, 1) as any as S.Schema<AlternativeDistributionPackageDeltasResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -506,7 +506,7 @@ export const listAlternativeDistributionPackageVersionVariants: API.PaginatedOpe
       __c10,
       0,
     ) as any as S.Schema<ListAlternativeDistributionPackageVersionVariantsRequest>,
-    output: __S(131, __c8, 3) as any as S.Schema<AlternativeDistributionPackageVariantsResponse>,
+    output: __S(129, __c8, 1) as any as S.Schema<AlternativeDistributionPackageVariantsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -607,19 +607,57 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersion" });
     case 7:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChecksumsFile" });
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          file: S.optional(S.NullOr(__S(7, __c0, 7))),
+          composite: S.optional(S.NullOr(__S(7, __c0, 7))),
+        }),
+      ).annotate({ identifier: "Checksums" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          sourceFileChecksum: S.optional(S.NullOr(__S(8, __c0, 8))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageAttributes" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          versions: S.optional(S.NullOr(__S(3, __c0, 3))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageRelationships" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(9, __c0, 9))),
+          relationships: S.optional(S.NullOr(__S(10, __c0, 10))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackage" });
+    case 12:
+      return S.Union([__S(51, __c3, 3), __S(51, __c3, 3), __S(11, __c0, 11)]);
+    case 13:
+      return S.Array(__S(12, __c0, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 9:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           data: __S(6, __c0, 6),
-          included: S.optional(S.NullOr(__S(7, __c0, 7))),
-          links: __S(8, __c0, 8),
+          included: S.optional(S.NullOr(__S(13, __c0, 13))),
+          links: __S(14, __c0, 14),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionResponse" });
   }
@@ -667,6 +705,24 @@ function __c3(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.NullOr(S.String)),
+          urlExpirationDate: S.optional(S.NullOr(S.String)),
+          alternativeDistributionKeyBlob: S.optional(S.NullOr(S.String)),
+          fileChecksum: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageDeltaAttributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(50, __c3, 2))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageDelta" });
   }
 }
 function __c4(j: number): any {
@@ -735,29 +791,11 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          url: S.optional(S.NullOr(S.String)),
-          urlExpirationDate: S.optional(S.NullOr(S.String)),
-          alternativeDistributionKeyBlob: S.optional(S.NullOr(S.String)),
-          fileChecksum: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AlternativeDistributionPackageDeltaAttributes" });
+      return S.Array(__S(51, __c3, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(128, __c8, 0))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
-        }),
-      ).annotate({ identifier: "AlternativeDistributionPackageDelta" });
-    case 2:
-      return S.Array(__S(129, __c8, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(130, __c8, 2),
+          data: __S(128, __c8, 0),
           links: __S(80, __c5, 0),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),

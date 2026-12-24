@@ -1248,7 +1248,7 @@ export const createCiWorkflow: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateCiWorkflowRequest>,
-  output: __S(150, __c4, 22) as any as S.Schema<CiWorkflowResponse>,
+  output: __S(236, __c7, 12) as any as S.Schema<CiWorkflowResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1265,8 +1265,8 @@ export const deleteCiWorkflow: API.OperationMethod<
   DeleteCiWorkflowError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<DeleteCiWorkflowRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<DeleteCiWorkflowResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<DeleteCiWorkflowRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<DeleteCiWorkflowResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1283,8 +1283,8 @@ export const getCiWorkflow: API.OperationMethod<
   GetCiWorkflowError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetCiWorkflowRequest>,
-  output: __S(150, __c4, 22) as any as S.Schema<CiWorkflowResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetCiWorkflowRequest>,
+  output: __S(236, __c7, 12) as any as S.Schema<CiWorkflowResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1301,8 +1301,8 @@ export const getCiWorkflowRepository: API.OperationMethod<
   GetCiWorkflowRepositoryError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(227, __c7, 3) as any as S.Schema<GetCiWorkflowRepositoryRequest>,
-  output: __S(229, __c7, 5) as any as S.Schema<GetCiWorkflowRepositoryResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetCiWorkflowRepositoryRequest>,
+  output: __S(327, __c10, 7) as any as S.Schema<GetCiWorkflowRepositoryResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1319,8 +1319,8 @@ export const getCiWorkflowRepositoryLinkage: API.OperationMethod<
   GetCiWorkflowRepositoryLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetCiWorkflowRepositoryLinkageRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<GetCiWorkflowRepositoryLinkageResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<GetCiWorkflowRepositoryLinkageRequest>,
+  output: __S(385, __c12, 1) as any as S.Schema<GetCiWorkflowRepositoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1339,8 +1339,8 @@ export const listCiWorkflowBuildRunLinkages: API.PaginatedOperationMethod<
   CiWorkflowBuildRunsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c9, 0) as any as S.Schema<ListCiWorkflowBuildRunLinkagesRequest>,
-    output: __S(289, __c9, 1) as any as S.Schema<CiWorkflowBuildRunsLinkagesResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListCiWorkflowBuildRunLinkagesRequest>,
+    output: __S(417, __c13, 1) as any as S.Schema<CiWorkflowBuildRunsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1368,8 +1368,8 @@ export const listCiWorkflowBuildRuns: API.PaginatedOperationMethod<
   CiBuildRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(354, __c11, 2) as any as S.Schema<ListCiWorkflowBuildRunsRequest>,
-    output: __S(363, __c11, 11) as any as S.Schema<CiBuildRunsResponse>,
+    input: __S(481, __c15, 1) as any as S.Schema<ListCiWorkflowBuildRunsRequest>,
+    output: __S(498, __c15, 18) as any as S.Schema<CiBuildRunsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1395,8 +1395,8 @@ export const updateCiWorkflow: API.OperationMethod<
   UpdateCiWorkflowError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(388, __c12, 4) as any as S.Schema<UpdateCiWorkflowRequest>,
-  output: __S(150, __c4, 22) as any as S.Schema<CiWorkflowResponse>,
+  input: __S(516, __c16, 4) as any as S.Schema<UpdateCiWorkflowRequest>,
+  output: __S(236, __c7, 12) as any as S.Schema<CiWorkflowResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1413,14 +1413,14 @@ function __c0(j: number): any {
         S.Struct({
           name: S.String,
           description: S.String,
-          branchStartCondition: S.optional(S.NullOr(__S(134, __c4, 6))),
-          tagStartCondition: S.optional(S.NullOr(__S(134, __c4, 6))),
-          pullRequestStartCondition: S.optional(S.NullOr(__S(135, __c4, 7))),
-          scheduledStartCondition: S.optional(S.NullOr(__S(137, __c4, 9))),
-          manualBranchStartCondition: S.optional(S.NullOr(__S(138, __c4, 10))),
-          manualTagStartCondition: S.optional(S.NullOr(__S(138, __c4, 10))),
-          manualPullRequestStartCondition: S.optional(S.NullOr(__S(139, __c4, 11))),
-          actions: __S(144, __c4, 16),
+          branchStartCondition: S.optional(S.NullOr(__S(198, __c6, 6))),
+          tagStartCondition: S.optional(S.NullOr(__S(198, __c6, 6))),
+          pullRequestStartCondition: S.optional(S.NullOr(__S(199, __c6, 7))),
+          scheduledStartCondition: S.optional(S.NullOr(__S(201, __c6, 9))),
+          manualBranchStartCondition: S.optional(S.NullOr(__S(202, __c6, 10))),
+          manualTagStartCondition: S.optional(S.NullOr(__S(202, __c6, 10))),
+          manualPullRequestStartCondition: S.optional(S.NullOr(__S(203, __c6, 11))),
+          actions: __S(208, __c6, 16),
           isEnabled: S.Boolean,
           isLockedForEditing: S.optional(S.NullOr(S.Boolean)),
           clean: S.Boolean,
@@ -1515,216 +1515,6 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pattern: S.optional(S.NullOr(S.String)),
-          isPrefix: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "CiBranchPatternsPatternsItem" });
-    case 1:
-      return S.Array(__S(128, __c4, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          isAllMatch: S.optional(S.NullOr(S.Boolean)),
-          patterns: S.optional(S.NullOr(__S(129, __c4, 1))),
-        }),
-      ).annotate({ identifier: "CiBranchPatterns" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          directory: S.optional(S.NullOr(S.String)),
-          fileExtension: S.optional(S.NullOr(S.String)),
-          fileName: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CiStartConditionFileMatcher" });
-    case 4:
-      return S.Array(__S(131, __c4, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          mode: S.optional(S.NullOr(S.String)),
-          matchers: S.optional(S.NullOr(__S(132, __c4, 4))),
-        }),
-      ).annotate({ identifier: "CiFilesAndFoldersRule" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(S.NullOr(__S(130, __c4, 2))),
-          filesAndFoldersRule: S.optional(S.NullOr(__S(133, __c4, 5))),
-          autoCancel: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "CiBranchStartCondition" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(S.NullOr(__S(130, __c4, 2))),
-          destination: S.optional(S.NullOr(__S(130, __c4, 2))),
-          filesAndFoldersRule: S.optional(S.NullOr(__S(133, __c4, 5))),
-          autoCancel: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "CiPullRequestStartCondition" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          frequency: S.optional(S.NullOr(S.String)),
-          days: S.optional(S.NullOr(__S(96, __c3, 0))),
-          hour: S.optional(S.NullOr(S.Number)),
-          minute: S.optional(S.NullOr(S.Number)),
-          timezone: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CiScheduledStartConditionSchedule" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(S.NullOr(__S(130, __c4, 2))),
-          schedule: S.optional(S.NullOr(__S(136, __c4, 8))),
-        }),
-      ).annotate({ identifier: "CiScheduledStartCondition" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(S.NullOr(__S(130, __c4, 2))),
-        }),
-      ).annotate({ identifier: "CiManualBranchStartCondition" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          source: S.optional(S.NullOr(__S(130, __c4, 2))),
-          destination: S.optional(S.NullOr(__S(130, __c4, 2))),
-        }),
-      ).annotate({ identifier: "CiManualPullRequestStartCondition" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          deviceTypeName: S.optional(S.NullOr(S.String)),
-          deviceTypeIdentifier: S.optional(S.NullOr(S.String)),
-          runtimeName: S.optional(S.NullOr(S.String)),
-          runtimeIdentifier: S.optional(S.NullOr(S.String)),
-          kind: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CiTestDestination" });
-    case 13:
-      return S.Array(__S(140, __c4, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          kind: S.optional(S.NullOr(S.String)),
-          testPlanName: S.optional(S.NullOr(S.String)),
-          testDestinations: S.optional(S.NullOr(__S(141, __c4, 13))),
-        }),
-      ).annotate({ identifier: "CiActionTestConfiguration" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          actionType: S.optional(S.NullOr(S.String)),
-          destination: S.optional(S.NullOr(S.String)),
-          buildDistributionAudience: S.optional(S.NullOr(S.String)),
-          testConfiguration: S.optional(S.NullOr(__S(142, __c4, 14))),
-          scheme: S.optional(S.NullOr(S.String)),
-          platform: S.optional(S.NullOr(S.String)),
-          isRequiredToPass: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "CiAction" });
-    case 16:
-      return S.Array(__S(143, __c4, 15));
-    case 17:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          branchStartCondition: S.optional(S.NullOr(__S(134, __c4, 6))),
-          tagStartCondition: S.optional(S.NullOr(__S(134, __c4, 6))),
-          pullRequestStartCondition: S.optional(S.NullOr(__S(135, __c4, 7))),
-          scheduledStartCondition: S.optional(S.NullOr(__S(137, __c4, 9))),
-          manualBranchStartCondition: S.optional(S.NullOr(__S(138, __c4, 10))),
-          manualTagStartCondition: S.optional(S.NullOr(__S(138, __c4, 10))),
-          manualPullRequestStartCondition: S.optional(S.NullOr(__S(139, __c4, 11))),
-          actions: S.optional(S.NullOr(__S(144, __c4, 16))),
-          isEnabled: S.optional(S.NullOr(S.Boolean)),
-          isLockedForEditing: S.optional(S.NullOr(S.Boolean)),
-          clean: S.optional(S.NullOr(S.Boolean)),
-          containerFilePath: S.optional(S.NullOr(S.String)),
-          lastModifiedDate: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CiWorkflowAttributes" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(98, __c3, 2))),
-          data: S.optional(S.NullOr(__S(32, __c1, 0))),
-        }),
-      ).annotate({ identifier: "CiWorkflowRelationshipsRepository" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          product: S.optional(S.NullOr(__S(97, __c3, 1))),
-          repository: S.optional(S.NullOr(__S(146, __c4, 18))),
-          xcodeVersion: S.optional(S.NullOr(__S(97, __c3, 1))),
-          macOsVersion: S.optional(S.NullOr(__S(97, __c3, 1))),
-          buildRuns: S.optional(S.NullOr(__S(99, __c3, 3))),
-        }),
-      ).annotate({ identifier: "CiWorkflowRelationships" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(145, __c4, 17))),
-          relationships: S.optional(S.NullOr(__S(147, __c4, 19))),
-          links: S.optional(S.NullOr(__S(100, __c3, 4))),
-        }),
-      ).annotate({ identifier: "CiWorkflow" });
-    case 21:
-      return S.Array(S.Unknown);
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(148, __c4, 20),
-          included: S.optional(S.NullOr(__S(149, __c4, 21))),
-          links: __S(64, __c2, 0),
-        }),
-      ).annotate({ identifier: "CiWorkflowResponse" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/ciWorkflows/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteCiWorkflowRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteCiWorkflowResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[ciWorkflows]": S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[ciProducts]": S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[scmRepositories]": S.optional(
-            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[ciXcodeVersions]": S.optional(
-            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[ciMacOsVersions]": S.optional(
-            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          include: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/ciWorkflows/{id}", code: 200 })),
-      ).annotate({ identifier: "GetCiWorkflowRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           lastAccessedDate: S.optional(S.NullOr(S.String)),
           httpCloneUrl: S.optional(S.NullOr(S.String)),
           sshCloneUrl: S.optional(S.NullOr(S.String)),
@@ -1746,12 +1536,358 @@ function __c7(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
+          attributes: S.optional(S.NullOr(__S(128, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(129, __c4, 1))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "ScmRepository" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(160, __c5, 0),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
+    case 2:
+      return S.Array(__S(32, __c1, 0));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pattern: S.optional(S.NullOr(S.String)),
+          isPrefix: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CiBranchPatternsPatternsItem" });
+    case 1:
+      return S.Array(__S(192, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          isAllMatch: S.optional(S.NullOr(S.Boolean)),
+          patterns: S.optional(S.NullOr(__S(193, __c6, 1))),
+        }),
+      ).annotate({ identifier: "CiBranchPatterns" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          directory: S.optional(S.NullOr(S.String)),
+          fileExtension: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CiStartConditionFileMatcher" });
+    case 4:
+      return S.Array(__S(195, __c6, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.optional(S.NullOr(S.String)),
+          matchers: S.optional(S.NullOr(__S(196, __c6, 4))),
+        }),
+      ).annotate({ identifier: "CiFilesAndFoldersRule" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.optional(S.NullOr(__S(194, __c6, 2))),
+          filesAndFoldersRule: S.optional(S.NullOr(__S(197, __c6, 5))),
+          autoCancel: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CiBranchStartCondition" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.optional(S.NullOr(__S(194, __c6, 2))),
+          destination: S.optional(S.NullOr(__S(194, __c6, 2))),
+          filesAndFoldersRule: S.optional(S.NullOr(__S(197, __c6, 5))),
+          autoCancel: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CiPullRequestStartCondition" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          frequency: S.optional(S.NullOr(S.String)),
+          days: S.optional(S.NullOr(__S(96, __c3, 0))),
+          hour: S.optional(S.NullOr(S.Number)),
+          minute: S.optional(S.NullOr(S.Number)),
+          timezone: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CiScheduledStartConditionSchedule" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.optional(S.NullOr(__S(194, __c6, 2))),
+          schedule: S.optional(S.NullOr(__S(200, __c6, 8))),
+        }),
+      ).annotate({ identifier: "CiScheduledStartCondition" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.optional(S.NullOr(__S(194, __c6, 2))),
+        }),
+      ).annotate({ identifier: "CiManualBranchStartCondition" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          source: S.optional(S.NullOr(__S(194, __c6, 2))),
+          destination: S.optional(S.NullOr(__S(194, __c6, 2))),
+        }),
+      ).annotate({ identifier: "CiManualPullRequestStartCondition" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          deviceTypeName: S.optional(S.NullOr(S.String)),
+          deviceTypeIdentifier: S.optional(S.NullOr(S.String)),
+          runtimeName: S.optional(S.NullOr(S.String)),
+          runtimeIdentifier: S.optional(S.NullOr(S.String)),
+          kind: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CiTestDestination" });
+    case 13:
+      return S.Array(__S(204, __c6, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.optional(S.NullOr(S.String)),
+          testPlanName: S.optional(S.NullOr(S.String)),
+          testDestinations: S.optional(S.NullOr(__S(205, __c6, 13))),
+        }),
+      ).annotate({ identifier: "CiActionTestConfiguration" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          actionType: S.optional(S.NullOr(S.String)),
+          destination: S.optional(S.NullOr(S.String)),
+          buildDistributionAudience: S.optional(S.NullOr(S.String)),
+          testConfiguration: S.optional(S.NullOr(__S(206, __c6, 14))),
+          scheme: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          isRequiredToPass: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CiAction" });
+    case 16:
+      return S.Array(__S(207, __c6, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          branchStartCondition: S.optional(S.NullOr(__S(198, __c6, 6))),
+          tagStartCondition: S.optional(S.NullOr(__S(198, __c6, 6))),
+          pullRequestStartCondition: S.optional(S.NullOr(__S(199, __c6, 7))),
+          scheduledStartCondition: S.optional(S.NullOr(__S(201, __c6, 9))),
+          manualBranchStartCondition: S.optional(S.NullOr(__S(202, __c6, 10))),
+          manualTagStartCondition: S.optional(S.NullOr(__S(202, __c6, 10))),
+          manualPullRequestStartCondition: S.optional(S.NullOr(__S(203, __c6, 11))),
+          actions: S.optional(S.NullOr(__S(208, __c6, 16))),
+          isEnabled: S.optional(S.NullOr(S.Boolean)),
+          isLockedForEditing: S.optional(S.NullOr(S.Boolean)),
+          clean: S.optional(S.NullOr(S.Boolean)),
+          containerFilePath: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CiWorkflowAttributes" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "CiWorkflowRelationshipsRepository" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          product: S.optional(S.NullOr(__S(97, __c3, 1))),
+          repository: S.optional(S.NullOr(__S(210, __c6, 18))),
+          xcodeVersion: S.optional(S.NullOr(__S(97, __c3, 1))),
+          macOsVersion: S.optional(S.NullOr(__S(97, __c3, 1))),
+          buildRuns: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "CiWorkflowRelationships" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(209, __c6, 17))),
+          relationships: S.optional(S.NullOr(__S(211, __c6, 19))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "CiWorkflow" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+          meta: S.optional(S.NullOr(__S(161, __c5, 1))),
+          data: S.optional(S.NullOr(__S(162, __c5, 2))),
+        }),
+      ).annotate({ identifier: "CiMacOsVersionRelationshipsXcodeVersions" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          productType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CiProductAttributes" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.optional(S.NullOr(__S(210, __c6, 18))),
+          bundleId: S.optional(S.NullOr(__S(97, __c3, 1))),
+          workflows: S.optional(S.NullOr(__S(99, __c3, 3))),
+          primaryRepositories: S.optional(S.NullOr(__S(213, __c6, 21))),
+          additionalRepositories: S.optional(S.NullOr(__S(99, __c3, 3))),
+          buildRuns: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "CiProductRelationships" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(214, __c6, 22))),
+          relationships: S.optional(S.NullOr(__S(215, __c6, 23))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "CiProduct" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CiMacOsVersionAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          xcodeVersions: S.optional(S.NullOr(__S(213, __c6, 21))),
+        }),
+      ).annotate({ identifier: "CiMacOsVersionRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
           attributes: S.optional(S.NullOr(__S(224, __c7, 0))),
           relationships: S.optional(S.NullOr(__S(225, __c7, 1))),
           links: S.optional(S.NullOr(__S(100, __c3, 4))),
         }),
-      ).annotate({ identifier: "ScmRepository" });
+      ).annotate({ identifier: "CiMacOsVersion" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          runtimeName: S.optional(S.NullOr(S.String)),
+          runtimeIdentifier: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier: "CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesItem",
+      });
+    case 4:
+      return S.Array(__S(227, __c7, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          deviceTypeName: S.optional(S.NullOr(S.String)),
+          deviceTypeIdentifier: S.optional(S.NullOr(S.String)),
+          availableRuntimes: S.optional(S.NullOr(__S(228, __c7, 4))),
+          kind: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CiXcodeVersionAttributesTestDestinationsItem" });
+    case 6:
+      return S.Array(__S(229, __c7, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          testDestinations: S.optional(S.NullOr(__S(230, __c7, 6))),
+        }),
+      ).annotate({ identifier: "CiXcodeVersionAttributes" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          macOsVersions: S.optional(S.NullOr(__S(213, __c6, 21))),
+        }),
+      ).annotate({ identifier: "CiXcodeVersionRelationships" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(231, __c7, 7))),
+          relationships: S.optional(S.NullOr(__S(232, __c7, 8))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "CiXcodeVersion" });
+    case 10:
+      return S.Union([__S(226, __c7, 2), __S(216, __c6, 24), __S(233, __c7, 9), __S(130, __c4, 2)]);
+    case 11:
+      return S.Array(__S(234, __c7, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(212, __c6, 20),
+          included: S.optional(S.NullOr(__S(235, __c7, 11))),
+          links: __S(64, __c2, 0),
+        }),
+      ).annotate({ identifier: "CiWorkflowResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/ciWorkflows/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteCiWorkflowRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteCiWorkflowResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[ciWorkflows]": S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[ciProducts]": S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[scmRepositories]": S.optional(
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[ciXcodeVersions]": S.optional(
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[ciMacOsVersions]": S.optional(
+            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          include: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/ciWorkflows/{id}", code: 200 })),
+      ).annotate({ identifier: "GetCiWorkflowRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -1765,19 +1901,81 @@ function __c7(j: number): any {
           include: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/ciWorkflows/{id}/repository", code: 200 })),
       ).annotate({ identifier: "GetCiWorkflowRepositoryRequest" });
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(226, __c7, 2)),
-          included: S.optional(S.NullOr(__S(228, __c7, 4))),
+          kind: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          isOnPremise: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ScmProviderType2" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          scmProviderType: S.optional(S.NullOr(__S(321, __c10, 1))),
+          url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ScmProviderAttributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          repositories: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "ScmProviderRelationships" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(322, __c10, 2))),
+          relationships: S.optional(S.NullOr(__S(323, __c10, 3))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "ScmProvider" });
+    case 5:
+      return S.Union([__S(354, __c11, 2), __S(324, __c10, 4)]);
+    case 6:
+      return S.Array(__S(325, __c10, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(130, __c4, 2)),
+          included: S.optional(S.NullOr(__S(326, __c10, 6))),
           links: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "GetCiWorkflowRepositoryResponse" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          canonicalName: S.optional(S.NullOr(S.String)),
+          isDeleted: S.optional(S.NullOr(S.Boolean)),
+          kind: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ScmGitReferenceAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.optional(S.NullOr(__S(97, __c3, 1))),
+        }),
+      ).annotate({ identifier: "ScmGitReferenceRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(352, __c11, 0))),
+          relationships: S.optional(S.NullOr(__S(353, __c11, 1))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "ScmGitReference" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1800,7 +1998,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetCiWorkflowRepositoryLinkageResponse" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1815,32 +2013,16 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(322, __c10, 2),
-          links: __S(323, __c10, 3),
-          meta: S.optional(S.NullOr(__S(321, __c10, 1))),
+          data: __S(162, __c5, 2),
+          links: __S(448, __c14, 0),
+          meta: S.optional(S.NullOr(__S(161, __c5, 1))),
         }),
       ).annotate({ identifier: "CiWorkflowBuildRunsLinkagesResponse" });
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          total: S.optional(S.NullOr(S.Number)),
-          limit: S.Number,
-          nextCursor: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagingInformationPaging" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          paging: __S(320, __c10, 0),
-        }),
-      ).annotate({ identifier: "PagingInformation" });
-    case 2:
-      return S.Array(__S(32, __c1, 0));
-    case 3:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
@@ -1850,23 +2032,15 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(98, __c3, 2))),
-          meta: S.optional(S.NullOr(__S(321, __c10, 1))),
-          data: S.optional(S.NullOr(__S(322, __c10, 2))),
-        }),
-      ).annotate({ identifier: "CiMacOsVersionRelationshipsXcodeVersions" });
-    case 1:
       return S.Array(S.String);
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[builds]": S.optional(__S(353, __c11, 1).pipe(T.Query(), T.CommaDelimited())),
+          "filter[builds]": S.optional(__S(480, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           sort: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[ciBuildRuns]": S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[builds]": S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
@@ -1884,24 +2058,24 @@ function __c11(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/ciWorkflows/{id}/buildRuns", code: 200 })),
       ).annotate({ identifier: "ListCiWorkflowBuildRunsRequest" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.NullOr(S.String)),
           avatarUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiGitUser" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           commitSha: S.optional(S.NullOr(S.String)),
           message: S.optional(S.NullOr(S.String)),
-          author: S.optional(S.NullOr(__S(355, __c11, 3))),
-          committer: S.optional(S.NullOr(__S(355, __c11, 3))),
+          author: S.optional(S.NullOr(__S(482, __c15, 2))),
+          committer: S.optional(S.NullOr(__S(482, __c15, 2))),
           webUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiBuildRunAttributesSourceCommit" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           analyzerWarnings: S.optional(S.NullOr(S.Number)),
@@ -1910,27 +2084,27 @@ function __c11(j: number): any {
           warnings: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CiIssueCounts" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           number: S.optional(S.NullOr(S.Number)),
           createdDate: S.optional(S.NullOr(S.String)),
           startedDate: S.optional(S.NullOr(S.String)),
           finishedDate: S.optional(S.NullOr(S.String)),
-          sourceCommit: S.optional(S.NullOr(__S(356, __c11, 4))),
-          destinationCommit: S.optional(S.NullOr(__S(356, __c11, 4))),
+          sourceCommit: S.optional(S.NullOr(__S(483, __c15, 3))),
+          destinationCommit: S.optional(S.NullOr(__S(483, __c15, 3))),
           isPullRequestBuild: S.optional(S.NullOr(S.Boolean)),
-          issueCounts: S.optional(S.NullOr(__S(357, __c11, 5))),
+          issueCounts: S.optional(S.NullOr(__S(484, __c15, 4))),
           executionProgress: S.optional(S.NullOr(S.String)),
           completionStatus: S.optional(S.NullOr(S.String)),
           startReason: S.optional(S.NullOr(S.String)),
           cancelReason: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiBuildRunAttributes" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          builds: S.optional(S.NullOr(__S(352, __c11, 0))),
+          builds: S.optional(S.NullOr(__S(213, __c6, 21))),
           workflow: S.optional(S.NullOr(__S(97, __c3, 1))),
           product: S.optional(S.NullOr(__S(97, __c3, 1))),
           sourceBranchOrTag: S.optional(S.NullOr(__S(97, __c3, 1))),
@@ -1939,46 +2113,141 @@ function __c11(j: number): any {
           pullRequest: S.optional(S.NullOr(__S(97, __c3, 1))),
         }),
       ).annotate({ identifier: "CiBuildRunRelationships" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(358, __c11, 6))),
-          relationships: S.optional(S.NullOr(__S(359, __c11, 7))),
+          attributes: S.optional(S.NullOr(__S(485, __c15, 5))),
+          relationships: S.optional(S.NullOr(__S(486, __c15, 6))),
           links: S.optional(S.NullOr(__S(100, __c3, 4))),
         }),
       ).annotate({ identifier: "CiBuildRun" });
+    case 8:
+      return S.Array(__S(487, __c15, 7));
     case 9:
-      return S.Array(__S(360, __c11, 8));
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
     case 10:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(489, __c15, 9))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BuildAttributes" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          data: __S(361, __c11, 9),
-          included: S.optional(S.NullOr(__S(362, __c11, 10))),
-          links: __S(323, __c10, 3),
-          meta: S.optional(S.NullOr(__S(321, __c10, 1))),
+          meta: S.optional(S.NullOr(__S(161, __c5, 1))),
+          data: S.optional(S.NullOr(__S(162, __c5, 2))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          preReleaseVersion: S.optional(S.NullOr(__S(210, __c6, 18))),
+          individualTesters: S.optional(S.NullOr(__S(213, __c6, 21))),
+          betaGroups: S.optional(S.NullOr(__S(213, __c6, 21))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(213, __c6, 21))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(210, __c6, 18))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(210, __c6, 18))),
+          app: S.optional(S.NullOr(__S(210, __c6, 18))),
+          buildBetaDetail: S.optional(S.NullOr(__S(210, __c6, 18))),
+          appStoreVersion: S.optional(S.NullOr(__S(210, __c6, 18))),
+          icons: S.optional(S.NullOr(__S(213, __c6, 21))),
+          buildBundles: S.optional(S.NullOr(__S(491, __c15, 11))),
+          buildUpload: S.optional(S.NullOr(__S(97, __c3, 1))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(99, __c3, 3))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "BuildRelationships" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(490, __c15, 10))),
+          relationships: S.optional(S.NullOr(__S(492, __c15, 12))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "Build" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          title: S.optional(S.NullOr(S.String)),
+          number: S.optional(S.NullOr(S.Number)),
+          webUrl: S.optional(S.NullOr(S.String)),
+          sourceRepositoryOwner: S.optional(S.NullOr(S.String)),
+          sourceRepositoryName: S.optional(S.NullOr(S.String)),
+          sourceBranchName: S.optional(S.NullOr(S.String)),
+          destinationRepositoryOwner: S.optional(S.NullOr(S.String)),
+          destinationRepositoryName: S.optional(S.NullOr(S.String)),
+          destinationBranchName: S.optional(S.NullOr(S.String)),
+          isClosed: S.optional(S.NullOr(S.Boolean)),
+          isCrossRepository: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "ScmPullRequestAttributes" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(494, __c15, 14))),
+          relationships: S.optional(S.NullOr(__S(353, __c11, 1))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "ScmPullRequest" });
+    case 16:
+      return S.Union([
+        __S(493, __c15, 13),
+        __S(216, __c6, 24),
+        __S(212, __c6, 20),
+        __S(354, __c11, 2),
+        __S(495, __c15, 15),
+      ]);
+    case 17:
+      return S.Array(__S(496, __c15, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(488, __c15, 8),
+          included: S.optional(S.NullOr(__S(497, __c15, 17))),
+          links: __S(448, __c14, 0),
+          meta: S.optional(S.NullOr(__S(161, __c5, 1))),
         }),
       ).annotate({ identifier: "CiBuildRunsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          branchStartCondition: S.optional(S.NullOr(__S(134, __c4, 6))),
-          tagStartCondition: S.optional(S.NullOr(__S(134, __c4, 6))),
-          pullRequestStartCondition: S.optional(S.NullOr(__S(135, __c4, 7))),
-          scheduledStartCondition: S.optional(S.NullOr(__S(137, __c4, 9))),
-          manualBranchStartCondition: S.optional(S.NullOr(__S(138, __c4, 10))),
-          manualTagStartCondition: S.optional(S.NullOr(__S(138, __c4, 10))),
-          manualPullRequestStartCondition: S.optional(S.NullOr(__S(139, __c4, 11))),
-          actions: S.optional(S.NullOr(__S(144, __c4, 16))),
+          branchStartCondition: S.optional(S.NullOr(__S(198, __c6, 6))),
+          tagStartCondition: S.optional(S.NullOr(__S(198, __c6, 6))),
+          pullRequestStartCondition: S.optional(S.NullOr(__S(199, __c6, 7))),
+          scheduledStartCondition: S.optional(S.NullOr(__S(201, __c6, 9))),
+          manualBranchStartCondition: S.optional(S.NullOr(__S(202, __c6, 10))),
+          manualTagStartCondition: S.optional(S.NullOr(__S(202, __c6, 10))),
+          manualPullRequestStartCondition: S.optional(S.NullOr(__S(203, __c6, 11))),
+          actions: S.optional(S.NullOr(__S(208, __c6, 16))),
           isEnabled: S.optional(S.NullOr(S.Boolean)),
           isLockedForEditing: S.optional(S.NullOr(S.Boolean)),
           clean: S.optional(S.NullOr(S.Boolean)),
@@ -1994,8 +2263,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          xcodeVersion: S.optional(__S(385, __c12, 1)),
-          macOsVersion: S.optional(__S(385, __c12, 1)),
+          xcodeVersion: S.optional(__S(513, __c16, 1)),
+          macOsVersion: S.optional(__S(513, __c16, 1)),
         }),
       ).annotate({ identifier: "UpdateCiWorkflowRequestDataRelationships" });
     case 3:
@@ -2003,15 +2272,15 @@ function __c12(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(384, __c12, 0)),
-          relationships: S.optional(__S(386, __c12, 2)),
+          attributes: S.optional(__S(512, __c16, 0)),
+          relationships: S.optional(__S(514, __c16, 2)),
         }),
       ).annotate({ identifier: "UpdateCiWorkflowRequestData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(387, __c12, 3),
+          data: __S(515, __c16, 3),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/ciWorkflows/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateCiWorkflowRequest" });
   }

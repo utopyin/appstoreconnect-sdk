@@ -248,8 +248,8 @@ export const createGameCenterMatchmakingRuleSetTest: API.OperationMethod<
   CreateGameCenterMatchmakingRuleSetTestError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7, __c0, 7) as any as S.Schema<CreateGameCenterMatchmakingRuleSetTestRequest>,
-  output: __S(18, __c0, 18) as any as S.Schema<GameCenterMatchmakingRuleSetTestResponse>,
+  input: __S(17, __c0, 17) as any as S.Schema<CreateGameCenterMatchmakingRuleSetTestRequest>,
+  output: __S(30, __c0, 30) as any as S.Schema<GameCenterMatchmakingRuleSetTestResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -306,73 +306,155 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "CreateGameCenterMatchmakingRuleSetTestRequestData" });
     case 6:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          key: S.optional(S.String),
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Property" });
     case 7:
+      return S.Array(__S(6, __c0, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          playerId: S.optional(S.String),
+          properties: S.optional(S.NullOr(__S(7, __c0, 7))),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingTestPlayerPropertyInlineCreateAttributes" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          attributes: S.optional(__S(8, __c0, 8)),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingTestPlayerPropertyInlineCreate" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Location" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          requestName: S.optional(S.String),
+          secondsInQueue: S.optional(S.Number),
+          locale: S.optional(S.NullOr(S.String)),
+          location: S.optional(S.NullOr(__S(10, __c0, 10))),
+          minPlayers: S.optional(S.NullOr(S.Number)),
+          maxPlayers: S.optional(S.NullOr(S.Number)),
+          playerCount: S.optional(S.NullOr(S.Number)),
+          bundleId: S.optional(S.String),
+          platform: S.optional(S.String),
+          appVersion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingTestRequestInlineCreateAttributes" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(2, __c0, 2)),
+        }),
+      ).annotate({
+        identifier:
+          "GameCenterMatchmakingTestRequestInlineCreateRelationshipsMatchmakingPlayerProperties",
+      });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          matchmakingPlayerProperties: S.optional(__S(12, __c0, 12)),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingTestRequestInlineCreateRelationships" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          attributes: S.optional(__S(11, __c0, 11)),
+          relationships: S.optional(__S(13, __c0, 13)),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingTestRequestInlineCreate" });
+    case 15:
+      return S.Union([__S(9, __c0, 9), __S(14, __c0, 14)]);
+    case 16:
+      return S.Array(__S(15, __c0, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           data: __S(5, __c0, 5),
-          included: S.optional(__S(6, __c0, 6)),
+          included: S.optional(__S(16, __c0, 16)),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/gameCenterMatchmakingRuleSetTests", code: 200 }),
         ),
       ).annotate({ identifier: "CreateGameCenterMatchmakingRuleSetTestRequest" });
-    case 8:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           playerId: S.optional(S.NullOr(S.String)),
           team: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingTeamAssignment" });
-    case 9:
-      return S.Array(__S(8, __c0, 8));
-    case 10:
+    case 19:
+      return S.Array(__S(18, __c0, 18));
+    case 20:
       return S.suspend(() =>
         S.Struct({
           requestName: S.optional(S.NullOr(S.String)),
-          teamAssignments: S.optional(S.NullOr(__S(9, __c0, 9))),
+          teamAssignments: S.optional(S.NullOr(__S(19, __c0, 19))),
         }),
       ).annotate({
         identifier: "GameCenterMatchmakingRuleSetTestAttributesMatchmakingResultsItemItem",
       });
-    case 11:
-      return S.Array(__S(10, __c0, 10));
-    case 12:
-      return S.Array(__S(11, __c0, 11));
-    case 13:
+    case 21:
+      return S.Array(__S(20, __c0, 20));
+    case 22:
+      return S.Array(__S(21, __c0, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
-          matchmakingResults: S.optional(S.NullOr(__S(12, __c0, 12))),
+          matchmakingResults: S.optional(S.NullOr(__S(22, __c0, 22))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetTestAttributes" });
-    case 14:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
-    case 15:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(13, __c0, 13))),
-          links: S.optional(S.NullOr(__S(14, __c0, 14))),
+          attributes: S.optional(S.NullOr(__S(23, __c0, 23))),
+          links: S.optional(S.NullOr(__S(24, __c0, 24))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetTest" });
-    case 16:
-      return S.Array(S.Unknown);
-    case 17:
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          links: S.optional(S.NullOr(__S(24, __c0, 24))),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingTestPlayerProperty" });
+    case 27:
+      return S.Union([__S(26, __c0, 26), __S(26, __c0, 26)]);
+    case 28:
+      return S.Array(__S(27, __c0, 27));
+    case 29:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 18:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          data: __S(15, __c0, 15),
-          included: S.optional(S.NullOr(__S(16, __c0, 16))),
-          links: __S(17, __c0, 17),
+          data: __S(25, __c0, 25),
+          included: S.optional(S.NullOr(__S(28, __c0, 28))),
+          links: __S(29, __c0, 29),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetTestResponse" });
   }

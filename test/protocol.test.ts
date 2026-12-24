@@ -200,3 +200,27 @@ test("accepts a null attribute, and a related resource that does not exist", asy
   expect(build.data.attributes?.usesNonExemptEncryption).toBeNull();
   expect(submission.data).toBeNull();
 });
+
+test("redacts a secret in an included resource, and passes on types it does not know", async () => {
+  await using server = await serve((_, url) =>
+    Response.json({
+      data: [app("1")],
+      included: [
+        { type: "betaAppReviewDetails", id: "2", attributes: { demoAccountPassword: "hunter2" } },
+        { type: "somethingNew", id: "3" },
+      ],
+      links: { self: url.href },
+    }),
+  );
+  const { included } = await Apps.listApps({ include: ["betaAppReviewDetail"] }).pipe(
+    Effect.provide(server.layer),
+    Effect.runPromise,
+  );
+  const [detail, unknown] = included!;
+  if (detail?.type !== "betaAppReviewDetails") throw new Error("expected the review detail");
+  const password = detail.attributes!.demoAccountPassword!;
+  expect(Redacted.isRedacted(password)).toBe(true);
+  expect(Redacted.value(password)).toBe("hunter2");
+  expect(JSON.stringify(included)).not.toContain("hunter2");
+  expect(unknown?.id).toBe("3");
+});

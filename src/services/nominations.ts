@@ -1154,7 +1154,7 @@ export const createNomination: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateNominationRequest>,
-  output: __S(34, __c2, 2) as any as S.Schema<NominationResponse>,
+  output: __S(65, __c2, 1) as any as S.Schema<NominationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1171,8 +1171,8 @@ export const deleteNomination: API.OperationMethod<
   DeleteNominationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DeleteNominationRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<DeleteNominationResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteNominationRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<DeleteNominationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1189,8 +1189,8 @@ export const getNomination: API.OperationMethod<
   GetNominationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetNominationRequest>,
-  output: __S(34, __c2, 2) as any as S.Schema<NominationResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetNominationRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<NominationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1209,8 +1209,8 @@ export const listNominations: API.PaginatedOperationMethod<
   Nomination
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c6, 0) as any as S.Schema<ListNominationsRequest>,
-    output: __S(100, __c6, 4) as any as S.Schema<NominationsResponse>,
+    input: __S(192, __c6, 0) as any as S.Schema<ListNominationsRequest>,
+    output: __S(195, __c6, 3) as any as S.Schema<NominationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1236,8 +1236,8 @@ export const updateNomination: API.OperationMethod<
   UpdateNominationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(115, __c7, 3) as any as S.Schema<UpdateNominationRequest>,
-  output: __S(34, __c2, 2) as any as S.Schema<NominationResponse>,
+  input: __S(227, __c7, 3) as any as S.Schema<UpdateNominationRequest>,
+  output: __S(65, __c2, 1) as any as S.Schema<NominationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1258,9 +1258,9 @@ function __c0(j: number): any {
           submitted: S.Boolean,
           publishStartDate: S.String,
           publishEndDate: S.optional(S.NullOr(S.String)),
-          deviceFamilies: S.optional(S.NullOr(__S(16, __c1, 0))),
-          locales: S.optional(S.NullOr(__S(17, __c1, 1))),
-          supplementalMaterialsUris: S.optional(S.NullOr(__S(17, __c1, 1))),
+          deviceFamilies: S.optional(S.NullOr(__S(32, __c1, 0))),
+          locales: S.optional(S.NullOr(__S(33, __c1, 1))),
+          supplementalMaterialsUris: S.optional(S.NullOr(__S(33, __c1, 1))),
           hasInAppEvents: S.optional(S.NullOr(S.Boolean)),
           launchInSelectMarketsFirst: S.optional(S.NullOr(S.Boolean)),
           notes: S.optional(S.NullOr(S.String)),
@@ -1270,15 +1270,15 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(19, __c1, 3),
+          data: __S(35, __c1, 3),
         }),
       ).annotate({ identifier: "CreateNominationRequestDataRelationshipsRelatedApps" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           relatedApps: __S(1, __c0, 1),
-          inAppEvents: S.optional(__S(48, __c3, 0)),
-          supportedTerritories: S.optional(__S(48, __c3, 0)),
+          inAppEvents: S.optional(__S(96, __c3, 0)),
+          supportedTerritories: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "CreateNominationRequestDataRelationships" });
     case 3:
@@ -1311,7 +1311,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "CreateNominationRequestDataRelationshipsRelatedAppsDataItem" });
     case 3:
-      return S.Array(__S(18, __c1, 2));
+      return S.Array(__S(34, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1324,9 +1324,9 @@ function __c1(j: number): any {
           state: S.optional(S.NullOr(S.String)),
           publishStartDate: S.optional(S.NullOr(S.String)),
           publishEndDate: S.optional(S.NullOr(S.String)),
-          deviceFamilies: S.optional(S.NullOr(__S(16, __c1, 0))),
-          locales: S.optional(S.NullOr(__S(17, __c1, 1))),
-          supplementalMaterialsUris: S.optional(S.NullOr(__S(17, __c1, 1))),
+          deviceFamilies: S.optional(S.NullOr(__S(32, __c1, 0))),
+          locales: S.optional(S.NullOr(__S(33, __c1, 1))),
+          supplementalMaterialsUris: S.optional(S.NullOr(__S(33, __c1, 1))),
           hasInAppEvents: S.optional(S.NullOr(S.Boolean)),
           launchInSelectMarketsFirst: S.optional(S.NullOr(S.Boolean)),
           notes: S.optional(S.NullOr(S.String)),
@@ -1344,31 +1344,31 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(21, __c1, 5),
+          paging: __S(37, __c1, 5),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(S.NullOr(__S(22, __c1, 6))),
-          data: S.optional(S.NullOr(__S(19, __c1, 3))),
+          meta: S.optional(S.NullOr(__S(38, __c1, 6))),
+          data: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "NominationRelationshipsRelatedApps" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(18, __c1, 2))),
+          data: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "NominationRelationshipsCreatedByActor" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          relatedApps: S.optional(S.NullOr(__S(23, __c1, 7))),
-          createdByActor: S.optional(S.NullOr(__S(24, __c1, 8))),
-          lastModifiedByActor: S.optional(S.NullOr(__S(24, __c1, 8))),
-          submittedByActor: S.optional(S.NullOr(__S(24, __c1, 8))),
-          inAppEvents: S.optional(S.NullOr(__S(23, __c1, 7))),
-          supportedTerritories: S.optional(S.NullOr(__S(23, __c1, 7))),
+          relatedApps: S.optional(S.NullOr(__S(39, __c1, 7))),
+          createdByActor: S.optional(S.NullOr(__S(40, __c1, 8))),
+          lastModifiedByActor: S.optional(S.NullOr(__S(40, __c1, 8))),
+          submittedByActor: S.optional(S.NullOr(__S(40, __c1, 8))),
+          inAppEvents: S.optional(S.NullOr(__S(39, __c1, 7))),
+          supportedTerritories: S.optional(S.NullOr(__S(39, __c1, 7))),
         }),
       ).annotate({ identifier: "NominationRelationships" });
     case 10:
@@ -1382,29 +1382,214 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(20, __c1, 4))),
-          relationships: S.optional(S.NullOr(__S(25, __c1, 9))),
-          links: S.optional(S.NullOr(__S(26, __c1, 10))),
+          attributes: S.optional(S.NullOr(__S(36, __c1, 4))),
+          relationships: S.optional(S.NullOr(__S(41, __c1, 9))),
+          links: S.optional(S.NullOr(__S(42, __c1, 10))),
         }),
       ).annotate({ identifier: "Nomination" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          actorType: S.optional(S.NullOr(S.String)),
+          userFirstName: S.optional(S.NullOr(S.String)),
+          userLastName: S.optional(S.NullOr(S.String)),
+          userEmail: S.optional(S.NullOr(S.String)),
+          apiKeyId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ActorAttributes" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(44, __c1, 12))),
+          links: S.optional(S.NullOr(__S(42, __c1, 10))),
+        }),
+      ).annotate({ identifier: "Actor" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          territories: S.optional(S.NullOr(__S(33, __c1, 1))),
+          publishStart: S.optional(S.NullOr(S.String)),
+          eventStart: S.optional(S.NullOr(S.String)),
+          eventEnd: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppEventAttributesTerritorySchedulesItem" });
+    case 15:
+      return S.Array(__S(46, __c1, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          referenceName: S.optional(S.NullOr(S.String)),
+          badge: S.optional(S.NullOr(S.String)),
+          eventState: S.optional(S.NullOr(S.String)),
+          deepLink: S.optional(S.NullOr(S.String)),
+          purchaseRequirement: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          priority: S.optional(S.NullOr(S.String)),
+          purpose: S.optional(S.NullOr(S.String)),
+          territorySchedules: S.optional(S.NullOr(__S(47, __c1, 15))),
+          archivedTerritorySchedules: S.optional(S.NullOr(__S(47, __c1, 15))),
+        }),
+      ).annotate({ identifier: "AppEventAttributes" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(49, __c1, 17))),
+          meta: S.optional(S.NullOr(__S(38, __c1, 6))),
+          data: S.optional(S.NullOr(__S(35, __c1, 3))),
+        }),
+      ).annotate({ identifier: "AppEventRelationshipsLocalizations" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          localizations: S.optional(S.NullOr(__S(50, __c1, 18))),
+        }),
+      ).annotate({ identifier: "AppEventRelationships" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(48, __c1, 16))),
+          relationships: S.optional(S.NullOr(__S(51, __c1, 19))),
+          links: S.optional(S.NullOr(__S(42, __c1, 10))),
+        }),
+      ).annotate({ identifier: "AppEvent" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityUrl: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          bundleId: S.optional(S.NullOr(S.String)),
+          sku: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          isOrEverWasMadeForKids: S.optional(S.NullOr(S.Boolean)),
+          subscriptionStatusUrl: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersion: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlForSandbox: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersionForSandbox: S.optional(S.NullOr(S.String)),
+          contentRightsDeclaration: S.optional(S.NullOr(S.String)),
+          streamlinedPurchasingEnabled: S.optional(S.NullOr(S.Boolean)),
+          groupPurchaseInvitationMode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppAttributes" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(49, __c1, 17))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsAccessibilityDeclarations" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(49, __c1, 17))),
+          data: S.optional(S.NullOr(__S(34, __c1, 2))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsCiProduct" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityDeclarations: S.optional(S.NullOr(__S(54, __c1, 22))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(50, __c1, 18))),
+          appStoreIcon: S.optional(S.NullOr(__S(40, __c1, 8))),
+          ciProduct: S.optional(S.NullOr(__S(55, __c1, 23))),
+          betaTesters: S.optional(S.NullOr(__S(54, __c1, 22))),
+          betaGroups: S.optional(S.NullOr(__S(50, __c1, 18))),
+          appStoreVersions: S.optional(S.NullOr(__S(50, __c1, 18))),
+          appTags: S.optional(S.NullOr(__S(54, __c1, 22))),
+          preReleaseVersions: S.optional(S.NullOr(__S(50, __c1, 18))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(50, __c1, 18))),
+          builds: S.optional(S.NullOr(__S(50, __c1, 18))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(55, __c1, 23))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(55, __c1, 23))),
+          appInfos: S.optional(S.NullOr(__S(50, __c1, 18))),
+          appClips: S.optional(S.NullOr(__S(50, __c1, 18))),
+          appPricePoints: S.optional(S.NullOr(__S(54, __c1, 22))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(55, __c1, 23))),
+          appPriceSchedule: S.optional(S.NullOr(__S(54, __c1, 22))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(54, __c1, 22))),
+          inAppPurchases: S.optional(S.NullOr(__S(50, __c1, 18))),
+          subscriptionGroups: S.optional(S.NullOr(__S(50, __c1, 18))),
+          retentionMessages: S.optional(S.NullOr(__S(50, __c1, 18))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(50, __c1, 18))),
+          performanceOverviews: S.optional(S.NullOr(__S(54, __c1, 22))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(54, __c1, 22))),
+          appCustomProductPages: S.optional(S.NullOr(__S(50, __c1, 18))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(50, __c1, 18))),
+          promotedPurchases: S.optional(S.NullOr(__S(50, __c1, 18))),
+          appEvents: S.optional(S.NullOr(__S(50, __c1, 18))),
+          reviewSubmissions: S.optional(S.NullOr(__S(50, __c1, 18))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(55, __c1, 23))),
+          customerReviews: S.optional(S.NullOr(__S(54, __c1, 22))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(54, __c1, 22))),
+          gameCenterDetail: S.optional(S.NullOr(__S(55, __c1, 23))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(50, __c1, 18))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(54, __c1, 22))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(54, __c1, 22))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(54, __c1, 22))),
+          buildUploads: S.optional(S.NullOr(__S(54, __c1, 22))),
+          backgroundAssets: S.optional(S.NullOr(__S(54, __c1, 22))),
+          assetLibrary: S.optional(S.NullOr(__S(54, __c1, 22))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(54, __c1, 22))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(54, __c1, 22))),
+          searchKeywords: S.optional(S.NullOr(__S(54, __c1, 22))),
+          webhooks: S.optional(S.NullOr(__S(54, __c1, 22))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(50, __c1, 18))),
+        }),
+      ).annotate({ identifier: "AppRelationships" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(53, __c1, 21))),
+          relationships: S.optional(S.NullOr(__S(56, __c1, 24))),
+          links: S.optional(S.NullOr(__S(42, __c1, 10))),
+        }),
+      ).annotate({ identifier: "App" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(58, __c1, 26))),
+          links: S.optional(S.NullOr(__S(42, __c1, 10))),
+        }),
+      ).annotate({ identifier: "Territory" });
+    case 28:
+      return S.Union([__S(45, __c1, 13), __S(52, __c1, 20), __S(57, __c1, 25), __S(59, __c1, 27)]);
+    case 29:
+      return S.Array(__S(60, __c1, 28));
   }
 }
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(27, __c1, 11),
-          included: S.optional(S.NullOr(__S(32, __c2, 0))),
-          links: __S(33, __c2, 1),
+          data: __S(43, __c1, 11),
+          included: S.optional(S.NullOr(__S(61, __c1, 29))),
+          links: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "NominationResponse" });
   }
@@ -1414,7 +1599,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(19, __c1, 3)),
+          data: S.optional(__S(35, __c1, 3)),
         }),
       ).annotate({ identifier: "CreateNominationRequestDataRelationshipsInAppEvents" });
   }
@@ -1437,12 +1622,12 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[nominations]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[apps]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[actors]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[appEvents]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[territories]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[nominations]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[actors]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appEvents]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[inAppEvents]": S.optional(S.Number.pipe(T.Query())),
           "limit[relatedApps]": S.optional(S.Number.pipe(T.Query())),
           "limit[supportedTerritories]": S.optional(S.Number.pipe(T.Query())),
@@ -1455,20 +1640,20 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "filter[type]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[state]": __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
+          "filter[type]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[state]": __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           "filter[hasInAppEvents]": S.optional(
-            __S(17, __c1, 1).pipe(T.Query(), T.CommaDelimited()),
+            __S(33, __c1, 1).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "filter[relatedApps]": S.optional(__S(17, __c1, 1).pipe(T.Query(), T.CommaDelimited())),
-          sort: S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[nominations]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[apps]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[actors]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[appEvents]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[territories]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[relatedApps]": S.optional(__S(33, __c1, 1).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[nominations]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[actors]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appEvents]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[inAppEvents]": S.optional(S.Number.pipe(T.Query())),
           "limit[relatedApps]": S.optional(S.Number.pipe(T.Query())),
           "limit[supportedTerritories]": S.optional(S.Number.pipe(T.Query())),
@@ -1476,10 +1661,8 @@ function __c6(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/nominations", code: 200 })),
       ).annotate({ identifier: "ListNominationsRequest" });
     case 1:
-      return S.Array(__S(27, __c1, 11));
+      return S.Array(__S(43, __c1, 11));
     case 2:
-      return S.Array(S.Unknown);
-    case 3:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
@@ -1487,13 +1670,13 @@ function __c6(j: number): any {
           next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(97, __c6, 1),
-          included: S.optional(S.NullOr(__S(98, __c6, 2))),
-          links: __S(99, __c6, 3),
-          meta: S.optional(S.NullOr(__S(22, __c1, 6))),
+          data: __S(193, __c6, 1),
+          included: S.optional(S.NullOr(__S(61, __c1, 29))),
+          links: __S(194, __c6, 2),
+          meta: S.optional(S.NullOr(__S(38, __c1, 6))),
         }),
       ).annotate({ identifier: "NominationsResponse" });
   }
@@ -1510,9 +1693,9 @@ function __c7(j: number): any {
           archived: S.optional(S.NullOr(S.Boolean)),
           publishStartDate: S.optional(S.NullOr(S.String)),
           publishEndDate: S.optional(S.NullOr(S.String)),
-          deviceFamilies: S.optional(S.NullOr(__S(16, __c1, 0))),
-          locales: S.optional(S.NullOr(__S(17, __c1, 1))),
-          supplementalMaterialsUris: S.optional(S.NullOr(__S(17, __c1, 1))),
+          deviceFamilies: S.optional(S.NullOr(__S(32, __c1, 0))),
+          locales: S.optional(S.NullOr(__S(33, __c1, 1))),
+          supplementalMaterialsUris: S.optional(S.NullOr(__S(33, __c1, 1))),
           hasInAppEvents: S.optional(S.NullOr(S.Boolean)),
           launchInSelectMarketsFirst: S.optional(S.NullOr(S.Boolean)),
           notes: S.optional(S.NullOr(S.String)),
@@ -1522,9 +1705,9 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          relatedApps: S.optional(__S(48, __c3, 0)),
-          inAppEvents: S.optional(__S(48, __c3, 0)),
-          supportedTerritories: S.optional(__S(48, __c3, 0)),
+          relatedApps: S.optional(__S(96, __c3, 0)),
+          inAppEvents: S.optional(__S(96, __c3, 0)),
+          supportedTerritories: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({ identifier: "UpdateNominationRequestDataRelationships" });
     case 2:
@@ -1532,15 +1715,15 @@ function __c7(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(112, __c7, 0)),
-          relationships: S.optional(__S(113, __c7, 1)),
+          attributes: S.optional(__S(224, __c7, 0)),
+          relationships: S.optional(__S(225, __c7, 1)),
         }),
       ).annotate({ identifier: "UpdateNominationRequestData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(114, __c7, 2),
+          data: __S(226, __c7, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/nominations/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateNominationRequest" });
   }

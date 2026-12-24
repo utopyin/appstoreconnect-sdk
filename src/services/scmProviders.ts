@@ -301,8 +301,8 @@ export const listScmProviderRepositories: API.PaginatedOperationMethod<
   ScmRepository
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(49, __c3, 1) as any as S.Schema<ListScmProviderRepositoriesRequest>,
-    output: __S(56, __c3, 8) as any as S.Schema<ScmRepositoriesResponse>,
+    input: __S(33, __c2, 1) as any as S.Schema<ListScmProviderRepositoriesRequest>,
+    output: __S(44, __c2, 12) as any as S.Schema<ScmRepositoriesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -330,8 +330,8 @@ export const listScmProviderRepositoryLinkages: API.PaginatedOperationMethod<
   ScmProviderRepositoriesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c6, 0) as any as S.Schema<ListScmProviderRepositoryLinkagesRequest>,
-    output: __S(98, __c6, 2) as any as S.Schema<ScmProviderRepositoriesLinkagesResponse>,
+    input: __S(80, __c5, 0) as any as S.Schema<ListScmProviderRepositoryLinkagesRequest>,
+    output: __S(82, __c5, 2) as any as S.Schema<ScmProviderRepositoriesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -359,8 +359,8 @@ export const listScmProviders: API.PaginatedOperationMethod<
   ScmProvider
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c7, 0) as any as S.Schema<ListScmProvidersRequest>,
-    output: __S(114, __c7, 2) as any as S.Schema<ScmProvidersResponse>,
+    input: __S(96, __c6, 0) as any as S.Schema<ListScmProvidersRequest>,
+    output: __S(98, __c6, 2) as any as S.Schema<ScmProvidersResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -397,7 +397,7 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(35, __c2, 3),
+          data: __S(23, __c1, 7),
           links: __S(1, __c0, 1),
         }),
       ).annotate({ identifier: "ScmProviderResponse" });
@@ -410,60 +410,56 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-          related: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RelationshipLinks" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(17, __c1, 1))),
-        }),
-      ).annotate({ identifier: "ScmProviderRelationshipsRepositories" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ResourceLinks" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           kind: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
           isOnPremise: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "ScmProviderType2" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          scmProviderType: S.optional(S.NullOr(__S(32, __c2, 0))),
-          url: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ScmProviderAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repositories: S.optional(S.NullOr(__S(18, __c1, 2))),
+          scmProviderType: S.optional(S.NullOr(__S(17, __c1, 1))),
+          url: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ScmProviderAttributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(19, __c1, 3))),
+        }),
+      ).annotate({ identifier: "ScmProviderRelationshipsRepositories" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          repositories: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "ScmProviderRelationships" });
-    case 3:
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ResourceLinks" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(33, __c2, 1))),
-          relationships: S.optional(S.NullOr(__S(34, __c2, 2))),
-          links: S.optional(S.NullOr(__S(19, __c1, 3))),
+          attributes: S.optional(S.NullOr(__S(18, __c1, 2))),
+          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
+          links: S.optional(S.NullOr(__S(22, __c1, 6))),
         }),
       ).annotate({ identifier: "ScmProvider" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -471,7 +467,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[id]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[id]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[scmRepositories]": S.optional(
             __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
@@ -497,16 +493,16 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(64, __c4, 0))),
+          data: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "ScmRepositoryRelationshipsScmProvider" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          scmProvider: S.optional(S.NullOr(__S(51, __c3, 3))),
-          defaultBranch: S.optional(S.NullOr(__S(51, __c3, 3))),
-          gitReferences: S.optional(S.NullOr(__S(18, __c1, 2))),
-          pullRequests: S.optional(S.NullOr(__S(18, __c1, 2))),
+          scmProvider: S.optional(S.NullOr(__S(35, __c2, 3))),
+          defaultBranch: S.optional(S.NullOr(__S(35, __c2, 3))),
+          gitReferences: S.optional(S.NullOr(__S(20, __c1, 4))),
+          pullRequests: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "ScmRepositoryRelationships" });
     case 5:
@@ -514,27 +510,54 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(50, __c3, 2))),
-          relationships: S.optional(S.NullOr(__S(52, __c3, 4))),
-          links: S.optional(S.NullOr(__S(19, __c1, 3))),
+          attributes: S.optional(S.NullOr(__S(34, __c2, 2))),
+          relationships: S.optional(S.NullOr(__S(36, __c2, 4))),
+          links: S.optional(S.NullOr(__S(22, __c1, 6))),
         }),
       ).annotate({ identifier: "ScmRepository" });
     case 6:
-      return S.Array(__S(53, __c3, 5));
+      return S.Array(__S(37, __c2, 5));
     case 7:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          canonicalName: S.optional(S.NullOr(S.String)),
+          isDeleted: S.optional(S.NullOr(S.Boolean)),
+          kind: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ScmGitReferenceAttributes" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(54, __c3, 6),
-          included: S.optional(S.NullOr(__S(55, __c3, 7))),
-          links: __S(80, __c5, 0),
-          meta: S.optional(S.NullOr(__S(82, __c5, 2))),
+          repository: S.optional(S.NullOr(__S(35, __c2, 3))),
+        }),
+      ).annotate({ identifier: "ScmGitReferenceRelationships" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(39, __c2, 7))),
+          relationships: S.optional(S.NullOr(__S(40, __c2, 8))),
+          links: S.optional(S.NullOr(__S(22, __c1, 6))),
+        }),
+      ).annotate({ identifier: "ScmGitReference" });
+    case 10:
+      return S.Union([__S(41, __c2, 9), __S(23, __c1, 7)]);
+    case 11:
+      return S.Array(__S(42, __c2, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(38, __c2, 6),
+          included: S.optional(S.NullOr(__S(43, __c2, 11))),
+          links: __S(64, __c4, 0),
+          meta: S.optional(S.NullOr(__S(66, __c4, 2))),
         }),
       ).annotate({ identifier: "ScmRepositoriesResponse" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -545,7 +568,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "ScmRepositoryRelationshipsScmProviderData" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -566,12 +589,12 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(81, __c5, 1),
+          paging: __S(65, __c4, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -588,18 +611,18 @@ function __c6(j: number): any {
         ),
       ).annotate({ identifier: "ListScmProviderRepositoryLinkagesRequest" });
     case 1:
-      return S.Array(__S(64, __c4, 0));
+      return S.Array(__S(48, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(97, __c6, 1),
-          links: __S(80, __c5, 0),
-          meta: S.optional(S.NullOr(__S(82, __c5, 2))),
+          data: __S(81, __c5, 1),
+          links: __S(64, __c4, 0),
+          meta: S.optional(S.NullOr(__S(66, __c4, 2))),
         }),
       ).annotate({ identifier: "ScmProviderRepositoriesLinkagesResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -610,13 +633,13 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/scmProviders", code: 200 })),
       ).annotate({ identifier: "ListScmProvidersRequest" });
     case 1:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(23, __c1, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(113, __c7, 1),
-          links: __S(80, __c5, 0),
-          meta: S.optional(S.NullOr(__S(82, __c5, 2))),
+          data: __S(97, __c6, 1),
+          links: __S(64, __c4, 0),
+          meta: S.optional(S.NullOr(__S(66, __c4, 2))),
         }),
       ).annotate({ identifier: "ScmProvidersResponse" });
   }

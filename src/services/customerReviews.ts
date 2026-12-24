@@ -460,7 +460,7 @@ export const getCustomerReview: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetCustomerReviewRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<CustomerReviewResponse>,
+  output: __S(5, __c0, 5) as any as S.Schema<CustomerReviewResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -477,8 +477,8 @@ export const getCustomerReviewResponse: API.OperationMethod<
   GetCustomerReviewResponseError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(27, __c3, 3) as any as S.Schema<GetCustomerReviewResponseRequest>,
-  output: __S(29, __c3, 5) as any as S.Schema<GetCustomerReviewResponseResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetCustomerReviewResponseRequest>,
+  output: __S(50, __c3, 2) as any as S.Schema<GetCustomerReviewResponseResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -495,8 +495,8 @@ export const getCustomerReviewResponseLinkage: API.OperationMethod<
   GetCustomerReviewResponseLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetCustomerReviewResponseLinkageRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<GetCustomerReviewResponseLinkageResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetCustomerReviewResponseLinkageRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<GetCustomerReviewResponseLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -513,23 +513,40 @@ function __c0(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[customerReviews]": S.optional(
-            __S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[customerReviewResponses]": S.optional(
-            __S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/customerReviews/{id}", code: 200 })),
       ).annotate({ identifier: "GetCustomerReviewRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(15, __c1, 7),
-          included: S.optional(S.NullOr(__S(1, __c0, 1))),
-          links: __S(17, __c2, 1),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(1, __c0, 1))),
+          links: S.optional(S.NullOr(__S(22, __c1, 6))),
+        }),
+      ).annotate({ identifier: "Territory" });
+    case 3:
+      return S.Union([__S(26, __c1, 10), __S(2, __c0, 2)]);
+    case 4:
+      return S.Array(__S(3, __c0, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(23, __c1, 7),
+          included: S.optional(S.NullOr(__S(4, __c0, 4))),
+          links: __S(33, __c2, 1),
         }),
       ).annotate({ identifier: "CustomerReviewResponse" });
   }
@@ -559,21 +576,21 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(10, __c1, 2))),
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
+          links: S.optional(S.NullOr(__S(18, __c1, 2))),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationshipsResponse" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationshipsReviewTerritory" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(S.NullOr(__S(11, __c1, 3))),
-          reviewTerritory: S.optional(S.NullOr(__S(12, __c1, 4))),
+          response: S.optional(S.NullOr(__S(19, __c1, 3))),
+          reviewTerritory: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationships" });
     case 6:
@@ -587,11 +604,35 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(9, __c1, 1))),
-          relationships: S.optional(S.NullOr(__S(13, __c1, 5))),
-          links: S.optional(S.NullOr(__S(14, __c1, 6))),
+          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
+          links: S.optional(S.NullOr(__S(22, __c1, 6))),
         }),
       ).annotate({ identifier: "CustomerReview" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          responseBody: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "CustomerReviewResponseV1Attributes" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          review: S.optional(S.NullOr(__S(20, __c1, 4))),
+        }),
+      ).annotate({ identifier: "CustomerReviewResponseV1Relationships" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(24, __c1, 8))),
+          relationships: S.optional(S.NullOr(__S(25, __c1, 9))),
+          links: S.optional(S.NullOr(__S(22, __c1, 6))),
+        }),
+      ).annotate({ identifier: "CustomerReviewResponseV1" });
   }
 }
 function __c2(j: number): any {
@@ -616,48 +657,24 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          responseBody: S.optional(S.NullOr(S.String)),
-          lastModifiedDate: S.optional(S.NullOr(S.String)),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "CustomerReviewResponseV1Attributes" });
+          id: S.String.pipe(T.Label()),
+          "fields[customerReviewResponses]": S.optional(
+            __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[customerReviews]": S.optional(
+            __S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          include: S.optional(__S(16, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/customerReviews/{id}/response", code: 200 })),
+      ).annotate({ identifier: "GetCustomerReviewResponseRequest" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          review: S.optional(S.NullOr(__S(12, __c1, 4))),
-        }),
-      ).annotate({ identifier: "CustomerReviewResponseV1Relationships" });
+      return S.Array(__S(23, __c1, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(24, __c3, 0))),
-          relationships: S.optional(S.NullOr(__S(25, __c3, 1))),
-          links: S.optional(S.NullOr(__S(14, __c1, 6))),
-        }),
-      ).annotate({ identifier: "CustomerReviewResponseV1" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[customerReviewResponses]": S.optional(
-            __S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[customerReviews]": S.optional(
-            __S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          include: S.optional(__S(8, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/customerReviews/{id}/response", code: 200 })),
-      ).annotate({ identifier: "GetCustomerReviewResponseRequest" });
-    case 4:
-      return S.Array(__S(15, __c1, 7));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(26, __c3, 2)),
-          included: S.optional(S.NullOr(__S(28, __c3, 4))),
-          links: __S(17, __c2, 1),
+          data: S.NullOr(__S(26, __c1, 10)),
+          included: S.optional(S.NullOr(__S(49, __c3, 1))),
+          links: __S(33, __c2, 1),
         }),
       ).annotate({ identifier: "GetCustomerReviewResponseResponse" });
   }
@@ -679,8 +696,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(16, __c2, 0)),
-          links: __S(17, __c2, 1),
+          data: S.NullOr(__S(32, __c2, 0)),
+          links: __S(33, __c2, 1),
         }),
       ).annotate({ identifier: "GetCustomerReviewResponseLinkageResponse" });
   }

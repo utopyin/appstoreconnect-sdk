@@ -871,7 +871,7 @@ export const createAppClipAdvancedExperience: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5, __c0, 5) as any as S.Schema<CreateAppClipAdvancedExperienceRequest>,
-  output: __S(51, __c1, 19) as any as S.Schema<AppClipAdvancedExperienceResponse>,
+  output: __S(70, __c2, 6) as any as S.Schema<AppClipAdvancedExperienceResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -888,8 +888,8 @@ export const getAppClipAdvancedExperience: API.OperationMethod<
   GetAppClipAdvancedExperienceError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(97, __c3, 1) as any as S.Schema<GetAppClipAdvancedExperienceRequest>,
-  output: __S(51, __c1, 19) as any as S.Schema<AppClipAdvancedExperienceResponse>,
+  input: __S(129, __c4, 1) as any as S.Schema<GetAppClipAdvancedExperienceRequest>,
+  output: __S(70, __c2, 6) as any as S.Schema<AppClipAdvancedExperienceResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -906,8 +906,8 @@ export const updateAppClipAdvancedExperience: API.OperationMethod<
   UpdateAppClipAdvancedExperienceError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(133, __c4, 5) as any as S.Schema<UpdateAppClipAdvancedExperienceRequest>,
-  output: __S(51, __c1, 19) as any as S.Schema<AppClipAdvancedExperienceResponse>,
+  input: __S(165, __c5, 5) as any as S.Schema<UpdateAppClipAdvancedExperienceRequest>,
+  output: __S(70, __c2, 6) as any as S.Schema<AppClipAdvancedExperienceResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -925,7 +925,7 @@ function __c0(j: number): any {
           link: S.String,
           action: S.optional(S.NullOr(S.String)),
           isPoweredBy: S.Boolean,
-          place: S.optional(S.NullOr(__S(69, __c2, 5))),
+          place: S.optional(S.NullOr(__S(101, __c3, 5))),
           businessCategory: S.optional(S.NullOr(S.String)),
           defaultLanguage: S.String,
         }),
@@ -964,7 +964,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(4, __c0, 4),
-          included: S.optional(__S(72, __c2, 8)),
+          included: S.optional(__S(103, __c3, 7)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/appClipAdvancedExperiences", code: 200 })),
       ).annotate({ identifier: "CreateAppClipAdvancedExperienceRequest" });
   }
@@ -987,6 +987,14 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          language: S.optional(S.NullOr(S.String)),
+          title: S.optional(S.NullOr(S.String)),
+          subtitle: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceLocalizationInlineCreateAttributes" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           streetAddress: S.optional(S.NullOr(__S(32, __c1, 0))),
           floor: S.optional(S.NullOr(S.String)),
           neighborhood: S.optional(S.NullOr(S.String)),
@@ -998,28 +1006,28 @@ function __c1(j: number): any {
       ).annotate({
         identifier: "AppClipAdvancedExperienceAttributesPlaceMainAddressStructuredAddress",
       });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           fullAddress: S.optional(S.NullOr(S.String)),
-          structuredAddress: S.optional(S.NullOr(__S(35, __c1, 3))),
+          structuredAddress: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlaceMainAddress" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           latitude: S.optional(S.NullOr(S.Number)),
           longitude: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlaceDisplayPointCoordinates" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          coordinates: S.optional(S.NullOr(__S(37, __c1, 5))),
+          coordinates: S.optional(S.NullOr(__S(38, __c1, 6))),
           source: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlaceDisplayPoint" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           number: S.optional(S.NullOr(S.String)),
@@ -1027,21 +1035,21 @@ function __c1(j: number): any {
           intent: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlacePhoneNumber" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           placeId: S.optional(S.NullOr(S.String)),
           names: S.optional(S.NullOr(__S(32, __c1, 0))),
-          mainAddress: S.optional(S.NullOr(__S(36, __c1, 4))),
-          displayPoint: S.optional(S.NullOr(__S(38, __c1, 6))),
+          mainAddress: S.optional(S.NullOr(__S(37, __c1, 5))),
+          displayPoint: S.optional(S.NullOr(__S(39, __c1, 7))),
           mapAction: S.optional(S.NullOr(S.String)),
           relationship: S.optional(S.NullOr(S.String)),
-          phoneNumber: S.optional(S.NullOr(__S(39, __c1, 7))),
+          phoneNumber: S.optional(S.NullOr(__S(40, __c1, 8))),
           homePage: S.optional(S.NullOr(S.String)),
           categories: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlace" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           link: S.optional(S.NullOr(S.String)),
@@ -1049,19 +1057,19 @@ function __c1(j: number): any {
           status: S.optional(S.NullOr(S.String)),
           action: S.optional(S.NullOr(S.String)),
           isPoweredBy: S.optional(S.NullOr(S.Boolean)),
-          place: S.optional(S.NullOr(__S(40, __c1, 8))),
+          place: S.optional(S.NullOr(__S(41, __c1, 9))),
           placeStatus: S.optional(S.NullOr(S.String)),
           businessCategory: S.optional(S.NullOr(S.String)),
           defaultLanguage: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceAttributes" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(S.NullOr(__S(33, __c1, 1))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceRelationshipsAppClip" });
-    case 11:
+    case 12:
       return S.suspend(() =>
         S.Struct({
           total: S.optional(S.NullOr(S.Number)),
@@ -1069,62 +1077,188 @@ function __c1(j: number): any {
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
-    case 12:
-      return S.suspend(() =>
-        S.Struct({
-          paging: __S(43, __c1, 11),
-        }),
-      ).annotate({ identifier: "PagingInformation" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(S.NullOr(__S(44, __c1, 12))),
-          data: S.optional(S.NullOr(__S(34, __c1, 2))),
+          paging: __S(44, __c1, 12),
         }),
-      ).annotate({ identifier: "AppClipAdvancedExperienceRelationshipsLocalizations" });
+      ).annotate({ identifier: "PagingInformation" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          appClip: S.optional(S.NullOr(__S(42, __c1, 10))),
-          headerImage: S.optional(S.NullOr(__S(42, __c1, 10))),
-          localizations: S.optional(S.NullOr(__S(45, __c1, 13))),
+          meta: S.optional(S.NullOr(__S(45, __c1, 13))),
+          data: S.optional(S.NullOr(__S(34, __c1, 2))),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceRelationshipsLocalizations" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          appClip: S.optional(S.NullOr(__S(43, __c1, 11))),
+          headerImage: S.optional(S.NullOr(__S(43, __c1, 11))),
+          localizations: S.optional(S.NullOr(__S(46, __c1, 14))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceRelationships" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
-    case 16:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(41, __c1, 9))),
-          relationships: S.optional(S.NullOr(__S(46, __c1, 14))),
-          links: S.optional(S.NullOr(__S(47, __c1, 15))),
+          attributes: S.optional(S.NullOr(__S(42, __c1, 10))),
+          relationships: S.optional(S.NullOr(__S(47, __c1, 15))),
+          links: S.optional(S.NullOr(__S(48, __c1, 16))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperience" });
-    case 17:
-      return S.Array(S.Unknown);
     case 18:
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpHeader" });
+    case 20:
+      return S.Array(__S(51, __c1, 19));
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(52, __c1, 20))),
+        }),
+      ).annotate({ identifier: "UploadOperation" });
+    case 22:
+      return S.Array(__S(53, __c1, 21));
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaStateError" });
+    case 24:
+      return S.Array(__S(55, __c1, 23));
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(56, __c1, 24))),
+          warnings: S.optional(S.NullOr(__S(56, __c1, 24))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaAssetState" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(50, __c1, 18))),
+          uploadOperations: S.optional(S.NullOr(__S(54, __c1, 22))),
+          assetDeliveryState: S.optional(S.NullOr(__S(57, __c1, 25))),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceImageAttributes" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(58, __c1, 26))),
+          links: S.optional(S.NullOr(__S(48, __c1, 16))),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceImage" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(35, __c1, 3))),
+          links: S.optional(S.NullOr(__S(48, __c1, 16))),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceLocalization" });
+    case 29:
+      return S.suspend(() =>
+        S.Struct({
+          bundleId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppClipAttributes" });
+    case 30:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(62, __c1, 30))),
+          meta: S.optional(S.NullOr(__S(45, __c1, 13))),
+          data: S.optional(S.NullOr(__S(34, __c1, 2))),
+        }),
+      ).annotate({ identifier: "AppClipRelationshipsAppClipDefaultExperiences" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(62, __c1, 30))),
+        }),
+      ).annotate({ identifier: "AppClipRelationshipsAppClipAdvancedExperiences" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          app: S.optional(S.NullOr(__S(43, __c1, 11))),
+          appClipDefaultExperiences: S.optional(S.NullOr(__S(63, __c1, 31))),
+          appClipAdvancedExperiences: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }),
+      ).annotate({ identifier: "AppClipRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(61, __c1, 29))),
+          relationships: S.optional(S.NullOr(__S(65, __c2, 1))),
+          links: S.optional(S.NullOr(__S(48, __c1, 16))),
+        }),
+      ).annotate({ identifier: "AppClip" });
+    case 3:
+      return S.Union([__S(59, __c1, 27), __S(60, __c1, 28), __S(66, __c2, 2)]);
+    case 4:
+      return S.Array(__S(67, __c2, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 19:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(48, __c1, 16),
-          included: S.optional(S.NullOr(__S(49, __c1, 17))),
-          links: __S(50, __c1, 18),
+          data: __S(49, __c1, 17),
+          included: S.optional(S.NullOr(__S(68, __c2, 4))),
+          links: __S(69, __c2, 5),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1145,7 +1279,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fullAddress: S.optional(S.String),
-          structuredAddress: S.optional(__S(64, __c2, 0)),
+          structuredAddress: S.optional(__S(96, __c3, 0)),
         }),
       ).annotate({
         identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceMainAddress",
@@ -1163,7 +1297,7 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          coordinates: S.optional(__S(66, __c2, 2)),
+          coordinates: S.optional(__S(98, __c3, 2)),
           source: S.optional(S.String),
         }),
       ).annotate({
@@ -1184,11 +1318,11 @@ function __c2(j: number): any {
         S.Struct({
           placeId: S.optional(S.String),
           names: S.optional(__S(32, __c1, 0)),
-          mainAddress: S.optional(__S(65, __c2, 1)),
-          displayPoint: S.optional(__S(67, __c2, 3)),
+          mainAddress: S.optional(__S(97, __c3, 1)),
+          displayPoint: S.optional(__S(99, __c3, 3)),
           mapAction: S.optional(S.String),
           relationship: S.optional(S.String),
-          phoneNumber: S.optional(__S(68, __c2, 4)),
+          phoneNumber: S.optional(__S(100, __c3, 4)),
           homePage: S.optional(S.String),
           categories: S.optional(__S(32, __c1, 0)),
         }),
@@ -1196,24 +1330,16 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          language: S.optional(S.NullOr(S.String)),
-          title: S.optional(S.NullOr(S.String)),
-          subtitle: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppClipAdvancedExperienceLocalizationInlineCreateAttributes" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           type: S.String,
           id: S.optional(S.String),
-          attributes: S.optional(__S(70, __c2, 6)),
+          attributes: S.optional(__S(35, __c1, 3)),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceLocalizationInlineCreate" });
-    case 8:
-      return S.Array(__S(71, __c2, 7));
+    case 7:
+      return S.Array(__S(102, __c3, 6));
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1222,29 +1348,29 @@ function __c3(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appClipAdvancedExperiences]": S.optional(
-            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appClips]": S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appClips]": S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appClipAdvancedExperienceImages]": S.optional(
-            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appClipAdvancedExperienceLocalizations]": S.optional(
-            __S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(96, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/appClipAdvancedExperiences/{id}", code: 200 })),
       ).annotate({ identifier: "GetAppClipAdvancedExperienceRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
           isPoweredBy: S.optional(S.NullOr(S.Boolean)),
-          place: S.optional(S.NullOr(__S(69, __c2, 5))),
+          place: S.optional(S.NullOr(__S(101, __c3, 5))),
           businessCategory: S.optional(S.NullOr(S.String)),
           defaultLanguage: S.optional(S.NullOr(S.String)),
           removed: S.optional(S.NullOr(S.Boolean)),
@@ -1267,9 +1393,9 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          appClip: S.optional(__S(129, __c4, 1)),
-          headerImage: S.optional(__S(129, __c4, 1)),
-          localizations: S.optional(__S(130, __c4, 2)),
+          appClip: S.optional(__S(161, __c5, 1)),
+          headerImage: S.optional(__S(161, __c5, 1)),
+          localizations: S.optional(__S(162, __c5, 2)),
         }),
       ).annotate({ identifier: "UpdateAppClipAdvancedExperienceRequestDataRelationships" });
     case 4:
@@ -1277,16 +1403,16 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(128, __c4, 0)),
-          relationships: S.optional(__S(131, __c4, 3)),
+          attributes: S.optional(__S(160, __c5, 0)),
+          relationships: S.optional(__S(163, __c5, 3)),
         }),
       ).annotate({ identifier: "UpdateAppClipAdvancedExperienceRequestData" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(132, __c4, 4),
-          included: S.optional(__S(72, __c2, 8)),
+          data: __S(164, __c5, 4),
+          included: S.optional(__S(103, __c3, 7)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appClipAdvancedExperiences/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppClipAdvancedExperienceRequest" });
   }

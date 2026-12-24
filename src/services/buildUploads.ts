@@ -529,7 +529,7 @@ export const createBuildUpload: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateBuildUploadRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<BuildUploadResponse>,
+  output: __S(49, __c1, 17) as any as S.Schema<BuildUploadResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -546,8 +546,8 @@ export const deleteBuildUpload: API.OperationMethod<
   DeleteBuildUploadError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DeleteBuildUploadRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<DeleteBuildUploadResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<DeleteBuildUploadRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<DeleteBuildUploadResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -564,8 +564,8 @@ export const getBuildUpload: API.OperationMethod<
   GetBuildUploadError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetBuildUploadRequest>,
-  output: __S(25, __c1, 9) as any as S.Schema<BuildUploadResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetBuildUploadRequest>,
+  output: __S(49, __c1, 17) as any as S.Schema<BuildUploadResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -584,8 +584,8 @@ export const listBuildUploadBuildUploadFileLinkages: API.PaginatedOperationMetho
   BuildUploadBuildUploadFilesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(113, __c7, 1) as any as S.Schema<ListBuildUploadBuildUploadFileLinkagesRequest>,
-    output: __S(114, __c7, 2) as any as S.Schema<BuildUploadBuildUploadFilesLinkagesResponse>,
+    input: __S(256, __c8, 0) as any as S.Schema<ListBuildUploadBuildUploadFileLinkagesRequest>,
+    output: __S(257, __c8, 1) as any as S.Schema<BuildUploadBuildUploadFilesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -613,8 +613,8 @@ export const listBuildUploadBuildUploadFiles: API.PaginatedOperationMethod<
   BuildUploadFile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(153, __c9, 9) as any as S.Schema<ListBuildUploadBuildUploadFilesRequest>,
-    output: __S(155, __c9, 11) as any as S.Schema<BuildUploadFilesResponse>,
+    input: __S(320, __c10, 0) as any as S.Schema<ListBuildUploadBuildUploadFilesRequest>,
+    output: __S(322, __c10, 2) as any as S.Schema<BuildUploadFilesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -646,7 +646,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(32, __c2, 0),
+          data: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "CreateBuildUploadRequestDataRelationshipsApp" });
     case 2:
@@ -676,9 +676,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(49, __c3, 1))),
-          warnings: S.optional(S.NullOr(__S(49, __c3, 1))),
-          infos: S.optional(S.NullOr(__S(49, __c3, 1))),
+          errors: S.optional(S.NullOr(__S(129, __c4, 1))),
+          warnings: S.optional(S.NullOr(__S(129, __c4, 1))),
+          infos: S.optional(S.NullOr(__S(129, __c4, 1))),
           state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BuildUploadAttributesState" });
@@ -688,7 +688,7 @@ function __c1(j: number): any {
           cfBundleShortVersionString: S.optional(S.NullOr(S.String)),
           cfBundleVersion: S.optional(S.NullOr(S.String)),
           createdDate: S.optional(S.NullOr(S.String)),
-          state: S.optional(S.NullOr(__S(16, __c1, 0))),
+          state: S.optional(S.NullOr(__S(32, __c1, 0))),
           platform: S.optional(S.NullOr(S.String)),
           uploadedDate: S.optional(S.NullOr(S.String)),
         }),
@@ -696,7 +696,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(32, __c2, 0))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BuildUploadRelationshipsBuild" });
     case 3:
@@ -709,17 +709,17 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(19, __c1, 3))),
+          links: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "BuildUploadRelationshipsBuildUploadFiles" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          build: S.optional(S.NullOr(__S(18, __c1, 2))),
-          assetFile: S.optional(S.NullOr(__S(18, __c1, 2))),
-          assetDescriptionFile: S.optional(S.NullOr(__S(18, __c1, 2))),
-          assetSpiFile: S.optional(S.NullOr(__S(18, __c1, 2))),
-          buildUploadFiles: S.optional(S.NullOr(__S(20, __c1, 4))),
+          build: S.optional(S.NullOr(__S(34, __c1, 2))),
+          assetFile: S.optional(S.NullOr(__S(34, __c1, 2))),
+          assetDescriptionFile: S.optional(S.NullOr(__S(34, __c1, 2))),
+          assetSpiFile: S.optional(S.NullOr(__S(34, __c1, 2))),
+          buildUploadFiles: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "BuildUploadRelationships" });
     case 6:
@@ -727,25 +727,103 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
-          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
-          links: S.optional(S.NullOr(__S(50, __c3, 2))),
+          attributes: S.optional(S.NullOr(__S(33, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(37, __c1, 5))),
+          links: S.optional(S.NullOr(__S(130, __c4, 2))),
         }),
       ).annotate({ identifier: "BuildUpload" });
     case 7:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
     case 8:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(39, __c1, 7))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BuildAttributes" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(35, __c1, 3))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsPreReleaseVersion" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(35, __c1, 3))),
+          meta: S.optional(S.NullOr(__S(97, __c3, 1))),
+          data: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsIndividualTesters" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          meta: S.optional(S.NullOr(__S(97, __c3, 1))),
+          data: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          preReleaseVersion: S.optional(S.NullOr(__S(41, __c1, 9))),
+          individualTesters: S.optional(S.NullOr(__S(42, __c1, 10))),
+          betaGroups: S.optional(S.NullOr(__S(42, __c1, 10))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(42, __c1, 10))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(41, __c1, 9))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(41, __c1, 9))),
+          app: S.optional(S.NullOr(__S(41, __c1, 9))),
+          buildBetaDetail: S.optional(S.NullOr(__S(41, __c1, 9))),
+          appStoreVersion: S.optional(S.NullOr(__S(41, __c1, 9))),
+          icons: S.optional(S.NullOr(__S(42, __c1, 10))),
+          buildBundles: S.optional(S.NullOr(__S(43, __c1, 11))),
+          buildUpload: S.optional(S.NullOr(__S(34, __c1, 2))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(36, __c1, 4))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(36, __c1, 4))),
+        }),
+      ).annotate({ identifier: "BuildRelationships" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(40, __c1, 8))),
+          relationships: S.optional(S.NullOr(__S(44, __c1, 12))),
+          links: S.optional(S.NullOr(__S(130, __c4, 2))),
+        }),
+      ).annotate({ identifier: "Build" });
+    case 14:
+      return S.Union([__S(139, __c4, 11), __S(45, __c1, 13)]);
+    case 15:
+      return S.Array(__S(46, __c1, 14));
+    case 16:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 9:
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          data: __S(22, __c1, 6),
-          included: S.optional(S.NullOr(__S(23, __c1, 7))),
-          links: __S(24, __c1, 8),
+          data: __S(38, __c1, 6),
+          included: S.optional(S.NullOr(__S(47, __c1, 15))),
+          links: __S(48, __c1, 16),
         }),
       ).annotate({ identifier: "BuildUploadResponse" });
   }
@@ -759,9 +837,29 @@ function __c2(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "CreateBuildUploadRequestDataRelationshipsAppData" });
+    case 1:
+      return S.Array(__S(64, __c2, 0));
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(96, __c3, 0),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -771,16 +869,84 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "StateDetail" });
     case 1:
-      return S.Array(__S(48, __c3, 0));
+      return S.Array(__S(128, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(129, __c4, 1))),
+          warnings: S.optional(S.NullOr(__S(129, __c4, 1))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaAssetState" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChecksumsFile" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          file: S.optional(S.NullOr(__S(132, __c4, 4))),
+          composite: S.optional(S.NullOr(__S(132, __c4, 4))),
+        }),
+      ).annotate({ identifier: "Checksums" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpHeader" });
+    case 7:
+      return S.Array(__S(134, __c4, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(135, __c4, 7))),
+          expiration: S.optional(S.NullOr(S.String)),
+          partNumber: S.optional(S.NullOr(S.Number)),
+          entityTag: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DeliveryFileUploadOperation" });
+    case 9:
+      return S.Array(__S(136, __c4, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          assetDeliveryState: S.optional(S.NullOr(__S(131, __c4, 3))),
+          assetToken: S.optional(S.NullOr(S.String)),
+          assetType: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          sourceFileChecksums: S.optional(S.NullOr(__S(133, __c4, 5))),
+          uploadOperations: S.optional(S.NullOr(__S(137, __c4, 9))),
+          uti: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BuildUploadFileAttributes" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(138, __c4, 10))),
+          links: S.optional(S.NullOr(__S(130, __c4, 2))),
+        }),
+      ).annotate({ identifier: "BuildUploadFile" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -792,33 +958,31 @@ function __c4(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteBuildUploadResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[buildUploads]": S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[builds]": S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[buildUploads]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[buildUploadFiles]": S.optional(
-            __S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/buildUploads/{id}", code: 200 })),
       ).annotate({ identifier: "GetBuildUploadRequest" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
   }
 }
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(32, __c2, 0));
-    case 1:
+      return S.Array(S.String);
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -832,33 +996,19 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListBuildUploadBuildUploadFileLinkagesRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(112, __c7, 0),
-          links: __S(130, __c8, 2),
-          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
+          data: __S(65, __c2, 1),
+          links: __S(288, __c9, 0),
+          meta: S.optional(S.NullOr(__S(97, __c3, 1))),
         }),
       ).annotate({ identifier: "BuildUploadBuildUploadFilesLinkagesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          total: S.optional(S.NullOr(S.Number)),
-          limit: S.Number,
-          nextCursor: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagingInformationPaging" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          paging: __S(128, __c8, 0),
-        }),
-      ).annotate({ identifier: "PagingInformation" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
@@ -868,82 +1018,14 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(49, __c3, 1))),
-          warnings: S.optional(S.NullOr(__S(49, __c3, 1))),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppMediaAssetState" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          hash: S.optional(S.NullOr(S.String)),
-          algorithm: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ChecksumsFile" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          file: S.optional(S.NullOr(__S(145, __c9, 1))),
-          composite: S.optional(S.NullOr(__S(145, __c9, 1))),
-        }),
-      ).annotate({ identifier: "Checksums" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "HttpHeader" });
-    case 4:
-      return S.Array(__S(147, __c9, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
-          length: S.optional(S.NullOr(S.Number)),
-          offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(148, __c9, 4))),
-          expiration: S.optional(S.NullOr(S.String)),
-          partNumber: S.optional(S.NullOr(S.Number)),
-          entityTag: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DeliveryFileUploadOperation" });
-    case 6:
-      return S.Array(__S(149, __c9, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          assetDeliveryState: S.optional(S.NullOr(__S(144, __c9, 0))),
-          assetToken: S.optional(S.NullOr(S.String)),
-          assetType: S.optional(S.NullOr(S.String)),
-          fileName: S.optional(S.NullOr(S.String)),
-          fileSize: S.optional(S.NullOr(S.Number)),
-          sourceFileChecksums: S.optional(S.NullOr(__S(146, __c9, 2))),
-          uploadOperations: S.optional(S.NullOr(__S(150, __c9, 6))),
-          uti: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BuildUploadFileAttributes" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(151, __c9, 7))),
-          links: S.optional(S.NullOr(__S(50, __c3, 2))),
-        }),
-      ).annotate({ identifier: "BuildUploadFile" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[buildUploadFiles]": S.optional(
-            __S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -951,14 +1033,14 @@ function __c9(j: number): any {
           T.Http({ method: "GET", uri: "/v1/buildUploads/{id}/buildUploadFiles", code: 200 }),
         ),
       ).annotate({ identifier: "ListBuildUploadBuildUploadFilesRequest" });
-    case 10:
-      return S.Array(__S(152, __c9, 8));
-    case 11:
+    case 1:
+      return S.Array(__S(139, __c4, 11));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(154, __c9, 10),
-          links: __S(130, __c8, 2),
-          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
+          data: __S(321, __c10, 1),
+          links: __S(288, __c9, 0),
+          meta: S.optional(S.NullOr(__S(97, __c3, 1))),
         }),
       ).annotate({ identifier: "BuildUploadFilesResponse" });
   }

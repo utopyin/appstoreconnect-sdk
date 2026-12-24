@@ -508,8 +508,8 @@ export const getBetaFeedbackCrashSubmission: API.OperationMethod<
   GetBetaFeedbackCrashSubmissionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionRequest>,
-  output: __S(24, __c1, 8) as any as S.Schema<BetaFeedbackCrashSubmissionResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionRequest>,
+  output: __S(56, __c1, 24) as any as S.Schema<BetaFeedbackCrashSubmissionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -526,8 +526,8 @@ export const getBetaFeedbackCrashSubmissionCrashLog: API.OperationMethod<
   GetBetaFeedbackCrashSubmissionCrashLogError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogRequest>,
-  output: __S(83, __c5, 3) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogRequest>,
+  output: __S(163, __c5, 3) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -544,9 +544,9 @@ export const getBetaFeedbackCrashSubmissionCrashLogLinkage: API.OperationMethod<
   GetBetaFeedbackCrashSubmissionCrashLogLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogLinkageRequest>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogLinkageRequest>,
   output: __S(
-    97,
+    193,
     __c6,
     1,
   ) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse>,
@@ -582,11 +582,11 @@ function __c1(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaFeedbackCrashSubmissions]": S.optional(
-            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[betaTesters]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaTesters]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/betaFeedbackCrashSubmissions/{id}", code: 200 })),
       ).annotate({ identifier: "GetBetaFeedbackCrashSubmissionRequest" });
     case 1:
@@ -624,21 +624,21 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(18, __c1, 2))),
+          links: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionRelationshipsCrashLog" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(64, __c4, 0))),
+          data: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionRelationshipsBuild" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          crashLog: S.optional(S.NullOr(__S(19, __c1, 3))),
-          build: S.optional(S.NullOr(__S(20, __c1, 4))),
-          tester: S.optional(S.NullOr(__S(20, __c1, 4))),
+          crashLog: S.optional(S.NullOr(__S(35, __c1, 3))),
+          build: S.optional(S.NullOr(__S(36, __c1, 4))),
+          tester: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionRelationships" });
     case 6:
@@ -646,19 +646,153 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
-          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
-          links: S.optional(S.NullOr(__S(33, __c2, 1))),
+          attributes: S.optional(S.NullOr(__S(33, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(37, __c1, 5))),
+          links: S.optional(S.NullOr(__S(65, __c2, 1))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmission" });
     case 7:
-      return S.Array(S.Unknown);
-    case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(22, __c1, 6),
-          included: S.optional(S.NullOr(__S(23, __c1, 7))),
-          links: __S(48, __c3, 0),
+          model: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          osVersion: S.optional(S.NullOr(S.String)),
+          appBuildVersion: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BetaTesterAttributesAppDevicesItem" });
+    case 8:
+      return S.Array(__S(39, __c1, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          firstName: S.optional(S.NullOr(S.String)),
+          lastName: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
+          inviteType: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          appDevices: S.optional(S.NullOr(__S(40, __c1, 8))),
+        }),
+      ).annotate({ identifier: "BetaTesterAttributes" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(42, __c1, 10),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
+    case 12:
+      return S.Array(__S(128, __c4, 0));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(34, __c1, 2))),
+          meta: S.optional(S.NullOr(__S(43, __c1, 11))),
+          data: S.optional(S.NullOr(__S(44, __c1, 12))),
+        }),
+      ).annotate({ identifier: "BetaTesterRelationshipsApps" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          apps: S.optional(S.NullOr(__S(45, __c1, 13))),
+          betaGroups: S.optional(S.NullOr(__S(45, __c1, 13))),
+          builds: S.optional(S.NullOr(__S(45, __c1, 13))),
+        }),
+      ).annotate({ identifier: "BetaTesterRelationships" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(41, __c1, 9))),
+          relationships: S.optional(S.NullOr(__S(46, __c1, 14))),
+          links: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "BetaTester" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(48, __c1, 16))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BuildAttributes" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(34, __c1, 2))),
+          data: S.optional(S.NullOr(__S(128, __c4, 0))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsPreReleaseVersion" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          meta: S.optional(S.NullOr(__S(43, __c1, 11))),
+          data: S.optional(S.NullOr(__S(44, __c1, 12))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          preReleaseVersion: S.optional(S.NullOr(__S(50, __c1, 18))),
+          individualTesters: S.optional(S.NullOr(__S(45, __c1, 13))),
+          betaGroups: S.optional(S.NullOr(__S(45, __c1, 13))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(45, __c1, 13))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(50, __c1, 18))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(50, __c1, 18))),
+          app: S.optional(S.NullOr(__S(50, __c1, 18))),
+          buildBetaDetail: S.optional(S.NullOr(__S(50, __c1, 18))),
+          appStoreVersion: S.optional(S.NullOr(__S(50, __c1, 18))),
+          icons: S.optional(S.NullOr(__S(45, __c1, 13))),
+          buildBundles: S.optional(S.NullOr(__S(51, __c1, 19))),
+          buildUpload: S.optional(S.NullOr(__S(36, __c1, 4))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(35, __c1, 3))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(35, __c1, 3))),
+        }),
+      ).annotate({ identifier: "BuildRelationships" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(49, __c1, 17))),
+          relationships: S.optional(S.NullOr(__S(52, __c1, 20))),
+          links: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "Build" });
+    case 22:
+      return S.Union([__S(47, __c1, 15), __S(53, __c1, 21)]);
+    case 23:
+      return S.Array(__S(54, __c1, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(38, __c1, 6),
+          included: S.optional(S.NullOr(__S(55, __c1, 23))),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionResponse" });
   }
@@ -702,7 +836,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[betaCrashLogs]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaCrashLogs]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -722,15 +856,15 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(81, __c5, 1))),
-          links: S.optional(S.NullOr(__S(33, __c2, 1))),
+          attributes: S.optional(S.NullOr(__S(161, __c5, 1))),
+          links: S.optional(S.NullOr(__S(65, __c2, 1))),
         }),
       ).annotate({ identifier: "BetaCrashLog" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(82, __c5, 2)),
-          links: __S(48, __c3, 0),
+          data: S.NullOr(__S(162, __c5, 2)),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetBetaFeedbackCrashSubmissionCrashLogResponse" });
   }
@@ -752,8 +886,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(64, __c4, 0)),
-          links: __S(48, __c3, 0),
+          data: S.NullOr(__S(128, __c4, 0)),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse" });
   }

@@ -3758,7 +3758,7 @@ export const addSubscriptionRetentionMessageOffers: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<AddSubscriptionRetentionMessageOffersRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<AddSubscriptionRetentionMessageOffersResponse>,
+  output: __S(96, __c3, 0) as any as S.Schema<AddSubscriptionRetentionMessageOffersResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3775,8 +3775,8 @@ export const createSubscription: API.OperationMethod<
   CreateSubscriptionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c4, 4) as any as S.Schema<CreateSubscriptionRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<SubscriptionResponse>,
+  input: __S(132, __c4, 4) as any as S.Schema<CreateSubscriptionRequest>,
+  output: __S(518, __c16, 6) as any as S.Schema<SubscriptionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3793,8 +3793,8 @@ export const deleteSubscription: API.OperationMethod<
   DeleteSubscriptionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<DeleteSubscriptionRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<DeleteSubscriptionResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<DeleteSubscriptionRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<DeleteSubscriptionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3811,8 +3811,8 @@ export const getSubscription: API.OperationMethod<
   GetSubscriptionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<GetSubscriptionRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<SubscriptionResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<GetSubscriptionRequest>,
+  output: __S(518, __c16, 6) as any as S.Schema<SubscriptionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3829,8 +3829,8 @@ export const getSubscriptionAppStoreReviewScreenshot: API.OperationMethod<
   GetSubscriptionAppStoreReviewScreenshotError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(837, __c52, 5) as any as S.Schema<GetSubscriptionAppStoreReviewScreenshotRequest>,
-  output: __S(838, __c52, 6) as any as S.Schema<GetSubscriptionAppStoreReviewScreenshotResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<GetSubscriptionAppStoreReviewScreenshotRequest>,
+  output: __S(2241, __c70, 1) as any as S.Schema<GetSubscriptionAppStoreReviewScreenshotResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3848,13 +3848,13 @@ export const getSubscriptionAppStoreReviewScreenshotLinkage: API.OperationMethod
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    880,
-    __c55,
+    2304,
+    __c72,
     0,
   ) as any as S.Schema<GetSubscriptionAppStoreReviewScreenshotLinkageRequest>,
   output: __S(
-    896,
-    __c56,
+    2336,
+    __c73,
     0,
   ) as any as S.Schema<GetSubscriptionAppStoreReviewScreenshotLinkageResponse>,
   errors: [],
@@ -3873,8 +3873,8 @@ export const getSubscriptionPromotedPurchase: API.OperationMethod<
   GetSubscriptionPromotedPurchaseError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(915, __c57, 3) as any as S.Schema<GetSubscriptionPromotedPurchaseRequest>,
-  output: __S(917, __c57, 5) as any as S.Schema<GetSubscriptionPromotedPurchaseResponse>,
+  input: __S(2368, __c74, 0) as any as S.Schema<GetSubscriptionPromotedPurchaseRequest>,
+  output: __S(2374, __c74, 6) as any as S.Schema<GetSubscriptionPromotedPurchaseResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3891,8 +3891,8 @@ export const getSubscriptionPromotedPurchaseLinkage: API.OperationMethod<
   GetSubscriptionPromotedPurchaseLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<GetSubscriptionPromotedPurchaseLinkageRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<GetSubscriptionPromotedPurchaseLinkageResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<GetSubscriptionPromotedPurchaseLinkageRequest>,
+  output: __S(2336, __c73, 0) as any as S.Schema<GetSubscriptionPromotedPurchaseLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3909,8 +3909,8 @@ export const getSubscriptionRetentionMessage: API.OperationMethod<
   GetSubscriptionRetentionMessageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(947, __c59, 3) as any as S.Schema<GetSubscriptionRetentionMessageRequest>,
-  output: __S(949, __c59, 5) as any as S.Schema<GetSubscriptionRetentionMessageResponse>,
+  input: __S(2432, __c76, 0) as any as S.Schema<GetSubscriptionRetentionMessageRequest>,
+  output: __S(2438, __c76, 6) as any as S.Schema<GetSubscriptionRetentionMessageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3927,8 +3927,8 @@ export const getSubscriptionRetentionMessageLinkage: API.OperationMethod<
   GetSubscriptionRetentionMessageLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<GetSubscriptionRetentionMessageLinkageRequest>,
-  output: __S(896, __c56, 0) as any as S.Schema<GetSubscriptionRetentionMessageLinkageResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<GetSubscriptionRetentionMessageLinkageRequest>,
+  output: __S(2336, __c73, 0) as any as S.Schema<GetSubscriptionRetentionMessageLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3947,8 +3947,8 @@ export const listSubscriptionImageLinkages: API.PaginatedOperationMethod<
   SubscriptionImagesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c15, 0) as any as S.Schema<ListSubscriptionImageLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionImagesLinkagesResponse>,
+    input: __S(960, __c30, 0) as any as S.Schema<ListSubscriptionImageLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionImagesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -3976,8 +3976,8 @@ export const listSubscriptionImages: API.PaginatedOperationMethod<
   SubscriptionImage
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(290, __c18, 2) as any as S.Schema<ListSubscriptionImagesRequest>,
-    output: __S(292, __c18, 4) as any as S.Schema<SubscriptionImagesResponse>,
+    input: __S(1056, __c33, 0) as any as S.Schema<ListSubscriptionImagesRequest>,
+    output: __S(1058, __c33, 2) as any as S.Schema<SubscriptionImagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4005,8 +4005,8 @@ export const listSubscriptionIntroductoryOfferLinkages: API.PaginatedOperationMe
   SubscriptionIntroductoryOffersLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c19, 0) as any as S.Schema<ListSubscriptionIntroductoryOfferLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionIntroductoryOffersLinkagesResponse>,
+    input: __S(1088, __c34, 0) as any as S.Schema<ListSubscriptionIntroductoryOfferLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionIntroductoryOffersLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4034,8 +4034,8 @@ export const listSubscriptionIntroductoryOffers: API.PaginatedOperationMethod<
   SubscriptionIntroductoryOffer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(323, __c20, 3) as any as S.Schema<ListSubscriptionIntroductoryOffersRequest>,
-    output: __S(326, __c20, 6) as any as S.Schema<SubscriptionIntroductoryOffersResponse>,
+    input: __S(1120, __c35, 0) as any as S.Schema<ListSubscriptionIntroductoryOffersRequest>,
+    output: __S(1124, __c35, 4) as any as S.Schema<SubscriptionIntroductoryOffersResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4063,8 +4063,8 @@ export const listSubscriptionOfferCodeLinkages: API.PaginatedOperationMethod<
   SubscriptionOfferCodesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c22, 0) as any as S.Schema<ListSubscriptionOfferCodeLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionOfferCodesLinkagesResponse>,
+    input: __S(1248, __c39, 0) as any as S.Schema<ListSubscriptionOfferCodeLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionOfferCodesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4092,8 +4092,8 @@ export const listSubscriptionOfferCodes: API.PaginatedOperationMethod<
   SubscriptionOfferCode
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(371, __c23, 3) as any as S.Schema<ListSubscriptionOfferCodesRequest>,
-    output: __S(374, __c23, 6) as any as S.Schema<SubscriptionOfferCodesResponse>,
+    input: __S(1280, __c40, 0) as any as S.Schema<ListSubscriptionOfferCodesRequest>,
+    output: __S(1290, __c40, 10) as any as S.Schema<SubscriptionOfferCodesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4121,8 +4121,8 @@ export const listSubscriptionPlanAvailabilities: API.PaginatedOperationMethod<
   SubscriptionPlanAvailability
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(387, __c24, 3) as any as S.Schema<ListSubscriptionPlanAvailabilitiesRequest>,
-    output: __S(389, __c24, 5) as any as S.Schema<SubscriptionPlanAvailabilitiesResponse>,
+    input: __S(1344, __c42, 0) as any as S.Schema<ListSubscriptionPlanAvailabilitiesRequest>,
+    output: __S(1346, __c42, 2) as any as S.Schema<SubscriptionPlanAvailabilitiesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4150,8 +4150,8 @@ export const listSubscriptionPlanAvailabilityLinkages: API.PaginatedOperationMet
   SubscriptionPlanAvailabilitiesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c26, 0) as any as S.Schema<ListSubscriptionPlanAvailabilityLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionPlanAvailabilitiesLinkagesResponse>,
+    input: __S(1408, __c44, 0) as any as S.Schema<ListSubscriptionPlanAvailabilityLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionPlanAvailabilitiesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4179,8 +4179,8 @@ export const listSubscriptionPriceLinkages: API.PaginatedOperationMethod<
   SubscriptionPricesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(432, __c27, 0) as any as S.Schema<ListSubscriptionPriceLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionPricesLinkagesResponse>,
+    input: __S(1440, __c45, 0) as any as S.Schema<ListSubscriptionPriceLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionPricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4208,8 +4208,8 @@ export const listSubscriptionPricePointLinkages: API.PaginatedOperationMethod<
   SubscriptionPricePointsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c28, 0) as any as S.Schema<ListSubscriptionPricePointLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionPricePointsLinkagesResponse>,
+    input: __S(1472, __c46, 0) as any as S.Schema<ListSubscriptionPricePointLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionPricePointsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4237,8 +4237,8 @@ export const listSubscriptionPricePoints: API.PaginatedOperationMethod<
   SubscriptionPricePoint
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(483, __c30, 3) as any as S.Schema<ListSubscriptionPricePointsRequest>,
-    output: __S(485, __c30, 5) as any as S.Schema<SubscriptionPricePointsResponse>,
+    input: __S(1536, __c48, 0) as any as S.Schema<ListSubscriptionPricePointsRequest>,
+    output: __S(1538, __c48, 2) as any as S.Schema<SubscriptionPricePointsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4266,8 +4266,8 @@ export const listSubscriptionPrices: API.PaginatedOperationMethod<
   SubscriptionPrice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(499, __c31, 3) as any as S.Schema<ListSubscriptionPricesRequest>,
-    output: __S(502, __c31, 6) as any as S.Schema<SubscriptionPricesResponse>,
+    input: __S(1568, __c49, 0) as any as S.Schema<ListSubscriptionPricesRequest>,
+    output: __S(1572, __c49, 4) as any as S.Schema<SubscriptionPricesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4295,8 +4295,8 @@ export const listSubscriptionPromotionalOfferLinkages: API.PaginatedOperationMet
   SubscriptionPromotionalOffersLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c32, 0) as any as S.Schema<ListSubscriptionPromotionalOfferLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionPromotionalOffersLinkagesResponse>,
+    input: __S(1600, __c50, 0) as any as S.Schema<ListSubscriptionPromotionalOfferLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionPromotionalOffersLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4324,8 +4324,8 @@ export const listSubscriptionPromotionalOffers: API.PaginatedOperationMethod<
   SubscriptionPromotionalOffer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(530, __c33, 2) as any as S.Schema<ListSubscriptionPromotionalOffersRequest>,
-    output: __S(533, __c33, 5) as any as S.Schema<SubscriptionPromotionalOffersResponse>,
+    input: __S(1632, __c51, 0) as any as S.Schema<ListSubscriptionPromotionalOffersRequest>,
+    output: __S(1634, __c51, 2) as any as S.Schema<SubscriptionPromotionalOffersResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4354,13 +4354,13 @@ export const listSubscriptionRetentionMessageOfferLinkages: API.PaginatedOperati
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      560,
-      __c35,
+      1696,
+      __c53,
       0,
     ) as any as S.Schema<ListSubscriptionRetentionMessageOfferLinkagesRequest>,
     output: __S(
-      272,
-      __c17,
+      1024,
+      __c32,
       0,
     ) as any as S.Schema<SubscriptionRetentionMessageOffersLinkagesResponse>,
     errors: [],
@@ -4390,8 +4390,8 @@ export const listSubscriptionRetentionMessageOffers: API.PaginatedOperationMetho
   RetentionOffer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(576, __c36, 0) as any as S.Schema<ListSubscriptionRetentionMessageOffersRequest>,
-    output: __S(596, __c37, 4) as any as S.Schema<RetentionOffersResponse>,
+    input: __S(1728, __c54, 0) as any as S.Schema<ListSubscriptionRetentionMessageOffersRequest>,
+    output: __S(1761, __c55, 1) as any as S.Schema<RetentionOffersResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4419,8 +4419,8 @@ export const listSubscriptionRetentionOfferLinkages: API.PaginatedOperationMetho
   SubscriptionRetentionOffersLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(608, __c38, 0) as any as S.Schema<ListSubscriptionRetentionOfferLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionRetentionOffersLinkagesResponse>,
+    input: __S(1792, __c56, 0) as any as S.Schema<ListSubscriptionRetentionOfferLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionRetentionOffersLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4448,8 +4448,8 @@ export const listSubscriptionRetentionOffers: API.PaginatedOperationMethod<
   RetentionOffer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(624, __c39, 0) as any as S.Schema<ListSubscriptionRetentionOffersRequest>,
-    output: __S(596, __c37, 4) as any as S.Schema<RetentionOffersResponse>,
+    input: __S(1824, __c57, 0) as any as S.Schema<ListSubscriptionRetentionOffersRequest>,
+    output: __S(1761, __c55, 1) as any as S.Schema<RetentionOffersResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4478,13 +4478,13 @@ export const listSubscriptionSubscriptionLocalizationLinkages: API.PaginatedOper
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      640,
-      __c40,
+      1856,
+      __c58,
       0,
     ) as any as S.Schema<ListSubscriptionSubscriptionLocalizationLinkagesRequest>,
     output: __S(
-      272,
-      __c17,
+      1024,
+      __c32,
       0,
     ) as any as S.Schema<SubscriptionSubscriptionLocalizationsLinkagesResponse>,
     errors: [],
@@ -4514,8 +4514,8 @@ export const listSubscriptionSubscriptionLocalizations: API.PaginatedOperationMe
   SubscriptionLocalization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(658, __c41, 2) as any as S.Schema<ListSubscriptionSubscriptionLocalizationsRequest>,
-    output: __S(660, __c41, 4) as any as S.Schema<SubscriptionLocalizationsResponse>,
+    input: __S(1888, __c59, 0) as any as S.Schema<ListSubscriptionSubscriptionLocalizationsRequest>,
+    output: __S(1890, __c59, 2) as any as S.Schema<SubscriptionLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4543,8 +4543,8 @@ export const listSubscriptionVersionLinkages: API.PaginatedOperationMethod<
   SubscriptionVersionsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(688, __c43, 0) as any as S.Schema<ListSubscriptionVersionLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionVersionsLinkagesResponse>,
+    input: __S(1952, __c61, 0) as any as S.Schema<ListSubscriptionVersionLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4572,8 +4572,8 @@ export const listSubscriptionVersions: API.PaginatedOperationMethod<
   SubscriptionVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(707, __c44, 3) as any as S.Schema<ListSubscriptionVersionsRequest>,
-    output: __S(710, __c44, 6) as any as S.Schema<SubscriptionVersionsResponse>,
+    input: __S(1984, __c62, 0) as any as S.Schema<ListSubscriptionVersionsRequest>,
+    output: __S(1993, __c62, 9) as any as S.Schema<SubscriptionVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4601,8 +4601,8 @@ export const listSubscriptionWinBackOfferLinkages: API.PaginatedOperationMethod<
   SubscriptionWinBackOffersLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(720, __c45, 0) as any as S.Schema<ListSubscriptionWinBackOfferLinkagesRequest>,
-    output: __S(272, __c17, 0) as any as S.Schema<SubscriptionWinBackOffersLinkagesResponse>,
+    input: __S(2016, __c63, 0) as any as S.Schema<ListSubscriptionWinBackOfferLinkagesRequest>,
+    output: __S(1024, __c32, 0) as any as S.Schema<SubscriptionWinBackOffersLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4630,8 +4630,8 @@ export const listSubscriptionWinBackOffers: API.PaginatedOperationMethod<
   WinBackOffer
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(742, __c46, 6) as any as S.Schema<ListSubscriptionWinBackOffersRequest>,
-    output: __S(745, __c46, 9) as any as S.Schema<WinBackOffersResponse>,
+    input: __S(2048, __c64, 0) as any as S.Schema<ListSubscriptionWinBackOffersRequest>,
+    output: __S(2051, __c64, 3) as any as S.Schema<WinBackOffersResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4657,8 +4657,8 @@ export const removeSubscriptionIntroductoryOffers: API.OperationMethod<
   RemoveSubscriptionIntroductoryOffersError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<RemoveSubscriptionIntroductoryOffersRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<RemoveSubscriptionIntroductoryOffersResponse>,
+  input: __S(2080, __c65, 0) as any as S.Schema<RemoveSubscriptionIntroductoryOffersRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<RemoveSubscriptionIntroductoryOffersResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4675,8 +4675,8 @@ export const removeSubscriptionPrices: API.OperationMethod<
   RemoveSubscriptionPricesError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<RemoveSubscriptionPricesRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<RemoveSubscriptionPricesResponse>,
+  input: __S(2112, __c66, 0) as any as S.Schema<RemoveSubscriptionPricesRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<RemoveSubscriptionPricesResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4693,8 +4693,8 @@ export const removeSubscriptionRetentionMessageOffers: API.OperationMethod<
   RemoveSubscriptionRetentionMessageOffersError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<RemoveSubscriptionRetentionMessageOffersRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<RemoveSubscriptionRetentionMessageOffersResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<RemoveSubscriptionRetentionMessageOffersRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<RemoveSubscriptionRetentionMessageOffersResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4711,8 +4711,8 @@ export const setSubscriptionRetentionMessage: API.OperationMethod<
   SetSubscriptionRetentionMessageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<SetSubscriptionRetentionMessageRequest>,
-  output: __S(48, __c3, 0) as any as S.Schema<SetSubscriptionRetentionMessageResponse>,
+  input: __S(2176, __c68, 0) as any as S.Schema<SetSubscriptionRetentionMessageRequest>,
+  output: __S(96, __c3, 0) as any as S.Schema<SetSubscriptionRetentionMessageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4729,8 +4729,8 @@ export const updateSubscription: API.OperationMethod<
   UpdateSubscriptionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(822, __c51, 6) as any as S.Schema<UpdateSubscriptionRequest>,
-  output: __S(81, __c5, 1) as any as S.Schema<SubscriptionResponse>,
+  input: __S(2226, __c69, 18) as any as S.Schema<UpdateSubscriptionRequest>,
+  output: __S(518, __c16, 6) as any as S.Schema<SubscriptionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4746,7 +4746,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(32, __c2, 0),
+          data: __S(64, __c2, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4771,7 +4771,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(16, __c1, 0));
+      return S.Array(__S(32, __c1, 0));
   }
 }
 function __c3(j: number): any {
@@ -4798,228 +4798,32 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c1, 0),
+          data: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "CreateSubscriptionRequestDataRelationshipsGroup" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          group: __S(65, __c4, 1),
+          group: __S(129, __c4, 1),
         }),
       ).annotate({ identifier: "CreateSubscriptionRequestDataRelationships" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          attributes: __S(64, __c4, 0),
-          relationships: __S(66, __c4, 2),
+          attributes: __S(128, __c4, 0),
+          relationships: __S(130, __c4, 2),
         }),
       ).annotate({ identifier: "CreateSubscriptionRequestData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(67, __c4, 3),
+          data: __S(131, __c4, 3),
         }).pipe(T.Http({ method: "POST", uri: "/v1/subscriptions", code: 200 })),
       ).annotate({ identifier: "CreateSubscriptionRequest" });
   }
 }
 function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(130, __c8, 2),
-          included: S.optional(S.NullOr(__S(80, __c5, 0))),
-          links: __S(144, __c9, 0),
-        }),
-      ).annotate({ identifier: "SubscriptionResponse" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(208, __c13, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionRelationshipsPricePoints" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(208, __c13, 0))),
-          data: S.optional(S.NullOr(__S(16, __c1, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionRelationshipsAppStoreReviewScreenshot" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          productId: S.optional(S.NullOr(S.String)),
-          familySharable: S.optional(S.NullOr(S.Boolean)),
-          state: S.optional(S.NullOr(S.String)),
-          subscriptionPeriod: S.optional(S.NullOr(S.String)),
-          reviewNote: S.optional(S.NullOr(S.String)),
-          groupLevel: S.optional(S.NullOr(S.Number)),
-          multiSeatStatus: S.optional(S.NullOr(S.String)),
-          marketSettings: S.optional(S.NullOr(__S(176, __c11, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionLocalizations: S.optional(S.NullOr(__S(224, __c14, 0))),
-          appStoreReviewScreenshot: S.optional(S.NullOr(__S(112, __c7, 0))),
-          group: S.optional(S.NullOr(__S(160, __c10, 0))),
-          introductoryOffers: S.optional(S.NullOr(__S(224, __c14, 0))),
-          promotionalOffers: S.optional(S.NullOr(__S(224, __c14, 0))),
-          offerCodes: S.optional(S.NullOr(__S(224, __c14, 0))),
-          prices: S.optional(S.NullOr(__S(224, __c14, 0))),
-          pricePoints: S.optional(S.NullOr(__S(96, __c6, 0))),
-          promotedPurchase: S.optional(S.NullOr(__S(112, __c7, 0))),
-          subscriptionAvailability: S.optional(S.NullOr(__S(112, __c7, 0))),
-          winBackOffers: S.optional(S.NullOr(__S(224, __c14, 0))),
-          images: S.optional(S.NullOr(__S(224, __c14, 0))),
-          planAvailabilities: S.optional(S.NullOr(__S(224, __c14, 0))),
-          versions: S.optional(S.NullOr(__S(224, __c14, 0))),
-          retentionOffers: S.optional(S.NullOr(__S(224, __c14, 0))),
-          retentionMessage: S.optional(S.NullOr(__S(112, __c7, 0))),
-          retentionMessageOffers: S.optional(S.NullOr(__S(224, __c14, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(128, __c8, 0))),
-          relationships: S.optional(S.NullOr(__S(129, __c8, 1))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
-        }),
-      ).annotate({ identifier: "Subscription" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(16, __c1, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionRelationshipsGroup" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ResourceLinks" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          total: S.optional(S.NullOr(S.Number)),
-          limit: S.Number,
-          nextCursor: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagingInformationPaging" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          paging: __S(192, __c12, 0),
-        }),
-      ).annotate({ identifier: "PagingInformation" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-          related: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RelationshipLinks" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(208, __c13, 0))),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-          data: S.optional(S.NullOr(__S(32, __c2, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionRelationshipsSubscriptionLocalizations" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/relationships/images", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionImageLinkagesRequest" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c17(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(32, __c2, 0),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionImagesLinkagesResponse" });
-  }
-}
-function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5028,8 +4832,8 @@ function __c18(j: number): any {
           fileName: S.optional(S.NullOr(S.String)),
           sourceFileChecksum: S.optional(S.NullOr(S.String)),
           assetToken: S.optional(S.NullOr(S.String)),
-          imageAsset: S.optional(S.NullOr(__S(848, __c53, 0))),
-          uploadOperations: S.optional(S.NullOr(__S(852, __c53, 4))),
+          imageAsset: S.optional(S.NullOr(__S(576, __c18, 0))),
+          uploadOperations: S.optional(S.NullOr(__S(580, __c18, 4))),
           state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionImageAttributes" });
@@ -5038,58 +4842,14 @@ function __c18(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(288, __c18, 0))),
-          relationships: S.optional(S.NullOr(__S(864, __c54, 0))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(160, __c5, 0))),
+          relationships: S.optional(S.NullOr(__S(544, __c17, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "SubscriptionImage" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[subscriptionImages]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/images", code: 200 })),
-      ).annotate({ identifier: "ListSubscriptionImagesRequest" });
-    case 3:
-      return S.Array(__S(289, __c18, 1));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(291, __c18, 3),
-          included: S.optional(S.NullOr(__S(865, __c54, 1))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionImagesResponse" });
   }
 }
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/introductoryOffers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionIntroductoryOfferLinkagesRequest" });
-  }
-}
-function __c20(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5105,9 +4865,9 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subscription: S.optional(S.NullOr(__S(160, __c10, 0))),
-          territory: S.optional(S.NullOr(__S(160, __c10, 0))),
-          subscriptionPricePoint: S.optional(S.NullOr(__S(160, __c10, 0))),
+          subscription: S.optional(S.NullOr(__S(800, __c25, 0))),
+          territory: S.optional(S.NullOr(__S(800, __c25, 0))),
+          subscriptionPricePoint: S.optional(S.NullOr(__S(800, __c25, 0))),
         }),
       ).annotate({ identifier: "SubscriptionIntroductoryOfferRelationships" });
     case 2:
@@ -5115,79 +4875,20 @@ function __c20(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(320, __c20, 0))),
-          relationships: S.optional(S.NullOr(__S(321, __c20, 1))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(192, __c6, 0))),
+          relationships: S.optional(S.NullOr(__S(193, __c6, 1))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "SubscriptionIntroductoryOffer" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionIntroductoryOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[territories]": S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionPricePoints]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/introductoryOffers", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionIntroductoryOffersRequest" });
-    case 4:
-      return S.Array(__S(322, __c20, 2));
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(324, __c20, 4),
-          included: S.optional(S.NullOr(__S(325, __c20, 5))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionIntroductoryOffersResponse" });
   }
 }
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/offerCodes",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionOfferCodeLinkagesRequest" });
-  }
-}
-function __c23(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
-          customerEligibilities: S.optional(S.NullOr(__S(176, __c11, 0))),
+          customerEligibilities: S.optional(S.NullOr(__S(736, __c23, 0))),
           offerEligibility: S.optional(S.NullOr(S.String)),
           duration: S.optional(S.NullOr(S.String)),
           offerMode: S.optional(S.NullOr(S.String)),
@@ -5203,10 +4904,10 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subscription: S.optional(S.NullOr(__S(160, __c10, 0))),
-          oneTimeUseCodes: S.optional(S.NullOr(__S(224, __c14, 0))),
-          customCodes: S.optional(S.NullOr(__S(224, __c14, 0))),
-          prices: S.optional(S.NullOr(__S(224, __c14, 0))),
+          subscription: S.optional(S.NullOr(__S(800, __c25, 0))),
+          oneTimeUseCodes: S.optional(S.NullOr(__S(768, __c24, 0))),
+          customCodes: S.optional(S.NullOr(__S(768, __c24, 0))),
+          prices: S.optional(S.NullOr(__S(768, __c24, 0))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeRelationships" });
     case 2:
@@ -5214,60 +4915,19 @@ function __c23(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(368, __c23, 0))),
-          relationships: S.optional(S.NullOr(__S(369, __c23, 1))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(224, __c7, 0))),
+          relationships: S.optional(S.NullOr(__S(225, __c7, 1))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCode" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionOfferCodes]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionOfferCodeOneTimeUseCodes]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionOfferCodeCustomCodes]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionOfferCodePrices]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[oneTimeUseCodes]": S.optional(S.Number.pipe(T.Query())),
-          "limit[customCodes]": S.optional(S.Number.pipe(T.Query())),
-          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/offerCodes", code: 200 })),
-      ).annotate({ identifier: "ListSubscriptionOfferCodesRequest" });
-    case 4:
-      return S.Array(__S(370, __c23, 2));
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(372, __c23, 4),
-          included: S.optional(S.NullOr(__S(373, __c23, 5))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionOfferCodesResponse" });
   }
 }
-function __c24(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          availableTerritories: S.optional(S.NullOr(__S(224, __c14, 0))),
+          availableTerritories: S.optional(S.NullOr(__S(768, __c24, 0))),
         }),
       ).annotate({ identifier: "SubscriptionAvailabilityRelationships" });
     case 1:
@@ -5282,183 +4942,38 @@ function __c24(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(385, __c24, 1))),
-          relationships: S.optional(S.NullOr(__S(384, __c24, 0))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(257, __c8, 1))),
+          relationships: S.optional(S.NullOr(__S(256, __c8, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "SubscriptionPlanAvailability" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[subscriptionPlanAvailabilities]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[territories]": S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[availableTerritories]": S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/planAvailabilities", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionPlanAvailabilitiesRequest" });
-    case 4:
-      return S.Array(__S(386, __c24, 2));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(388, __c24, 4),
-          included: S.optional(S.NullOr(__S(402, __c25, 2))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionPlanAvailabilitiesResponse" });
   }
 }
-function __c25(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.NullOr(S.String)),
+          minQuantity: S.optional(S.NullOr(S.Number)),
         }),
-      ).annotate({ identifier: "TerritoryAttributes" });
+      ).annotate({ identifier: "SubscriptionPriceTierAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(400, __c25, 0))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          subscriptionPricePoint: S.optional(S.NullOr(__S(800, __c25, 0))),
         }),
-      ).annotate({ identifier: "Territory" });
-    case 2:
-      return S.Array(__S(401, __c25, 1));
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/planAvailabilities",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionPlanAvailabilityLinkagesRequest" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/relationships/prices", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionPriceLinkagesRequest" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/pricePoints",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionPricePointLinkagesRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(T.Http({ method: "DELETE", uri: "/v1/subscriptions/{id}", code: 200 })),
-      ).annotate({ identifier: "DeleteSubscriptionRequest" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          customerPrice: S.optional(S.NullOr(S.String)),
-          proceeds: S.optional(S.NullOr(S.String)),
-          proceedsYear2: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SubscriptionPricePointAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          territory: S.optional(S.NullOr(__S(160, __c10, 0))),
-          equalizations: S.optional(S.NullOr(__S(96, __c6, 0))),
-          adjustedEqualizations: S.optional(S.NullOr(__S(96, __c6, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionPricePointRelationships" });
+      ).annotate({ identifier: "SubscriptionPriceTierRelationships" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(480, __c30, 0))),
-          relationships: S.optional(S.NullOr(__S(481, __c30, 1))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(288, __c9, 0))),
+          relationships: S.optional(S.NullOr(__S(289, __c9, 1))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
-      ).annotate({ identifier: "SubscriptionPricePoint" });
+      ).annotate({ identifier: "SubscriptionPriceTier" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[upfrontPricePointId]": S.optional(
-            __S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "filter[planType]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionPricePoints]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[territories]": S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/pricePoints", code: 200 })),
-      ).annotate({ identifier: "ListSubscriptionPricePointsRequest" });
-    case 4:
-      return S.Array(__S(482, __c30, 2));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(484, __c30, 4),
-          included: S.optional(S.NullOr(__S(402, __c25, 2))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionPricePointsResponse" });
-  }
-}
-function __c31(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           startDate: S.optional(S.NullOr(S.String)),
@@ -5466,83 +4981,38 @@ function __c31(j: number): any {
           planType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionPriceAttributes" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(S.NullOr(__S(160, __c10, 0))),
-          subscriptionPricePoint: S.optional(S.NullOr(__S(160, __c10, 0))),
-          additionalPriceTiers: S.optional(S.NullOr(__S(224, __c14, 0))),
+          territory: S.optional(S.NullOr(__S(800, __c25, 0))),
+          subscriptionPricePoint: S.optional(S.NullOr(__S(800, __c25, 0))),
+          additionalPriceTiers: S.optional(S.NullOr(__S(768, __c24, 0))),
         }),
       ).annotate({ identifier: "SubscriptionPriceRelationships" });
-    case 2:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(496, __c31, 0))),
-          relationships: S.optional(S.NullOr(__S(497, __c31, 1))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(291, __c9, 3))),
+          relationships: S.optional(S.NullOr(__S(292, __c9, 4))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "SubscriptionPrice" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "filter[planType]": S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[subscriptionPricePoint]": S.optional(
-            __S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "filter[territory]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionPrices]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[territories]": S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionPricePoints]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionPriceTiers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[additionalPriceTiers]": S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/prices", code: 200 })),
-      ).annotate({ identifier: "ListSubscriptionPricesRequest" });
-    case 4:
-      return S.Array(__S(498, __c31, 2));
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(500, __c31, 4),
-          included: S.optional(S.NullOr(__S(501, __c31, 5))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionPricesResponse" });
   }
 }
-function __c32(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/promotionalOffers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionPromotionalOfferLinkagesRequest" });
+          subscription: S.optional(S.NullOr(__S(800, __c25, 0))),
+          prices: S.optional(S.NullOr(__S(768, __c24, 0))),
+        }),
+      ).annotate({ identifier: "RetentionOfferRelationships" });
   }
 }
-function __c33(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5560,107 +5030,14 @@ function __c33(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(528, __c33, 0))),
-          relationships: S.optional(S.NullOr(__S(544, __c34, 0))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(352, __c11, 0))),
+          relationships: S.optional(S.NullOr(__S(320, __c10, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "SubscriptionPromotionalOffer" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(336, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionPromotionalOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionPromotionalOfferPrices]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/promotionalOffers", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionPromotionalOffersRequest" });
-    case 3:
-      return S.Array(__S(529, __c33, 1));
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(531, __c33, 3),
-          included: S.optional(S.NullOr(__S(532, __c33, 4))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionPromotionalOffersResponse" });
   }
 }
-function __c34(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          subscription: S.optional(S.NullOr(__S(160, __c10, 0))),
-          prices: S.optional(S.NullOr(__S(224, __c14, 0))),
-        }),
-      ).annotate({ identifier: "RetentionOfferRelationships" });
-  }
-}
-function __c35(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/retentionMessageOffers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionRetentionMessageOfferLinkagesRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[retentionOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[retentionOfferPrices]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/retentionMessageOffers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionRetentionMessageOffersRequest" });
-  }
-}
-function __c37(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5680,88 +5057,14 @@ function __c37(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(592, __c37, 0))),
-          relationships: S.optional(S.NullOr(__S(544, __c34, 0))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(384, __c12, 0))),
+          relationships: S.optional(S.NullOr(__S(320, __c10, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "RetentionOffer" });
-    case 2:
-      return S.Array(__S(593, __c37, 1));
-    case 3:
-      return S.Array(S.Unknown);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(594, __c37, 2),
-          included: S.optional(S.NullOr(__S(595, __c37, 3))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "RetentionOffersResponse" });
   }
 }
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/retentionOffers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionRetentionOfferLinkagesRequest" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[retentionOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[retentionOfferPrices]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/retentionOffers", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionRetentionOffersRequest" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/subscriptionLocalizations",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionSubscriptionLocalizationLinkagesRequest" });
-  }
-}
-function __c41(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5777,134 +5080,14 @@ function __c41(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(656, __c41, 0))),
-          relationships: S.optional(S.NullOr(__S(864, __c54, 0))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(416, __c13, 0))),
+          relationships: S.optional(S.NullOr(__S(544, __c17, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "SubscriptionLocalization" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[subscriptionLocalizations]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/subscriptionLocalizations",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionSubscriptionLocalizationsRequest" });
-    case 3:
-      return S.Array(__S(657, __c41, 1));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(659, __c41, 3),
-          included: S.optional(S.NullOr(__S(865, __c54, 1))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionLocalizationsResponse" });
   }
 }
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionLocalizations]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionAppStoreReviewScreenshots]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionGroups]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionIntroductoryOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionPromotionalOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionOfferCodes]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionPrices]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[promotedPurchases]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionAvailabilities]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[winBackOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionImages]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionPlanAvailabilities]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionVersions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[retentionOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[retentionMessages]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[images]": S.optional(S.Number.pipe(T.Query())),
-          "limit[introductoryOffers]": S.optional(S.Number.pipe(T.Query())),
-          "limit[offerCodes]": S.optional(S.Number.pipe(T.Query())),
-          "limit[planAvailabilities]": S.optional(S.Number.pipe(T.Query())),
-          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
-          "limit[promotionalOffers]": S.optional(S.Number.pipe(T.Query())),
-          "limit[retentionMessageOffers]": S.optional(S.Number.pipe(T.Query())),
-          "limit[retentionOffers]": S.optional(S.Number.pipe(T.Query())),
-          "limit[subscriptionLocalizations]": S.optional(S.Number.pipe(T.Query())),
-          "limit[versions]": S.optional(S.Number.pipe(T.Query())),
-          "limit[winBackOffers]": S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}", code: 200 })),
-      ).annotate({ identifier: "GetSubscriptionRequest" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/versions",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionVersionLinkagesRequest" });
-  }
-}
-function __c44(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5916,10 +5099,10 @@ function __c44(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subscription: S.optional(S.NullOr(__S(160, __c10, 0))),
-          image: S.optional(S.NullOr(__S(112, __c7, 0))),
-          images: S.optional(S.NullOr(__S(224, __c14, 0))),
-          localizations: S.optional(S.NullOr(__S(224, __c14, 0))),
+          subscription: S.optional(S.NullOr(__S(800, __c25, 0))),
+          image: S.optional(S.NullOr(__S(865, __c27, 1))),
+          images: S.optional(S.NullOr(__S(768, __c24, 0))),
+          localizations: S.optional(S.NullOr(__S(768, __c24, 0))),
         }),
       ).annotate({ identifier: "SubscriptionVersionRelationships" });
     case 2:
@@ -5927,69 +5110,14 @@ function __c44(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(704, __c44, 0))),
-          relationships: S.optional(S.NullOr(__S(705, __c44, 1))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(448, __c14, 0))),
+          relationships: S.optional(S.NullOr(__S(449, __c14, 1))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "SubscriptionVersion" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "filter[state]": S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[subscriptionVersions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionImages]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptionLocalizations]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[images]": S.optional(S.Number.pipe(T.Query())),
-          "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/versions", code: 200 })),
-      ).annotate({ identifier: "ListSubscriptionVersionsRequest" });
-    case 4:
-      return S.Array(__S(706, __c44, 2));
-    case 5:
-      return S.Array(S.Unknown);
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(708, __c44, 4),
-          included: S.optional(S.NullOr(__S(709, __c44, 5))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionVersionsResponse" });
   }
 }
-function __c45(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/relationships/winBackOffers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriptionWinBackOfferLinkagesRequest" });
-  }
-}
-function __c46(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6008,7 +5136,7 @@ function __c46(j: number): any {
           periodCount: S.optional(S.NullOr(S.Number)),
           customerEligibilityPaidSubscriptionDurationInMonths: S.optional(S.NullOr(S.Number)),
           customerEligibilityTimeSinceLastSubscribedInMonths: S.optional(
-            S.NullOr(__S(736, __c46, 0)),
+            S.NullOr(__S(480, __c15, 0)),
           ),
           customerEligibilityWaitBetweenOffersInMonths: S.optional(S.NullOr(S.Number)),
           startDate: S.optional(S.NullOr(S.String)),
@@ -6021,7 +5149,7 @@ function __c46(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          prices: S.optional(S.NullOr(__S(224, __c14, 0))),
+          prices: S.optional(S.NullOr(__S(768, __c24, 0))),
         }),
       ).annotate({ identifier: "WinBackOfferRelationships" });
     case 3:
@@ -6029,255 +5157,91 @@ function __c46(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(737, __c46, 1))),
-          relationships: S.optional(S.NullOr(__S(738, __c46, 2))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
+          attributes: S.optional(S.NullOr(__S(481, __c15, 1))),
+          relationships: S.optional(S.NullOr(__S(482, __c15, 2))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
       ).annotate({ identifier: "WinBackOffer" });
-    case 4:
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(S.NullOr(__S(160, __c10, 0))),
-          subscriptionPricePoint: S.optional(S.NullOr(__S(160, __c10, 0))),
+          availableInNewTerritories: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "SubscriptionOfferCodePriceRelationships" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          relationships: S.optional(S.NullOr(__S(740, __c46, 4))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionOfferCodePrice" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[winBackOffers]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[winBackOfferPrices]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/winBackOffers", code: 200 })),
-      ).annotate({ identifier: "ListSubscriptionWinBackOffersRequest" });
-    case 7:
-      return S.Array(__S(739, __c46, 3));
-    case 8:
-      return S.Array(__S(741, __c46, 5));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(743, __c46, 7),
-          included: S.optional(S.NullOr(__S(744, __c46, 8))),
-          links: __S(256, __c16, 0),
-          meta: S.optional(S.NullOr(__S(193, __c12, 1))),
-        }),
-      ).annotate({ identifier: "WinBackOffersResponse" });
-  }
-}
-function __c47(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          data: __S(32, __c2, 0),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/subscriptions/{id}/relationships/introductoryOffers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RemoveSubscriptionIntroductoryOffersRequest" });
-  }
-}
-function __c48(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          data: __S(32, __c2, 0),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/subscriptions/{id}/relationships/prices",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RemoveSubscriptionPricesRequest" });
-  }
-}
-function __c49(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          data: __S(32, __c2, 0),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/v1/subscriptions/{id}/relationships/retentionMessageOffers",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RemoveSubscriptionRetentionMessageOffersRequest" });
-  }
-}
-function __c50(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          data: __S(16, __c1, 0),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/v1/subscriptions/{id}/relationships/retentionMessage",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "SetSubscriptionRetentionMessageRequest" });
-  }
-}
-function __c51(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          familySharable: S.optional(S.NullOr(S.Boolean)),
-          subscriptionPeriod: S.optional(S.NullOr(S.String)),
-          reviewNote: S.optional(S.NullOr(S.String)),
-          groupLevel: S.optional(S.NullOr(S.Number)),
-          multiSeatStatus: S.optional(S.NullOr(S.String)),
-          marketSettings: S.optional(S.NullOr(__S(176, __c11, 0))),
-        }),
-      ).annotate({ identifier: "UpdateSubscriptionRequestDataAttributes" });
+      ).annotate({ identifier: "SubscriptionAvailabilityAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c2, 0)),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(512, __c16, 0))),
+          relationships: S.optional(S.NullOr(__S(256, __c8, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
-      ).annotate({ identifier: "UpdateSubscriptionRequestDataRelationshipsIntroductoryOffers" });
+      ).annotate({ identifier: "SubscriptionAvailability" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          subscriptions: S.optional(S.NullOr(__S(768, __c24, 0))),
+          subscriptionGroupLocalizations: S.optional(S.NullOr(__S(768, __c24, 0))),
+          versions: S.optional(S.NullOr(__S(768, __c24, 0))),
         }),
-      ).annotate({ identifier: "UpdateSubscriptionRequestDataRelationshipsRetentionMessage" });
+      ).annotate({ identifier: "SubscriptionGroupRelationships" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          introductoryOffers: S.optional(__S(817, __c51, 1)),
-          promotionalOffers: S.optional(__S(817, __c51, 1)),
-          prices: S.optional(__S(817, __c51, 1)),
-          retentionMessage: S.optional(__S(818, __c51, 2)),
-          retentionMessageOffers: S.optional(__S(817, __c51, 1)),
-        }),
-      ).annotate({ identifier: "UpdateSubscriptionRequestDataRelationships" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(816, __c51, 0)),
-          relationships: S.optional(__S(819, __c51, 3)),
+          attributes: S.optional(S.NullOr(__S(928, __c29, 0))),
+          relationships: S.optional(S.NullOr(__S(514, __c16, 2))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
         }),
-      ).annotate({ identifier: "UpdateSubscriptionRequestData" });
+      ).annotate({ identifier: "SubscriptionGroup" });
+    case 4:
+      return S.Union([
+        __S(898, __c28, 2),
+        __S(930, __c29, 2),
+        __S(385, __c12, 1),
+        __S(641, __c20, 1),
+        __S(513, __c16, 1),
+        __S(515, __c16, 3),
+        __S(161, __c5, 1),
+        __S(194, __c6, 2),
+        __S(417, __c13, 1),
+        __S(226, __c7, 2),
+        __S(258, __c8, 2),
+        __S(290, __c9, 2),
+        __S(293, __c9, 5),
+        __S(353, __c11, 1),
+        __S(450, __c14, 2),
+        __S(483, __c15, 3),
+      ]);
     case 5:
-      return S.Array(S.Unknown);
+      return S.Array(__S(516, __c16, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          data: __S(820, __c51, 4),
-          included: S.optional(__S(821, __c51, 5)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/subscriptions/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateSubscriptionRequest" });
+          data: __S(867, __c27, 3),
+          included: S.optional(S.NullOr(__S(517, __c16, 5))),
+          links: __S(672, __c21, 0),
+        }),
+      ).annotate({ identifier: "SubscriptionResponse" });
   }
 }
-function __c52(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
+          subscription: S.optional(S.NullOr(__S(800, __c25, 0))),
         }),
-      ).annotate({ identifier: "AppMediaStateError" });
-    case 1:
-      return S.Array(__S(832, __c52, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(S.NullOr(__S(833, __c52, 1))),
-          warnings: S.optional(S.NullOr(__S(833, __c52, 1))),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppMediaAssetState" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          fileSize: S.optional(S.NullOr(S.Number)),
-          fileName: S.optional(S.NullOr(S.String)),
-          sourceFileChecksum: S.optional(S.NullOr(S.String)),
-          imageAsset: S.optional(S.NullOr(__S(848, __c53, 0))),
-          assetToken: S.optional(S.NullOr(S.String)),
-          assetType: S.optional(S.NullOr(S.String)),
-          uploadOperations: S.optional(S.NullOr(__S(852, __c53, 4))),
-          assetDeliveryState: S.optional(S.NullOr(__S(834, __c52, 2))),
-        }),
-      ).annotate({ identifier: "SubscriptionAppStoreReviewScreenshotAttributes" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(835, __c52, 3))),
-          relationships: S.optional(S.NullOr(__S(864, __c54, 0))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionAppStoreReviewScreenshot" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[subscriptionAppStoreReviewScreenshots]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/subscriptions/{id}/appStoreReviewScreenshot",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetSubscriptionAppStoreReviewScreenshotRequest" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(836, __c52, 4)),
-          included: S.optional(S.NullOr(__S(865, __c54, 1))),
-          links: __S(144, __c9, 0),
-        }),
-      ).annotate({ identifier: "GetSubscriptionAppStoreReviewScreenshotResponse" });
+      ).annotate({ identifier: "SubscriptionAppStoreReviewScreenshotRelationships" });
   }
 }
-function __c53(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6295,7 +5259,7 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 2:
-      return S.Array(__S(849, __c53, 1));
+      return S.Array(__S(577, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6303,11 +5267,831 @@ function __c53(j: number): any {
           url: S.optional(S.NullOr(S.String)),
           length: S.optional(S.NullOr(S.Number)),
           offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(850, __c53, 2))),
+          requestHeaders: S.optional(S.NullOr(__S(578, __c18, 2))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 4:
-      return S.Array(__S(851, __c53, 3));
+      return S.Array(__S(579, __c18, 3));
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaStateError" });
+    case 1:
+      return S.Array(__S(608, __c19, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(609, __c19, 1))),
+          warnings: S.optional(S.NullOr(__S(609, __c19, 1))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaAssetState" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(576, __c18, 0))),
+          assetToken: S.optional(S.NullOr(S.String)),
+          assetType: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(580, __c18, 4))),
+          assetDeliveryState: S.optional(S.NullOr(__S(610, __c19, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionAppStoreReviewScreenshotAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(640, __c20, 0))),
+          relationships: S.optional(S.NullOr(__S(544, __c17, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionAppStoreReviewScreenshot" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(704, __c22, 0),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ResourceLinks" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(737, __c23, 1))),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionRelationshipsSubscriptionLocalizations" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionRelationshipsGroup" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(737, __c23, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionRelationshipsPricePoints" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          productId: S.optional(S.NullOr(S.String)),
+          familySharable: S.optional(S.NullOr(S.Boolean)),
+          state: S.optional(S.NullOr(S.String)),
+          subscriptionPeriod: S.optional(S.NullOr(S.String)),
+          reviewNote: S.optional(S.NullOr(S.String)),
+          groupLevel: S.optional(S.NullOr(S.Number)),
+          multiSeatStatus: S.optional(S.NullOr(S.String)),
+          marketSettings: S.optional(S.NullOr(__S(736, __c23, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(737, __c23, 1))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionRelationshipsAppStoreReviewScreenshot" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionLocalizations: S.optional(S.NullOr(__S(768, __c24, 0))),
+          appStoreReviewScreenshot: S.optional(S.NullOr(__S(865, __c27, 1))),
+          group: S.optional(S.NullOr(__S(800, __c25, 0))),
+          introductoryOffers: S.optional(S.NullOr(__S(768, __c24, 0))),
+          promotionalOffers: S.optional(S.NullOr(__S(768, __c24, 0))),
+          offerCodes: S.optional(S.NullOr(__S(768, __c24, 0))),
+          prices: S.optional(S.NullOr(__S(768, __c24, 0))),
+          pricePoints: S.optional(S.NullOr(__S(832, __c26, 0))),
+          promotedPurchase: S.optional(S.NullOr(__S(865, __c27, 1))),
+          subscriptionAvailability: S.optional(S.NullOr(__S(865, __c27, 1))),
+          winBackOffers: S.optional(S.NullOr(__S(768, __c24, 0))),
+          images: S.optional(S.NullOr(__S(768, __c24, 0))),
+          planAvailabilities: S.optional(S.NullOr(__S(768, __c24, 0))),
+          versions: S.optional(S.NullOr(__S(768, __c24, 0))),
+          retentionOffers: S.optional(S.NullOr(__S(768, __c24, 0))),
+          retentionMessage: S.optional(S.NullOr(__S(865, __c27, 1))),
+          retentionMessageOffers: S.optional(S.NullOr(__S(768, __c24, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionRelationships" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(864, __c27, 0))),
+          relationships: S.optional(S.NullOr(__S(866, __c27, 2))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "Subscription" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          visibleForAllUsers: S.optional(S.NullOr(S.Boolean)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PromotedPurchaseAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          inAppPurchaseV2: S.optional(S.NullOr(__S(800, __c25, 0))),
+          subscription: S.optional(S.NullOr(__S(800, __c25, 0))),
+        }),
+      ).annotate({ identifier: "PromotedPurchaseRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(896, __c28, 0))),
+          relationships: S.optional(S.NullOr(__S(897, __c28, 1))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "PromotedPurchase" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          referenceName: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RetentionMessageAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          versions: S.optional(S.NullOr(__S(768, __c24, 0))),
+          subscriptions: S.optional(S.NullOr(__S(768, __c24, 0))),
+        }),
+      ).annotate({ identifier: "RetentionMessageRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(928, __c29, 0))),
+          relationships: S.optional(S.NullOr(__S(929, __c29, 1))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "RetentionMessage" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/relationships/images", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionImageLinkagesRequest" });
+  }
+}
+function __c31(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+  }
+}
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(64, __c2, 0),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionImagesLinkagesResponse" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[subscriptionImages]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/images", code: 200 })),
+      ).annotate({ identifier: "ListSubscriptionImagesRequest" });
+    case 1:
+      return S.Array(__S(161, __c5, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1057, __c33, 1),
+          included: S.optional(S.NullOr(__S(2272, __c71, 0))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionImagesResponse" });
+  }
+}
+function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/introductoryOffers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionIntroductoryOfferLinkagesRequest" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "filter[territory]": S.optional(__S(1152, __c36, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionIntroductoryOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[territories]": S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionPricePoints]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/introductoryOffers", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionIntroductoryOffersRequest" });
+    case 1:
+      return S.Array(__S(194, __c6, 2));
+    case 2:
+      return S.Union([__S(1218, __c38, 2), __S(867, __c27, 3), __S(1185, __c37, 1)]);
+    case 3:
+      return S.Array(__S(1122, __c35, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1121, __c35, 1),
+          included: S.optional(S.NullOr(__S(1123, __c35, 3))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionIntroductoryOffersResponse" });
+  }
+}
+function __c36(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(1184, __c37, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "Territory" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
+          proceedsYear2: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(800, __c25, 0))),
+          equalizations: S.optional(S.NullOr(__S(832, __c26, 0))),
+          adjustedEqualizations: S.optional(S.NullOr(__S(832, __c26, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(1216, __c38, 0))),
+          relationships: S.optional(S.NullOr(__S(1217, __c38, 1))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePoint" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/offerCodes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionOfferCodeLinkagesRequest" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "filter[territory]": S.optional(__S(1152, __c36, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionOfferCodes]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionOfferCodeOneTimeUseCodes]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionOfferCodeCustomCodes]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionOfferCodePrices]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[oneTimeUseCodes]": S.optional(S.Number.pipe(T.Query())),
+          "limit[customCodes]": S.optional(S.Number.pipe(T.Query())),
+          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/offerCodes", code: 200 })),
+      ).annotate({ identifier: "ListSubscriptionOfferCodesRequest" });
+    case 1:
+      return S.Array(__S(226, __c7, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          customCode: S.optional(S.NullOr(S.String)),
+          numberOfCodes: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          active: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodeCustomCodeAttributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          offerCode: S.optional(S.NullOr(__S(800, __c25, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodeCustomCodeRelationships" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(1282, __c40, 2))),
+          relationships: S.optional(S.NullOr(__S(1283, __c40, 3))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodeCustomCode" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          numberOfCodes: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          active: S.optional(S.NullOr(S.Boolean)),
+          environment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodeOneTimeUseCodeAttributes" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          offerCode: S.optional(S.NullOr(__S(800, __c25, 0))),
+          values: S.optional(S.NullOr(__S(832, __c26, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodeOneTimeUseCodeRelationships" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(1285, __c40, 5))),
+          relationships: S.optional(S.NullOr(__S(1286, __c40, 6))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodeOneTimeUseCode" });
+    case 8:
+      return S.Union([
+        __S(1284, __c40, 4),
+        __S(1287, __c40, 7),
+        __S(1313, __c41, 1),
+        __S(867, __c27, 3),
+      ]);
+    case 9:
+      return S.Array(__S(1288, __c40, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1281, __c40, 1),
+          included: S.optional(S.NullOr(__S(1289, __c40, 9))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodesResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(800, __c25, 0))),
+          subscriptionPricePoint: S.optional(S.NullOr(__S(800, __c25, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodePriceRelationships" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          relationships: S.optional(S.NullOr(__S(1312, __c41, 0))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionOfferCodePrice" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[subscriptionPlanAvailabilities]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[territories]": S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[availableTerritories]": S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/planAvailabilities", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionPlanAvailabilitiesRequest" });
+    case 1:
+      return S.Array(__S(258, __c8, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1345, __c42, 1),
+          included: S.optional(S.NullOr(__S(1376, __c43, 0))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionPlanAvailabilitiesResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(1185, __c37, 1));
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/planAvailabilities",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionPlanAvailabilityLinkagesRequest" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/relationships/prices", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionPriceLinkagesRequest" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/pricePoints",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionPricePointLinkagesRequest" });
+  }
+}
+function __c47(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "DELETE", uri: "/v1/subscriptions/{id}", code: 200 })),
+      ).annotate({ identifier: "DeleteSubscriptionRequest" });
+  }
+}
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "filter[territory]": S.optional(__S(1152, __c36, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[upfrontPricePointId]": S.optional(
+            __S(1152, __c36, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "filter[planType]": S.optional(__S(1152, __c36, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionPricePoints]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[territories]": S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/pricePoints", code: 200 })),
+      ).annotate({ identifier: "ListSubscriptionPricePointsRequest" });
+    case 1:
+      return S.Array(__S(1218, __c38, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1537, __c48, 1),
+          included: S.optional(S.NullOr(__S(1376, __c43, 0))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointsResponse" });
+  }
+}
+function __c49(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "filter[planType]": S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[subscriptionPricePoint]": S.optional(
+            __S(1152, __c36, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "filter[territory]": S.optional(__S(1152, __c36, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionPrices]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[territories]": S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionPricePoints]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionPriceTiers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[additionalPriceTiers]": S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/prices", code: 200 })),
+      ).annotate({ identifier: "ListSubscriptionPricesRequest" });
+    case 1:
+      return S.Array(__S(293, __c9, 5));
+    case 2:
+      return S.Union([__S(1218, __c38, 2), __S(290, __c9, 2), __S(1185, __c37, 1)]);
+    case 3:
+      return S.Array(__S(1570, __c49, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1569, __c49, 1),
+          included: S.optional(S.NullOr(__S(1571, __c49, 3))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricesResponse" });
+  }
+}
+function __c50(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/promotionalOffers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionPromotionalOfferLinkagesRequest" });
+  }
+}
+function __c51(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "filter[territory]": S.optional(__S(1152, __c36, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionPromotionalOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionPromotionalOfferPrices]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/promotionalOffers", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionPromotionalOffersRequest" });
+    case 1:
+      return S.Array(__S(353, __c11, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1633, __c51, 1),
+          included: S.optional(S.NullOr(__S(1665, __c52, 1))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionPromotionalOffersResponse" });
+  }
+}
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(1313, __c41, 1), __S(867, __c27, 3)]);
+    case 1:
+      return S.Array(__S(1664, __c52, 0));
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/retentionMessageOffers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionRetentionMessageOfferLinkagesRequest" });
   }
 }
 function __c54(j: number): any {
@@ -6315,14 +6099,634 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          subscription: S.optional(S.NullOr(__S(160, __c10, 0))),
-        }),
-      ).annotate({ identifier: "SubscriptionAppStoreReviewScreenshotRelationships" });
-    case 1:
-      return S.Array(__S(130, __c8, 2));
+          id: S.String.pipe(T.Label()),
+          "fields[retentionOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[retentionOfferPrices]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/retentionMessageOffers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionRetentionMessageOffersRequest" });
   }
 }
 function __c55(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(385, __c12, 1));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1760, __c55, 0),
+          included: S.optional(S.NullOr(__S(1665, __c52, 1))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "RetentionOffersResponse" });
+  }
+}
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/retentionOffers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionRetentionOfferLinkagesRequest" });
+  }
+}
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[retentionOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[retentionOfferPrices]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/retentionOffers", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionRetentionOffersRequest" });
+  }
+}
+function __c58(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/subscriptionLocalizations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionSubscriptionLocalizationLinkagesRequest" });
+  }
+}
+function __c59(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[subscriptionLocalizations]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/subscriptionLocalizations",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionSubscriptionLocalizationsRequest" });
+    case 1:
+      return S.Array(__S(417, __c13, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1889, __c59, 1),
+          included: S.optional(S.NullOr(__S(2272, __c71, 0))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionLocalizationsResponse" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionLocalizations]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionAppStoreReviewScreenshots]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionGroups]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionIntroductoryOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionPromotionalOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionOfferCodes]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionPrices]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[promotedPurchases]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionAvailabilities]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[winBackOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionImages]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionPlanAvailabilities]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionVersions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[retentionOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[retentionMessages]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[images]": S.optional(S.Number.pipe(T.Query())),
+          "limit[introductoryOffers]": S.optional(S.Number.pipe(T.Query())),
+          "limit[offerCodes]": S.optional(S.Number.pipe(T.Query())),
+          "limit[planAvailabilities]": S.optional(S.Number.pipe(T.Query())),
+          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
+          "limit[promotionalOffers]": S.optional(S.Number.pipe(T.Query())),
+          "limit[retentionMessageOffers]": S.optional(S.Number.pipe(T.Query())),
+          "limit[retentionOffers]": S.optional(S.Number.pipe(T.Query())),
+          "limit[subscriptionLocalizations]": S.optional(S.Number.pipe(T.Query())),
+          "limit[versions]": S.optional(S.Number.pipe(T.Query())),
+          "limit[winBackOffers]": S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}", code: 200 })),
+      ).annotate({ identifier: "GetSubscriptionRequest" });
+  }
+}
+function __c61(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/versions",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionVersionLinkagesRequest" });
+  }
+}
+function __c62(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "filter[state]": S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptionVersions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionImages]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptionLocalizations]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[images]": S.optional(S.Number.pipe(T.Query())),
+          "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/versions", code: 200 })),
+      ).annotate({ identifier: "ListSubscriptionVersionsRequest" });
+    case 1:
+      return S.Array(__S(450, __c14, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          assetToken: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(576, __c18, 0))),
+          uploadOperations: S.optional(S.NullOr(__S(580, __c18, 4))),
+          assetDeliveryState: S.optional(S.NullOr(__S(610, __c19, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionImageV2Attributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(1986, __c62, 2))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionImageV2" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionLocalizationV2Attributes" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(__S(800, __c25, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionLocalizationV2Relationships" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(1988, __c62, 4))),
+          relationships: S.optional(S.NullOr(__S(1989, __c62, 5))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionLocalizationV2" });
+    case 7:
+      return S.Union([__S(1987, __c62, 3), __S(1990, __c62, 6), __S(867, __c27, 3)]);
+    case 8:
+      return S.Array(__S(1991, __c62, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1985, __c62, 1),
+          included: S.optional(S.NullOr(__S(1992, __c62, 8))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionVersionsResponse" });
+  }
+}
+function __c63(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/relationships/winBackOffers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriptionWinBackOfferLinkagesRequest" });
+  }
+}
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[winBackOffers]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[winBackOfferPrices]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[prices]": S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/winBackOffers", code: 200 })),
+      ).annotate({ identifier: "ListSubscriptionWinBackOffersRequest" });
+    case 1:
+      return S.Array(__S(483, __c15, 3));
+    case 2:
+      return S.Array(__S(1313, __c41, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(2049, __c64, 1),
+          included: S.optional(S.NullOr(__S(2050, __c64, 2))),
+          links: __S(992, __c31, 0),
+          meta: S.optional(S.NullOr(__S(705, __c22, 1))),
+        }),
+      ).annotate({ identifier: "WinBackOffersResponse" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          data: __S(64, __c2, 0),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/subscriptions/{id}/relationships/introductoryOffers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveSubscriptionIntroductoryOffersRequest" });
+  }
+}
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          data: __S(64, __c2, 0),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/subscriptions/{id}/relationships/prices",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveSubscriptionPricesRequest" });
+  }
+}
+function __c67(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          data: __S(64, __c2, 0),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/subscriptions/{id}/relationships/retentionMessageOffers",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RemoveSubscriptionRetentionMessageOffersRequest" });
+  }
+}
+function __c68(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          data: __S(32, __c1, 0),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/subscriptions/{id}/relationships/retentionMessage",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetSubscriptionRetentionMessageRequest" });
+  }
+}
+function __c69(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          familySharable: S.optional(S.NullOr(S.Boolean)),
+          subscriptionPeriod: S.optional(S.NullOr(S.String)),
+          reviewNote: S.optional(S.NullOr(S.String)),
+          groupLevel: S.optional(S.NullOr(S.Number)),
+          multiSeatStatus: S.optional(S.NullOr(S.String)),
+          marketSettings: S.optional(S.NullOr(__S(736, __c23, 0))),
+        }),
+      ).annotate({ identifier: "UpdateSubscriptionRequestDataAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "UpdateSubscriptionRequestDataRelationshipsIntroductoryOffers" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "UpdateSubscriptionRequestDataRelationshipsRetentionMessage" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          introductoryOffers: S.optional(__S(2209, __c69, 1)),
+          promotionalOffers: S.optional(__S(2209, __c69, 1)),
+          prices: S.optional(__S(2209, __c69, 1)),
+          retentionMessage: S.optional(__S(2210, __c69, 2)),
+          retentionMessageOffers: S.optional(__S(2209, __c69, 1)),
+        }),
+      ).annotate({ identifier: "UpdateSubscriptionRequestDataRelationships" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(__S(2208, __c69, 0)),
+          relationships: S.optional(__S(2211, __c69, 3)),
+        }),
+      ).annotate({ identifier: "UpdateSubscriptionRequestData" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionPricePoint: S.optional(__S(2210, __c69, 2)),
+        }),
+      ).annotate({ identifier: "SubscriptionPriceTierInlineCreateRelationships" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          attributes: S.optional(__S(288, __c9, 0)),
+          relationships: S.optional(__S(2213, __c69, 5)),
+        }),
+      ).annotate({ identifier: "SubscriptionPriceTierInlineCreate" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          duration: S.String,
+          name: S.String,
+          numberOfPeriods: S.Number,
+          offerCode: S.String,
+          offerMode: S.String,
+          targetSubscriptionPlanType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionPromotionalOfferInlineCreateAttributes" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          subscription: S.optional(__S(2210, __c69, 2)),
+          prices: S.optional(__S(2209, __c69, 1)),
+        }),
+      ).annotate({ identifier: "SubscriptionPromotionalOfferInlineCreateRelationships" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          attributes: __S(2215, __c69, 7),
+          relationships: S.optional(__S(2216, __c69, 8)),
+        }),
+      ).annotate({ identifier: "SubscriptionPromotionalOfferInlineCreate" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          startDate: S.optional(S.NullOr(S.String)),
+          preserveCurrentPrice: S.optional(S.NullOr(S.Boolean)),
+          planType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionPriceInlineCreateAttributes" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          subscription: S.optional(__S(2210, __c69, 2)),
+          territory: S.optional(__S(2210, __c69, 2)),
+          subscriptionPricePoint: S.optional(__S(2210, __c69, 2)),
+          additionalPriceTiers: S.optional(__S(2209, __c69, 1)),
+        }),
+      ).annotate({ identifier: "SubscriptionPriceInlineCreateRelationships" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          attributes: S.optional(__S(2218, __c69, 10)),
+          relationships: S.optional(__S(2219, __c69, 11)),
+        }),
+      ).annotate({ identifier: "SubscriptionPriceInlineCreate" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          startDate: S.optional(S.NullOr(S.String)),
+          endDate: S.optional(S.NullOr(S.String)),
+          duration: S.String,
+          offerMode: S.String,
+          numberOfPeriods: S.Number,
+          targetSubscriptionPlanType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionIntroductoryOfferInlineCreateAttributes" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          subscription: S.optional(__S(2210, __c69, 2)),
+          territory: S.optional(__S(2210, __c69, 2)),
+          subscriptionPricePoint: S.optional(__S(2210, __c69, 2)),
+        }),
+      ).annotate({ identifier: "SubscriptionIntroductoryOfferInlineCreateRelationships" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          attributes: __S(2221, __c69, 13),
+          relationships: S.optional(__S(2222, __c69, 14)),
+        }),
+      ).annotate({ identifier: "SubscriptionIntroductoryOfferInlineCreate" });
+    case 16:
+      return S.Union([
+        __S(2214, __c69, 6),
+        __S(2217, __c69, 9),
+        __S(2220, __c69, 12),
+        __S(2223, __c69, 15),
+      ]);
+    case 17:
+      return S.Array(__S(2224, __c69, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          data: __S(2212, __c69, 4),
+          included: S.optional(__S(2225, __c69, 17)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/subscriptions/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateSubscriptionRequest" });
+  }
+}
+function __c70(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[subscriptionAppStoreReviewScreenshots]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[subscriptions]": S.optional(
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/subscriptions/{id}/appStoreReviewScreenshot",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetSubscriptionAppStoreReviewScreenshotRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(641, __c20, 1)),
+          included: S.optional(S.NullOr(__S(2272, __c71, 0))),
+          links: __S(672, __c21, 0),
+        }),
+      ).annotate({ identifier: "GetSubscriptionAppStoreReviewScreenshotResponse" });
+  }
+}
+function __c71(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(867, __c27, 3));
+  }
+}
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6338,75 +6742,89 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetSubscriptionAppStoreReviewScreenshotLinkageRequest" });
   }
 }
-function __c56(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(16, __c1, 0)),
-          links: __S(144, __c9, 0),
+          data: S.NullOr(__S(32, __c1, 0)),
+          links: __S(672, __c21, 0),
         }),
       ).annotate({ identifier: "GetSubscriptionAppStoreReviewScreenshotLinkageResponse" });
   }
 }
-function __c57(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          visibleForAllUsers: S.optional(S.NullOr(S.Boolean)),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PromotedPurchaseAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          inAppPurchaseV2: S.optional(S.NullOr(__S(160, __c10, 0))),
-          subscription: S.optional(S.NullOr(__S(160, __c10, 0))),
-        }),
-      ).annotate({ identifier: "PromotedPurchaseRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(912, __c57, 0))),
-          relationships: S.optional(S.NullOr(__S(913, __c57, 1))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
-        }),
-      ).annotate({ identifier: "PromotedPurchase" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[promotedPurchases]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchases]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/promotedPurchase", code: 200 }),
         ),
       ).annotate({ identifier: "GetSubscriptionPromotedPurchaseRequest" });
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(914, __c57, 2)),
-          included: S.optional(S.NullOr(__S(916, __c57, 4))),
-          links: __S(144, __c9, 0),
+          name: S.optional(S.NullOr(S.String)),
+          productId: S.optional(S.NullOr(S.String)),
+          inAppPurchaseType: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          reviewNote: S.optional(S.NullOr(S.String)),
+          familySharable: S.optional(S.NullOr(S.Boolean)),
+          contentHosting: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "InAppPurchaseV2Attributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          inAppPurchaseLocalizations: S.optional(S.NullOr(__S(768, __c24, 0))),
+          pricePoints: S.optional(S.NullOr(__S(768, __c24, 0))),
+          content: S.optional(S.NullOr(__S(865, __c27, 1))),
+          appStoreReviewScreenshot: S.optional(S.NullOr(__S(865, __c27, 1))),
+          promotedPurchase: S.optional(S.NullOr(__S(865, __c27, 1))),
+          iapPriceSchedule: S.optional(S.NullOr(__S(865, __c27, 1))),
+          inAppPurchaseAvailability: S.optional(S.NullOr(__S(865, __c27, 1))),
+          images: S.optional(S.NullOr(__S(768, __c24, 0))),
+          offerCodes: S.optional(S.NullOr(__S(768, __c24, 0))),
+          versions: S.optional(S.NullOr(__S(768, __c24, 0))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseV2Relationships" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(2369, __c74, 1))),
+          relationships: S.optional(S.NullOr(__S(2370, __c74, 2))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseV2" });
+    case 4:
+      return S.Union([__S(2371, __c74, 3), __S(867, __c27, 3)]);
+    case 5:
+      return S.Array(__S(2372, __c74, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(898, __c28, 2)),
+          included: S.optional(S.NullOr(__S(2373, __c74, 5))),
+          links: __S(672, __c21, 0),
         }),
       ).annotate({ identifier: "GetSubscriptionPromotedPurchaseResponse" });
   }
 }
-function __c58(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6422,64 +6840,67 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetSubscriptionPromotedPurchaseLinkageRequest" });
   }
 }
-function __c59(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RetentionMessageAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          versions: S.optional(S.NullOr(__S(224, __c14, 0))),
-          subscriptions: S.optional(S.NullOr(__S(224, __c14, 0))),
-        }),
-      ).annotate({ identifier: "RetentionMessageRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(944, __c59, 0))),
-          relationships: S.optional(S.NullOr(__S(945, __c59, 1))),
-          links: S.optional(S.NullOr(__S(177, __c11, 1))),
-        }),
-      ).annotate({ identifier: "RetentionMessage" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[retentionMessages]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[retentionMessageVersions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptions]": S.optional(
-            __S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(176, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(736, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[versions]": S.optional(S.Number.pipe(T.Query())),
           "limit[subscriptions]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/subscriptions/{id}/retentionMessage", code: 200 }),
         ),
       ).annotate({ identifier: "GetSubscriptionRetentionMessageRequest" });
-    case 4:
-      return S.Array(S.Unknown);
-    case 5:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(946, __c59, 2)),
-          included: S.optional(S.NullOr(__S(948, __c59, 4))),
-          links: __S(144, __c9, 0),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RetentionMessageVersionAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          retentionMessage: S.optional(S.NullOr(__S(800, __c25, 0))),
+          localizations: S.optional(S.NullOr(__S(768, __c24, 0))),
+          placement: S.optional(S.NullOr(__S(865, __c27, 1))),
+        }),
+      ).annotate({ identifier: "RetentionMessageVersionRelationships" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(2433, __c76, 1))),
+          relationships: S.optional(S.NullOr(__S(2434, __c76, 2))),
+          links: S.optional(S.NullOr(__S(738, __c23, 2))),
+        }),
+      ).annotate({ identifier: "RetentionMessageVersion" });
+    case 4:
+      return S.Union([__S(2435, __c76, 3), __S(867, __c27, 3)]);
+    case 5:
+      return S.Array(__S(2436, __c76, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(930, __c29, 2)),
+          included: S.optional(S.NullOr(__S(2437, __c76, 5))),
+          links: __S(672, __c21, 0),
         }),
       ).annotate({ identifier: "GetSubscriptionRetentionMessageResponse" });
   }
 }
-function __c60(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

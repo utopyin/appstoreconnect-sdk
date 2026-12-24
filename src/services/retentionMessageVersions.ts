@@ -1553,7 +1553,7 @@ export const createRetentionMessageVersion: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateRetentionMessageVersionRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<RetentionMessageVersionResponse>,
+  output: __S(37, __c1, 5) as any as S.Schema<RetentionMessageVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1570,8 +1570,8 @@ export const getRetentionMessageVersion: API.OperationMethod<
   GetRetentionMessageVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetRetentionMessageVersionRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<RetentionMessageVersionResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetRetentionMessageVersionRequest>,
+  output: __S(37, __c1, 5) as any as S.Schema<RetentionMessageVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1588,8 +1588,8 @@ export const getRetentionMessageVersionPlacement: API.OperationMethod<
   GetRetentionMessageVersionPlacementError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c9, 4) as any as S.Schema<GetRetentionMessageVersionPlacementRequest>,
-  output: __S(78, __c9, 6) as any as S.Schema<GetRetentionMessageVersionPlacementResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetRetentionMessageVersionPlacementRequest>,
+  output: __S(351, __c10, 31) as any as S.Schema<GetRetentionMessageVersionPlacementResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1606,8 +1606,8 @@ export const getRetentionMessageVersionPlacementLinkage: API.OperationMethod<
   GetRetentionMessageVersionPlacementLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<GetRetentionMessageVersionPlacementLinkageRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<GetRetentionMessageVersionPlacementLinkageResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<GetRetentionMessageVersionPlacementLinkageRequest>,
+  output: __S(353, __c11, 1) as any as S.Schema<GetRetentionMessageVersionPlacementLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1627,13 +1627,13 @@ export const listRetentionMessageVersionLocalizationLinkages: API.PaginatedOpera
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      88,
-      __c11,
+      384,
+      __c12,
       0,
     ) as any as S.Schema<ListRetentionMessageVersionLocalizationLinkagesRequest>,
     output: __S(
-      89,
-      __c11,
+      385,
+      __c12,
       1,
     ) as any as S.Schema<RetentionMessageVersionLocalizationsLinkagesResponse>,
     errors: [],
@@ -1663,8 +1663,8 @@ export const listRetentionMessageVersionLocalizations: API.PaginatedOperationMet
   RetentionMessageLocalization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(107, __c13, 3) as any as S.Schema<ListRetentionMessageVersionLocalizationsRequest>,
-    output: __S(110, __c13, 6) as any as S.Schema<RetentionMessageLocalizationsResponse>,
+    input: __S(448, __c14, 0) as any as S.Schema<ListRetentionMessageVersionLocalizationsRequest>,
+    output: __S(451, __c14, 3) as any as S.Schema<RetentionMessageLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1688,7 +1688,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(32, __c4, 0),
+          data: __S(128, __c4, 0),
         }),
       ).annotate({
         identifier: "CreateRetentionMessageVersionRequestDataRelationshipsRetentionMessage",
@@ -1696,7 +1696,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c4, 0)),
+          data: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({ identifier: "CreateRetentionMessageVersionRequestDataRelationshipsPlacement" });
     case 2:
@@ -1724,13 +1724,38 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          referenceName: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RetentionMessageAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(54, __c6, 6),
-          included: S.optional(S.NullOr(__S(8, __c1, 0))),
-          links: __S(16, __c2, 0),
+          versions: S.optional(S.NullOr(__S(195, __c6, 3))),
+          subscriptions: S.optional(S.NullOr(__S(195, __c6, 3))),
+        }),
+      ).annotate({ identifier: "RetentionMessageRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(32, __c1, 0))),
+          relationships: S.optional(S.NullOr(__S(33, __c1, 1))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "RetentionMessage" });
+    case 3:
+      return S.Union([__S(70, __c2, 6), __S(226, __c7, 2), __S(34, __c1, 2)]);
+    case 4:
+      return S.Array(__S(35, __c1, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(199, __c6, 7),
+          included: S.optional(S.NullOr(__S(36, __c1, 4))),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "RetentionMessageVersionResponse" });
   }
@@ -1740,9 +1765,58 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DocumentLinks" });
+      ).annotate({ identifier: "StateDetail" });
+    case 1:
+      return S.Array(__S(64, __c2, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          mediaType: S.optional(S.NullOr(S.String)),
+          placementType: S.optional(S.NullOr(S.String)),
+          placementGroup: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          stateDetails: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementAttributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          appEventLocalization: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(193, __c6, 1))),
+          retentionMessageVersion: S.optional(S.NullOr(__S(193, __c6, 1))),
+          image: S.optional(S.NullOr(__S(193, __c6, 1))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementImageRelationships" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          appEventLocalization: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(193, __c6, 1))),
+          retentionMessageVersion: S.optional(S.NullOr(__S(193, __c6, 1))),
+          video: S.optional(S.NullOr(__S(193, __c6, 1))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementVideoRelationships" });
+    case 5:
+      return S.Union([__S(67, __c2, 3), __S(68, __c2, 4)]);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(66, __c2, 2))),
+          relationships: S.optional(S.NullOr(__S(69, __c2, 5))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacement" });
   }
 }
 function __c3(j: number): any {
@@ -1750,9 +1824,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.NullOr(S.String)),
+          self: S.String,
         }),
-      ).annotate({ identifier: "ResourceLinks" });
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c4(j: number): any {
@@ -1781,11 +1855,11 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(40, __c5, 0),
+          paging: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 2:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(128, __c4, 0));
   }
 }
 function __c6(j: number): any {
@@ -1799,7 +1873,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(32, __c4, 0))),
+          data: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationshipsRetentionMessage" });
     case 2:
@@ -1812,34 +1886,40 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(50, __c6, 2))),
-          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
-          data: S.optional(S.NullOr(__S(42, __c5, 2))),
+          links: S.optional(S.NullOr(__S(194, __c6, 2))),
+          meta: S.optional(S.NullOr(__S(161, __c5, 1))),
+          data: S.optional(S.NullOr(__S(162, __c5, 2))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationshipsLocalizations" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(50, __c6, 2))),
-          data: S.optional(S.NullOr(__S(32, __c4, 0))),
+          links: S.optional(S.NullOr(__S(194, __c6, 2))),
+          data: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationshipsPlacement" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          retentionMessage: S.optional(S.NullOr(__S(49, __c6, 1))),
-          localizations: S.optional(S.NullOr(__S(51, __c6, 3))),
-          placement: S.optional(S.NullOr(__S(52, __c6, 4))),
+          retentionMessage: S.optional(S.NullOr(__S(193, __c6, 1))),
+          localizations: S.optional(S.NullOr(__S(195, __c6, 3))),
+          placement: S.optional(S.NullOr(__S(196, __c6, 4))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationships" });
     case 6:
       return S.suspend(() =>
         S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ResourceLinks" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(48, __c6, 0))),
-          relationships: S.optional(S.NullOr(__S(53, __c6, 5))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
+          attributes: S.optional(S.NullOr(__S(192, __c6, 0))),
+          relationships: S.optional(S.NullOr(__S(197, __c6, 5))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
         }),
       ).annotate({ identifier: "RetentionMessageVersion" });
   }
@@ -1849,110 +1929,393 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[retentionMessageVersions]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[retentionMessages]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[retentionMessageLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "fields[appAssetLibraryPlacements]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
-          "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/retentionMessageVersions/{id}", code: 200 })),
-      ).annotate({ identifier: "GetRetentionMessageVersionRequest" });
+          locale: S.optional(S.NullOr(S.String)),
+          header: S.optional(S.NullOr(S.String)),
+          body: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RetentionMessageLocalizationAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          retentionMessageVersion: S.optional(S.NullOr(__S(193, __c6, 1))),
+        }),
+      ).annotate({ identifier: "RetentionMessageLocalizationRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(224, __c7, 0))),
+          relationships: S.optional(S.NullOr(__S(225, __c7, 1))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "RetentionMessageLocalization" });
   }
 }
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[retentionMessageVersions]": S.optional(
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[retentionMessages]": S.optional(
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[retentionMessageLocalizations]": S.optional(
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "fields[appAssetLibraryPlacements]": S.optional(
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          include: S.optional(__S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/retentionMessageVersions/{id}", code: 200 })),
+      ).annotate({ identifier: "GetRetentionMessageVersionRequest" });
   }
 }
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "StateDetail" });
-    case 1:
-      return S.Array(__S(72, __c9, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          mediaType: S.optional(S.NullOr(S.String)),
-          placementType: S.optional(S.NullOr(S.String)),
-          placementGroup: S.optional(S.NullOr(S.String)),
-          createdDate: S.optional(S.NullOr(S.String)),
-          lastModifiedDate: S.optional(S.NullOr(S.String)),
-          state: S.optional(S.NullOr(S.String)),
-          stateDetails: S.optional(S.NullOr(__S(73, __c9, 1))),
-        }),
-      ).annotate({ identifier: "AppAssetLibraryPlacementAttributes" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(74, __c9, 2))),
-          relationships: S.optional(S.NullOr(S.Unknown)),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
-        }),
-      ).annotate({ identifier: "AppAssetLibraryPlacement" });
-    case 4:
+      return S.Array(S.String);
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appAssetLibraryPlacements]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appAssetLibraryImages]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appAssetLibraryVideos]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appEventLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appCustomProductPageLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperimentTreatmentLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[retentionMessageVersions]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/retentionMessageVersions/{id}/placement", code: 200 }),
         ),
       ).annotate({ identifier: "GetRetentionMessageVersionPlacementRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpHeader" });
+    case 3:
+      return S.Array(__S(322, __c10, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(323, __c10, 3))),
+        }),
+      ).annotate({ identifier: "UploadOperation" });
     case 5:
-      return S.Array(S.Unknown);
+      return S.Array(__S(324, __c10, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(75, __c9, 3)),
-          included: S.optional(S.NullOr(__S(77, __c9, 5))),
-          links: __S(16, __c2, 0),
+          category: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          imageAsset: S.optional(S.NullOr(__S(321, __c10, 1))),
+          referenceName: S.optional(S.NullOr(S.String)),
+          specId: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          stateDetails: S.optional(S.NullOr(__S(65, __c2, 1))),
+          uploadOperations: S.optional(S.NullOr(__S(325, __c10, 5))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryImageAwaitingUploadAttributes" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          imageAsset: S.optional(S.NullOr(__S(321, __c10, 1))),
+          referenceName: S.optional(S.NullOr(S.String)),
+          specId: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          stateDetails: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryImageCommonAttributes" });
+    case 8:
+      return S.Union([
+        __S(326, __c10, 6),
+        __S(326, __c10, 6),
+        __S(326, __c10, 6),
+        __S(327, __c10, 7),
+        __S(327, __c10, 7),
+        __S(327, __c10, 7),
+        __S(327, __c10, 7),
+        __S(327, __c10, 7),
+        __S(327, __c10, 7),
+        __S(327, __c10, 7),
+        __S(327, __c10, 7),
+      ]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          placements: S.optional(S.NullOr(__S(195, __c6, 3))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryImageRelationships" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(328, __c10, 8))),
+          relationships: S.optional(S.NullOr(__S(329, __c10, 9))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryImage" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(65, __c2, 1))),
+          warnings: S.optional(S.NullOr(__S(65, __c2, 1))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaPreviewFrameImageState" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          image: S.optional(S.NullOr(__S(321, __c10, 1))),
+          state: S.optional(S.NullOr(__S(331, __c10, 11))),
+        }),
+      ).annotate({ identifier: "PreviewFrameImage" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          previewFrameImage: S.optional(S.NullOr(__S(332, __c10, 12))),
+          previewFrameTimeCode: S.optional(S.NullOr(S.String)),
+          referenceName: S.optional(S.NullOr(S.String)),
+          specId: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          stateDetails: S.optional(S.NullOr(__S(65, __c2, 1))),
+          videoAsset: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(325, __c10, 5))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryVideoAwaitingUploadAttributes" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          previewFrameImage: S.optional(S.NullOr(__S(332, __c10, 12))),
+          previewFrameTimeCode: S.optional(S.NullOr(S.String)),
+          referenceName: S.optional(S.NullOr(S.String)),
+          specId: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          stateDetails: S.optional(S.NullOr(__S(65, __c2, 1))),
+          videoAsset: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryVideoCommonAttributes" });
+    case 15:
+      return S.Union([
+        __S(333, __c10, 13),
+        __S(333, __c10, 13),
+        __S(333, __c10, 13),
+        __S(334, __c10, 14),
+        __S(334, __c10, 14),
+        __S(334, __c10, 14),
+        __S(334, __c10, 14),
+        __S(334, __c10, 14),
+        __S(334, __c10, 14),
+        __S(334, __c10, 14),
+        __S(334, __c10, 14),
+      ]);
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(335, __c10, 15))),
+          relationships: S.optional(S.NullOr(__S(329, __c10, 9))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryVideo" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.NullOr(S.String)),
+          promotionalText: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppCustomProductPageLocalizationAttributes" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          appCustomProductPageVersion: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appScreenshotSets: S.optional(S.NullOr(__S(195, __c6, 3))),
+          appPreviewSets: S.optional(S.NullOr(__S(195, __c6, 3))),
+          searchKeywords: S.optional(S.NullOr(__S(195, __c6, 3))),
+          placements: S.optional(S.NullOr(__S(195, __c6, 3))),
+        }),
+      ).annotate({ identifier: "AppCustomProductPageLocalizationRelationships" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(337, __c10, 17))),
+          relationships: S.optional(S.NullOr(__S(338, __c10, 18))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "AppCustomProductPageLocalization" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          shortDescription: S.optional(S.NullOr(S.String)),
+          longDescription: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppEventLocalizationAttributes" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          appEvent: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appEventScreenshots: S.optional(S.NullOr(__S(195, __c6, 3))),
+          appEventVideoClips: S.optional(S.NullOr(__S(195, __c6, 3))),
+          placements: S.optional(S.NullOr(__S(195, __c6, 3))),
+        }),
+      ).annotate({ identifier: "AppEventLocalizationRelationships" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(340, __c10, 20))),
+          relationships: S.optional(S.NullOr(__S(341, __c10, 21))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "AppEventLocalization" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationAttributes" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersionExperimentTreatment: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appScreenshotSets: S.optional(S.NullOr(__S(195, __c6, 3))),
+          appPreviewSets: S.optional(S.NullOr(__S(195, __c6, 3))),
+          placements: S.optional(S.NullOr(__S(195, __c6, 3))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationRelationships" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(343, __c10, 23))),
+          relationships: S.optional(S.NullOr(__S(344, __c10, 24))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalization" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          keywords: S.optional(S.NullOr(S.String)),
+          marketingUrl: S.optional(S.NullOr(S.String)),
+          promotionalText: S.optional(S.NullOr(S.String)),
+          supportUrl: S.optional(S.NullOr(S.String)),
+          whatsNew: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalizationAttributes" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersion: S.optional(S.NullOr(__S(193, __c6, 1))),
+          appScreenshotSets: S.optional(S.NullOr(__S(195, __c6, 3))),
+          appPreviewSets: S.optional(S.NullOr(__S(195, __c6, 3))),
+          searchKeywords: S.optional(S.NullOr(__S(195, __c6, 3))),
+          placements: S.optional(S.NullOr(__S(195, __c6, 3))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalizationRelationships" });
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(346, __c10, 26))),
+          relationships: S.optional(S.NullOr(__S(347, __c10, 27))),
+          links: S.optional(S.NullOr(__S(198, __c6, 6))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalization" });
+    case 29:
+      return S.Union([
+        __S(330, __c10, 10),
+        __S(336, __c10, 16),
+        __S(339, __c10, 19),
+        __S(342, __c10, 22),
+        __S(345, __c10, 25),
+        __S(348, __c10, 28),
+        __S(199, __c6, 7),
+      ]);
+    case 30:
+      return S.Array(__S(349, __c10, 29));
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(70, __c2, 6)),
+          included: S.optional(S.NullOr(__S(350, __c10, 30))),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetRetentionMessageVersionPlacementResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1969,13 +2332,13 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(32, __c4, 0)),
-          links: __S(16, __c2, 0),
+          data: S.NullOr(__S(128, __c4, 0)),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetRetentionMessageVersionPlacementLinkageResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1994,14 +2357,14 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(42, __c5, 2),
-          links: __S(96, __c12, 0),
-          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
+          data: __S(162, __c5, 2),
+          links: __S(416, __c13, 0),
+          meta: S.optional(S.NullOr(__S(161, __c5, 1))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionLocalizationsLinkagesResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2013,44 +2376,20 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(S.NullOr(S.String)),
-          header: S.optional(S.NullOr(S.String)),
-          body: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RetentionMessageLocalizationAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          retentionMessageVersion: S.optional(S.NullOr(__S(49, __c6, 1))),
-        }),
-      ).annotate({ identifier: "RetentionMessageLocalizationRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(104, __c13, 0))),
-          relationships: S.optional(S.NullOr(__S(105, __c13, 1))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
-        }),
-      ).annotate({ identifier: "RetentionMessageLocalization" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[retentionMessageLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[retentionMessageVersions]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2060,17 +2399,17 @@ function __c13(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListRetentionMessageVersionLocalizationsRequest" });
-    case 4:
-      return S.Array(__S(106, __c13, 2));
-    case 5:
-      return S.Array(__S(54, __c6, 6));
-    case 6:
+    case 1:
+      return S.Array(__S(226, __c7, 2));
+    case 2:
+      return S.Array(__S(199, __c6, 7));
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(108, __c13, 4),
-          included: S.optional(S.NullOr(__S(109, __c13, 5))),
-          links: __S(96, __c12, 0),
-          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
+          data: __S(449, __c14, 1),
+          included: S.optional(S.NullOr(__S(450, __c14, 2))),
+          links: __S(416, __c13, 0),
+          meta: S.optional(S.NullOr(__S(161, __c5, 1))),
         }),
       ).annotate({ identifier: "RetentionMessageLocalizationsResponse" });
   }

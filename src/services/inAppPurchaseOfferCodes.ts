@@ -692,7 +692,7 @@ export const createInAppPurchaseOfferCode: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9, __c0, 9) as any as S.Schema<CreateInAppPurchaseOfferCodeRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<InAppPurchaseOfferCodeResponse>,
+  output: __S(135, __c8, 7) as any as S.Schema<InAppPurchaseOfferCodeResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -709,8 +709,8 @@ export const getInAppPurchaseOfferCode: API.OperationMethod<
   GetInAppPurchaseOfferCodeError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetInAppPurchaseOfferCodeRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<InAppPurchaseOfferCodeResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<GetInAppPurchaseOfferCodeRequest>,
+  output: __S(135, __c8, 7) as any as S.Schema<InAppPurchaseOfferCodeResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -730,11 +730,15 @@ export const listInAppPurchaseOfferCodeCustomCodeLinkages: API.PaginatedOperatio
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      112,
-      __c7,
+      160,
+      __c10,
       0,
     ) as any as S.Schema<ListInAppPurchaseOfferCodeCustomCodeLinkagesRequest>,
-    output: __S(144, __c9, 0) as any as S.Schema<InAppPurchaseOfferCodeCustomCodesLinkagesResponse>,
+    output: __S(
+      192,
+      __c12,
+      0,
+    ) as any as S.Schema<InAppPurchaseOfferCodeCustomCodesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -762,8 +766,8 @@ export const listInAppPurchaseOfferCodeCustomCodes: API.PaginatedOperationMethod
   InAppPurchaseOfferCodeCustomCode
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(163, __c10, 3) as any as S.Schema<ListInAppPurchaseOfferCodeCustomCodesRequest>,
-    output: __S(165, __c10, 5) as any as S.Schema<InAppPurchaseOfferCodeCustomCodesResponse>,
+    input: __S(208, __c13, 0) as any as S.Schema<ListInAppPurchaseOfferCodeCustomCodesRequest>,
+    output: __S(210, __c13, 2) as any as S.Schema<InAppPurchaseOfferCodeCustomCodesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -792,13 +796,13 @@ export const listInAppPurchaseOfferCodeOneTimeUseCodeLinkages: API.PaginatedOper
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      208,
-      __c13,
+      240,
+      __c15,
       0,
     ) as any as S.Schema<ListInAppPurchaseOfferCodeOneTimeUseCodeLinkagesRequest>,
     output: __S(
-      144,
-      __c9,
+      192,
+      __c12,
       0,
     ) as any as S.Schema<InAppPurchaseOfferCodeOneTimeUseCodesLinkagesResponse>,
     errors: [],
@@ -828,8 +832,8 @@ export const listInAppPurchaseOfferCodeOneTimeUseCodes: API.PaginatedOperationMe
   InAppPurchaseOfferCodeOneTimeUseCode
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(228, __c14, 4) as any as S.Schema<ListInAppPurchaseOfferCodeOneTimeUseCodesRequest>,
-    output: __S(230, __c14, 6) as any as S.Schema<InAppPurchaseOfferCodeOneTimeUseCodesResponse>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListInAppPurchaseOfferCodeOneTimeUseCodesRequest>,
+    output: __S(258, __c16, 2) as any as S.Schema<InAppPurchaseOfferCodeOneTimeUseCodesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -857,8 +861,8 @@ export const listInAppPurchaseOfferCodePriceLinkages: API.PaginatedOperationMeth
   InAppPurchaseOfferCodePricesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c15, 0) as any as S.Schema<ListInAppPurchaseOfferCodePriceLinkagesRequest>,
-    output: __S(144, __c9, 0) as any as S.Schema<InAppPurchaseOfferCodePricesLinkagesResponse>,
+    input: __S(272, __c17, 0) as any as S.Schema<ListInAppPurchaseOfferCodePriceLinkagesRequest>,
+    output: __S(192, __c12, 0) as any as S.Schema<InAppPurchaseOfferCodePricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -886,8 +890,8 @@ export const listInAppPurchaseOfferCodePrices: API.PaginatedOperationMethod<
   InAppPurchaseOfferPrice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(259, __c16, 3) as any as S.Schema<ListInAppPurchaseOfferCodePricesRequest>,
-    output: __S(262, __c16, 6) as any as S.Schema<InAppPurchaseOfferPricesResponse>,
+    input: __S(289, __c18, 1) as any as S.Schema<ListInAppPurchaseOfferCodePricesRequest>,
+    output: __S(298, __c18, 10) as any as S.Schema<InAppPurchaseOfferPricesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -913,8 +917,8 @@ export const updateInAppPurchaseOfferCode: API.OperationMethod<
   UpdateInAppPurchaseOfferCodeError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(274, __c17, 2) as any as S.Schema<UpdateInAppPurchaseOfferCodeRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<InAppPurchaseOfferCodeResponse>,
+  input: __S(306, __c19, 2) as any as S.Schema<UpdateInAppPurchaseOfferCodeRequest>,
+  output: __S(135, __c8, 7) as any as S.Schema<InAppPurchaseOfferCodeResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1037,9 +1041,46 @@ function __c3(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActor" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customCode: S.optional(S.NullOr(S.String)),
+          numberOfCodes: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          active: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdByActor: S.optional(S.NullOr(__S(50, __c3, 2))),
+          deactivatedByActor: S.optional(S.NullOr(__S(50, __c3, 2))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(64, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(65, __c4, 1))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCode" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1048,9 +1089,67 @@ function __c4(j: number): any {
           related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(80, __c5, 0))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsValues" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          numberOfCodes: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          active: S.optional(S.NullOr(S.Boolean)),
+          environment: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(S.NullOr(__S(81, __c5, 1))),
+          createdByActor: S.optional(S.NullOr(__S(50, __c3, 2))),
+          deactivatedByActor: S.optional(S.NullOr(__S(50, __c3, 2))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(96, __c6, 0))),
+          relationships: S.optional(S.NullOr(__S(97, __c6, 1))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCode" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(50, __c3, 2))),
+          pricePoint: S.optional(S.NullOr(__S(50, __c3, 2))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferPriceRelationships" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          relationships: S.optional(S.NullOr(__S(112, __c7, 0))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "InAppPurchaseOfferPrice" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1065,7 +1164,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(64, __c4, 0))),
+          links: S.optional(S.NullOr(__S(80, __c5, 0))),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
           data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
@@ -1073,9 +1172,9 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          oneTimeUseCodes: S.optional(S.NullOr(__S(81, __c5, 1))),
-          customCodes: S.optional(S.NullOr(__S(81, __c5, 1))),
-          prices: S.optional(S.NullOr(__S(81, __c5, 1))),
+          oneTimeUseCodes: S.optional(S.NullOr(__S(129, __c8, 1))),
+          customCodes: S.optional(S.NullOr(__S(129, __c8, 1))),
+          prices: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeRelationships" });
     case 3:
@@ -1083,30 +1182,32 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(80, __c5, 0))),
-          relationships: S.optional(S.NullOr(__S(82, __c5, 2))),
+          attributes: S.optional(S.NullOr(__S(128, __c8, 0))),
+          relationships: S.optional(S.NullOr(__S(130, __c8, 2))),
           links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCode" });
     case 4:
-      return S.Array(S.Unknown);
+      return S.Union([__S(66, __c4, 2), __S(98, __c6, 2), __S(113, __c7, 1)]);
     case 5:
+      return S.Array(__S(132, __c8, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(83, __c5, 3),
-          included: S.optional(S.NullOr(__S(84, __c5, 4))),
-          links: __S(85, __c5, 5),
+          data: __S(131, __c8, 3),
+          included: S.optional(S.NullOr(__S(133, __c8, 5))),
+          links: __S(134, __c8, 6),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeResponse" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1132,7 +1233,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetInAppPurchaseOfferCodeRequest" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1150,7 +1251,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListInAppPurchaseOfferCodeCustomCodeLinkagesRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1162,48 +1263,21 @@ function __c8(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           data: __S(32, __c2, 0),
-          links: __S(128, __c8, 0),
+          links: __S(176, __c11, 0),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodesLinkagesResponse" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          customCode: S.optional(S.NullOr(S.String)),
-          numberOfCodes: S.optional(S.NullOr(S.Number)),
-          createdDate: S.optional(S.NullOr(S.String)),
-          expirationDate: S.optional(S.NullOr(S.String)),
-          active: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdByActor: S.optional(S.NullOr(__S(192, __c12, 0))),
-          deactivatedByActor: S.optional(S.NullOr(__S(192, __c12, 0))),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(160, __c10, 0))),
-          relationships: S.optional(S.NullOr(__S(161, __c10, 1))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCode" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -1218,20 +1292,20 @@ function __c10(j: number): any {
           T.Http({ method: "GET", uri: "/v1/inAppPurchaseOfferCodes/{id}/customCodes", code: 200 }),
         ),
       ).annotate({ identifier: "ListInAppPurchaseOfferCodeCustomCodesRequest" });
-    case 4:
-      return S.Array(__S(162, __c10, 2));
-    case 5:
+    case 1:
+      return S.Array(__S(66, __c4, 2));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(164, __c10, 4),
-          included: S.optional(S.NullOr(__S(178, __c11, 2))),
-          links: __S(128, __c8, 0),
+          data: __S(209, __c13, 1),
+          included: S.optional(S.NullOr(__S(226, __c14, 2))),
+          links: __S(176, __c11, 0),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1248,25 +1322,15 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(176, __c11, 0))),
+          attributes: S.optional(S.NullOr(__S(224, __c14, 0))),
           links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "Actor" });
     case 2:
-      return S.Array(__S(177, __c11, 1));
+      return S.Array(__S(225, __c14, 1));
   }
 }
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(16, __c1, 0))),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActor" });
-  }
-}
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1284,43 +1348,9 @@ function __c13(j: number): any {
       ).annotate({ identifier: "ListInAppPurchaseOfferCodeOneTimeUseCodeLinkagesRequest" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          numberOfCodes: S.optional(S.NullOr(S.Number)),
-          createdDate: S.optional(S.NullOr(S.String)),
-          expirationDate: S.optional(S.NullOr(S.String)),
-          active: S.optional(S.NullOr(S.Boolean)),
-          environment: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(64, __c4, 0))),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsValues" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          values: S.optional(S.NullOr(__S(225, __c14, 1))),
-          createdByActor: S.optional(S.NullOr(__S(192, __c12, 0))),
-          deactivatedByActor: S.optional(S.NullOr(__S(192, __c12, 0))),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeRelationships" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(224, __c14, 0))),
-          relationships: S.optional(S.NullOr(__S(226, __c14, 2))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCode" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -1339,20 +1369,20 @@ function __c14(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListInAppPurchaseOfferCodeOneTimeUseCodesRequest" });
-    case 5:
-      return S.Array(__S(227, __c14, 3));
-    case 6:
+    case 1:
+      return S.Array(__S(98, __c6, 2));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(229, __c14, 5),
-          included: S.optional(S.NullOr(__S(178, __c11, 2))),
-          links: __S(128, __c8, 0),
+          data: __S(257, __c16, 1),
+          included: S.optional(S.NullOr(__S(226, __c14, 2))),
+          links: __S(176, __c11, 0),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodesResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1370,31 +1400,15 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListInAppPurchaseOfferCodePriceLinkagesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          territory: S.optional(S.NullOr(__S(192, __c12, 0))),
-          pricePoint: S.optional(S.NullOr(__S(192, __c12, 0))),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferPriceRelationships" });
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          relationships: S.optional(S.NullOr(__S(256, __c16, 0))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
-        }),
-      ).annotate({ identifier: "InAppPurchaseOfferPrice" });
-    case 2:
-      return S.Array(S.String);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(258, __c16, 2).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(288, __c18, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[inAppPurchaseOfferPrices]": S.optional(
             __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
@@ -1409,22 +1423,63 @@ function __c16(j: number): any {
           T.Http({ method: "GET", uri: "/v1/inAppPurchaseOfferCodes/{id}/prices", code: 200 }),
         ),
       ).annotate({ identifier: "ListInAppPurchaseOfferCodePricesRequest" });
+    case 2:
+      return S.Array(__S(113, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "InAppPurchasePricePointAttributes" });
     case 4:
-      return S.Array(__S(257, __c16, 1));
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(50, __c3, 2))),
+          equalizations: S.optional(S.NullOr(__S(81, __c5, 1))),
+        }),
+      ).annotate({ identifier: "InAppPurchasePricePointRelationships" });
     case 5:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(291, __c18, 3))),
+          relationships: S.optional(S.NullOr(__S(292, __c18, 4))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "InAppPurchasePricePoint" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(260, __c16, 4),
-          included: S.optional(S.NullOr(__S(261, __c16, 5))),
-          links: __S(128, __c8, 0),
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(294, __c18, 6))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "Territory" });
+    case 8:
+      return S.Union([__S(293, __c18, 5), __S(295, __c18, 7)]);
+    case 9:
+      return S.Array(__S(296, __c18, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(290, __c18, 2),
+          included: S.optional(S.NullOr(__S(297, __c18, 9))),
+          links: __S(176, __c11, 0),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferPricesResponse" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1437,14 +1492,14 @@ function __c17(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(272, __c17, 0)),
+          attributes: S.optional(__S(304, __c19, 0)),
         }),
       ).annotate({ identifier: "UpdateInAppPurchaseOfferCodeRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(273, __c17, 1),
+          data: __S(305, __c19, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/inAppPurchaseOfferCodes/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateInAppPurchaseOfferCodeRequest" });
   }

@@ -32,6 +32,25 @@ type Model = ReturnType<typeof convertOpenApiToSmithy>;
 
 const spec = JSON.parse(fs.readFileSync(path.join(root, "specs/openapi.json"), "utf8"));
 
+/**
+ * Drop an `anyOf` that stands next to `properties`. Its cases only repeat
+ * which of those properties go together (a placement has an image or a video),
+ * and conversion would keep the cases and lose the properties. Apple checks
+ * the combination.
+ */
+const dropRefinements = (node: any): void => {
+  if (typeof node !== "object" || node === null) return;
+  if (Array.isArray(node.anyOf) && node.properties !== undefined) {
+    // What every case requires is required.
+    const cases: string[][] = node.anyOf.map((option: any) => option.required ?? []);
+    const common = cases.reduce((kept, names) => kept.filter((name) => names.includes(name)));
+    node.required = [...new Set([...(node.required ?? []), ...common])];
+    delete node.anyOf;
+  }
+  for (const child of Object.values(node)) dropRefinements(child);
+};
+dropRefinements(spec.components.schemas);
+
 /** `GET /v1/apps/{id}/builds` is documented at `.../get-v1-apps-_id_-builds`. */
 const docsUrl = (method: Method, route: string): string =>
   `https://developer.apple.com/documentation/appstoreconnectapi/${method}${route

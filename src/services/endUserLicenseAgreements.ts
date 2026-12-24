@@ -710,7 +710,7 @@ export const createEndUserLicenseAgreement: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5, __c0, 5) as any as S.Schema<CreateEndUserLicenseAgreementRequest>,
-  output: __S(72, __c4, 8) as any as S.Schema<EndUserLicenseAgreementResponse>,
+  output: __S(78, __c4, 14) as any as S.Schema<EndUserLicenseAgreementResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -746,7 +746,7 @@ export const getEndUserLicenseAgreement: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetEndUserLicenseAgreementRequest>,
-  output: __S(72, __c4, 8) as any as S.Schema<EndUserLicenseAgreementResponse>,
+  output: __S(78, __c4, 14) as any as S.Schema<EndUserLicenseAgreementResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -765,8 +765,8 @@ export const listEndUserLicenseAgreementTerritories: API.PaginatedOperationMetho
   Territory
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(130, __c8, 2) as any as S.Schema<ListEndUserLicenseAgreementTerritoriesRequest>,
-    output: __S(132, __c8, 4) as any as S.Schema<TerritoriesWithoutIncludesResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListEndUserLicenseAgreementTerritoriesRequest>,
+    output: __S(130, __c8, 2) as any as S.Schema<TerritoriesWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -830,7 +830,7 @@ export const updateEndUserLicenseAgreement: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(179, __c11, 3) as any as S.Schema<UpdateEndUserLicenseAgreementRequest>,
-  output: __S(72, __c4, 8) as any as S.Schema<EndUserLicenseAgreementResponse>,
+  output: __S(78, __c4, 14) as any as S.Schema<EndUserLicenseAgreementResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -911,6 +911,21 @@ function __c2(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(33, __c2, 1))),
+          links: S.optional(S.NullOr(__S(32, __c2, 0))),
+        }),
+      ).annotate({ identifier: "Territory" });
   }
 }
 function __c3(j: number): any {
@@ -973,19 +988,113 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "EndUserLicenseAgreement" });
     case 6:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityUrl: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          bundleId: S.optional(S.NullOr(S.String)),
+          sku: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          isOrEverWasMadeForKids: S.optional(S.NullOr(S.Boolean)),
+          subscriptionStatusUrl: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersion: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlForSandbox: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersionForSandbox: S.optional(S.NullOr(S.String)),
+          contentRightsDeclaration: S.optional(S.NullOr(S.String)),
+          streamlinedPurchasingEnabled: S.optional(S.NullOr(S.Boolean)),
+          groupPurchaseInvitationMode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppAttributes" });
     case 7:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(66, __c4, 2))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsAccessibilityDeclarations" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(66, __c4, 2))),
+          data: S.optional(S.NullOr(__S(48, __c3, 0))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsCiProduct" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityDeclarations: S.optional(S.NullOr(__S(71, __c4, 7))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(67, __c4, 3))),
+          appStoreIcon: S.optional(S.NullOr(__S(65, __c4, 1))),
+          ciProduct: S.optional(S.NullOr(__S(72, __c4, 8))),
+          betaTesters: S.optional(S.NullOr(__S(71, __c4, 7))),
+          betaGroups: S.optional(S.NullOr(__S(67, __c4, 3))),
+          appStoreVersions: S.optional(S.NullOr(__S(67, __c4, 3))),
+          appTags: S.optional(S.NullOr(__S(71, __c4, 7))),
+          preReleaseVersions: S.optional(S.NullOr(__S(67, __c4, 3))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(67, __c4, 3))),
+          builds: S.optional(S.NullOr(__S(67, __c4, 3))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(72, __c4, 8))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(72, __c4, 8))),
+          appInfos: S.optional(S.NullOr(__S(67, __c4, 3))),
+          appClips: S.optional(S.NullOr(__S(67, __c4, 3))),
+          appPricePoints: S.optional(S.NullOr(__S(71, __c4, 7))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(72, __c4, 8))),
+          appPriceSchedule: S.optional(S.NullOr(__S(71, __c4, 7))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(71, __c4, 7))),
+          inAppPurchases: S.optional(S.NullOr(__S(67, __c4, 3))),
+          subscriptionGroups: S.optional(S.NullOr(__S(67, __c4, 3))),
+          retentionMessages: S.optional(S.NullOr(__S(67, __c4, 3))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(67, __c4, 3))),
+          performanceOverviews: S.optional(S.NullOr(__S(71, __c4, 7))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(71, __c4, 7))),
+          appCustomProductPages: S.optional(S.NullOr(__S(67, __c4, 3))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(67, __c4, 3))),
+          promotedPurchases: S.optional(S.NullOr(__S(67, __c4, 3))),
+          appEvents: S.optional(S.NullOr(__S(67, __c4, 3))),
+          reviewSubmissions: S.optional(S.NullOr(__S(67, __c4, 3))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(72, __c4, 8))),
+          customerReviews: S.optional(S.NullOr(__S(71, __c4, 7))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(71, __c4, 7))),
+          gameCenterDetail: S.optional(S.NullOr(__S(72, __c4, 8))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(67, __c4, 3))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(71, __c4, 7))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(71, __c4, 7))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(71, __c4, 7))),
+          buildUploads: S.optional(S.NullOr(__S(71, __c4, 7))),
+          backgroundAssets: S.optional(S.NullOr(__S(71, __c4, 7))),
+          assetLibrary: S.optional(S.NullOr(__S(71, __c4, 7))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(71, __c4, 7))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(71, __c4, 7))),
+          searchKeywords: S.optional(S.NullOr(__S(71, __c4, 7))),
+          webhooks: S.optional(S.NullOr(__S(71, __c4, 7))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(67, __c4, 3))),
+        }),
+      ).annotate({ identifier: "AppRelationships" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(70, __c4, 6))),
+          relationships: S.optional(S.NullOr(__S(73, __c4, 9))),
+          links: S.optional(S.NullOr(__S(32, __c2, 0))),
+        }),
+      ).annotate({ identifier: "App" });
+    case 11:
+      return S.Union([__S(74, __c4, 10), __S(34, __c2, 2)]);
+    case 12:
+      return S.Array(__S(75, __c4, 11));
+    case 13:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 8:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           data: __S(69, __c4, 5),
-          included: S.optional(S.NullOr(__S(70, __c4, 6))),
-          links: __S(71, __c4, 7),
+          included: S.optional(S.NullOr(__S(76, __c4, 12))),
+          links: __S(77, __c4, 13),
         }),
       ).annotate({ identifier: "EndUserLicenseAgreementResponse" });
   }
@@ -1032,21 +1141,6 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "TerritoryAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(128, __c8, 0))),
-          links: S.optional(S.NullOr(__S(32, __c2, 0))),
-        }),
-      ).annotate({ identifier: "Territory" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[territories]": S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -1059,12 +1153,12 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListEndUserLicenseAgreementTerritoriesRequest" });
-    case 3:
-      return S.Array(__S(129, __c8, 1));
-    case 4:
+    case 1:
+      return S.Array(__S(34, __c2, 2));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(131, __c8, 3),
+          data: __S(129, __c8, 1),
           links: __S(144, __c9, 0),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),

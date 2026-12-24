@@ -1885,7 +1885,7 @@ export const createAppEventLocalization: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5, __c0, 5) as any as S.Schema<CreateAppEventLocalizationRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<AppEventLocalizationResponse>,
+  output: __S(264, __c8, 8) as any as S.Schema<AppEventLocalizationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1902,8 +1902,8 @@ export const deleteAppEventLocalization: API.OperationMethod<
   DeleteAppEventLocalizationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteAppEventLocalizationRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<DeleteAppEventLocalizationResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<DeleteAppEventLocalizationRequest>,
+  output: __S(289, __c9, 1) as any as S.Schema<DeleteAppEventLocalizationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1920,8 +1920,8 @@ export const getAppEventLocalization: API.OperationMethod<
   GetAppEventLocalizationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetAppEventLocalizationRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<AppEventLocalizationResponse>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetAppEventLocalizationRequest>,
+  output: __S(264, __c8, 8) as any as S.Schema<AppEventLocalizationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1941,13 +1941,13 @@ export const listAppEventLocalizationAppEventScreenshotLinkages: API.PaginatedOp
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      72,
-      __c9,
+      384,
+      __c12,
       0,
     ) as any as S.Schema<ListAppEventLocalizationAppEventScreenshotLinkagesRequest>,
     output: __S(
-      88,
-      __c11,
+      448,
+      __c14,
       0,
     ) as any as S.Schema<AppEventLocalizationAppEventScreenshotsLinkagesResponse>,
     errors: [],
@@ -1977,8 +1977,12 @@ export const listAppEventLocalizationAppEventScreenshots: API.PaginatedOperation
   AppEventScreenshot
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(98, __c12, 2) as any as S.Schema<ListAppEventLocalizationAppEventScreenshotsRequest>,
-    output: __S(100, __c12, 4) as any as S.Schema<AppEventScreenshotsResponse>,
+    input: __S(
+      480,
+      __c15,
+      0,
+    ) as any as S.Schema<ListAppEventLocalizationAppEventScreenshotsRequest>,
+    output: __S(482, __c15, 2) as any as S.Schema<AppEventScreenshotsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2007,13 +2011,13 @@ export const listAppEventLocalizationAppEventVideoClipLinkages: API.PaginatedOpe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      120,
-      __c15,
+      544,
+      __c17,
       0,
     ) as any as S.Schema<ListAppEventLocalizationAppEventVideoClipLinkagesRequest>,
     output: __S(
-      88,
-      __c11,
+      448,
+      __c14,
       0,
     ) as any as S.Schema<AppEventLocalizationAppEventVideoClipsLinkagesResponse>,
     errors: [],
@@ -2043,8 +2047,8 @@ export const listAppEventLocalizationAppEventVideoClips: API.PaginatedOperationM
   AppEventVideoClip
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(131, __c16, 3) as any as S.Schema<ListAppEventLocalizationAppEventVideoClipsRequest>,
-    output: __S(133, __c16, 5) as any as S.Schema<AppEventVideoClipsResponse>,
+    input: __S(576, __c18, 0) as any as S.Schema<ListAppEventLocalizationAppEventVideoClipsRequest>,
+    output: __S(578, __c18, 2) as any as S.Schema<AppEventVideoClipsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2072,8 +2076,8 @@ export const listAppEventLocalizationPlacementLinkages: API.PaginatedOperationMe
   AppEventLocalizationPlacementsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(136, __c17, 0) as any as S.Schema<ListAppEventLocalizationPlacementLinkagesRequest>,
-    output: __S(88, __c11, 0) as any as S.Schema<AppEventLocalizationPlacementsLinkagesResponse>,
+    input: __S(608, __c19, 0) as any as S.Schema<ListAppEventLocalizationPlacementLinkagesRequest>,
+    output: __S(448, __c14, 0) as any as S.Schema<AppEventLocalizationPlacementsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2101,8 +2105,8 @@ export const listAppEventLocalizationPlacements: API.PaginatedOperationMethod<
   AppAssetLibraryPlacement
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(147, __c18, 3) as any as S.Schema<ListAppEventLocalizationPlacementsRequest>,
-    output: __S(150, __c18, 6) as any as S.Schema<AppAssetLibraryPlacementsResponse>,
+    input: __S(640, __c20, 0) as any as S.Schema<ListAppEventLocalizationPlacementsRequest>,
+    output: __S(666, __c20, 26) as any as S.Schema<AppAssetLibraryPlacementsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2128,8 +2132,8 @@ export const updateAppEventLocalization: API.OperationMethod<
   UpdateAppEventLocalizationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(154, __c19, 2) as any as S.Schema<UpdateAppEventLocalizationRequest>,
-  output: __S(42, __c5, 2) as any as S.Schema<AppEventLocalizationResponse>,
+  input: __S(674, __c21, 2) as any as S.Schema<UpdateAppEventLocalizationRequest>,
+  output: __S(264, __c8, 8) as any as S.Schema<AppEventLocalizationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -2153,13 +2157,13 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
+          data: __S(32, __c1, 0),
         }),
       ).annotate({ identifier: "CreateAppEventLocalizationRequestDataRelationshipsAppEvent" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(17, __c2, 1)),
+          data: S.optional(__S(33, __c1, 1)),
         }),
       ).annotate({ identifier: "CreateAppEventLocalizationRequestDataRelationshipsPlacements" });
     case 3:
@@ -2190,43 +2194,29 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.NullOr(S.Number)),
-          limit: S.Number,
-          nextCursor: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagingInformationPaging" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          paging: __S(8, __c1, 0),
-        }),
-      ).annotate({ identifier: "PagingInformation" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           type: S.String,
           id: S.String,
         }),
       ).annotate({ identifier: "CreateAppEventLocalizationRequestDataRelationshipsAppEventData" });
     case 1:
-      return S.Array(__S(16, __c2, 0));
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
+      return S.Array(__S(32, __c1, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.NullOr(S.String)),
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ResourceLinks" });
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(34, __c1, 2),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
   }
 }
-function __c4(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2240,7 +2230,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "AppEventLocalizationRelationshipsAppEvent" });
     case 2:
@@ -2253,53 +2243,277 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(34, __c4, 2))),
-          meta: S.optional(S.NullOr(__S(9, __c1, 1))),
-          data: S.optional(S.NullOr(__S(17, __c2, 1))),
+          links: S.optional(S.NullOr(__S(66, __c2, 2))),
+          meta: S.optional(S.NullOr(__S(35, __c1, 3))),
+          data: S.optional(S.NullOr(__S(33, __c1, 1))),
         }),
       ).annotate({ identifier: "AppEventLocalizationRelationshipsAppEventScreenshots" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          appEvent: S.optional(S.NullOr(__S(33, __c4, 1))),
-          appEventScreenshots: S.optional(S.NullOr(__S(35, __c4, 3))),
-          appEventVideoClips: S.optional(S.NullOr(__S(35, __c4, 3))),
-          placements: S.optional(S.NullOr(__S(35, __c4, 3))),
+          appEvent: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appEventScreenshots: S.optional(S.NullOr(__S(67, __c2, 3))),
+          appEventVideoClips: S.optional(S.NullOr(__S(67, __c2, 3))),
+          placements: S.optional(S.NullOr(__S(67, __c2, 3))),
         }),
       ).annotate({ identifier: "AppEventLocalizationRelationships" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ResourceLinks" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(32, __c4, 0))),
-          relationships: S.optional(S.NullOr(__S(36, __c4, 4))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
+          attributes: S.optional(S.NullOr(__S(64, __c2, 0))),
+          relationships: S.optional(S.NullOr(__S(68, __c2, 4))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
         }),
       ).annotate({ identifier: "AppEventLocalization" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "StateDetail" });
+    case 8:
+      return S.Array(__S(71, __c2, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpHeader" });
+    case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(75, __c2, 11))),
+        }),
+      ).annotate({ identifier: "UploadOperation" });
+    case 13:
+      return S.Array(__S(76, __c2, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(72, __c2, 8))),
+          warnings: S.optional(S.NullOr(__S(72, __c2, 8))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaAssetState" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appEventLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "AppEventScreenshotRelationships" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(73, __c2, 9))),
+          assetToken: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(77, __c2, 13))),
+          assetDeliveryState: S.optional(S.NullOr(__S(78, __c2, 14))),
+          appEventAssetType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppEventScreenshotAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(128, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppEventScreenshot" });
   }
 }
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          image: S.optional(S.NullOr(__S(73, __c2, 9))),
+          state: S.optional(S.NullOr(__S(78, __c2, 14))),
+        }),
+      ).annotate({ identifier: "PreviewFrameImage" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          previewFrameTimeCode: S.optional(S.NullOr(S.String)),
+          videoUrl: S.optional(S.NullOr(S.String)),
+          previewFrameImage: S.optional(S.NullOr(__S(160, __c5, 0))),
+          previewImage: S.optional(S.NullOr(__S(73, __c2, 9))),
+          uploadOperations: S.optional(S.NullOr(__S(77, __c2, 13))),
+          assetDeliveryState: S.optional(S.NullOr(__S(78, __c2, 14))),
+          videoDeliveryState: S.optional(S.NullOr(__S(78, __c2, 14))),
+          appEventAssetType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppEventVideoClipAttributes" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(192, __c6, 0))),
+          relationships: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppEventVideoClip" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          mediaType: S.optional(S.NullOr(S.String)),
+          placementType: S.optional(S.NullOr(S.String)),
+          placementGroup: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          stateDetails: S.optional(S.NullOr(__S(72, __c2, 8))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          appEventLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+          retentionMessageVersion: S.optional(S.NullOr(__S(65, __c2, 1))),
+          image: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementImageRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          appEventLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(65, __c2, 1))),
+          retentionMessageVersion: S.optional(S.NullOr(__S(65, __c2, 1))),
+          video: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementVideoRelationships" });
+    case 3:
+      return S.Union([__S(225, __c7, 1), __S(226, __c7, 2)]);
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(224, __c7, 0))),
+          relationships: S.optional(S.NullOr(__S(227, __c7, 3))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacement" });
+    case 5:
+      return S.Array(S.String);
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          territories: S.optional(S.NullOr(__S(229, __c7, 5))),
+          publishStart: S.optional(S.NullOr(S.String)),
+          eventStart: S.optional(S.NullOr(S.String)),
+          eventEnd: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppEventAttributesTerritorySchedulesItem" });
+    case 1:
+      return S.Array(__S(256, __c8, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          referenceName: S.optional(S.NullOr(S.String)),
+          badge: S.optional(S.NullOr(S.String)),
+          eventState: S.optional(S.NullOr(S.String)),
+          deepLink: S.optional(S.NullOr(S.String)),
+          purchaseRequirement: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          priority: S.optional(S.NullOr(S.String)),
+          purpose: S.optional(S.NullOr(S.String)),
+          territorySchedules: S.optional(S.NullOr(__S(257, __c8, 1))),
+          archivedTerritorySchedules: S.optional(S.NullOr(__S(257, __c8, 1))),
+        }),
+      ).annotate({ identifier: "AppEventAttributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          localizations: S.optional(S.NullOr(__S(67, __c2, 3))),
+        }),
+      ).annotate({ identifier: "AppEventRelationships" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(258, __c8, 2))),
+          relationships: S.optional(S.NullOr(__S(259, __c8, 3))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppEvent" });
+    case 5:
+      return S.Union([__S(228, __c7, 4), __S(129, __c4, 1), __S(193, __c6, 1), __S(260, __c8, 4)]);
+    case 6:
+      return S.Array(__S(261, __c8, 5));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 2:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(37, __c4, 5),
-          included: S.optional(S.NullOr(__S(40, __c5, 0))),
-          links: __S(41, __c5, 1),
+          data: __S(70, __c2, 6),
+          included: S.optional(S.NullOr(__S(262, __c8, 6))),
+          links: __S(263, __c8, 7),
         }),
       ).annotate({ identifier: "AppEventLocalizationResponse" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2313,26 +2527,26 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appEventLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appEvents]": S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appEvents]": S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEventScreenshots]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appEventVideoClips]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appAssetLibraryPlacements]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appEventScreenshots]": S.optional(S.Number.pipe(T.Query())),
           "limit[appEventVideoClips]": S.optional(S.Number.pipe(T.Query())),
           "limit[placements]": S.optional(S.Number.pipe(T.Query())),
@@ -2340,13 +2554,13 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetAppEventLocalizationRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2364,7 +2578,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListAppEventLocalizationAppEventScreenshotLinkagesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2376,54 +2590,32 @@ function __c10(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(17, __c2, 1),
-          links: __S(80, __c10, 0),
-          meta: S.optional(S.NullOr(__S(9, __c1, 1))),
+          data: __S(33, __c1, 1),
+          links: __S(416, __c13, 0),
+          meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "AppEventLocalizationAppEventScreenshotsLinkagesResponse" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.NullOr(S.Number)),
-          fileName: S.optional(S.NullOr(S.String)),
-          imageAsset: S.optional(S.NullOr(__S(104, __c13, 0))),
-          assetToken: S.optional(S.NullOr(S.String)),
-          uploadOperations: S.optional(S.NullOr(__S(108, __c13, 4))),
-          assetDeliveryState: S.optional(S.NullOr(__S(109, __c13, 5))),
-          appEventAssetType: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppEventScreenshotAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(96, __c12, 0))),
-          relationships: S.optional(S.NullOr(__S(110, __c13, 6))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
-        }),
-      ).annotate({ identifier: "AppEventScreenshot" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appEventScreenshots]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appEventLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2433,82 +2625,26 @@ function __c12(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListAppEventLocalizationAppEventScreenshotsRequest" });
-    case 3:
-      return S.Array(__S(97, __c12, 1));
-    case 4:
+    case 1:
+      return S.Array(__S(129, __c4, 1));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(99, __c12, 3),
-          included: S.optional(S.NullOr(__S(111, __c13, 7))),
-          links: __S(80, __c10, 0),
-          meta: S.optional(S.NullOr(__S(9, __c1, 1))),
+          data: __S(481, __c15, 1),
+          included: S.optional(S.NullOr(__S(512, __c16, 0))),
+          links: __S(416, __c13, 0),
+          meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "AppEventScreenshotsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          templateUrl: S.optional(S.NullOr(S.String)),
-          width: S.optional(S.NullOr(S.Number)),
-          height: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ImageAsset" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "HttpHeader" });
-    case 2:
-      return S.Array(__S(105, __c13, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
-          length: S.optional(S.NullOr(S.Number)),
-          offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(106, __c13, 2))),
-        }),
-      ).annotate({ identifier: "UploadOperation" });
-    case 4:
-      return S.Array(__S(107, __c13, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(S.NullOr(__S(113, __c14, 1))),
-          warnings: S.optional(S.NullOr(__S(113, __c14, 1))),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppMediaAssetState" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          appEventLocalization: S.optional(S.NullOr(__S(33, __c4, 1))),
-        }),
-      ).annotate({ identifier: "AppEventScreenshotRelationships" });
-    case 7:
-      return S.Array(__S(37, __c4, 5));
+      return S.Array(__S(70, __c2, 6));
   }
 }
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "StateDetail" });
-    case 1:
-      return S.Array(__S(112, __c14, 0));
-  }
-}
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2526,52 +2662,20 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListAppEventLocalizationAppEventVideoClipLinkagesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(S.NullOr(__S(104, __c13, 0))),
-          state: S.optional(S.NullOr(__S(109, __c13, 5))),
-        }),
-      ).annotate({ identifier: "PreviewFrameImage" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          fileSize: S.optional(S.NullOr(S.Number)),
-          fileName: S.optional(S.NullOr(S.String)),
-          previewFrameTimeCode: S.optional(S.NullOr(S.String)),
-          videoUrl: S.optional(S.NullOr(S.String)),
-          previewFrameImage: S.optional(S.NullOr(__S(128, __c16, 0))),
-          previewImage: S.optional(S.NullOr(__S(104, __c13, 0))),
-          uploadOperations: S.optional(S.NullOr(__S(108, __c13, 4))),
-          assetDeliveryState: S.optional(S.NullOr(__S(109, __c13, 5))),
-          videoDeliveryState: S.optional(S.NullOr(__S(109, __c13, 5))),
-          appEventAssetType: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppEventVideoClipAttributes" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(129, __c16, 1))),
-          relationships: S.optional(S.NullOr(__S(110, __c13, 6))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
-        }),
-      ).annotate({ identifier: "AppEventVideoClip" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appEventVideoClips]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appEventLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2581,20 +2685,20 @@ function __c16(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListAppEventLocalizationAppEventVideoClipsRequest" });
-    case 4:
-      return S.Array(__S(130, __c16, 2));
-    case 5:
+    case 1:
+      return S.Array(__S(193, __c6, 1));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(132, __c16, 4),
-          included: S.optional(S.NullOr(__S(111, __c13, 7))),
-          links: __S(80, __c10, 0),
-          meta: S.optional(S.NullOr(__S(9, __c1, 1))),
+          data: __S(577, __c18, 1),
+          included: S.optional(S.NullOr(__S(512, __c16, 0))),
+          links: __S(416, __c13, 0),
+          meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "AppEventVideoClipsResponse" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2612,101 +2716,324 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListAppEventLocalizationPlacementLinkagesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mediaType: S.optional(S.NullOr(S.String)),
-          placementType: S.optional(S.NullOr(S.String)),
-          placementGroup: S.optional(S.NullOr(S.String)),
-          createdDate: S.optional(S.NullOr(S.String)),
-          lastModifiedDate: S.optional(S.NullOr(S.String)),
-          state: S.optional(S.NullOr(S.String)),
-          stateDetails: S.optional(S.NullOr(__S(113, __c14, 1))),
-        }),
-      ).annotate({ identifier: "AppAssetLibraryPlacementAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(144, __c18, 0))),
-          relationships: S.optional(S.NullOr(S.Unknown)),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
-        }),
-      ).annotate({ identifier: "AppAssetLibraryPlacement" });
-    case 2:
-      return S.Array(S.String);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[placementType]": S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[placementGroup]": S.optional(
-            __S(146, __c18, 2).pipe(T.Query(), T.CommaDelimited()),
+          "filter[placementType]": S.optional(
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "filter[state]": S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[image]": S.optional(__S(146, __c18, 2).pipe(T.Query(), T.CommaDelimited())),
-          "filter[video]": S.optional(__S(146, __c18, 2).pipe(T.Query(), T.CommaDelimited())),
+          "filter[placementGroup]": S.optional(
+            __S(229, __c7, 5).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "filter[state]": S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[image]": S.optional(__S(229, __c7, 5).pipe(T.Query(), T.CommaDelimited())),
+          "filter[video]": S.optional(__S(229, __c7, 5).pipe(T.Query(), T.CommaDelimited())),
           "filter[appStoreVersionLocalization]": S.optional(
-            __S(146, __c18, 2).pipe(T.Query(), T.CommaDelimited()),
+            __S(229, __c7, 5).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[appCustomProductPageLocalization]": S.optional(
-            __S(146, __c18, 2).pipe(T.Query(), T.CommaDelimited()),
+            __S(229, __c7, 5).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[appStoreVersionExperimentTreatmentLocalization]": S.optional(
-            __S(146, __c18, 2).pipe(T.Query(), T.CommaDelimited()),
+            __S(229, __c7, 5).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "filter[id]": S.optional(__S(146, __c18, 2).pipe(T.Query(), T.CommaDelimited())),
-          sort: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[id]": S.optional(__S(229, __c7, 5).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appAssetLibraryPlacements]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appAssetLibraryImages]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appAssetLibraryVideos]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appEventLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appCustomProductPageLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperimentTreatmentLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[retentionMessageVersions]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(352, __c11, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appEventLocalizations/{id}/placements", code: 200 }),
         ),
       ).annotate({ identifier: "ListAppEventLocalizationPlacementsRequest" });
+    case 1:
+      return S.Array(__S(228, __c7, 4));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          imageAsset: S.optional(S.NullOr(__S(73, __c2, 9))),
+          referenceName: S.optional(S.NullOr(S.String)),
+          specId: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          stateDetails: S.optional(S.NullOr(__S(72, __c2, 8))),
+          uploadOperations: S.optional(S.NullOr(__S(77, __c2, 13))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryImageAwaitingUploadAttributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          imageAsset: S.optional(S.NullOr(__S(73, __c2, 9))),
+          referenceName: S.optional(S.NullOr(S.String)),
+          specId: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          stateDetails: S.optional(S.NullOr(__S(72, __c2, 8))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryImageCommonAttributes" });
     case 4:
-      return S.Array(__S(145, __c18, 1));
+      return S.Union([
+        __S(642, __c20, 2),
+        __S(642, __c20, 2),
+        __S(642, __c20, 2),
+        __S(643, __c20, 3),
+        __S(643, __c20, 3),
+        __S(643, __c20, 3),
+        __S(643, __c20, 3),
+        __S(643, __c20, 3),
+        __S(643, __c20, 3),
+        __S(643, __c20, 3),
+        __S(643, __c20, 3),
+      ]);
     case 5:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          placements: S.optional(S.NullOr(__S(67, __c2, 3))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryImageRelationships" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(148, __c18, 4),
-          included: S.optional(S.NullOr(__S(149, __c18, 5))),
-          links: __S(80, __c10, 0),
-          meta: S.optional(S.NullOr(__S(9, __c1, 1))),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(644, __c20, 4))),
+          relationships: S.optional(S.NullOr(__S(645, __c20, 5))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryImage" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          previewFrameImage: S.optional(S.NullOr(__S(160, __c5, 0))),
+          previewFrameTimeCode: S.optional(S.NullOr(S.String)),
+          referenceName: S.optional(S.NullOr(S.String)),
+          specId: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          stateDetails: S.optional(S.NullOr(__S(72, __c2, 8))),
+          videoAsset: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(77, __c2, 13))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryVideoAwaitingUploadAttributes" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          category: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          previewFrameImage: S.optional(S.NullOr(__S(160, __c5, 0))),
+          previewFrameTimeCode: S.optional(S.NullOr(S.String)),
+          referenceName: S.optional(S.NullOr(S.String)),
+          specId: S.optional(S.NullOr(S.String)),
+          state: S.String,
+          stateDetails: S.optional(S.NullOr(__S(72, __c2, 8))),
+          videoAsset: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryVideoCommonAttributes" });
+    case 9:
+      return S.Union([
+        __S(647, __c20, 7),
+        __S(647, __c20, 7),
+        __S(647, __c20, 7),
+        __S(648, __c20, 8),
+        __S(648, __c20, 8),
+        __S(648, __c20, 8),
+        __S(648, __c20, 8),
+        __S(648, __c20, 8),
+        __S(648, __c20, 8),
+        __S(648, __c20, 8),
+        __S(648, __c20, 8),
+      ]);
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(649, __c20, 9))),
+          relationships: S.optional(S.NullOr(__S(645, __c20, 5))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryVideo" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.NullOr(S.String)),
+          promotionalText: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppCustomProductPageLocalizationAttributes" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          appCustomProductPageVersion: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appScreenshotSets: S.optional(S.NullOr(__S(67, __c2, 3))),
+          appPreviewSets: S.optional(S.NullOr(__S(67, __c2, 3))),
+          searchKeywords: S.optional(S.NullOr(__S(67, __c2, 3))),
+          placements: S.optional(S.NullOr(__S(67, __c2, 3))),
+        }),
+      ).annotate({ identifier: "AppCustomProductPageLocalizationRelationships" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(651, __c20, 11))),
+          relationships: S.optional(S.NullOr(__S(652, __c20, 12))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppCustomProductPageLocalization" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationAttributes" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersionExperimentTreatment: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appScreenshotSets: S.optional(S.NullOr(__S(67, __c2, 3))),
+          appPreviewSets: S.optional(S.NullOr(__S(67, __c2, 3))),
+          placements: S.optional(S.NullOr(__S(67, __c2, 3))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationRelationships" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(654, __c20, 14))),
+          relationships: S.optional(S.NullOr(__S(655, __c20, 15))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalization" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          description: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          keywords: S.optional(S.NullOr(S.String)),
+          marketingUrl: S.optional(S.NullOr(S.String)),
+          promotionalText: S.optional(S.NullOr(S.String)),
+          supportUrl: S.optional(S.NullOr(S.String)),
+          whatsNew: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalizationAttributes" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersion: S.optional(S.NullOr(__S(65, __c2, 1))),
+          appScreenshotSets: S.optional(S.NullOr(__S(67, __c2, 3))),
+          appPreviewSets: S.optional(S.NullOr(__S(67, __c2, 3))),
+          searchKeywords: S.optional(S.NullOr(__S(67, __c2, 3))),
+          placements: S.optional(S.NullOr(__S(67, __c2, 3))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalizationRelationships" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(657, __c20, 17))),
+          relationships: S.optional(S.NullOr(__S(658, __c20, 18))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionLocalization" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RetentionMessageVersionAttributes" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(66, __c2, 2))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "RetentionMessageVersionRelationshipsPlacement" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          retentionMessage: S.optional(S.NullOr(__S(65, __c2, 1))),
+          localizations: S.optional(S.NullOr(__S(67, __c2, 3))),
+          placement: S.optional(S.NullOr(__S(661, __c20, 21))),
+        }),
+      ).annotate({ identifier: "RetentionMessageVersionRelationships" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(660, __c20, 20))),
+          relationships: S.optional(S.NullOr(__S(662, __c20, 22))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "RetentionMessageVersion" });
+    case 24:
+      return S.Union([
+        __S(646, __c20, 6),
+        __S(650, __c20, 10),
+        __S(653, __c20, 13),
+        __S(70, __c2, 6),
+        __S(656, __c20, 16),
+        __S(659, __c20, 19),
+        __S(663, __c20, 23),
+      ]);
+    case 25:
+      return S.Array(__S(664, __c20, 24));
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(641, __c20, 1),
+          included: S.optional(S.NullOr(__S(665, __c20, 25))),
+          links: __S(416, __c13, 0),
+          meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "AppAssetLibraryPlacementsResponse" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2721,14 +3048,14 @@ function __c19(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(152, __c19, 0)),
+          attributes: S.optional(__S(672, __c21, 0)),
         }),
       ).annotate({ identifier: "UpdateAppEventLocalizationRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(153, __c19, 1),
+          data: __S(673, __c21, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appEventLocalizations/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppEventLocalizationRequest" });
   }

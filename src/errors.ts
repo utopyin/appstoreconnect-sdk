@@ -3,7 +3,8 @@
  *
  * Every failed request answers `{ errors: [{ status, code, title, detail }] }`
  * whatever the operation, so the status classes are declared once here, with
- * those entries typed as `errors`. The 5xx classes come from core.
+ * those entries typed as `errors`. The 5xx classes come from core, which also
+ * raises them itself, so they have the entries only in `body`.
  */
 import * as Category from "@distilled.cloud/core/category";
 import {

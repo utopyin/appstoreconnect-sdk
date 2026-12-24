@@ -723,7 +723,7 @@ export const getAppPricePointV3: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetAppPricePointV3Request>,
-  output: __S(3, __c0, 3) as any as S.Schema<AppPricePointV3Response>,
+  output: __S(2, __c0, 2) as any as S.Schema<AppPricePointV3Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -742,8 +742,8 @@ export const listAppPricePointV3EqualizationLinkages: API.PaginatedOperationMeth
   AppPricePointV3EqualizationsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(25, __c3, 1) as any as S.Schema<ListAppPricePointV3EqualizationLinkagesRequest>,
-    output: __S(26, __c3, 2) as any as S.Schema<AppPricePointV3EqualizationsLinkagesResponse>,
+    input: __S(96, __c3, 0) as any as S.Schema<ListAppPricePointV3EqualizationLinkagesRequest>,
+    output: __S(97, __c3, 1) as any as S.Schema<AppPricePointV3EqualizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -771,8 +771,8 @@ export const listAppPricePointV3Equalizations: API.PaginatedOperationMethod<
   AppPricePointV3
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(41, __c5, 1) as any as S.Schema<ListAppPricePointV3EqualizationsRequest>,
-    output: __S(44, __c5, 4) as any as S.Schema<AppPricePointsV3Response>,
+    input: __S(161, __c5, 1) as any as S.Schema<ListAppPricePointV3EqualizationsRequest>,
+    output: __S(163, __c5, 3) as any as S.Schema<AppPricePointsV3Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -798,27 +798,25 @@ function __c0(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appPricePoints]": S.optional(
-            __S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[territories]": S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v3/appPricePoints/{id}", code: 200 })),
       ).annotate({ identifier: "GetAppPricePointV3Request" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(23, __c2, 7),
-          included: S.optional(S.NullOr(__S(1, __c0, 1))),
-          links: __S(2, __c0, 2),
+          data: __S(71, __c2, 7),
+          included: S.optional(S.NullOr(__S(80, __c2, 16))),
+          links: __S(1, __c0, 1),
         }),
       ).annotate({ identifier: "AppPricePointV3Response" });
   }
@@ -832,6 +830,22 @@ function __c1(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "AppPricePointV3RelationshipsAppData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(33, __c1, 1),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
+    case 3:
+      return S.Array(__S(32, __c1, 0));
   }
 }
 function __c2(j: number): any {
@@ -848,7 +862,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(8, __c1, 0))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "AppPricePointV3RelationshipsApp" });
     case 3:
@@ -861,15 +875,15 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(19, __c2, 3))),
+          links: S.optional(S.NullOr(__S(67, __c2, 3))),
         }),
       ).annotate({ identifier: "AppPricePointV3RelationshipsEqualizations" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.NullOr(__S(18, __c2, 2))),
-          equalizations: S.optional(S.NullOr(__S(20, __c2, 4))),
-          territory: S.optional(S.NullOr(__S(18, __c2, 2))),
+          app: S.optional(S.NullOr(__S(66, __c2, 2))),
+          equalizations: S.optional(S.NullOr(__S(68, __c2, 4))),
+          territory: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "AppPricePointV3Relationships" });
     case 6:
@@ -883,18 +897,129 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(17, __c2, 1))),
-          relationships: S.optional(S.NullOr(__S(21, __c2, 5))),
-          links: S.optional(S.NullOr(__S(22, __c2, 6))),
+          attributes: S.optional(S.NullOr(__S(65, __c2, 1))),
+          relationships: S.optional(S.NullOr(__S(69, __c2, 5))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
         }),
       ).annotate({ identifier: "AppPricePointV3" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityUrl: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          bundleId: S.optional(S.NullOr(S.String)),
+          sku: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          isOrEverWasMadeForKids: S.optional(S.NullOr(S.Boolean)),
+          subscriptionStatusUrl: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersion: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlForSandbox: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersionForSandbox: S.optional(S.NullOr(S.String)),
+          contentRightsDeclaration: S.optional(S.NullOr(S.String)),
+          streamlinedPurchasingEnabled: S.optional(S.NullOr(S.Boolean)),
+          groupPurchaseInvitationMode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppAttributes" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(67, __c2, 3))),
+          meta: S.optional(S.NullOr(__S(34, __c1, 2))),
+          data: S.optional(S.NullOr(__S(35, __c1, 3))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsAppEncryptionDeclarations" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(67, __c2, 3))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsCiProduct" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityDeclarations: S.optional(S.NullOr(__S(68, __c2, 4))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(73, __c2, 9))),
+          appStoreIcon: S.optional(S.NullOr(__S(66, __c2, 2))),
+          ciProduct: S.optional(S.NullOr(__S(74, __c2, 10))),
+          betaTesters: S.optional(S.NullOr(__S(68, __c2, 4))),
+          betaGroups: S.optional(S.NullOr(__S(73, __c2, 9))),
+          appStoreVersions: S.optional(S.NullOr(__S(73, __c2, 9))),
+          appTags: S.optional(S.NullOr(__S(68, __c2, 4))),
+          preReleaseVersions: S.optional(S.NullOr(__S(73, __c2, 9))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(73, __c2, 9))),
+          builds: S.optional(S.NullOr(__S(73, __c2, 9))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(74, __c2, 10))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(74, __c2, 10))),
+          appInfos: S.optional(S.NullOr(__S(73, __c2, 9))),
+          appClips: S.optional(S.NullOr(__S(73, __c2, 9))),
+          appPricePoints: S.optional(S.NullOr(__S(68, __c2, 4))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(74, __c2, 10))),
+          appPriceSchedule: S.optional(S.NullOr(__S(68, __c2, 4))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(68, __c2, 4))),
+          inAppPurchases: S.optional(S.NullOr(__S(73, __c2, 9))),
+          subscriptionGroups: S.optional(S.NullOr(__S(73, __c2, 9))),
+          retentionMessages: S.optional(S.NullOr(__S(73, __c2, 9))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(73, __c2, 9))),
+          performanceOverviews: S.optional(S.NullOr(__S(68, __c2, 4))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(68, __c2, 4))),
+          appCustomProductPages: S.optional(S.NullOr(__S(73, __c2, 9))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(73, __c2, 9))),
+          promotedPurchases: S.optional(S.NullOr(__S(73, __c2, 9))),
+          appEvents: S.optional(S.NullOr(__S(73, __c2, 9))),
+          reviewSubmissions: S.optional(S.NullOr(__S(73, __c2, 9))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(74, __c2, 10))),
+          customerReviews: S.optional(S.NullOr(__S(68, __c2, 4))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(68, __c2, 4))),
+          gameCenterDetail: S.optional(S.NullOr(__S(74, __c2, 10))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(73, __c2, 9))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(68, __c2, 4))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(68, __c2, 4))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(68, __c2, 4))),
+          buildUploads: S.optional(S.NullOr(__S(68, __c2, 4))),
+          backgroundAssets: S.optional(S.NullOr(__S(68, __c2, 4))),
+          assetLibrary: S.optional(S.NullOr(__S(68, __c2, 4))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(68, __c2, 4))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(68, __c2, 4))),
+          searchKeywords: S.optional(S.NullOr(__S(68, __c2, 4))),
+          webhooks: S.optional(S.NullOr(__S(68, __c2, 4))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(73, __c2, 9))),
+        }),
+      ).annotate({ identifier: "AppRelationships" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(72, __c2, 8))),
+          relationships: S.optional(S.NullOr(__S(75, __c2, 11))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
+        }),
+      ).annotate({ identifier: "App" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(77, __c2, 13))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
+        }),
+      ).annotate({ identifier: "Territory" });
+    case 15:
+      return S.Union([__S(76, __c2, 12), __S(78, __c2, 14)]);
+    case 16:
+      return S.Array(__S(79, __c2, 15));
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8, __c1, 0));
-    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -908,12 +1033,12 @@ function __c3(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListAppPricePointV3EqualizationLinkagesRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(24, __c3, 0),
-          links: __S(34, __c4, 2),
-          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
+          data: __S(35, __c1, 3),
+          links: __S(128, __c4, 0),
+          meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "AppPricePointV3EqualizationsLinkagesResponse" });
   }
@@ -921,20 +1046,6 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          total: S.optional(S.NullOr(S.Number)),
-          limit: S.Number,
-          nextCursor: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagingInformationPaging" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          paging: __S(32, __c4, 0),
-        }),
-      ).annotate({ identifier: "PagingInformation" });
-    case 2:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
@@ -952,28 +1063,26 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appPricePoints]": S.optional(
-            __S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[territories]": S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(16, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v3/appPricePoints/{id}/equalizations", code: 200 })),
       ).annotate({ identifier: "ListAppPricePointV3EqualizationsRequest" });
     case 2:
-      return S.Array(__S(23, __c2, 7));
+      return S.Array(__S(71, __c2, 7));
     case 3:
-      return S.Array(S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(42, __c5, 2),
-          included: S.optional(S.NullOr(__S(43, __c5, 3))),
-          links: __S(34, __c4, 2),
-          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
+          data: __S(162, __c5, 2),
+          included: S.optional(S.NullOr(__S(80, __c2, 16))),
+          links: __S(128, __c4, 0),
+          meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "AppPricePointsV3Response" });
   }

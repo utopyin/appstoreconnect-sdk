@@ -559,7 +559,7 @@ export const createGameCenterMatchmakingRuleSet: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2, __c0, 2) as any as S.Schema<CreateGameCenterMatchmakingRuleSetRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<GameCenterMatchmakingRuleSetResponse>,
+  output: __S(17, __c1, 1) as any as S.Schema<GameCenterMatchmakingRuleSetResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -576,8 +576,8 @@ export const deleteGameCenterMatchmakingRuleSet: API.OperationMethod<
   DeleteGameCenterMatchmakingRuleSetError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<DeleteGameCenterMatchmakingRuleSetRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<DeleteGameCenterMatchmakingRuleSetResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<DeleteGameCenterMatchmakingRuleSetRequest>,
+  output: __S(145, __c9, 1) as any as S.Schema<DeleteGameCenterMatchmakingRuleSetResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -594,8 +594,8 @@ export const getGameCenterMatchmakingRuleSet: API.OperationMethod<
   GetGameCenterMatchmakingRuleSetError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetGameCenterMatchmakingRuleSetRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<GameCenterMatchmakingRuleSetResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<GetGameCenterMatchmakingRuleSetRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<GameCenterMatchmakingRuleSetResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -615,13 +615,13 @@ export const listGameCenterMatchmakingRuleSetMatchmakingQueueLinkages: API.Pagin
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      80,
-      __c10,
+      208,
+      __c13,
       0,
     ) as any as S.Schema<ListGameCenterMatchmakingRuleSetMatchmakingQueueLinkagesRequest>,
     output: __S(
-      96,
-      __c12,
+      240,
+      __c15,
       0,
     ) as any as S.Schema<GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponse>,
     errors: [],
@@ -652,11 +652,11 @@ export const listGameCenterMatchmakingRuleSetMatchmakingQueues: API.PaginatedOpe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      109,
-      __c13,
-      5,
+      256,
+      __c16,
+      0,
     ) as any as S.Schema<ListGameCenterMatchmakingRuleSetMatchmakingQueuesRequest>,
-    output: __S(111, __c13, 7) as any as S.Schema<GameCenterMatchmakingQueuesResponse>,
+    output: __S(258, __c16, 2) as any as S.Schema<GameCenterMatchmakingQueuesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -685,11 +685,15 @@ export const listGameCenterMatchmakingRuleSetRuleLinkages: API.PaginatedOperatio
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      120,
-      __c15,
+      288,
+      __c18,
       0,
     ) as any as S.Schema<ListGameCenterMatchmakingRuleSetRuleLinkagesRequest>,
-    output: __S(96, __c12, 0) as any as S.Schema<GameCenterMatchmakingRuleSetRulesLinkagesResponse>,
+    output: __S(
+      240,
+      __c15,
+      0,
+    ) as any as S.Schema<GameCenterMatchmakingRuleSetRulesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -717,8 +721,8 @@ export const listGameCenterMatchmakingRuleSetRules: API.PaginatedOperationMethod
   GameCenterMatchmakingRule
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(130, __c16, 2) as any as S.Schema<ListGameCenterMatchmakingRuleSetRulesRequest>,
-    output: __S(132, __c16, 4) as any as S.Schema<GameCenterMatchmakingRulesResponse>,
+    input: __S(304, __c19, 0) as any as S.Schema<ListGameCenterMatchmakingRuleSetRulesRequest>,
+    output: __S(306, __c19, 2) as any as S.Schema<GameCenterMatchmakingRulesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -746,8 +750,8 @@ export const listGameCenterMatchmakingRuleSets: API.PaginatedOperationMethod<
   GameCenterMatchmakingRuleSet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(136, __c17, 0) as any as S.Schema<ListGameCenterMatchmakingRuleSetsRequest>,
-    output: __S(138, __c17, 2) as any as S.Schema<GameCenterMatchmakingRuleSetsResponse>,
+    input: __S(320, __c20, 0) as any as S.Schema<ListGameCenterMatchmakingRuleSetsRequest>,
+    output: __S(321, __c20, 1) as any as S.Schema<GameCenterMatchmakingRuleSetsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -776,11 +780,15 @@ export const listGameCenterMatchmakingRuleSetTeamLinkages: API.PaginatedOperatio
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      144,
-      __c18,
+      336,
+      __c21,
       0,
     ) as any as S.Schema<ListGameCenterMatchmakingRuleSetTeamLinkagesRequest>,
-    output: __S(96, __c12, 0) as any as S.Schema<GameCenterMatchmakingRuleSetTeamsLinkagesResponse>,
+    output: __S(
+      240,
+      __c15,
+      0,
+    ) as any as S.Schema<GameCenterMatchmakingRuleSetTeamsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -808,8 +816,8 @@ export const listGameCenterMatchmakingRuleSetTeams: API.PaginatedOperationMethod
   GameCenterMatchmakingTeam
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(154, __c19, 2) as any as S.Schema<ListGameCenterMatchmakingRuleSetTeamsRequest>,
-    output: __S(156, __c19, 4) as any as S.Schema<GameCenterMatchmakingTeamsResponse>,
+    input: __S(352, __c22, 0) as any as S.Schema<ListGameCenterMatchmakingRuleSetTeamsRequest>,
+    output: __S(354, __c22, 2) as any as S.Schema<GameCenterMatchmakingTeamsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -835,8 +843,8 @@ export const updateGameCenterMatchmakingRuleSet: API.OperationMethod<
   UpdateGameCenterMatchmakingRuleSetError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(58, __c7, 2) as any as S.Schema<UpdateGameCenterMatchmakingRuleSetRequest>,
-  output: __S(10, __c1, 2) as any as S.Schema<GameCenterMatchmakingRuleSetResponse>,
+  input: __S(162, __c10, 2) as any as S.Schema<UpdateGameCenterMatchmakingRuleSetRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<GameCenterMatchmakingRuleSetResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -875,19 +883,17 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(44, __c5, 4),
-          included: S.optional(S.NullOr(__S(8, __c1, 0))),
-          links: __S(9, __c1, 1),
+          data: __S(84, __c5, 4),
+          included: S.optional(S.NullOr(__S(113, __c7, 1))),
+          links: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetResponse" });
   }
@@ -905,7 +911,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(16, __c2, 0),
+          paging: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -920,7 +926,7 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetRelationshipsTeamsDataItem" });
     case 1:
-      return S.Array(__S(24, __c3, 0));
+      return S.Array(__S(48, __c3, 0));
   }
 }
 function __c4(j: number): any {
@@ -954,17 +960,17 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(41, __c5, 1))),
-          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
-          data: S.optional(S.NullOr(__S(25, __c3, 1))),
+          links: S.optional(S.NullOr(__S(81, __c5, 1))),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
+          data: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetRelationshipsTeams" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          teams: S.optional(S.NullOr(__S(42, __c5, 2))),
-          rules: S.optional(S.NullOr(__S(42, __c5, 2))),
-          matchmakingQueues: S.optional(S.NullOr(__S(42, __c5, 2))),
+          teams: S.optional(S.NullOr(__S(82, __c5, 2))),
+          rules: S.optional(S.NullOr(__S(82, __c5, 2))),
+          matchmakingQueues: S.optional(S.NullOr(__S(82, __c5, 2))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetRelationships" });
     case 4:
@@ -972,14 +978,98 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(40, __c5, 0))),
-          relationships: S.optional(S.NullOr(__S(43, __c5, 3))),
-          links: S.optional(S.NullOr(__S(32, __c4, 0))),
+          attributes: S.optional(S.NullOr(__S(80, __c5, 0))),
+          relationships: S.optional(S.NullOr(__S(83, __c5, 3))),
+          links: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSet" });
+    case 5:
+      return S.Array(S.String);
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          referenceName: S.optional(S.NullOr(S.String)),
+          classicMatchmakingBundleIds: S.optional(S.NullOr(__S(85, __c5, 5))),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingQueueAttributes" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(48, __c3, 0))),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingQueueRelationshipsRuleSet" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          ruleSet: S.optional(S.NullOr(__S(87, __c5, 7))),
+          experimentRuleSet: S.optional(S.NullOr(__S(87, __c5, 7))),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingQueueRelationships" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(86, __c5, 6))),
+          relationships: S.optional(S.NullOr(__S(88, __c5, 8))),
+          links: S.optional(S.NullOr(__S(64, __c4, 0))),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingQueue" });
   }
 }
 function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          referenceName: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          expression: S.optional(S.NullOr(S.String)),
+          weight: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingRuleAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(96, __c6, 0))),
+          links: S.optional(S.NullOr(__S(64, __c4, 0))),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingRule" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Union([__S(89, __c5, 9), __S(97, __c6, 1), __S(129, __c8, 1)]);
+    case 1:
+      return S.Array(__S(112, __c7, 0));
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          referenceName: S.optional(S.NullOr(S.String)),
+          minPlayers: S.optional(S.NullOr(S.Number)),
+          maxPlayers: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingTeamAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(128, __c8, 0))),
+          links: S.optional(S.NullOr(__S(64, __c4, 0))),
+        }),
+      ).annotate({ identifier: "GameCenterMatchmakingTeam" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -995,7 +1085,7 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1009,39 +1099,39 @@ function __c7(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(56, __c7, 0)),
+          attributes: S.optional(__S(160, __c10, 0)),
         }),
       ).annotate({ identifier: "UpdateGameCenterMatchmakingRuleSetRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(57, __c7, 1),
+          data: __S(161, __c10, 1),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/gameCenterMatchmakingRuleSets/{id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateGameCenterMatchmakingRuleSetRequest" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterMatchmakingRuleSets]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterMatchmakingTeams]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterMatchmakingRules]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterMatchmakingQueues]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[matchmakingQueues]": S.optional(S.Number.pipe(T.Query())),
           "limit[rules]": S.optional(S.Number.pipe(T.Query())),
           "limit[teams]": S.optional(S.Number.pipe(T.Query())),
@@ -1051,13 +1141,13 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetGameCenterMatchmakingRuleSetRequest" });
   }
 }
-function __c9(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c10(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1075,7 +1165,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "ListGameCenterMatchmakingRuleSetMatchmakingQueueLinkagesRequest" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1087,64 +1177,32 @@ function __c11(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(25, __c3, 1),
-          links: __S(88, __c11, 0),
-          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          data: __S(49, __c3, 1),
+          links: __S(224, __c14, 0),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponse" });
   }
 }
-function __c13(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          referenceName: S.optional(S.NullOr(S.String)),
-          classicMatchmakingBundleIds: S.optional(S.NullOr(__S(104, __c13, 0))),
-        }),
-      ).annotate({ identifier: "GameCenterMatchmakingQueueAttributes" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(24, __c3, 0))),
-        }),
-      ).annotate({ identifier: "GameCenterMatchmakingQueueRelationshipsRuleSet" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ruleSet: S.optional(S.NullOr(__S(106, __c13, 2))),
-          experimentRuleSet: S.optional(S.NullOr(__S(106, __c13, 2))),
-        }),
-      ).annotate({ identifier: "GameCenterMatchmakingQueueRelationships" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(105, __c13, 1))),
-          relationships: S.optional(S.NullOr(__S(107, __c13, 3))),
-          links: S.optional(S.NullOr(__S(32, __c4, 0))),
-        }),
-      ).annotate({ identifier: "GameCenterMatchmakingQueue" });
-    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterMatchmakingQueues]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterMatchmakingRuleSets]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1154,26 +1212,26 @@ function __c13(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListGameCenterMatchmakingRuleSetMatchmakingQueuesRequest" });
-    case 6:
-      return S.Array(__S(108, __c13, 4));
-    case 7:
+    case 1:
+      return S.Array(__S(89, __c5, 9));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(110, __c13, 6),
-          included: S.optional(S.NullOr(__S(112, __c14, 0))),
-          links: __S(88, __c11, 0),
-          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          data: __S(257, __c16, 1),
+          included: S.optional(S.NullOr(__S(272, __c17, 0))),
+          links: __S(224, __c14, 0),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingQueuesResponse" });
   }
 }
-function __c14(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(44, __c5, 4));
+      return S.Array(__S(84, __c5, 4));
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1191,33 +1249,14 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListGameCenterMatchmakingRuleSetRuleLinkagesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
-          expression: S.optional(S.NullOr(S.String)),
-          weight: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "GameCenterMatchmakingRuleAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(128, __c16, 0))),
-          links: S.optional(S.NullOr(__S(32, __c4, 0))),
-        }),
-      ).annotate({ identifier: "GameCenterMatchmakingRule" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterMatchmakingRules]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -1225,37 +1264,37 @@ function __c16(j: number): any {
           T.Http({ method: "GET", uri: "/v1/gameCenterMatchmakingRuleSets/{id}/rules", code: 200 }),
         ),
       ).annotate({ identifier: "ListGameCenterMatchmakingRuleSetRulesRequest" });
-    case 3:
-      return S.Array(__S(129, __c16, 1));
-    case 4:
+    case 1:
+      return S.Array(__S(97, __c6, 1));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(131, __c16, 3),
-          links: __S(88, __c11, 0),
-          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          data: __S(305, __c19, 1),
+          links: __S(224, __c14, 0),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRulesResponse" });
   }
 }
-function __c17(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           "fields[gameCenterMatchmakingRuleSets]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterMatchmakingTeams]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterMatchmakingRules]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterMatchmakingQueues]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[matchmakingQueues]": S.optional(S.Number.pipe(T.Query())),
           "limit[rules]": S.optional(S.Number.pipe(T.Query())),
           "limit[teams]": S.optional(S.Number.pipe(T.Query())),
@@ -1263,19 +1302,17 @@ function __c17(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/gameCenterMatchmakingRuleSets", code: 200 })),
       ).annotate({ identifier: "ListGameCenterMatchmakingRuleSetsRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(112, __c14, 0),
-          included: S.optional(S.NullOr(__S(137, __c17, 1))),
-          links: __S(88, __c11, 0),
-          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          data: __S(272, __c17, 0),
+          included: S.optional(S.NullOr(__S(113, __c7, 1))),
+          links: __S(224, __c14, 0),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetsResponse" });
   }
 }
-function __c18(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1293,31 +1330,14 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ListGameCenterMatchmakingRuleSetTeamLinkagesRequest" });
   }
 }
-function __c19(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.NullOr(S.String)),
-          minPlayers: S.optional(S.NullOr(S.Number)),
-          maxPlayers: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "GameCenterMatchmakingTeamAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(152, __c19, 0))),
-          links: S.optional(S.NullOr(__S(32, __c4, 0))),
-        }),
-      ).annotate({ identifier: "GameCenterMatchmakingTeam" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterMatchmakingTeams]": S.optional(
-            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -1325,14 +1345,14 @@ function __c19(j: number): any {
           T.Http({ method: "GET", uri: "/v1/gameCenterMatchmakingRuleSets/{id}/teams", code: 200 }),
         ),
       ).annotate({ identifier: "ListGameCenterMatchmakingRuleSetTeamsRequest" });
-    case 3:
-      return S.Array(__S(153, __c19, 1));
-    case 4:
+    case 1:
+      return S.Array(__S(129, __c8, 1));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(155, __c19, 3),
-          links: __S(88, __c11, 0),
-          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          data: __S(353, __c22, 1),
+          links: __S(224, __c14, 0),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingTeamsResponse" });
   }

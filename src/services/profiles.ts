@@ -658,7 +658,7 @@ export const createProfile: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6, __c0, 6) as any as S.Schema<CreateProfileRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<ProfileResponse>,
+  output: __S(8, __c1, 0) as any as S.Schema<ProfileResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -675,8 +675,8 @@ export const deleteProfile: API.OperationMethod<
   DeleteProfileError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DeleteProfileRequest>,
-  output: __S(81, __c10, 1) as any as S.Schema<DeleteProfileResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<DeleteProfileRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<DeleteProfileResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -693,8 +693,8 @@ export const getProfile: API.OperationMethod<
   GetProfileError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetProfileRequest>,
-  output: __S(9, __c1, 1) as any as S.Schema<ProfileResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<GetProfileRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<ProfileResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -711,8 +711,8 @@ export const getProfileBundleId: API.OperationMethod<
   GetProfileBundleIdError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(107, __c13, 3) as any as S.Schema<GetProfileBundleIdRequest>,
-  output: __S(108, __c13, 4) as any as S.Schema<GetProfileBundleIdResponse>,
+  input: __S(120, __c15, 0) as any as S.Schema<GetProfileBundleIdRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<GetProfileBundleIdResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -729,8 +729,8 @@ export const getProfileBundleIdLinkage: API.OperationMethod<
   GetProfileBundleIdLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c14, 0) as any as S.Schema<GetProfileBundleIdLinkageRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<GetProfileBundleIdLinkageResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<GetProfileBundleIdLinkageRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<GetProfileBundleIdLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -749,8 +749,8 @@ export const listProfileCertificateLinkages: API.PaginatedOperationMethod<
   ProfileCertificatesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(120, __c15, 0) as any as S.Schema<ListProfileCertificateLinkagesRequest>,
-    output: __S(136, __c17, 0) as any as S.Schema<ProfileCertificatesLinkagesResponse>,
+    input: __S(136, __c17, 0) as any as S.Schema<ListProfileCertificateLinkagesRequest>,
+    output: __S(152, __c19, 0) as any as S.Schema<ProfileCertificatesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -778,8 +778,8 @@ export const listProfileCertificates: API.PaginatedOperationMethod<
   Certificate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(147, __c18, 3) as any as S.Schema<ListProfileCertificatesRequest>,
-    output: __S(149, __c18, 5) as any as S.Schema<CertificatesWithoutIncludesResponse>,
+    input: __S(160, __c20, 0) as any as S.Schema<ListProfileCertificatesRequest>,
+    output: __S(162, __c20, 2) as any as S.Schema<CertificatesWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -807,8 +807,8 @@ export const listProfileDeviceLinkages: API.PaginatedOperationMethod<
   ProfileDevicesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(152, __c19, 0) as any as S.Schema<ListProfileDeviceLinkagesRequest>,
-    output: __S(136, __c17, 0) as any as S.Schema<ProfileDevicesLinkagesResponse>,
+    input: __S(168, __c21, 0) as any as S.Schema<ListProfileDeviceLinkagesRequest>,
+    output: __S(152, __c19, 0) as any as S.Schema<ProfileDevicesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -836,8 +836,8 @@ export const listProfileDevices: API.PaginatedOperationMethod<
   Device
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(162, __c20, 2) as any as S.Schema<ListProfileDevicesRequest>,
-    output: __S(164, __c20, 4) as any as S.Schema<DevicesWithoutIncludesResponse>,
+    input: __S(176, __c22, 0) as any as S.Schema<ListProfileDevicesRequest>,
+    output: __S(178, __c22, 2) as any as S.Schema<DevicesWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -865,8 +865,8 @@ export const listProfiles: API.PaginatedOperationMethod<
   Profile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(169, __c21, 1) as any as S.Schema<ListProfilesRequest>,
-    output: __S(172, __c21, 4) as any as S.Schema<ProfilesResponse>,
+    input: __S(185, __c23, 1) as any as S.Schema<ListProfilesRequest>,
+    output: __S(187, __c23, 3) as any as S.Schema<ProfilesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -939,12 +939,10 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(74, __c9, 2),
-          included: S.optional(S.NullOr(__S(8, __c1, 0))),
+          data: __S(90, __c11, 2),
+          included: S.optional(S.NullOr(__S(92, __c11, 4))),
           links: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "ProfileResponse" });
@@ -1033,9 +1031,94 @@ function __c8(j: number): any {
           data: S.optional(S.NullOr(__S(40, __c5, 0))),
         }),
       ).annotate({ identifier: "ProfileRelationshipsDevices" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          identifier: S.optional(S.NullOr(S.String)),
+          seedId: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BundleIdAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          profiles: S.optional(S.NullOr(__S(64, __c8, 0))),
+          bundleIdCapabilities: S.optional(S.NullOr(__S(64, __c8, 0))),
+          app: S.optional(S.NullOr(__S(57, __c7, 1))),
+        }),
+      ).annotate({ identifier: "BundleIdRelationships" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(65, __c8, 1))),
+          relationships: S.optional(S.NullOr(__S(66, __c8, 2))),
+          links: S.optional(S.NullOr(__S(48, __c6, 0))),
+        }),
+      ).annotate({ identifier: "BundleId" });
   }
 }
 function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          certificateType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          serialNumber: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          certificateContent: S.optional(S.NullOr(S.String)),
+          activated: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "CertificateAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          passTypeId: S.optional(S.NullOr(__S(57, __c7, 1))),
+        }),
+      ).annotate({ identifier: "CertificateRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(72, __c9, 0))),
+          relationships: S.optional(S.NullOr(__S(73, __c9, 1))),
+          links: S.optional(S.NullOr(__S(48, __c6, 0))),
+        }),
+      ).annotate({ identifier: "Certificate" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          udid: S.optional(S.NullOr(S.String)),
+          deviceClass: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          addedDate: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DeviceAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(80, __c10, 0))),
+          links: S.optional(S.NullOr(__S(48, __c6, 0))),
+        }),
+      ).annotate({ identifier: "Device" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1063,14 +1146,18 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(72, __c9, 0))),
-          relationships: S.optional(S.NullOr(__S(73, __c9, 1))),
+          attributes: S.optional(S.NullOr(__S(88, __c11, 0))),
+          relationships: S.optional(S.NullOr(__S(89, __c11, 1))),
           links: S.optional(S.NullOr(__S(48, __c6, 0))),
         }),
       ).annotate({ identifier: "Profile" });
+    case 3:
+      return S.Union([__S(67, __c8, 3), __S(74, __c9, 2), __S(81, __c10, 1)]);
+    case 4:
+      return S.Array(__S(91, __c11, 3));
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1082,75 +1169,50 @@ function __c10(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteProfileResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[profiles]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[bundleIds]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[devices]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[certificates]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[profiles]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[bundleIds]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[devices]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[certificates]": S.optional(
+            __S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          include: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[certificates]": S.optional(S.Number.pipe(T.Query())),
           "limit[devices]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/profiles/{id}", code: 200 })),
       ).annotate({ identifier: "GetProfileRequest" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          platform: S.optional(S.NullOr(S.String)),
-          identifier: S.optional(S.NullOr(S.String)),
-          seedId: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "BundleIdAttributes" });
+          id: S.String.pipe(T.Label()),
+          "fields[bundleIds]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/profiles/{id}/bundleId", code: 200 })),
+      ).annotate({ identifier: "GetProfileBundleIdRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          profiles: S.optional(S.NullOr(__S(64, __c8, 0))),
-          bundleIdCapabilities: S.optional(S.NullOr(__S(64, __c8, 0))),
-          app: S.optional(S.NullOr(__S(57, __c7, 1))),
-        }),
-      ).annotate({ identifier: "BundleIdRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(104, __c13, 0))),
-          relationships: S.optional(S.NullOr(__S(105, __c13, 1))),
-          links: S.optional(S.NullOr(__S(48, __c6, 0))),
-        }),
-      ).annotate({ identifier: "BundleId" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[bundleIds]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/profiles/{id}/bundleId", code: 200 })),
-      ).annotate({ identifier: "GetProfileBundleIdRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(106, __c13, 2)),
+          data: S.NullOr(__S(67, __c8, 3)),
           links: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "GetProfileBundleIdResponse" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1169,7 +1231,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "GetProfileBundleIdLinkageResponse" });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1183,7 +1245,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListProfileCertificateLinkagesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1195,71 +1257,44 @@ function __c16(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           data: __S(40, __c5, 0),
-          links: __S(128, __c16, 0),
+          links: __S(144, __c18, 0),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "ProfileCertificatesLinkagesResponse" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          certificateType: S.optional(S.NullOr(S.String)),
-          displayName: S.optional(S.NullOr(S.String)),
-          serialNumber: S.optional(S.NullOr(S.String)),
-          platform: S.optional(S.NullOr(S.String)),
-          expirationDate: S.optional(S.NullOr(S.String)),
-          certificateContent: S.optional(S.NullOr(S.String)),
-          activated: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "CertificateAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          passTypeId: S.optional(S.NullOr(__S(57, __c7, 1))),
-        }),
-      ).annotate({ identifier: "CertificateRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(144, __c18, 0))),
-          relationships: S.optional(S.NullOr(__S(145, __c18, 1))),
-          links: S.optional(S.NullOr(__S(48, __c6, 0))),
-        }),
-      ).annotate({ identifier: "Certificate" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[certificates]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[certificates]": S.optional(
+            __S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/profiles/{id}/certificates", code: 200 })),
       ).annotate({ identifier: "ListProfileCertificatesRequest" });
-    case 4:
-      return S.Array(__S(146, __c18, 2));
-    case 5:
+    case 1:
+      return S.Array(__S(74, __c9, 2));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(148, __c18, 4),
-          links: __S(128, __c16, 0),
+          data: __S(161, __c20, 1),
+          links: __S(144, __c18, 0),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "CertificatesWithoutIncludesResponse" });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1273,83 +1308,64 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ListProfileDeviceLinkagesRequest" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          platform: S.optional(S.NullOr(S.String)),
-          udid: S.optional(S.NullOr(S.String)),
-          deviceClass: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.NullOr(S.String)),
-          model: S.optional(S.NullOr(S.String)),
-          addedDate: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DeviceAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(160, __c20, 0))),
-          links: S.optional(S.NullOr(__S(48, __c6, 0))),
-        }),
-      ).annotate({ identifier: "Device" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[devices]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[devices]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/profiles/{id}/devices", code: 200 })),
       ).annotate({ identifier: "ListProfileDevicesRequest" });
-    case 3:
-      return S.Array(__S(161, __c20, 1));
-    case 4:
+    case 1:
+      return S.Array(__S(81, __c10, 1));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(163, __c20, 3),
-          links: __S(128, __c16, 0),
+          data: __S(177, __c22, 1),
+          links: __S(144, __c18, 0),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "DevicesWithoutIncludesResponse" });
   }
 }
-function __c21(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          "filter[name]": S.optional(__S(168, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[profileType]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[profileState]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[id]": S.optional(__S(168, __c21, 0).pipe(T.Query(), T.CommaDelimited())),
-          sort: S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[profiles]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[bundleIds]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[devices]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[certificates]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[name]": S.optional(__S(184, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[profileType]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[profileState]": S.optional(
+            __S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          "filter[id]": S.optional(__S(184, __c23, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[profiles]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[bundleIds]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[devices]": S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[certificates]": S.optional(
+            __S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(112, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[certificates]": S.optional(S.Number.pipe(T.Query())),
           "limit[devices]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/profiles", code: 200 })),
       ).annotate({ identifier: "ListProfilesRequest" });
     case 2:
-      return S.Array(__S(74, __c9, 2));
+      return S.Array(__S(90, __c11, 2));
     case 3:
-      return S.Array(S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(170, __c21, 2),
-          included: S.optional(S.NullOr(__S(171, __c21, 3))),
-          links: __S(128, __c16, 0),
+          data: __S(186, __c23, 2),
+          included: S.optional(S.NullOr(__S(92, __c11, 4))),
+          links: __S(144, __c18, 0),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "ProfilesResponse" });

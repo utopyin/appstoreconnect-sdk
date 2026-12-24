@@ -363,7 +363,7 @@ export const createSubscriptionPrice: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(9, __c0, 9) as any as S.Schema<CreateSubscriptionPriceRequest>,
-  output: __S(16, __c0, 16) as any as S.Schema<SubscriptionPriceResponse>,
+  output: __S(19, __c0, 19) as any as S.Schema<SubscriptionPriceResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -437,8 +437,8 @@ export const listSubscriptionPriceAdditionalPriceTiers: API.PaginatedOperationMe
   SubscriptionPriceTier
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(232, __c7, 8) as any as S.Schema<ListSubscriptionPriceAdditionalPriceTiersRequest>,
-    output: __S(235, __c7, 11) as any as S.Schema<SubscriptionPriceTiersResponse>,
+    input: __S(226, __c7, 2) as any as S.Schema<ListSubscriptionPriceAdditionalPriceTiersRequest>,
+    output: __S(229, __c7, 5) as any as S.Schema<SubscriptionPriceTiersResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -563,19 +563,36 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "SubscriptionPrice" });
     case 14:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
     case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(14, __c0, 14))),
+          links: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "Territory" });
+    case 16:
+      return S.Union([__S(103, __c3, 7), __S(105, __c3, 9), __S(15, __c0, 15)]);
+    case 17:
+      return S.Array(__S(16, __c0, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 16:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           data: __S(13, __c0, 13),
-          included: S.optional(S.NullOr(__S(14, __c0, 14))),
-          links: __S(15, __c0, 15),
+          included: S.optional(S.NullOr(__S(17, __c0, 17))),
+          links: __S(18, __c0, 18),
         }),
       ).annotate({ identifier: "SubscriptionPriceResponse" });
   }
@@ -638,6 +655,54 @@ function __c3(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
+          proceedsYear2: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointAttributes" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointRelationshipsEqualizations" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(97, __c3, 1))),
+          equalizations: S.optional(S.NullOr(__S(101, __c3, 5))),
+          adjustedEqualizations: S.optional(S.NullOr(__S(101, __c3, 5))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointRelationships" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(100, __c3, 4))),
+          relationships: S.optional(S.NullOr(__S(102, __c3, 6))),
+          links: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePoint" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          subscriptionPricePoint: S.optional(S.NullOr(__S(97, __c3, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionPriceTierRelationships" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(96, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(104, __c3, 8))),
+          links: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "SubscriptionPriceTier" });
   }
 }
 function __c4(j: number): any {
@@ -695,71 +760,23 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          customerPrice: S.optional(S.NullOr(S.String)),
-          proceeds: S.optional(S.NullOr(S.String)),
-          proceedsYear2: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "SubscriptionPricePointAttributes" });
+      return S.Array(S.String);
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(98, __c3, 2))),
-        }),
-      ).annotate({ identifier: "SubscriptionPricePointRelationshipsEqualizations" });
+      return S.Array(S.String);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(S.NullOr(__S(97, __c3, 1))),
-          equalizations: S.optional(S.NullOr(__S(225, __c7, 1))),
-          adjustedEqualizations: S.optional(S.NullOr(__S(225, __c7, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionPricePointRelationships" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(224, __c7, 0))),
-          relationships: S.optional(S.NullOr(__S(226, __c7, 2))),
-          links: S.optional(S.NullOr(__S(99, __c3, 3))),
-        }),
-      ).annotate({ identifier: "SubscriptionPricePoint" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          subscriptionPricePoint: S.optional(S.NullOr(__S(97, __c3, 1))),
-        }),
-      ).annotate({ identifier: "SubscriptionPriceTierRelationships" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(96, __c3, 0))),
-          relationships: S.optional(S.NullOr(__S(228, __c7, 4))),
-          links: S.optional(S.NullOr(__S(99, __c3, 3))),
-        }),
-      ).annotate({ identifier: "SubscriptionPriceTier" });
-    case 6:
-      return S.Array(S.String);
-    case 7:
-      return S.Array(S.String);
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[subscription]": S.optional(__S(230, __c7, 6).pipe(T.Query(), T.CommaDelimited())),
-          "filter[territory]": S.optional(__S(230, __c7, 6).pipe(T.Query(), T.CommaDelimited())),
+          "filter[subscription]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[subscriptionPriceTiers]": S.optional(
-            __S(231, __c7, 7).pipe(T.Query(), T.CommaDelimited()),
+            __S(225, __c7, 1).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionPricePoints]": S.optional(
-            __S(231, __c7, 7).pipe(T.Query(), T.CommaDelimited()),
+            __S(225, __c7, 1).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(231, __c7, 7).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(225, __c7, 1).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -769,15 +786,15 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListSubscriptionPriceAdditionalPriceTiersRequest" });
-    case 9:
-      return S.Array(__S(229, __c7, 5));
-    case 10:
-      return S.Array(__S(227, __c7, 3));
-    case 11:
+    case 3:
+      return S.Array(__S(105, __c3, 9));
+    case 4:
+      return S.Array(__S(103, __c3, 7));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(233, __c7, 9),
-          included: S.optional(S.NullOr(__S(234, __c7, 10))),
+          data: __S(227, __c7, 3),
+          included: S.optional(S.NullOr(__S(228, __c7, 4))),
           links: __S(192, __c6, 0),
           meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),

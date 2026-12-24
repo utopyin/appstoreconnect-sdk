@@ -989,7 +989,7 @@ export const createAppStoreVersionExperimentTreatment: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateAppStoreVersionExperimentTreatmentRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<AppStoreVersionExperimentTreatmentResponse>,
+  output: __S(102, __c3, 6) as any as S.Schema<AppStoreVersionExperimentTreatmentResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1006,8 +1006,8 @@ export const deleteAppStoreVersionExperimentTreatment: API.OperationMethod<
   DeleteAppStoreVersionExperimentTreatmentError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteAppStoreVersionExperimentTreatmentRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<DeleteAppStoreVersionExperimentTreatmentResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteAppStoreVersionExperimentTreatmentRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<DeleteAppStoreVersionExperimentTreatmentResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1024,8 +1024,8 @@ export const getAppStoreVersionExperimentTreatment: API.OperationMethod<
   GetAppStoreVersionExperimentTreatmentError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetAppStoreVersionExperimentTreatmentRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<AppStoreVersionExperimentTreatmentResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetAppStoreVersionExperimentTreatmentRequest>,
+  output: __S(102, __c3, 6) as any as S.Schema<AppStoreVersionExperimentTreatmentResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1046,12 +1046,12 @@ export const listAppStoreVersionExperimentTreatmentAppStoreVersionExperimentTrea
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      56,
+      224,
       __c7,
       0,
     ) as any as S.Schema<ListAppStoreVersionExperimentTreatmentAppStoreVersionExperimentTreatmentLocalizationLinkagesRequest>,
     output: __S(
-      57,
+      225,
       __c7,
       1,
     ) as any as S.Schema<AppStoreVersionExperimentTreatmentAppStoreVersionExperimentTreatmentLocalizationsLinkagesResponse>,
@@ -1084,14 +1084,14 @@ export const listAppStoreVersionExperimentTreatmentAppStoreVersionExperimentTrea
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      76,
+      289,
       __c9,
-      4,
+      1,
     ) as any as S.Schema<ListAppStoreVersionExperimentTreatmentAppStoreVersionExperimentTreatmentLocalizationsRequest>,
     output: __S(
-      79,
+      306,
       __c9,
-      7,
+      18,
     ) as any as S.Schema<AppStoreVersionExperimentTreatmentLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1118,8 +1118,8 @@ export const updateAppStoreVersionExperimentTreatment: API.OperationMethod<
   UpdateAppStoreVersionExperimentTreatmentError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(82, __c10, 2) as any as S.Schema<UpdateAppStoreVersionExperimentTreatmentRequest>,
-  output: __S(30, __c3, 6) as any as S.Schema<AppStoreVersionExperimentTreatmentResponse>,
+  input: __S(322, __c10, 2) as any as S.Schema<UpdateAppStoreVersionExperimentTreatmentRequest>,
+  output: __S(102, __c3, 6) as any as S.Schema<AppStoreVersionExperimentTreatmentResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1141,7 +1141,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8, __c1, 0)),
+          data: S.optional(__S(32, __c1, 0)),
         }),
       ).annotate({
         identifier:
@@ -1197,50 +1197,14 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(9, __c1, 1),
+          paging: __S(33, __c1, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 3:
-      return S.Array(__S(8, __c1, 0));
+      return S.Array(__S(32, __c1, 0));
   }
 }
 function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(8, __c1, 0))),
-        }),
-      ).annotate({
-        identifier: "AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperiment",
-      });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-          related: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "RelationshipLinks" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(17, __c2, 1))),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
-          data: S.optional(S.NullOr(__S(11, __c1, 3))),
-        }),
-      ).annotate({
-        identifier:
-          "AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentTreatmentLocalizations",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ResourceLinks" });
-  }
-}
-function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1254,7 +1218,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
-          appIcon: S.optional(S.NullOr(__S(24, __c3, 0))),
+          appIcon: S.optional(S.NullOr(__S(64, __c2, 0))),
           appIconName: S.optional(S.NullOr(S.String)),
           promotedDate: S.optional(S.NullOr(S.String)),
         }),
@@ -1262,23 +1226,114 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersionExperiment: S.optional(S.NullOr(__S(16, __c2, 0))),
-          appStoreVersionExperimentV2: S.optional(S.NullOr(__S(16, __c2, 0))),
-          appStoreVersionExperimentTreatmentLocalizations: S.optional(S.NullOr(__S(18, __c2, 2))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({
+        identifier: "AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperiment",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(67, __c2, 3))),
+          meta: S.optional(S.NullOr(__S(34, __c1, 2))),
+          data: S.optional(S.NullOr(__S(35, __c1, 3))),
+        }),
+      ).annotate({
+        identifier:
+          "AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentTreatmentLocalizations",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersionExperiment: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionExperimentV2: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionExperimentTreatmentLocalizations: S.optional(S.NullOr(__S(68, __c2, 4))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentTreatmentRelationships" });
-    case 3:
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ResourceLinks" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(25, __c3, 1))),
-          relationships: S.optional(S.NullOr(__S(26, __c3, 2))),
-          links: S.optional(S.NullOr(__S(19, __c2, 3))),
+          attributes: S.optional(S.NullOr(__S(65, __c2, 1))),
+          relationships: S.optional(S.NullOr(__S(69, __c2, 5))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentTreatment" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          locale: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationAttributes" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersionExperimentTreatment: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appScreenshotSets: S.optional(S.NullOr(__S(68, __c2, 4))),
+          appPreviewSets: S.optional(S.NullOr(__S(68, __c2, 4))),
+          placements: S.optional(S.NullOr(__S(68, __c2, 4))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationRelationships" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(72, __c2, 8))),
+          relationships: S.optional(S.NullOr(__S(73, __c2, 9))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalization" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          trafficProportion: S.optional(S.NullOr(S.Number)),
+          state: S.optional(S.NullOr(S.String)),
+          reviewRequired: S.optional(S.NullOr(S.Boolean)),
+          startDate: S.optional(S.NullOr(S.String)),
+          endDate: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersion: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionExperimentTreatments: S.optional(S.NullOr(__S(68, __c2, 4))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperimentRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(96, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(97, __c3, 1))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
+        }),
+      ).annotate({ identifier: "AppStoreVersionExperiment" });
+    case 3:
+      return S.Union([__S(74, __c2, 10), __S(98, __c3, 2)]);
     case 4:
-      return S.Array(S.Unknown);
+      return S.Array(__S(99, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1288,9 +1343,9 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(27, __c3, 3),
-          included: S.optional(S.NullOr(__S(28, __c3, 4))),
-          links: __S(29, __c3, 5),
+          data: __S(71, __c2, 7),
+          included: S.optional(S.NullOr(__S(100, __c3, 4))),
+          links: __S(101, __c3, 5),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentTreatmentResponse" });
   }
@@ -1322,15 +1377,15 @@ function __c5(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appStoreVersionExperimentTreatments]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperimentTreatmentLocalizations]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appStoreVersionExperimentTreatmentLocalizations]": S.optional(
             S.Number.pipe(T.Query()),
           ),
@@ -1368,9 +1423,9 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(11, __c1, 3),
-          links: __S(64, __c8, 0),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
+          data: __S(35, __c1, 3),
+          links: __S(256, __c8, 0),
+          meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({
         identifier:
@@ -1393,54 +1448,29 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          locale: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationAttributes" });
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersionExperimentTreatment: S.optional(S.NullOr(__S(16, __c2, 0))),
-          appScreenshotSets: S.optional(S.NullOr(__S(18, __c2, 2))),
-          appPreviewSets: S.optional(S.NullOr(__S(18, __c2, 2))),
-          placements: S.optional(S.NullOr(__S(18, __c2, 2))),
-        }),
-      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(72, __c9, 0))),
-          relationships: S.optional(S.NullOr(__S(73, __c9, 1))),
-          links: S.optional(S.NullOr(__S(19, __c2, 3))),
-        }),
-      ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalization" });
-    case 3:
-      return S.Array(S.String);
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[locale]": S.optional(__S(75, __c9, 3).pipe(T.Query(), T.CommaDelimited())),
+          "filter[locale]": S.optional(__S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionExperimentTreatmentLocalizations]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperimentTreatments]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appScreenshotSets]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appPreviewSets]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appAssetLibraryPlacements]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appScreenshotSets]": S.optional(S.Number.pipe(T.Query())),
           "limit[appPreviewSets]": S.optional(S.Number.pipe(T.Query())),
           "limit[placements]": S.optional(S.Number.pipe(T.Query())),
@@ -1456,17 +1486,124 @@ function __c9(j: number): any {
         identifier:
           "ListAppStoreVersionExperimentTreatmentAppStoreVersionExperimentTreatmentLocalizationsRequest",
       });
+    case 2:
+      return S.Array(__S(74, __c2, 10));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "StateDetail" });
+    case 4:
+      return S.Array(__S(291, __c9, 3));
     case 5:
-      return S.Array(__S(74, __c9, 2));
+      return S.suspend(() =>
+        S.Struct({
+          mediaType: S.optional(S.NullOr(S.String)),
+          placementType: S.optional(S.NullOr(S.String)),
+          placementGroup: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          stateDetails: S.optional(S.NullOr(__S(292, __c9, 4))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementAttributes" });
     case 6:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          appEventLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          retentionMessageVersion: S.optional(S.NullOr(__S(66, __c2, 2))),
+          image: S.optional(S.NullOr(__S(66, __c2, 2))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementImageRelationships" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(77, __c9, 5),
-          included: S.optional(S.NullOr(__S(78, __c9, 6))),
-          links: __S(64, __c8, 0),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
+          appEventLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          retentionMessageVersion: S.optional(S.NullOr(__S(66, __c2, 2))),
+          video: S.optional(S.NullOr(__S(66, __c2, 2))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacementVideoRelationships" });
+    case 8:
+      return S.Union([__S(294, __c9, 6), __S(295, __c9, 7)]);
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(293, __c9, 5))),
+          relationships: S.optional(S.NullOr(__S(296, __c9, 8))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
+        }),
+      ).annotate({ identifier: "AppAssetLibraryPlacement" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          previewType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppPreviewSetAttributes" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appPreviews: S.optional(S.NullOr(__S(68, __c2, 4))),
+        }),
+      ).annotate({ identifier: "AppPreviewSetRelationships" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(298, __c9, 10))),
+          relationships: S.optional(S.NullOr(__S(299, __c9, 11))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
+        }),
+      ).annotate({ identifier: "AppPreviewSet" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          screenshotDisplayType: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppScreenshotSetAttributes" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(66, __c2, 2))),
+          appScreenshots: S.optional(S.NullOr(__S(68, __c2, 4))),
+        }),
+      ).annotate({ identifier: "AppScreenshotSetRelationships" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(301, __c9, 13))),
+          relationships: S.optional(S.NullOr(__S(302, __c9, 14))),
+          links: S.optional(S.NullOr(__S(70, __c2, 6))),
+        }),
+      ).annotate({ identifier: "AppScreenshotSet" });
+    case 16:
+      return S.Union([__S(297, __c9, 9), __S(300, __c9, 12), __S(303, __c9, 15), __S(71, __c2, 7)]);
+    case 17:
+      return S.Array(__S(304, __c9, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(290, __c9, 2),
+          included: S.optional(S.NullOr(__S(305, __c9, 17))),
+          links: __S(256, __c8, 0),
+          meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalizationsResponse" });
   }
@@ -1485,14 +1622,14 @@ function __c10(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(80, __c10, 0)),
+          attributes: S.optional(__S(320, __c10, 0)),
         }),
       ).annotate({ identifier: "UpdateAppStoreVersionExperimentTreatmentRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(81, __c10, 1),
+          data: __S(321, __c10, 1),
         }).pipe(
           T.Http({
             method: "PATCH",

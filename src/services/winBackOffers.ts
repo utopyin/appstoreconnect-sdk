@@ -404,7 +404,7 @@ export const createWinBackOffer: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7, __c0, 7) as any as S.Schema<CreateWinBackOfferRequest>,
-  output: __S(39, __c4, 7) as any as S.Schema<WinBackOfferResponse>,
+  output: __S(70, __c4, 6) as any as S.Schema<WinBackOfferResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -421,8 +421,8 @@ export const deleteWinBackOffer: API.OperationMethod<
   DeleteWinBackOfferError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteWinBackOfferRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<DeleteWinBackOfferResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<DeleteWinBackOfferRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<DeleteWinBackOfferResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -439,8 +439,8 @@ export const getWinBackOffer: API.OperationMethod<
   GetWinBackOfferError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetWinBackOfferRequest>,
-  output: __S(39, __c4, 7) as any as S.Schema<WinBackOfferResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetWinBackOfferRequest>,
+  output: __S(70, __c4, 6) as any as S.Schema<WinBackOfferResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -459,8 +459,8 @@ export const listWinBackOfferPriceLinkages: API.PaginatedOperationMethod<
   WinBackOfferPricesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListWinBackOfferPriceLinkagesRequest>,
-    output: __S(65, __c8, 1) as any as S.Schema<WinBackOfferPricesLinkagesResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListWinBackOfferPriceLinkagesRequest>,
+    output: __S(129, __c8, 1) as any as S.Schema<WinBackOfferPricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -488,8 +488,8 @@ export const listWinBackOfferPrices: API.PaginatedOperationMethod<
   WinBackOfferPrice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(81, __c10, 1) as any as S.Schema<ListWinBackOfferPricesRequest>,
-    output: __S(83, __c10, 3) as any as S.Schema<WinBackOfferPricesResponse>,
+    input: __S(161, __c10, 1) as any as S.Schema<ListWinBackOfferPricesRequest>,
+    output: __S(170, __c10, 10) as any as S.Schema<WinBackOfferPricesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -515,8 +515,8 @@ export const updateWinBackOffer: API.OperationMethod<
   UpdateWinBackOfferError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(90, __c11, 2) as any as S.Schema<UpdateWinBackOfferRequest>,
-  output: __S(39, __c4, 7) as any as S.Schema<WinBackOfferResponse>,
+  input: __S(178, __c11, 2) as any as S.Schema<UpdateWinBackOfferRequest>,
+  output: __S(70, __c4, 6) as any as S.Schema<WinBackOfferResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -537,7 +537,7 @@ function __c0(j: number): any {
           offerMode: S.String,
           periodCount: S.Number,
           customerEligibilityPaidSubscriptionDurationInMonths: S.Number,
-          customerEligibilityTimeSinceLastSubscribedInMonths: __S(32, __c4, 0),
+          customerEligibilityTimeSinceLastSubscribedInMonths: __S(64, __c4, 0),
           customerEligibilityWaitBetweenOffersInMonths: S.optional(S.NullOr(S.Number)),
           startDate: S.String,
           endDate: S.optional(S.NullOr(S.String)),
@@ -549,13 +549,13 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(8, __c1, 0),
+          data: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "CreateWinBackOfferRequestDataRelationshipsSubscription" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
+          data: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "CreateWinBackOfferRequestDataRelationshipsPrices" });
     case 3:
@@ -611,7 +611,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(9, __c1, 1),
+          paging: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -619,7 +619,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8, __c1, 0));
+      return S.Array(__S(16, __c1, 0));
   }
 }
 function __c3(j: number): any {
@@ -628,32 +628,39 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "ResourceLinks" });
+      ).annotate({ identifier: "RelationshipLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(8, __c1, 0))),
+          self: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "WinBackOfferPriceRelationshipsTerritory" });
+      ).annotate({ identifier: "ResourceLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(S.NullOr(__S(25, __c3, 1))),
-          subscriptionPricePoint: S.optional(S.NullOr(__S(25, __c3, 1))),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
+        }),
+      ).annotate({ identifier: "WinBackOfferPriceRelationshipsTerritory" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(50, __c3, 2))),
+          subscriptionPricePoint: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "WinBackOfferPriceRelationships" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(S.NullOr(__S(26, __c3, 2))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(51, __c3, 3))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "WinBackOfferPrice" });
-    case 4:
-      return S.Array(__S(27, __c3, 3));
+    case 5:
+      return S.Array(__S(52, __c3, 4));
   }
 }
 function __c4(j: number): any {
@@ -675,7 +682,7 @@ function __c4(j: number): any {
           periodCount: S.optional(S.NullOr(S.Number)),
           customerEligibilityPaidSubscriptionDurationInMonths: S.optional(S.NullOr(S.Number)),
           customerEligibilityTimeSinceLastSubscribedInMonths: S.optional(
-            S.NullOr(__S(32, __c4, 0)),
+            S.NullOr(__S(64, __c4, 0)),
           ),
           customerEligibilityWaitBetweenOffersInMonths: S.optional(S.NullOr(S.Number)),
           startDate: S.optional(S.NullOr(S.String)),
@@ -688,46 +695,39 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-          related: S.optional(S.NullOr(S.String)),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
-      ).annotate({ identifier: "RelationshipLinks" });
+      ).annotate({ identifier: "WinBackOfferRelationshipsPrices" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(34, __c4, 2))),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
-        }),
-      ).annotate({ identifier: "WinBackOfferRelationshipsPrices" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          prices: S.optional(S.NullOr(__S(35, __c4, 3))),
+          prices: S.optional(S.NullOr(__S(66, __c4, 2))),
         }),
       ).annotate({ identifier: "WinBackOfferRelationships" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(33, __c4, 1))),
-          relationships: S.optional(S.NullOr(__S(36, __c4, 4))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
+          attributes: S.optional(S.NullOr(__S(65, __c4, 1))),
+          relationships: S.optional(S.NullOr(__S(67, __c4, 3))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "WinBackOffer" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(37, __c4, 5),
-          included: S.optional(S.NullOr(__S(28, __c3, 4))),
-          links: __S(38, __c4, 6),
+          data: __S(68, __c4, 4),
+          included: S.optional(S.NullOr(__S(53, __c3, 5))),
+          links: __S(69, __c4, 5),
         }),
       ).annotate({ identifier: "WinBackOfferResponse" });
   }
@@ -750,11 +750,13 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[winBackOffers]": S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[winBackOfferPrices]": S.optional(
-            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+          "fields[winBackOffers]": S.optional(
+            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[winBackOfferPrices]": S.optional(
+            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+          ),
+          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[prices]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/winBackOffers/{id}", code: 200 })),
       ).annotate({ identifier: "GetWinBackOfferRequest" });
@@ -781,9 +783,9 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
-          links: __S(72, __c9, 0),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
+          data: __S(32, __c2, 0),
+          links: __S(144, __c9, 0),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "WinBackOfferPricesLinkagesResponse" });
   }
@@ -808,28 +810,77 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(80, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[winBackOfferPrices]": S.optional(
-            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[subscriptionPricePoints]": S.optional(
-            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/winBackOffers/{id}/prices", code: 200 })),
       ).annotate({ identifier: "ListWinBackOfferPricesRequest" });
     case 2:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
+          proceedsYear2: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(28, __c3, 4),
-          included: S.optional(S.NullOr(__S(82, __c10, 2))),
-          links: __S(72, __c9, 0),
-          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointRelationshipsEqualizations" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(50, __c3, 2))),
+          equalizations: S.optional(S.NullOr(__S(163, __c10, 3))),
+          adjustedEqualizations: S.optional(S.NullOr(__S(163, __c10, 3))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePointRelationships" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(162, __c10, 2))),
+          relationships: S.optional(S.NullOr(__S(164, __c10, 4))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "SubscriptionPricePoint" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(166, __c10, 6))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "Territory" });
+    case 8:
+      return S.Union([__S(165, __c10, 5), __S(167, __c10, 7)]);
+    case 9:
+      return S.Array(__S(168, __c10, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(53, __c3, 5),
+          included: S.optional(S.NullOr(__S(169, __c10, 9))),
+          links: __S(144, __c9, 0),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "WinBackOfferPricesResponse" });
   }
@@ -841,7 +892,7 @@ function __c11(j: number): any {
         S.Struct({
           customerEligibilityPaidSubscriptionDurationInMonths: S.optional(S.NullOr(S.Number)),
           customerEligibilityTimeSinceLastSubscribedInMonths: S.optional(
-            S.NullOr(__S(32, __c4, 0)),
+            S.NullOr(__S(64, __c4, 0)),
           ),
           customerEligibilityWaitBetweenOffersInMonths: S.optional(S.NullOr(S.Number)),
           startDate: S.optional(S.NullOr(S.String)),
@@ -855,14 +906,14 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(88, __c11, 0)),
+          attributes: S.optional(__S(176, __c11, 0)),
         }),
       ).annotate({ identifier: "UpdateWinBackOfferRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(89, __c11, 1),
+          data: __S(177, __c11, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/winBackOffers/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateWinBackOfferRequest" });
   }

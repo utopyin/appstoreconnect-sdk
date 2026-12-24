@@ -382,7 +382,7 @@ export const createAlternativeDistributionPackage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<CreateAlternativeDistributionPackageRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<AlternativeDistributionPackageResponse>,
+  output: __S(17, __c1, 1) as any as S.Schema<AlternativeDistributionPackageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -399,8 +399,8 @@ export const getAlternativeDistributionPackage: API.OperationMethod<
   GetAlternativeDistributionPackageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetAlternativeDistributionPackageRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<AlternativeDistributionPackageResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetAlternativeDistributionPackageRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<AlternativeDistributionPackageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -420,12 +420,12 @@ export const listAlternativeDistributionPackageVersionLinkages: API.PaginatedOpe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      48,
+      96,
       __c6,
       0,
     ) as any as S.Schema<ListAlternativeDistributionPackageVersionLinkagesRequest>,
     output: __S(
-      49,
+      97,
       __c6,
       1,
     ) as any as S.Schema<AlternativeDistributionPackageVersionsLinkagesResponse>,
@@ -456,8 +456,8 @@ export const listAlternativeDistributionPackageVersions: API.PaginatedOperationM
   AlternativeDistributionPackageVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c8, 0) as any as S.Schema<ListAlternativeDistributionPackageVersionsRequest>,
-    output: __S(66, __c8, 2) as any as S.Schema<AlternativeDistributionPackageVersionsResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListAlternativeDistributionPackageVersionsRequest>,
+    output: __S(133, __c8, 5) as any as S.Schema<AlternativeDistributionPackageVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -481,7 +481,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
+          data: __S(32, __c2, 0),
         }),
       ).annotate({
         identifier: "CreateAlternativeDistributionPackageRequestDataRelationshipsAppStoreVersion",
@@ -512,51 +512,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hash: S.optional(S.NullOr(S.String)),
-          algorithm: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "ChecksumsFile" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          file: S.optional(S.NullOr(__S(8, __c1, 0))),
-          composite: S.optional(S.NullOr(__S(8, __c1, 0))),
-        }),
-      ).annotate({ identifier: "Checksums" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          sourceFileChecksum: S.optional(S.NullOr(__S(9, __c1, 1))),
-        }),
-      ).annotate({ identifier: "AlternativeDistributionPackageAttributes" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          versions: S.optional(S.NullOr(__S(25, __c3, 1))),
-        }),
-      ).annotate({ identifier: "AlternativeDistributionPackageRelationships" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(10, __c1, 2))),
-          relationships: S.optional(S.NullOr(__S(11, __c1, 3))),
-          links: S.optional(S.NullOr(__S(26, __c3, 2))),
-        }),
-      ).annotate({ identifier: "AlternativeDistributionPackage" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 6:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12, __c1, 4),
-          included: S.optional(S.NullOr(__S(31, __c3, 7))),
-          links: __S(13, __c1, 5),
+          data: __S(55, __c3, 7),
+          included: S.optional(S.NullOr(__S(60, __c3, 12))),
+          links: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageResponse" });
   }
@@ -584,11 +548,11 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(17, __c2, 1),
+          paging: __S(33, __c2, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 3:
-      return S.Array(__S(16, __c2, 0));
+      return S.Array(__S(32, __c2, 0));
   }
 }
 function __c3(j: number): any {
@@ -596,25 +560,61 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "ChecksumsFile" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          file: S.optional(S.NullOr(__S(48, __c3, 0))),
+          composite: S.optional(S.NullOr(__S(48, __c3, 0))),
+        }),
+      ).annotate({ identifier: "Checksums" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          sourceFileChecksum: S.optional(S.NullOr(__S(49, __c3, 1))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageAttributes" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           self: S.optional(S.NullOr(S.String)),
           related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
-    case 1:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
-          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
-          data: S.optional(S.NullOr(__S(19, __c2, 3))),
+          links: S.optional(S.NullOr(__S(51, __c3, 3))),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
+          data: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageRelationshipsVersions" });
-    case 2:
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          versions: S.optional(S.NullOr(__S(52, __c3, 4))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageRelationships" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
-    case 3:
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(50, __c3, 2))),
+          relationships: S.optional(S.NullOr(__S(53, __c3, 5))),
+          links: S.optional(S.NullOr(__S(54, __c3, 6))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackage" });
+    case 8:
       return S.suspend(() =>
         S.Struct({
           url: S.optional(S.NullOr(S.String)),
@@ -624,35 +624,35 @@ function __c3(j: number): any {
           state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionAttributes" });
-    case 4:
+    case 9:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({
         identifier:
           "AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackage",
       });
-    case 5:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          variants: S.optional(S.NullOr(__S(25, __c3, 1))),
-          deltas: S.optional(S.NullOr(__S(25, __c3, 1))),
-          alternativeDistributionPackage: S.optional(S.NullOr(__S(28, __c3, 4))),
+          variants: S.optional(S.NullOr(__S(52, __c3, 4))),
+          deltas: S.optional(S.NullOr(__S(52, __c3, 4))),
+          alternativeDistributionPackage: S.optional(S.NullOr(__S(57, __c3, 9))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionRelationships" });
-    case 6:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(27, __c3, 3))),
-          relationships: S.optional(S.NullOr(__S(29, __c3, 5))),
-          links: S.optional(S.NullOr(__S(26, __c3, 2))),
+          attributes: S.optional(S.NullOr(__S(56, __c3, 8))),
+          relationships: S.optional(S.NullOr(__S(58, __c3, 10))),
+          links: S.optional(S.NullOr(__S(54, __c3, 6))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersion" });
-    case 7:
-      return S.Array(__S(30, __c3, 6));
+    case 12:
+      return S.Array(__S(59, __c3, 11));
   }
 }
 function __c4(j: number): any {
@@ -662,12 +662,12 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[alternativeDistributionPackages]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackageVersions]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[versions]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/alternativeDistributionPackages/{id}", code: 200 }),
@@ -700,9 +700,9 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(19, __c2, 3),
-          links: __S(56, __c7, 0),
-          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
+          data: __S(35, __c2, 3),
+          links: __S(112, __c7, 0),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionsLinkagesResponse" });
   }
@@ -725,21 +725,21 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[state]": S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[state]": S.optional(__S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[alternativeDistributionPackageVersions]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackageVariants]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackageDeltas]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackages]": S.optional(
-            __S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(40, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[variants]": S.optional(S.Number.pipe(T.Query())),
           "limit[deltas]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -752,14 +752,34 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListAlternativeDistributionPackageVersionsRequest" });
     case 1:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          url: S.optional(S.NullOr(S.String)),
+          urlExpirationDate: S.optional(S.NullOr(S.String)),
+          alternativeDistributionKeyBlob: S.optional(S.NullOr(S.String)),
+          fileChecksum: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageDeltaAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(31, __c3, 7),
-          included: S.optional(S.NullOr(__S(65, __c8, 1))),
-          links: __S(56, __c7, 0),
-          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(129, __c8, 1))),
+          links: S.optional(S.NullOr(__S(54, __c3, 6))),
+        }),
+      ).annotate({ identifier: "AlternativeDistributionPackageDelta" });
+    case 3:
+      return S.Union([__S(130, __c8, 2), __S(130, __c8, 2), __S(55, __c3, 7)]);
+    case 4:
+      return S.Array(__S(131, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(60, __c3, 12),
+          included: S.optional(S.NullOr(__S(132, __c8, 4))),
+          links: __S(112, __c7, 0),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionsResponse" });
   }

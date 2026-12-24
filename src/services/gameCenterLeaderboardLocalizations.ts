@@ -411,7 +411,7 @@ export const createGameCenterLeaderboardLocalizationV2: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateGameCenterLeaderboardLocalizationV2Request>,
-  output: __S(49, __c3, 1) as any as S.Schema<GameCenterLeaderboardLocalizationV2Response>,
+  output: __S(105, __c3, 9) as any as S.Schema<GameCenterLeaderboardLocalizationV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -428,8 +428,8 @@ export const deleteGameCenterLeaderboardLocalizationV2: API.OperationMethod<
   DeleteGameCenterLeaderboardLocalizationV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<DeleteGameCenterLeaderboardLocalizationV2Request>,
-  output: __S(65, __c4, 1) as any as S.Schema<DeleteGameCenterLeaderboardLocalizationV2Response>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteGameCenterLeaderboardLocalizationV2Request>,
+  output: __S(129, __c4, 1) as any as S.Schema<DeleteGameCenterLeaderboardLocalizationV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -446,8 +446,8 @@ export const getGameCenterLeaderboardLocalizationV2: API.OperationMethod<
   GetGameCenterLeaderboardLocalizationV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetGameCenterLeaderboardLocalizationV2Request>,
-  output: __S(49, __c3, 1) as any as S.Schema<GameCenterLeaderboardLocalizationV2Response>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetGameCenterLeaderboardLocalizationV2Request>,
+  output: __S(105, __c3, 9) as any as S.Schema<GameCenterLeaderboardLocalizationV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -464,12 +464,8 @@ export const getGameCenterLeaderboardLocalizationV2Image: API.OperationMethod<
   GetGameCenterLeaderboardLocalizationV2ImageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(123, __c7, 11) as any as S.Schema<GetGameCenterLeaderboardLocalizationV2ImageRequest>,
-  output: __S(
-    125,
-    __c7,
-    13,
-  ) as any as S.Schema<GetGameCenterLeaderboardLocalizationV2ImageResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetGameCenterLeaderboardLocalizationV2ImageRequest>,
+  output: __S(226, __c7, 2) as any as S.Schema<GetGameCenterLeaderboardLocalizationV2ImageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -487,12 +483,12 @@ export const getGameCenterLeaderboardLocalizationV2ImageLinkage: API.OperationMe
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    128,
+    256,
     __c8,
     0,
   ) as any as S.Schema<GetGameCenterLeaderboardLocalizationV2ImageLinkageRequest>,
   output: __S(
-    129,
+    257,
     __c8,
     1,
   ) as any as S.Schema<GetGameCenterLeaderboardLocalizationV2ImageLinkageResponse>,
@@ -512,8 +508,8 @@ export const updateGameCenterLeaderboardLocalizationV2: API.OperationMethod<
   UpdateGameCenterLeaderboardLocalizationV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(146, __c9, 2) as any as S.Schema<UpdateGameCenterLeaderboardLocalizationV2Request>,
-  output: __S(49, __c3, 1) as any as S.Schema<GameCenterLeaderboardLocalizationV2Response>,
+  input: __S(290, __c9, 2) as any as S.Schema<UpdateGameCenterLeaderboardLocalizationV2Request>,
+  output: __S(105, __c3, 9) as any as S.Schema<GameCenterLeaderboardLocalizationV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -539,7 +535,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c1, 0),
+          data: __S(32, __c1, 0),
         }),
       ).annotate({
         identifier: "CreateGameCenterLeaderboardLocalizationV2RequestDataRelationshipsVersion",
@@ -605,7 +601,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(16, __c1, 0))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardLocalizationV2RelationshipsVersion" });
     case 2:
@@ -618,15 +614,15 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(34, __c2, 2))),
-          data: S.optional(S.NullOr(__S(16, __c1, 0))),
+          links: S.optional(S.NullOr(__S(66, __c2, 2))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardLocalizationV2RelationshipsImage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.NullOr(__S(33, __c2, 1))),
-          image: S.optional(S.NullOr(__S(35, __c2, 3))),
+          version: S.optional(S.NullOr(__S(65, __c2, 1))),
+          image: S.optional(S.NullOr(__S(67, __c2, 3))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardLocalizationV2Relationships" });
     case 5:
@@ -640,23 +636,145 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(32, __c2, 0))),
-          relationships: S.optional(S.NullOr(__S(36, __c2, 4))),
-          links: S.optional(S.NullOr(__S(37, __c2, 5))),
+          attributes: S.optional(S.NullOr(__S(64, __c2, 0))),
+          relationships: S.optional(S.NullOr(__S(68, __c2, 4))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardLocalizationV2" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpHeader" });
+    case 9:
+      return S.Array(__S(72, __c2, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(73, __c2, 9))),
+        }),
+      ).annotate({ identifier: "UploadOperation" });
+    case 11:
+      return S.Array(__S(74, __c2, 10));
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaStateError" });
+    case 13:
+      return S.Array(__S(76, __c2, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(77, __c2, 13))),
+          warnings: S.optional(S.NullOr(__S(77, __c2, 13))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaAssetState" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(71, __c2, 7))),
+          uploadOperations: S.optional(S.NullOr(__S(75, __c2, 11))),
+          assetDeliveryState: S.optional(S.NullOr(__S(78, __c2, 14))),
+        }),
+      ).annotate({ identifier: "GameCenterLeaderboardImageV2Attributes" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          localization: S.optional(S.NullOr(__S(65, __c2, 1))),
+        }),
+      ).annotate({ identifier: "GameCenterLeaderboardImageV2Relationships" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(79, __c2, 15))),
+          relationships: S.optional(S.NullOr(__S(80, __c2, 16))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "GameCenterLeaderboardImageV2" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.Number)),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "GameCenterLeaderboardVersionV2Attributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(38, __c2, 6),
-          included: S.optional(S.NullOr(__S(48, __c3, 0))),
-          links: __S(17, __c1, 1),
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(97, __c3, 1),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
+    case 3:
+      return S.Array(__S(32, __c1, 0));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(66, __c2, 2))),
+          meta: S.optional(S.NullOr(__S(98, __c3, 2))),
+          data: S.optional(S.NullOr(__S(99, __c3, 3))),
+        }),
+      ).annotate({ identifier: "GameCenterLeaderboardVersionV2RelationshipsLocalizations" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          leaderboard: S.optional(S.NullOr(__S(65, __c2, 1))),
+          localizations: S.optional(S.NullOr(__S(100, __c3, 4))),
+        }),
+      ).annotate({ identifier: "GameCenterLeaderboardVersionV2Relationships" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(96, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(101, __c3, 5))),
+          links: S.optional(S.NullOr(__S(69, __c2, 5))),
+        }),
+      ).annotate({ identifier: "GameCenterLeaderboardVersionV2" });
+    case 7:
+      return S.Union([__S(81, __c2, 17), __S(102, __c3, 6)]);
+    case 8:
+      return S.Array(__S(103, __c3, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(70, __c2, 6),
+          included: S.optional(S.NullOr(__S(104, __c3, 8))),
+          links: __S(33, __c1, 1),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardLocalizationV2Response" });
   }
@@ -688,15 +806,15 @@ function __c5(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterLeaderboardLocalizations]": S.optional(
-            __S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterLeaderboardVersions]": S.optional(
-            __S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterLeaderboardImages]": S.optional(
-            __S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v2/gameCenterLeaderboardLocalizations/{id}", code: 200 }),
         ),
@@ -714,86 +832,14 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.NullOr(S.String)),
-          width: S.optional(S.NullOr(S.Number)),
-          height: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "ImageAsset" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "HttpHeader" });
-    case 2:
-      return S.Array(__S(113, __c7, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
-          length: S.optional(S.NullOr(S.Number)),
-          offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(114, __c7, 2))),
-        }),
-      ).annotate({ identifier: "UploadOperation" });
-    case 4:
-      return S.Array(__S(115, __c7, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppMediaStateError" });
-    case 6:
-      return S.Array(__S(117, __c7, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(S.NullOr(__S(118, __c7, 6))),
-          warnings: S.optional(S.NullOr(__S(118, __c7, 6))),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppMediaAssetState" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          fileSize: S.optional(S.NullOr(S.Number)),
-          fileName: S.optional(S.NullOr(S.String)),
-          imageAsset: S.optional(S.NullOr(__S(112, __c7, 0))),
-          uploadOperations: S.optional(S.NullOr(__S(116, __c7, 4))),
-          assetDeliveryState: S.optional(S.NullOr(__S(119, __c7, 7))),
-        }),
-      ).annotate({ identifier: "GameCenterLeaderboardImageV2Attributes" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          localization: S.optional(S.NullOr(__S(33, __c2, 1))),
-        }),
-      ).annotate({ identifier: "GameCenterLeaderboardImageV2Relationships" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(120, __c7, 8))),
-          relationships: S.optional(S.NullOr(__S(121, __c7, 9))),
-          links: S.optional(S.NullOr(__S(37, __c2, 5))),
-        }),
-      ).annotate({ identifier: "GameCenterLeaderboardImageV2" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterLeaderboardImages]": S.optional(
-            __S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterLeaderboardLocalizations]": S.optional(
-            __S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -802,14 +848,14 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetGameCenterLeaderboardLocalizationV2ImageRequest" });
-    case 12:
-      return S.Array(__S(38, __c2, 6));
-    case 13:
+    case 1:
+      return S.Array(__S(70, __c2, 6));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(122, __c7, 10)),
-          included: S.optional(S.NullOr(__S(124, __c7, 12))),
-          links: __S(17, __c1, 1),
+          data: S.NullOr(__S(81, __c2, 17)),
+          included: S.optional(S.NullOr(__S(225, __c7, 1))),
+          links: __S(33, __c1, 1),
         }),
       ).annotate({ identifier: "GetGameCenterLeaderboardLocalizationV2ImageResponse" });
   }
@@ -831,8 +877,8 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(16, __c1, 0)),
-          links: __S(17, __c1, 1),
+          data: S.NullOr(__S(32, __c1, 0)),
+          links: __S(33, __c1, 1),
         }),
       ).annotate({ identifier: "GetGameCenterLeaderboardLocalizationV2ImageLinkageResponse" });
   }
@@ -854,14 +900,14 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(144, __c9, 0)),
+          attributes: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "UpdateGameCenterLeaderboardLocalizationV2RequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(145, __c9, 1),
+          data: __S(289, __c9, 1),
         }).pipe(
           T.Http({
             method: "PATCH",

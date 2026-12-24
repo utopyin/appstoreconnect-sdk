@@ -1144,7 +1144,7 @@ export const createAppEncryptionDeclaration: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateAppEncryptionDeclarationRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<AppEncryptionDeclarationResponse>,
+  output: __S(32, __c1, 0) as any as S.Schema<AppEncryptionDeclarationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1161,8 +1161,8 @@ export const getAppEncryptionDeclaration: API.OperationMethod<
   GetAppEncryptionDeclarationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetAppEncryptionDeclarationRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<AppEncryptionDeclarationResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetAppEncryptionDeclarationRequest>,
+  output: __S(32, __c1, 0) as any as S.Schema<AppEncryptionDeclarationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1181,14 +1181,14 @@ export const getAppEncryptionDeclarationAppEncryptionDeclarationDocument: API.Op
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    137,
+    256,
     __c8,
-    9,
+    0,
   ) as any as S.Schema<GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentRequest>,
   output: __S(
-    138,
+    257,
     __c8,
-    10,
+    1,
   ) as any as S.Schema<GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1208,12 +1208,12 @@ export const getAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkage:
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    144,
+    288,
     __c9,
     0,
   ) as any as S.Schema<GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageRequest>,
   output: __S(
-    145,
+    289,
     __c9,
     1,
   ) as any as S.Schema<GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageResponse>,
@@ -1235,8 +1235,8 @@ export const listAppEncryptionDeclarations: API.PaginatedOperationMethod<
   AppEncryptionDeclaration
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(161, __c10, 1) as any as S.Schema<ListAppEncryptionDeclarationsRequest>,
-    output: __S(165, __c10, 5) as any as S.Schema<AppEncryptionDeclarationsResponse>,
+    input: __S(321, __c10, 1) as any as S.Schema<ListAppEncryptionDeclarationsRequest>,
+    output: __S(324, __c10, 4) as any as S.Schema<AppEncryptionDeclarationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1269,7 +1269,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(64, __c4, 0),
+          data: __S(128, __c4, 0),
         }),
       ).annotate({ identifier: "CreateAppEncryptionDeclarationRequestDataRelationshipsApp" });
     case 2:
@@ -1297,13 +1297,11 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(88, __c5, 8),
-          included: S.optional(S.NullOr(__S(16, __c1, 0))),
-          links: __S(32, __c2, 0),
+          data: __S(168, __c5, 8),
+          included: S.optional(S.NullOr(__S(180, __c5, 20))),
+          links: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationResponse" });
   }
@@ -1326,6 +1324,65 @@ function __c3(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "HttpHeader" });
+    case 2:
+      return S.Array(__S(97, __c3, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(98, __c3, 2))),
+        }),
+      ).annotate({ identifier: "UploadOperation" });
+    case 4:
+      return S.Array(__S(99, __c3, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaStateError" });
+    case 6:
+      return S.Array(__S(101, __c3, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(S.NullOr(__S(102, __c3, 6))),
+          warnings: S.optional(S.NullOr(__S(102, __c3, 6))),
+          state: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppMediaAssetState" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          assetToken: S.optional(S.NullOr(S.String)),
+          downloadUrl: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(100, __c3, 4))),
+          assetDeliveryState: S.optional(S.NullOr(__S(103, __c3, 7))),
+        }),
+      ).annotate({ identifier: "AppEncryptionDeclarationDocumentAttributes" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(104, __c3, 8))),
+          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+        }),
+      ).annotate({ identifier: "AppEncryptionDeclarationDocument" });
   }
 }
 function __c4(j: number): any {
@@ -1370,8 +1427,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(81, __c5, 1))),
-          data: S.optional(S.NullOr(__S(64, __c4, 0))),
+          links: S.optional(S.NullOr(__S(161, __c5, 1))),
+          data: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationRelationshipsApp" });
     case 3:
@@ -1385,25 +1442,25 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(83, __c5, 3),
+          paging: __S(163, __c5, 3),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 5:
-      return S.Array(__S(64, __c4, 0));
+      return S.Array(__S(128, __c4, 0));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(81, __c5, 1))),
-          meta: S.optional(S.NullOr(__S(84, __c5, 4))),
-          data: S.optional(S.NullOr(__S(85, __c5, 5))),
+          links: S.optional(S.NullOr(__S(161, __c5, 1))),
+          meta: S.optional(S.NullOr(__S(164, __c5, 4))),
+          data: S.optional(S.NullOr(__S(165, __c5, 5))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationRelationshipsBuilds" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.NullOr(__S(82, __c5, 2))),
-          builds: S.optional(S.NullOr(__S(86, __c5, 6))),
-          appEncryptionDeclarationDocument: S.optional(S.NullOr(__S(82, __c5, 2))),
+          app: S.optional(S.NullOr(__S(162, __c5, 2))),
+          builds: S.optional(S.NullOr(__S(166, __c5, 6))),
+          appEncryptionDeclarationDocument: S.optional(S.NullOr(__S(162, __c5, 2))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationRelationships" });
     case 8:
@@ -1411,11 +1468,167 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(80, __c5, 0))),
-          relationships: S.optional(S.NullOr(__S(87, __c5, 7))),
-          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          attributes: S.optional(S.NullOr(__S(160, __c5, 0))),
+          relationships: S.optional(S.NullOr(__S(167, __c5, 7))),
+          links: S.optional(S.NullOr(__S(96, __c3, 0))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclaration" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityUrl: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          bundleId: S.optional(S.NullOr(S.String)),
+          sku: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          isOrEverWasMadeForKids: S.optional(S.NullOr(S.Boolean)),
+          subscriptionStatusUrl: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersion: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlForSandbox: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersionForSandbox: S.optional(S.NullOr(S.String)),
+          contentRightsDeclaration: S.optional(S.NullOr(S.String)),
+          streamlinedPurchasingEnabled: S.optional(S.NullOr(S.Boolean)),
+          groupPurchaseInvitationMode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppAttributes" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(161, __c5, 1))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsAccessibilityDeclarations" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(128, __c4, 0))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsAppStoreIcon" });
+    case 12:
+      return S.suspend(() =>
+        S.Struct({
+          accessibilityDeclarations: S.optional(S.NullOr(__S(170, __c5, 10))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(166, __c5, 6))),
+          appStoreIcon: S.optional(S.NullOr(__S(171, __c5, 11))),
+          ciProduct: S.optional(S.NullOr(__S(162, __c5, 2))),
+          betaTesters: S.optional(S.NullOr(__S(170, __c5, 10))),
+          betaGroups: S.optional(S.NullOr(__S(166, __c5, 6))),
+          appStoreVersions: S.optional(S.NullOr(__S(166, __c5, 6))),
+          appTags: S.optional(S.NullOr(__S(170, __c5, 10))),
+          preReleaseVersions: S.optional(S.NullOr(__S(166, __c5, 6))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(166, __c5, 6))),
+          builds: S.optional(S.NullOr(__S(166, __c5, 6))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(162, __c5, 2))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(162, __c5, 2))),
+          appInfos: S.optional(S.NullOr(__S(166, __c5, 6))),
+          appClips: S.optional(S.NullOr(__S(166, __c5, 6))),
+          appPricePoints: S.optional(S.NullOr(__S(170, __c5, 10))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(162, __c5, 2))),
+          appPriceSchedule: S.optional(S.NullOr(__S(170, __c5, 10))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(170, __c5, 10))),
+          inAppPurchases: S.optional(S.NullOr(__S(166, __c5, 6))),
+          subscriptionGroups: S.optional(S.NullOr(__S(166, __c5, 6))),
+          retentionMessages: S.optional(S.NullOr(__S(166, __c5, 6))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(166, __c5, 6))),
+          performanceOverviews: S.optional(S.NullOr(__S(170, __c5, 10))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(170, __c5, 10))),
+          appCustomProductPages: S.optional(S.NullOr(__S(166, __c5, 6))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(166, __c5, 6))),
+          promotedPurchases: S.optional(S.NullOr(__S(166, __c5, 6))),
+          appEvents: S.optional(S.NullOr(__S(166, __c5, 6))),
+          reviewSubmissions: S.optional(S.NullOr(__S(166, __c5, 6))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(162, __c5, 2))),
+          customerReviews: S.optional(S.NullOr(__S(170, __c5, 10))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(170, __c5, 10))),
+          gameCenterDetail: S.optional(S.NullOr(__S(162, __c5, 2))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(166, __c5, 6))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(170, __c5, 10))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(170, __c5, 10))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(170, __c5, 10))),
+          buildUploads: S.optional(S.NullOr(__S(170, __c5, 10))),
+          backgroundAssets: S.optional(S.NullOr(__S(170, __c5, 10))),
+          assetLibrary: S.optional(S.NullOr(__S(170, __c5, 10))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(170, __c5, 10))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(170, __c5, 10))),
+          searchKeywords: S.optional(S.NullOr(__S(170, __c5, 10))),
+          webhooks: S.optional(S.NullOr(__S(170, __c5, 10))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(166, __c5, 6))),
+        }),
+      ).annotate({ identifier: "AppRelationships" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(169, __c5, 9))),
+          relationships: S.optional(S.NullOr(__S(172, __c5, 12))),
+          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+        }),
+      ).annotate({ identifier: "App" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "ImageAsset" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(174, __c5, 14))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "BuildAttributes" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          meta: S.optional(S.NullOr(__S(164, __c5, 4))),
+          data: S.optional(S.NullOr(__S(165, __c5, 5))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          preReleaseVersion: S.optional(S.NullOr(__S(162, __c5, 2))),
+          individualTesters: S.optional(S.NullOr(__S(166, __c5, 6))),
+          betaGroups: S.optional(S.NullOr(__S(166, __c5, 6))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(166, __c5, 6))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(162, __c5, 2))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(162, __c5, 2))),
+          app: S.optional(S.NullOr(__S(162, __c5, 2))),
+          buildBetaDetail: S.optional(S.NullOr(__S(162, __c5, 2))),
+          appStoreVersion: S.optional(S.NullOr(__S(162, __c5, 2))),
+          icons: S.optional(S.NullOr(__S(166, __c5, 6))),
+          buildBundles: S.optional(S.NullOr(__S(176, __c5, 16))),
+          buildUpload: S.optional(S.NullOr(__S(171, __c5, 11))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(170, __c5, 10))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(170, __c5, 10))),
+        }),
+      ).annotate({ identifier: "BuildRelationships" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(175, __c5, 15))),
+          relationships: S.optional(S.NullOr(__S(177, __c5, 17))),
+          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+        }),
+      ).annotate({ identifier: "Build" });
+    case 19:
+      return S.Union([__S(105, __c3, 9), __S(173, __c5, 13), __S(178, __c5, 18)]);
+    case 20:
+      return S.Array(__S(179, __c5, 19));
   }
 }
 function __c6(j: number): any {
@@ -1425,14 +1638,14 @@ function __c6(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appEncryptionDeclarations]": S.optional(
-            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[builds]": S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEncryptionDeclarationDocuments]": S.optional(
-            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[builds]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/appEncryptionDeclarations/{id}", code: 200 })),
       ).annotate({ identifier: "GetAppEncryptionDeclarationRequest" });
@@ -1449,68 +1662,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.NullOr(S.String)),
-          value: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "HttpHeader" });
-    case 1:
-      return S.Array(__S(128, __c8, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          method: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
-          length: S.optional(S.NullOr(S.Number)),
-          offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(129, __c8, 1))),
-        }),
-      ).annotate({ identifier: "UploadOperation" });
-    case 3:
-      return S.Array(__S(130, __c8, 2));
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          code: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppMediaStateError" });
-    case 5:
-      return S.Array(__S(132, __c8, 4));
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(S.NullOr(__S(133, __c8, 5))),
-          warnings: S.optional(S.NullOr(__S(133, __c8, 5))),
-          state: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "AppMediaAssetState" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          fileSize: S.optional(S.NullOr(S.Number)),
-          fileName: S.optional(S.NullOr(S.String)),
-          assetToken: S.optional(S.NullOr(S.String)),
-          downloadUrl: S.optional(S.NullOr(S.String)),
-          sourceFileChecksum: S.optional(S.NullOr(S.String)),
-          uploadOperations: S.optional(S.NullOr(__S(131, __c8, 3))),
-          assetDeliveryState: S.optional(S.NullOr(__S(134, __c8, 6))),
-        }),
-      ).annotate({ identifier: "AppEncryptionDeclarationDocumentAttributes" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(135, __c8, 7))),
-          links: S.optional(S.NullOr(__S(48, __c3, 0))),
-        }),
-      ).annotate({ identifier: "AppEncryptionDeclarationDocument" });
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appEncryptionDeclarationDocuments]": S.optional(
-            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({
@@ -1522,11 +1676,11 @@ function __c8(j: number): any {
       ).annotate({
         identifier: "GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentRequest",
       });
-    case 10:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(136, __c8, 8)),
-          links: __S(32, __c2, 0),
+          data: S.NullOr(__S(105, __c3, 9)),
+          links: __S(64, __c2, 0),
         }),
       ).annotate({
         identifier: "GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentResponse",
@@ -1552,8 +1706,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(64, __c4, 0)),
-          links: __S(32, __c2, 0),
+          data: S.NullOr(__S(128, __c4, 0)),
+          links: __S(64, __c2, 0),
         }),
       ).annotate({
         identifier: "GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageResponse",
@@ -1567,28 +1721,26 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          "filter[platform]": S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[app]": S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[builds]": S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[platform]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[app]": S.optional(__S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[builds]": S.optional(__S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEncryptionDeclarations]": S.optional(
-            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[builds]": S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEncryptionDeclarationDocuments]": S.optional(
-            __S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[builds]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/appEncryptionDeclarations", code: 200 })),
       ).annotate({ identifier: "ListAppEncryptionDeclarationsRequest" });
     case 2:
-      return S.Array(__S(88, __c5, 8));
+      return S.Array(__S(168, __c5, 8));
     case 3:
-      return S.Array(S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
@@ -1596,13 +1748,13 @@ function __c10(j: number): any {
           next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(162, __c10, 2),
-          included: S.optional(S.NullOr(__S(163, __c10, 3))),
-          links: __S(164, __c10, 4),
-          meta: S.optional(S.NullOr(__S(84, __c5, 4))),
+          data: __S(322, __c10, 2),
+          included: S.optional(S.NullOr(__S(180, __c5, 20))),
+          links: __S(323, __c10, 3),
+          meta: S.optional(S.NullOr(__S(164, __c5, 4))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationsResponse" });
   }

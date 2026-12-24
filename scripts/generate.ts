@@ -33,12 +33,9 @@ const spec: SdkSpec = {
     "smithy.api#sensitive": "T.SensitiveValue",
   },
 
-  // `included` holds resources of several types. The TS type is their union,
-  // which `type` discriminates; the schema passes the value through.
-  union: ({ name, caseTargets, tsRef }) => [
-    `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
-    `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
-  ],
+  // `included` holds resources of several types, which `type` tells apart.
+  // Their schemas are part of the union, so a secret in one is `Redacted`.
+  unionStyle: "untagged",
 
   paginationProfiles: {
     cursor: {

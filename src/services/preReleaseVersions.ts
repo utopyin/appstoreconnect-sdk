@@ -1118,7 +1118,7 @@ export const getPreReleaseVersion: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetPreReleaseVersionRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<PrereleaseVersionResponse>,
+  output: __S(1, __c0, 1) as any as S.Schema<PrereleaseVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1135,8 +1135,8 @@ export const getPreReleaseVersionApp: API.OperationMethod<
   GetPreReleaseVersionAppError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(51, __c6, 3) as any as S.Schema<GetPreReleaseVersionAppRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<GetPreReleaseVersionAppResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetPreReleaseVersionAppRequest>,
+  output: __S(65, __c8, 1) as any as S.Schema<GetPreReleaseVersionAppResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1153,8 +1153,8 @@ export const getPreReleaseVersionAppLinkage: API.OperationMethod<
   GetPreReleaseVersionAppLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetPreReleaseVersionAppLinkageRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<GetPreReleaseVersionAppLinkageResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<GetPreReleaseVersionAppLinkageRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<GetPreReleaseVersionAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1173,8 +1173,8 @@ export const listPreReleaseVersionBuildLinkages: API.PaginatedOperationMethod<
   PrereleaseVersionBuildsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListPreReleaseVersionBuildLinkagesRequest>,
-    output: __S(73, __c9, 1) as any as S.Schema<PrereleaseVersionBuildsLinkagesResponse>,
+    input: __S(80, __c10, 0) as any as S.Schema<ListPreReleaseVersionBuildLinkagesRequest>,
+    output: __S(81, __c10, 1) as any as S.Schema<PrereleaseVersionBuildsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1202,8 +1202,8 @@ export const listPreReleaseVersionBuilds: API.PaginatedOperationMethod<
   Build
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(93, __c11, 5) as any as S.Schema<ListPreReleaseVersionBuildsRequest>,
-    output: __S(95, __c11, 7) as any as S.Schema<BuildsWithoutIncludesResponse>,
+    input: __S(96, __c12, 0) as any as S.Schema<ListPreReleaseVersionBuildsRequest>,
+    output: __S(98, __c12, 2) as any as S.Schema<BuildsWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1231,8 +1231,8 @@ export const listPreReleaseVersions: API.PaginatedOperationMethod<
   PrereleaseVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(97, __c12, 1) as any as S.Schema<ListPreReleaseVersionsRequest>,
-    output: __S(100, __c12, 4) as any as S.Schema<PreReleaseVersionsResponse>,
+    input: __S(105, __c13, 1) as any as S.Schema<ListPreReleaseVersionsRequest>,
+    output: __S(107, __c13, 3) as any as S.Schema<PreReleaseVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1267,12 +1267,10 @@ function __c0(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/preReleaseVersions/{id}", code: 200 })),
       ).annotate({ identifier: "GetPreReleaseVersionRequest" });
     case 1:
-      return S.Array(S.Unknown);
-    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(42, __c5, 2),
-          included: S.optional(S.NullOr(__S(1, __c0, 1))),
+          data: __S(58, __c7, 2),
+          included: S.optional(S.NullOr(__S(60, __c7, 4))),
           links: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "PrereleaseVersionResponse" });
@@ -1351,37 +1349,21 @@ function __c4(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(33, __c4, 1))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsAccessibilityDeclarations" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
+        }),
+      ).annotate({ identifier: "AppRelationshipsAppStoreIcon" });
   }
 }
 function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          version: S.optional(S.NullOr(S.String)),
-          platform: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PrereleaseVersionAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          builds: S.optional(S.NullOr(__S(34, __c4, 2))),
-          app: S.optional(S.NullOr(__S(35, __c4, 3))),
-        }),
-      ).annotate({ identifier: "PrereleaseVersionRelationships" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(40, __c5, 0))),
-          relationships: S.optional(S.NullOr(__S(41, __c5, 1))),
-          links: S.optional(S.NullOr(__S(36, __c4, 4))),
-        }),
-      ).annotate({ identifier: "PrereleaseVersion" });
-  }
-}
-function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1404,14 +1386,14 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessibilityDeclarations: S.optional(S.NullOr(__S(56, __c7, 0))),
+          accessibilityDeclarations: S.optional(S.NullOr(__S(37, __c4, 5))),
           appEncryptionDeclarations: S.optional(S.NullOr(__S(34, __c4, 2))),
-          appStoreIcon: S.optional(S.NullOr(__S(57, __c7, 1))),
+          appStoreIcon: S.optional(S.NullOr(__S(38, __c4, 6))),
           ciProduct: S.optional(S.NullOr(__S(35, __c4, 3))),
-          betaTesters: S.optional(S.NullOr(__S(56, __c7, 0))),
+          betaTesters: S.optional(S.NullOr(__S(37, __c4, 5))),
           betaGroups: S.optional(S.NullOr(__S(34, __c4, 2))),
           appStoreVersions: S.optional(S.NullOr(__S(34, __c4, 2))),
-          appTags: S.optional(S.NullOr(__S(56, __c7, 0))),
+          appTags: S.optional(S.NullOr(__S(37, __c4, 5))),
           preReleaseVersions: S.optional(S.NullOr(__S(34, __c4, 2))),
           betaAppLocalizations: S.optional(S.NullOr(__S(34, __c4, 2))),
           builds: S.optional(S.NullOr(__S(34, __c4, 2))),
@@ -1419,36 +1401,36 @@ function __c6(j: number): any {
           betaAppReviewDetail: S.optional(S.NullOr(__S(35, __c4, 3))),
           appInfos: S.optional(S.NullOr(__S(34, __c4, 2))),
           appClips: S.optional(S.NullOr(__S(34, __c4, 2))),
-          appPricePoints: S.optional(S.NullOr(__S(56, __c7, 0))),
+          appPricePoints: S.optional(S.NullOr(__S(37, __c4, 5))),
           endUserLicenseAgreement: S.optional(S.NullOr(__S(35, __c4, 3))),
-          appPriceSchedule: S.optional(S.NullOr(__S(56, __c7, 0))),
-          appAvailabilityV2: S.optional(S.NullOr(__S(56, __c7, 0))),
+          appPriceSchedule: S.optional(S.NullOr(__S(37, __c4, 5))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(37, __c4, 5))),
           inAppPurchases: S.optional(S.NullOr(__S(34, __c4, 2))),
           subscriptionGroups: S.optional(S.NullOr(__S(34, __c4, 2))),
           retentionMessages: S.optional(S.NullOr(__S(34, __c4, 2))),
           gameCenterEnabledVersions: S.optional(S.NullOr(__S(34, __c4, 2))),
-          performanceOverviews: S.optional(S.NullOr(__S(56, __c7, 0))),
-          perfPowerMetrics: S.optional(S.NullOr(__S(56, __c7, 0))),
+          performanceOverviews: S.optional(S.NullOr(__S(37, __c4, 5))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(37, __c4, 5))),
           appCustomProductPages: S.optional(S.NullOr(__S(34, __c4, 2))),
           inAppPurchasesV2: S.optional(S.NullOr(__S(34, __c4, 2))),
           promotedPurchases: S.optional(S.NullOr(__S(34, __c4, 2))),
           appEvents: S.optional(S.NullOr(__S(34, __c4, 2))),
           reviewSubmissions: S.optional(S.NullOr(__S(34, __c4, 2))),
           subscriptionGracePeriod: S.optional(S.NullOr(__S(35, __c4, 3))),
-          customerReviews: S.optional(S.NullOr(__S(56, __c7, 0))),
-          customerReviewSummarizations: S.optional(S.NullOr(__S(56, __c7, 0))),
+          customerReviews: S.optional(S.NullOr(__S(37, __c4, 5))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(37, __c4, 5))),
           gameCenterDetail: S.optional(S.NullOr(__S(35, __c4, 3))),
           appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(34, __c4, 2))),
-          alternativeDistributionKey: S.optional(S.NullOr(__S(56, __c7, 0))),
-          analyticsReportRequests: S.optional(S.NullOr(__S(56, __c7, 0))),
-          marketplaceSearchDetail: S.optional(S.NullOr(__S(56, __c7, 0))),
-          buildUploads: S.optional(S.NullOr(__S(56, __c7, 0))),
-          backgroundAssets: S.optional(S.NullOr(__S(56, __c7, 0))),
-          assetLibrary: S.optional(S.NullOr(__S(56, __c7, 0))),
-          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(56, __c7, 0))),
-          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(56, __c7, 0))),
-          searchKeywords: S.optional(S.NullOr(__S(56, __c7, 0))),
-          webhooks: S.optional(S.NullOr(__S(56, __c7, 0))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(37, __c4, 5))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(37, __c4, 5))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(37, __c4, 5))),
+          buildUploads: S.optional(S.NullOr(__S(37, __c4, 5))),
+          backgroundAssets: S.optional(S.NullOr(__S(37, __c4, 5))),
+          assetLibrary: S.optional(S.NullOr(__S(37, __c4, 5))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(37, __c4, 5))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(37, __c4, 5))),
+          searchKeywords: S.optional(S.NullOr(__S(37, __c4, 5))),
+          webhooks: S.optional(S.NullOr(__S(37, __c4, 5))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(34, __c4, 2))),
         }),
       ).annotate({ identifier: "AppRelationships" });
@@ -1457,105 +1439,14 @@ function __c6(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(48, __c6, 0))),
-          relationships: S.optional(S.NullOr(__S(49, __c6, 1))),
+          attributes: S.optional(S.NullOr(__S(40, __c5, 0))),
+          relationships: S.optional(S.NullOr(__S(41, __c5, 1))),
           links: S.optional(S.NullOr(__S(36, __c4, 4))),
         }),
       ).annotate({ identifier: "App" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          "fields[apps]": S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/preReleaseVersions/{id}/app", code: 200 })),
-      ).annotate({ identifier: "GetPreReleaseVersionAppRequest" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(50, __c6, 2)),
-          links: __S(8, __c1, 0),
-        }),
-      ).annotate({ identifier: "GetPreReleaseVersionAppResponse" });
   }
 }
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          links: S.optional(S.NullOr(__S(33, __c4, 1))),
-        }),
-      ).annotate({ identifier: "AppRelationshipsAccessibilityDeclarations" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(16, __c2, 0))),
-        }),
-      ).annotate({ identifier: "AppRelationshipsAppStoreIcon" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/preReleaseVersions/{id}/relationships/app",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPreReleaseVersionAppLinkageRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.NullOr(__S(16, __c2, 0)),
-          links: __S(8, __c1, 0),
-        }),
-      ).annotate({ identifier: "GetPreReleaseVersionAppLinkageResponse" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/preReleaseVersions/{id}/relationships/builds",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListPreReleaseVersionBuildLinkagesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(26, __c3, 2),
-          links: __S(80, __c10, 0),
-          meta: S.optional(S.NullOr(__S(25, __c3, 1))),
-        }),
-      ).annotate({ identifier: "PrereleaseVersionBuildsLinkagesResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c11(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1576,7 +1467,7 @@ function __c11(j: number): any {
           lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
           computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
           computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
-          iconAssetToken: S.optional(S.NullOr(__S(88, __c11, 0))),
+          iconAssetToken: S.optional(S.NullOr(__S(48, __c6, 0))),
           processingState: S.optional(S.NullOr(S.String)),
           buildAudienceType: S.optional(S.NullOr(S.String)),
           usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
@@ -1602,10 +1493,10 @@ function __c11(j: number): any {
           buildBetaDetail: S.optional(S.NullOr(__S(35, __c4, 3))),
           appStoreVersion: S.optional(S.NullOr(__S(35, __c4, 3))),
           icons: S.optional(S.NullOr(__S(34, __c4, 2))),
-          buildBundles: S.optional(S.NullOr(__S(90, __c11, 2))),
-          buildUpload: S.optional(S.NullOr(__S(57, __c7, 1))),
-          perfPowerMetrics: S.optional(S.NullOr(__S(56, __c7, 0))),
-          diagnosticSignatures: S.optional(S.NullOr(__S(56, __c7, 0))),
+          buildBundles: S.optional(S.NullOr(__S(50, __c6, 2))),
+          buildUpload: S.optional(S.NullOr(__S(38, __c4, 6))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(37, __c4, 5))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(37, __c4, 5))),
         }),
       ).annotate({ identifier: "BuildRelationships" });
     case 4:
@@ -1613,12 +1504,127 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(89, __c11, 1))),
-          relationships: S.optional(S.NullOr(__S(91, __c11, 3))),
+          attributes: S.optional(S.NullOr(__S(49, __c6, 1))),
+          relationships: S.optional(S.NullOr(__S(51, __c6, 3))),
           links: S.optional(S.NullOr(__S(36, __c4, 4))),
         }),
       ).annotate({ identifier: "Build" });
-    case 5:
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PrereleaseVersionAttributes" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          builds: S.optional(S.NullOr(__S(34, __c4, 2))),
+          app: S.optional(S.NullOr(__S(35, __c4, 3))),
+        }),
+      ).annotate({ identifier: "PrereleaseVersionRelationships" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(56, __c7, 0))),
+          relationships: S.optional(S.NullOr(__S(57, __c7, 1))),
+          links: S.optional(S.NullOr(__S(36, __c4, 4))),
+        }),
+      ).annotate({ identifier: "PrereleaseVersion" });
+    case 3:
+      return S.Union([__S(42, __c5, 2), __S(52, __c6, 4)]);
+    case 4:
+      return S.Array(__S(59, __c7, 3));
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          "fields[apps]": S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/preReleaseVersions/{id}/app", code: 200 })),
+      ).annotate({ identifier: "GetPreReleaseVersionAppRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(42, __c5, 2)),
+          links: __S(8, __c1, 0),
+        }),
+      ).annotate({ identifier: "GetPreReleaseVersionAppResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/preReleaseVersions/{id}/relationships/app",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPreReleaseVersionAppLinkageRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(16, __c2, 0)),
+          links: __S(8, __c1, 0),
+        }),
+      ).annotate({ identifier: "GetPreReleaseVersionAppLinkageResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/preReleaseVersions/{id}/relationships/builds",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListPreReleaseVersionBuildLinkagesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(26, __c3, 2),
+          links: __S(88, __c11, 0),
+          meta: S.optional(S.NullOr(__S(25, __c3, 1))),
+        }),
+      ).annotate({ identifier: "PrereleaseVersionBuildsLinkagesResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
@@ -1627,19 +1633,19 @@ function __c11(j: number): any {
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/preReleaseVersions/{id}/builds", code: 200 })),
       ).annotate({ identifier: "ListPreReleaseVersionBuildsRequest" });
-    case 6:
-      return S.Array(__S(92, __c11, 4));
-    case 7:
+    case 1:
+      return S.Array(__S(52, __c6, 4));
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(94, __c11, 6),
-          links: __S(80, __c10, 0),
+          data: __S(97, __c12, 1),
+          links: __S(88, __c11, 0),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "BuildsWithoutIncludesResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1650,18 +1656,18 @@ function __c12(j: number): any {
             __S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[builds.expired]": S.optional(
-            __S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(104, __c13, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[builds.processingState]": S.optional(
             __S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[builds.version]": S.optional(
-            __S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(104, __c13, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[platform]": S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[version]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[app]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[builds]": S.optional(__S(96, __c12, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[version]": S.optional(__S(104, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[app]": S.optional(__S(104, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[builds]": S.optional(__S(104, __c13, 0).pipe(T.Query(), T.CommaDelimited())),
           sort: S.optional(__S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[preReleaseVersions]": S.optional(
             __S(32, __c4, 0).pipe(T.Query(), T.CommaDelimited()),
@@ -1675,15 +1681,13 @@ function __c12(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/preReleaseVersions", code: 200 })),
       ).annotate({ identifier: "ListPreReleaseVersionsRequest" });
     case 2:
-      return S.Array(__S(42, __c5, 2));
+      return S.Array(__S(58, __c7, 2));
     case 3:
-      return S.Array(S.Unknown);
-    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(98, __c12, 2),
-          included: S.optional(S.NullOr(__S(99, __c12, 3))),
-          links: __S(80, __c10, 0),
+          data: __S(106, __c13, 2),
+          included: S.optional(S.NullOr(__S(60, __c7, 4))),
+          links: __S(88, __c11, 0),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "PreReleaseVersionsResponse" });

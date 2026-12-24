@@ -526,8 +526,8 @@ export const createInAppPurchasePriceSchedule: API.OperationMethod<
   CreateInAppPurchasePriceScheduleError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5, __c0, 5) as any as S.Schema<CreateInAppPurchasePriceScheduleRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<InAppPurchasePriceScheduleResponse>,
+  input: __S(11, __c0, 11) as any as S.Schema<CreateInAppPurchasePriceScheduleRequest>,
+  output: __S(22, __c1, 6) as any as S.Schema<InAppPurchasePriceScheduleResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -544,8 +544,8 @@ export const getInAppPurchasePriceSchedule: API.OperationMethod<
   GetInAppPurchasePriceScheduleError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetInAppPurchasePriceScheduleRequest>,
-  output: __S(14, __c1, 6) as any as S.Schema<InAppPurchasePriceScheduleResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<GetInAppPurchasePriceScheduleRequest>,
+  output: __S(22, __c1, 6) as any as S.Schema<InAppPurchasePriceScheduleResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -562,8 +562,8 @@ export const getInAppPurchasePriceScheduleBaseTerritory: API.OperationMethod<
   GetInAppPurchasePriceScheduleBaseTerritoryError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(74, __c9, 2) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryRequest>,
-  output: __S(75, __c9, 3) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryRequest>,
+  output: __S(161, __c10, 1) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -581,13 +581,13 @@ export const getInAppPurchasePriceScheduleBaseTerritoryLinkage: API.OperationMet
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    80,
-    __c10,
+    176,
+    __c11,
     0,
   ) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryLinkageRequest>,
   output: __S(
-    81,
-    __c10,
+    177,
+    __c11,
     1,
   ) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse>,
   errors: [],
@@ -609,13 +609,13 @@ export const listInAppPurchasePriceScheduleAutomaticPriceLinkages: API.Paginated
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      88,
-      __c11,
+      192,
+      __c12,
       0,
     ) as any as S.Schema<ListInAppPurchasePriceScheduleAutomaticPriceLinkagesRequest>,
     output: __S(
-      104,
-      __c13,
+      224,
+      __c14,
       0,
     ) as any as S.Schema<InAppPurchasePriceScheduleAutomaticPricesLinkagesResponse>,
     errors: [],
@@ -646,11 +646,11 @@ export const listInAppPurchasePriceScheduleAutomaticPrices: API.PaginatedOperati
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      112,
-      __c14,
+      240,
+      __c15,
       0,
     ) as any as S.Schema<ListInAppPurchasePriceScheduleAutomaticPricesRequest>,
-    output: __S(127, __c15, 7) as any as S.Schema<InAppPurchasePricesResponse>,
+    output: __S(264, __c16, 8) as any as S.Schema<InAppPurchasePricesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -679,13 +679,13 @@ export const listInAppPurchasePriceScheduleManualPriceLinkages: API.PaginatedOpe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      128,
-      __c16,
+      272,
+      __c17,
       0,
     ) as any as S.Schema<ListInAppPurchasePriceScheduleManualPriceLinkagesRequest>,
     output: __S(
-      104,
-      __c13,
+      224,
+      __c14,
       0,
     ) as any as S.Schema<InAppPurchasePriceScheduleManualPricesLinkagesResponse>,
     errors: [],
@@ -715,8 +715,8 @@ export const listInAppPurchasePriceScheduleManualPrices: API.PaginatedOperationM
   InAppPurchasePrice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(136, __c17, 0) as any as S.Schema<ListInAppPurchasePriceScheduleManualPricesRequest>,
-    output: __S(127, __c15, 7) as any as S.Schema<InAppPurchasePricesResponse>,
+    input: __S(288, __c18, 0) as any as S.Schema<ListInAppPurchasePriceScheduleManualPricesRequest>,
+    output: __S(264, __c16, 8) as any as S.Schema<InAppPurchasePricesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -740,7 +740,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(32, __c4, 0),
+          data: __S(64, __c4, 0),
         }),
       ).annotate({
         identifier: "CreateInAppPurchasePriceScheduleRequestDataRelationshipsInAppPurchase",
@@ -748,7 +748,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(48, __c6, 0),
+          data: __S(96, __c6, 0),
         }),
       ).annotate({
         identifier: "CreateInAppPurchasePriceScheduleRequestDataRelationshipsManualPrices",
@@ -769,12 +769,50 @@ function __c0(j: number): any {
         }),
       ).annotate({ identifier: "CreateInAppPurchasePriceScheduleRequestData" });
     case 4:
-      return S.Array(S.Unknown);
+      return S.suspend(() =>
+        S.Struct({
+          startDate: S.optional(S.NullOr(S.String)),
+          endDate: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "InAppPurchasePriceInlineCreateAttributes" });
     case 5:
       return S.suspend(() =>
         S.Struct({
+          data: S.optional(__S(64, __c4, 0)),
+        }),
+      ).annotate({ identifier: "InAppPurchasePriceInlineCreateRelationshipsInAppPurchaseV2" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          inAppPurchaseV2: S.optional(__S(5, __c0, 5)),
+          inAppPurchasePricePoint: S.optional(__S(5, __c0, 5)),
+        }),
+      ).annotate({ identifier: "InAppPurchasePriceInlineCreateRelationships" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          attributes: S.optional(__S(4, __c0, 4)),
+          relationships: S.optional(__S(6, __c0, 6)),
+        }),
+      ).annotate({ identifier: "InAppPurchasePriceInlineCreate" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TerritoryInlineCreate" });
+    case 9:
+      return S.Union([__S(7, __c0, 7), __S(8, __c0, 8)]);
+    case 10:
+      return S.Array(__S(9, __c0, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(3, __c0, 3),
-          included: S.optional(__S(4, __c0, 4)),
+          included: S.optional(__S(10, __c0, 10)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/inAppPurchasePriceSchedules", code: 200 })),
       ).annotate({ identifier: "CreateInAppPurchasePriceScheduleRequest" });
   }
@@ -784,50 +822,45 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.NullOr(S.String)),
-          related: S.optional(S.NullOr(S.String)),
+          links: S.optional(S.NullOr(__S(112, __c7, 0))),
+          data: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
-      ).annotate({ identifier: "RelationshipLinks" });
+      ).annotate({ identifier: "InAppPurchasePriceScheduleRelationshipsBaseTerritory" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(8, __c1, 0))),
-          data: S.optional(S.NullOr(__S(32, __c4, 0))),
+          links: S.optional(S.NullOr(__S(112, __c7, 0))),
+          meta: S.optional(S.NullOr(__S(81, __c5, 1))),
+          data: S.optional(S.NullOr(__S(96, __c6, 0))),
         }),
-      ).annotate({ identifier: "InAppPurchasePriceScheduleRelationshipsBaseTerritory" });
+      ).annotate({ identifier: "InAppPurchasePriceScheduleRelationshipsManualPrices" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(8, __c1, 0))),
-          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
-          data: S.optional(S.NullOr(__S(48, __c6, 0))),
-        }),
-      ).annotate({ identifier: "InAppPurchasePriceScheduleRelationshipsManualPrices" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          baseTerritory: S.optional(S.NullOr(__S(9, __c1, 1))),
-          manualPrices: S.optional(S.NullOr(__S(10, __c1, 2))),
-          automaticPrices: S.optional(S.NullOr(__S(10, __c1, 2))),
+          baseTerritory: S.optional(S.NullOr(__S(16, __c1, 0))),
+          manualPrices: S.optional(S.NullOr(__S(17, __c1, 1))),
+          automaticPrices: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceScheduleRelationships" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(S.NullOr(__S(11, __c1, 3))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(18, __c1, 2))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceSchedule" });
+    case 4:
+      return S.Union([__S(116, __c7, 4), __S(50, __c3, 2)]);
     case 5:
-      return S.Array(S.Unknown);
+      return S.Array(__S(20, __c1, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(12, __c1, 4),
-          included: S.optional(S.NullOr(__S(13, __c1, 5))),
-          links: __S(16, __c2, 0),
+          data: __S(19, __c1, 3),
+          included: S.optional(S.NullOr(__S(21, __c1, 5))),
+          links: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "InAppPurchasePriceScheduleResponse" });
   }
@@ -850,6 +883,21 @@ function __c3(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "TerritoryAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(49, __c3, 1))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+        }),
+      ).annotate({ identifier: "Territory" });
   }
 }
 function __c4(j: number): any {
@@ -878,7 +926,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(40, __c5, 0),
+          paging: __S(80, __c5, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -886,7 +934,7 @@ function __c5(j: number): any {
 function __c6(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(32, __c4, 0));
+      return S.Array(__S(64, __c4, 0));
   }
 }
 function __c7(j: number): any {
@@ -894,49 +942,76 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          startDate: S.optional(S.NullOr(S.String)),
+          endDate: S.optional(S.NullOr(S.String)),
+          manual: S.optional(S.NullOr(S.Boolean)),
+        }),
+      ).annotate({ identifier: "InAppPurchasePriceAttributes" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(64, __c4, 0))),
+        }),
+      ).annotate({ identifier: "InAppPurchasePriceRelationshipsInAppPurchasePricePoint" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          inAppPurchasePricePoint: S.optional(S.NullOr(__S(114, __c7, 2))),
+          territory: S.optional(S.NullOr(__S(114, __c7, 2))),
+        }),
+      ).annotate({ identifier: "InAppPurchasePriceRelationships" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(S.NullOr(__S(113, __c7, 1))),
+          relationships: S.optional(S.NullOr(__S(115, __c7, 3))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+        }),
+      ).annotate({ identifier: "InAppPurchasePrice" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[inAppPurchasePriceSchedules]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[inAppPurchasePrices]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[automaticPrices]": S.optional(S.Number.pipe(T.Query())),
           "limit[manualPrices]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/inAppPurchasePriceSchedules/{id}", code: 200 })),
       ).annotate({ identifier: "GetInAppPurchasePriceScheduleRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "TerritoryAttributes" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(S.NullOr(__S(72, __c9, 0))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
-        }),
-      ).annotate({ identifier: "Territory" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[territories]": S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -945,16 +1020,16 @@ function __c9(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetInAppPurchasePriceScheduleBaseTerritoryRequest" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(73, __c9, 1)),
-          links: __S(16, __c2, 0),
+          data: S.NullOr(__S(50, __c3, 2)),
+          links: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "GetInAppPurchasePriceScheduleBaseTerritoryResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -971,13 +1046,13 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(32, __c4, 0)),
-          links: __S(16, __c2, 0),
+          data: S.NullOr(__S(64, __c4, 0)),
+          links: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -995,7 +1070,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "ListInAppPurchasePriceScheduleAutomaticPriceLinkagesRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1007,34 +1082,34 @@ function __c12(j: number): any {
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(48, __c6, 0),
-          links: __S(96, __c12, 0),
-          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
-        }),
-      ).annotate({ identifier: "InAppPurchasePriceScheduleAutomaticPricesLinkagesResponse" });
-  }
-}
 function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          data: __S(96, __c6, 0),
+          links: __S(208, __c13, 0),
+          meta: S.optional(S.NullOr(__S(81, __c5, 1))),
+        }),
+      ).annotate({ identifier: "InAppPurchasePriceScheduleAutomaticPricesLinkagesResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(124, __c15, 4).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[inAppPurchasePrices]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchasePricePoints]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1046,57 +1121,58 @@ function __c14(j: number): any {
       ).annotate({ identifier: "ListInAppPurchasePriceScheduleAutomaticPricesRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          startDate: S.optional(S.NullOr(S.String)),
-          endDate: S.optional(S.NullOr(S.String)),
-          manual: S.optional(S.NullOr(S.Boolean)),
-        }),
-      ).annotate({ identifier: "InAppPurchasePriceAttributes" });
+      return S.Array(S.String);
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: S.optional(S.NullOr(__S(32, __c4, 0))),
-        }),
-      ).annotate({ identifier: "InAppPurchasePriceRelationshipsInAppPurchasePricePoint" });
+      return S.Array(__S(116, __c7, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          inAppPurchasePricePoint: S.optional(S.NullOr(__S(121, __c15, 1))),
-          territory: S.optional(S.NullOr(__S(121, __c15, 1))),
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "InAppPurchasePriceRelationships" });
+      ).annotate({ identifier: "InAppPurchasePricePointAttributes" });
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(112, __c7, 0))),
+        }),
+      ).annotate({ identifier: "InAppPurchasePricePointRelationshipsEqualizations" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(S.NullOr(__S(114, __c7, 2))),
+          equalizations: S.optional(S.NullOr(__S(259, __c16, 3))),
+        }),
+      ).annotate({ identifier: "InAppPurchasePricePointRelationships" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(120, __c15, 0))),
-          relationships: S.optional(S.NullOr(__S(122, __c15, 2))),
-          links: S.optional(S.NullOr(__S(24, __c3, 0))),
+          attributes: S.optional(S.NullOr(__S(258, __c16, 2))),
+          relationships: S.optional(S.NullOr(__S(260, __c16, 4))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
-      ).annotate({ identifier: "InAppPurchasePrice" });
-    case 4:
-      return S.Array(S.String);
-    case 5:
-      return S.Array(__S(123, __c15, 3));
+      ).annotate({ identifier: "InAppPurchasePricePoint" });
     case 6:
-      return S.Array(S.Unknown);
+      return S.Union([__S(261, __c16, 5), __S(50, __c3, 2)]);
     case 7:
+      return S.Array(__S(262, __c16, 6));
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(125, __c15, 5),
-          included: S.optional(S.NullOr(__S(126, __c15, 6))),
-          links: __S(96, __c12, 0),
-          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
+          data: __S(257, __c16, 1),
+          included: S.optional(S.NullOr(__S(263, __c16, 7))),
+          links: __S(208, __c13, 0),
+          meta: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "InAppPurchasePricesResponse" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1114,22 +1190,22 @@ function __c16(j: number): any {
       ).annotate({ identifier: "ListInAppPurchasePriceScheduleManualPriceLinkagesRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(124, __c15, 4).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[inAppPurchasePrices]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchasePricePoints]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
