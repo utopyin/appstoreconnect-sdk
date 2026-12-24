@@ -1,6 +1,6 @@
 {
   "name": "@utopy/appstoreconnect",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Effect-native App Store Connect SDK, generated from Apple's OpenAPI specification.",
   "keywords": [
     "app-store",
