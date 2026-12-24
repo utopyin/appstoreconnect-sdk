@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@utopyin/appstoreconnect",
+      "name": "@utopy/appstoreconnect",
       "dependencies": {
         "@distilled.cloud/core": "1.0.0-rc.25",
       },

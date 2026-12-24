@@ -5,8 +5,8 @@
  * policies. Each resource is its own import:
  *
  * ```ts
- * import * as AppStoreConnect from "@utopyin/appstoreconnect";
- * import * as Apps from "@utopyin/appstoreconnect/apps";
+ * import * as AppStoreConnect from "@utopy/appstoreconnect";
+ * import * as Apps from "@utopy/appstoreconnect/apps";
  *
  * const apps = Apps.listApps({ "filter[bundleId]": ["com.example.app"] });
  * ```

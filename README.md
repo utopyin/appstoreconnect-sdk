@@ -1,4 +1,4 @@
-# @utopyin/appstoreconnect
+# @utopy/appstoreconnect
 
 A typed [Effect](https://effect.website) client for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi): apps, builds, TestFlight, in-app purchases, reviews, provisioning, Xcode Cloud, reports and the rest.
 
@@ -9,7 +9,7 @@ This project is not affiliated with Apple.
 ## Install
 
 ```sh
-bun add @utopyin/appstoreconnect effect
+bun add @utopy/appstoreconnect effect
 ```
 
 It runs in Bun, Node 24 or later, and Workers.
@@ -17,8 +17,8 @@ It runs in Bun, Node 24 or later, and Workers.
 ## Use
 
 ```ts
-import * as AppStoreConnect from "@utopyin/appstoreconnect";
-import * as Apps from "@utopyin/appstoreconnect/apps";
+import * as AppStoreConnect from "@utopy/appstoreconnect";
+import * as Apps from "@utopy/appstoreconnect/apps";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
@@ -36,7 +36,7 @@ const live = Layer.mergeAll(FetchHttpClient.layer, AppStoreConnect.CredentialsFr
 console.log(await program.pipe(Effect.provide(live), Effect.runPromise));
 ```
 
-Each resource is its own import, named after the resource in Apple's paths: `@utopyin/appstoreconnect/builds`, `/betaGroups`, `/customerReviews`. Your program loads only the resources it imports.
+Each resource is its own import, named after the resource in Apple's paths: `@utopy/appstoreconnect/builds`, `/betaGroups`, `/customerReviews`. Your program loads only the resources it imports.
 
 Operation names follow from Apple's paths:
 
@@ -67,7 +67,7 @@ Create an API key in App Store Connect under Users and Access > Integrations. `C
 To pass the key yourself:
 
 ```ts
-import { fromApiKey } from "@utopyin/appstoreconnect";
+import { fromApiKey } from "@utopy/appstoreconnect";
 import * as Redacted from "effect/Redacted";
 
 const credentials = fromApiKey({
@@ -86,7 +86,7 @@ A key that cannot sign fails with `ConfigError` when the layer is built. Tokens 
 Calling a list operation returns one page. `.pages()` and `.items()` return a `Stream` that follows `links.next`:
 
 ```ts
-import * as Builds from "@utopyin/appstoreconnect/builds";
+import * as Builds from "@utopy/appstoreconnect/builds";
 import * as Stream from "effect/Stream";
 
 const versions = Builds.listBuilds
@@ -103,7 +103,7 @@ const versions = Builds.listBuilds
 A failed request becomes a class you can catch by tag: `BadRequest`, `Unauthorized`, `Forbidden`, `NotFound`, `Conflict`, `UnprocessableEntity`, `TooManyRequests`, or one of the 5xx classes. Any other status is an `UnknownAppStoreConnectError`. The 4xx classes have `errors`, which holds every entry Apple sent, with its `code`, `detail` and `source`:
 
 ```ts
-import * as BetaGroups from "@utopyin/appstoreconnect/betaGroups";
+import * as BetaGroups from "@utopy/appstoreconnect/betaGroups";
 import * as Effect from "effect/Effect";
 
 const group = BetaGroups.createBetaGroup({
@@ -126,7 +126,7 @@ Rate limits, 5xx responses and network failures are retried up to twice. That in
 Apple's responses do not always match its own document. By default the SDK does not check them: you get what Apple sent, so a field can hold something other than its type says. To check every response against its type, provide a mode:
 
 ```ts
-import * as AppStoreConnect from "@utopyin/appstoreconnect";
+import * as AppStoreConnect from "@utopy/appstoreconnect";
 import * as Effect from "effect/Effect";
 
 program.pipe(Effect.provide(AppStoreConnect.ResponseValidation.additionalProperties));
@@ -146,7 +146,7 @@ Sales and finance reports arrive as a stream of the bytes Apple sends, a gzip fi
 
 ```ts
 import { gunzipSync } from "node:zlib";
-import * as SalesReports from "@utopyin/appstoreconnect/salesReports";
+import * as SalesReports from "@utopy/appstoreconnect/salesReports";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 

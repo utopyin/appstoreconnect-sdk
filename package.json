@@ -1,5 +1,5 @@
 {
-  "name": "@utopyin/appstoreconnect",
+  "name": "@utopy/appstoreconnect",
   "version": "0.0.0",
   "description": "Effect-native App Store Connect SDK, generated from Apple's OpenAPI specification.",
   "keywords": [
@@ -75,7 +75,6 @@
     }
   },
   "publishConfig": {
-    "@utopyin:registry": "https://registry.npmjs.org/",
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },

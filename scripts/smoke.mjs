@@ -7,8 +7,8 @@ import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
 import * as fs from "node:fs";
 import { createServer } from "node:http";
-import * as AppStoreConnect from "@utopyin/appstoreconnect";
-import * as Apps from "@utopyin/appstoreconnect/apps";
+import * as AppStoreConnect from "@utopy/appstoreconnect";
+import * as Apps from "@utopy/appstoreconnect/apps";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
@@ -18,7 +18,7 @@ const services = fs
   .readdirSync(new URL("../lib/services", import.meta.url))
   .filter((file) => file.endsWith(".js") && file !== "index.js");
 for (const file of services) {
-  const module = await import(`@utopyin/appstoreconnect/${file.slice(0, -3)}`);
+  const module = await import(`@utopy/appstoreconnect/${file.slice(0, -3)}`);
   assert(Object.keys(module).length > 0, `${file} exports nothing`);
 }
 

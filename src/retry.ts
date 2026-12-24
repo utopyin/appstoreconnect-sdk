@@ -7,7 +7,7 @@
  *
  * @example
  * ```ts
- * import * as AppStoreConnect from "@utopyin/appstoreconnect";
+ * import * as AppStoreConnect from "@utopy/appstoreconnect";
  *
  * myEffect.pipe(AppStoreConnect.Retry.transient);
  * Effect.provide(myEffect, Layer.succeed(AppStoreConnect.Retry.Retry, customPolicy));
