@@ -4,6 +4,7 @@ import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import * as AppStoreConnect from "../src/index.ts";
+import * as AppScreenshots from "../src/services/appScreenshots.ts";
 import * as Apps from "../src/services/apps.ts";
 import * as BetaGroups from "../src/services/betaGroups.ts";
 import * as Builds from "../src/services/builds.ts";
@@ -241,4 +242,24 @@ test("redacts a secret in an included resource, and passes on types it does not 
   expect(Redacted.value(password)).toBe("hunter2");
   expect(JSON.stringify(included)).not.toContain("hunter2");
   expect(unknown?.id).toBe("3");
+});
+
+test("redacts the URL of an upload, sent with nothing else to authorize it", async () => {
+  const url = "https://upload.invalid/part?signature=abc";
+  await using server = await serve(() =>
+    Response.json({
+      data: {
+        type: "appScreenshots",
+        id: "1",
+        attributes: { uploadOperations: [{ method: "PUT", url, offset: 0, length: 5 }] },
+      },
+      links: { self: "" },
+    }),
+  );
+  const { data } = await AppScreenshots.getAppScreenshot({ id: "1" }).pipe(
+    Effect.provide(server.layer),
+    Effect.runPromise,
+  );
+  expect(JSON.stringify(data)).not.toContain("signature");
+  expect(Redacted.value(data.attributes!.uploadOperations![0]!.url!)).toBe(url);
 });

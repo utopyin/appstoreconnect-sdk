@@ -1268,7 +1268,7 @@ export interface HttpHeader {
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
   method?: string | null | undefined;
-  url?: string | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
   length?: number | null | undefined;
   offset?: number | null | undefined;
   requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
@@ -3974,7 +3974,7 @@ export interface SetAppStoreVersionBuildRequestData {
 export interface SetAppStoreVersionBuildRequest {
   /** the id of the requested resource */
   id: string;
-  data: SetAppStoreVersionBuildRequestData;
+  data: SetAppStoreVersionBuildRequestData | null;
 }
 export interface SetAppStoreVersionBuildResponse {}
 export type UpdateAppStoreVersionRequestDataType = "appStoreVersions";
@@ -5261,7 +5261,7 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           method: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           length: S.optional(S.NullOr(S.Number)),
           offset: S.optional(S.NullOr(S.Number)),
           requestHeaders: S.optional(S.NullOr(__S(673, __c21, 1))),
@@ -6058,7 +6058,7 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(288, __c9, 0),
+          data: S.NullOr(__S(288, __c9, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",

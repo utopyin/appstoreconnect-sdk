@@ -65,7 +65,7 @@ export type CreateAppAssetLibraryPlacementOrderingRequestRequestFieldsAppAssetLi
 export type CreateAppAssetLibraryPlacementOrderingRequestRequestDataType =
   "appAssetLibraryPlacementOrderingRequests";
 export interface CreateAppAssetLibraryPlacementOrderingRequestRequestDataAttributes {
-  placementGroup?: string | null | undefined;
+  placementGroup: string | null;
 }
 export type CreateAppAssetLibraryPlacementOrderingRequestRequestDataRelationshipsOrderedPlacementsDataItemType =
   "appAssetLibraryPlacements";
@@ -122,9 +122,7 @@ export interface CreateAppAssetLibraryPlacementOrderingRequestRequestDataRelatio
     | undefined;
 }
 export interface CreateAppAssetLibraryPlacementOrderingRequestRequestDataRelationships {
-  orderedPlacements?:
-    | CreateAppAssetLibraryPlacementOrderingRequestRequestDataRelationshipsOrderedPlacements
-    | undefined;
+  orderedPlacements: CreateAppAssetLibraryPlacementOrderingRequestRequestDataRelationshipsOrderedPlacements;
   appStoreVersionLocalization?:
     | CreateAppAssetLibraryPlacementOrderingRequestRequestDataRelationshipsAppStoreVersionLocalization
     | undefined;
@@ -446,7 +444,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          placementGroup: S.optional(S.NullOr(S.String)),
+          placementGroup: S.NullOr(S.String),
         }),
       ).annotate({
         identifier: "CreateAppAssetLibraryPlacementOrderingRequestRequestDataAttributes",
@@ -484,7 +482,7 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          orderedPlacements: S.optional(__S(4, __c0, 4)),
+          orderedPlacements: __S(4, __c0, 4),
           appStoreVersionLocalization: S.optional(__S(5, __c0, 5)),
           appCustomProductPageLocalization: S.optional(__S(5, __c0, 5)),
           appStoreVersionExperimentTreatmentLocalization: S.optional(__S(5, __c0, 5)),

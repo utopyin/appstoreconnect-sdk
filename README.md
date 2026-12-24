@@ -77,6 +77,8 @@ const credentials = fromApiKey({
 });
 ```
 
+Secrets in responses, such as the demo account password for App Review and the URLs that files upload to, are `Redacted` too. Read one with `Redacted.value(...)`.
+
 A key that cannot sign fails with `ConfigError` when the layer is built. Tokens last 19 minutes and are reused until shortly before they expire.
 
 ## Pagination
@@ -98,7 +100,7 @@ const versions = Builds.listBuilds
 
 ## Errors
 
-A failed request becomes a class you can catch by tag: `BadRequest`, `Unauthorized`, `Forbidden`, `NotFound`, `Conflict`, `UnprocessableEntity`, `TooManyRequests`, or one of the 5xx classes. On a 4xx, `errors` holds every entry Apple sent, with its `code`, `detail` and `source`:
+A failed request becomes a class you can catch by tag: `BadRequest`, `Unauthorized`, `Forbidden`, `NotFound`, `Conflict`, `UnprocessableEntity`, `TooManyRequests`, or one of the 5xx classes. Any other status is an `UnknownAppStoreConnectError`. The 4xx classes have `errors`, which holds every entry Apple sent, with its `code`, `detail` and `source`:
 
 ```ts
 import * as BetaGroups from "@utopyin/appstoreconnect/betaGroups";
@@ -150,7 +152,7 @@ bun run check      # types, lint, format
 bun run test
 ```
 
-`src/services/` is generated, so do not edit it. To correct what Apple's document gets wrong about one shape, add a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) in `patches/<resource>/`, say in it what shows the real behavior, and generate again. `bun run convert` writes the models that patches apply to into `.generated-specs/`.
+`src/services/` is generated, so do not edit it. To correct what Apple's document gets wrong about one shape, add a [JSON patch](https://datatracker.ietf.org/doc/html/rfc6902) in `patches/<resource>/`, say in it what shows the real behavior, and generate again. A patch names a shape after Apple's operation ID or schema, as in `AppStoreVersionsBuildUpdateToOneRelationshipRequest`. `bun run convert` writes the patched models, under their final names, to `.generated-specs/`.
 
 To move to a new version of the API, run `bun run spec:fetch`, then `bun run generate`, and add a changeset with `bun run changeset`.
 
@@ -158,9 +160,9 @@ To move to a new version of the API, run `bun run spec:fetch`, then `bun run gen
 
 Merging a changeset to `main` opens a `chore: release` pull request, and merging that one publishes to npm. This needs, once:
 
-1. The package on npm. npm accepts a trusted publisher only for a package that exists, so publish the first version by hand with `bun run publish-packages`.
-2. A trusted publisher on npm for this repository, workflow `release.yml` and environment `npm`.
-3. "Allow GitHub Actions to create and approve pull requests", under Settings > Actions > General.
+1. "Allow GitHub Actions to create and approve pull requests", under Settings > Actions > General.
+2. The first version, published by hand: npm accepts a trusted publisher only for a package that exists. Merge the first `chore: release` pull request, whose publish step fails, then run `npm login` and `bun run publish-packages` on `main`.
+3. A trusted publisher on npm for this repository, workflow `release.yml` and environment `npm`.
 
 ## License
 

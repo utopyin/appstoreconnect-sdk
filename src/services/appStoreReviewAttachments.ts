@@ -68,7 +68,7 @@ export interface HttpHeader {
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
   method?: string | null | undefined;
-  url?: string | null | undefined;
+  url?: Redacted.Redacted<string> | null | undefined;
   length?: number | null | undefined;
   offset?: number | null | undefined;
   requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
@@ -384,7 +384,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           method: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           length: S.optional(S.NullOr(S.Number)),
           offset: S.optional(S.NullOr(S.Number)),
           requestHeaders: S.optional(S.NullOr(__S(34, __c1, 2))),

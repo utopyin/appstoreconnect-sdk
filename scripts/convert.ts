@@ -32,19 +32,32 @@ type Model = ReturnType<typeof convertOpenApiToSmithy>;
 
 const spec = JSON.parse(fs.readFileSync(path.join(root, "specs/openapi.json"), "utf8"));
 
+/** Require in `schema` what every one of `cases` requires, at any depth. */
+const requireCommon = (schema: any, cases: any[]): void => {
+  const required = Object.keys(schema.properties ?? {}).filter((name) =>
+    cases.every((option) => option?.required?.includes(name)),
+  );
+  if (required.length > 0) {
+    schema.required = [...new Set([...(schema.required ?? []), ...required])];
+  }
+  for (const [name, property] of Object.entries<any>(schema.properties ?? {})) {
+    requireCommon(
+      property,
+      cases.map((option) => option?.properties?.[name]),
+    );
+  }
+};
+
 /**
- * Drop an `anyOf` that stands next to `properties`. Its cases only repeat
- * which of those properties go together (a placement has an image or a video),
- * and conversion would keep the cases and lose the properties. Apple checks
- * the combination.
+ * Drop an `anyOf` that stands next to `properties`. Its cases only say which
+ * of those properties go together (a placement has an image or a video), and
+ * conversion would keep the cases and lose the properties. What every case
+ * requires stays required; Apple checks the rest.
  */
 const dropRefinements = (node: any): void => {
   if (typeof node !== "object" || node === null) return;
   if (Array.isArray(node.anyOf) && node.properties !== undefined) {
-    // What every case requires is required.
-    const cases: string[][] = node.anyOf.map((option: any) => option.required ?? []);
-    const common = cases.reduce((kept, names) => kept.filter((name) => names.includes(name)));
-    node.required = [...new Set([...(node.required ?? []), ...common])];
+    requireCommon(node, node.anyOf);
     delete node.anyOf;
   }
   for (const child of Object.values(node)) dropRefinements(child);
@@ -156,10 +169,16 @@ for (const [route, item] of Object.entries<any>(spec.paths)) {
 /**
  * Finish a converted model with what OpenAPI conversion has no option for:
  * query members under Apple's own names (`"filter[bundleId]"`, not
- * `filter_bundleId_`), the `Accept` headers, and pagination.
+ * `filter_bundleId_`), the `Accept` headers, pagination, and upload URLs.
  */
 const finishModel = (model: Model): void => {
   for (const op of Object.values<any>(model.shapes)) {
+    // One part of an upload: a request to send as it is. Its URL works without
+    // a token, and Apple says not to share it
+    // (https://developer.apple.com/documentation/appstoreconnectapi/uploading-assets-to-app-store-connect).
+    if (op.type === "structure" && op.members.requestHeaders && op.members.offset) {
+      op.members.url.traits = { ...op.members.url.traits, "smithy.api#sensitive": {} };
+    }
     if (op.type !== "operation") continue;
     const http = op.traits["smithy.api#http"];
     const accept = accepts.get(`${http.method} ${http.uri}`);
