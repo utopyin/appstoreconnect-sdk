@@ -1,0 +1,183 @@
+#!/usr/bin/env bun
+/**
+ * convert: Apple's OpenAPI document -> one Smithy JSON model per resource.
+ *
+ * Input:  specs/openapi.json (see scripts/fetch-spec.ts), patches/
+ * Output: .generated-specs/<resource>.json (in memory under generate)
+ *
+ * Apple publishes one 7.8 MB document. Every operation is tagged with
+ * its resource (`Apps`, `BetaGroups`), and each one becomes one module, so a
+ * program loads the types of the resources it uses and not all 1500 schemas.
+ *
+ * The rules below read the document's structure and never name an operation
+ * or a schema. A correction to one shape is a patch in patches/ (RFC 6902 on
+ * the converted model).
+ */
+
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { clearModels, writeModel } from "@distilled.cloud/dev/codegen/models";
+import { convertOpenApiToSmithy } from "@distilled.cloud/dev/codegen/openapi";
+import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
+import { operationName } from "./names.ts";
+
+const root = path.resolve(import.meta.dirname, "..");
+const outDir = path.join(root, ".generated-specs");
+
+const METHODS = ["get", "post", "put", "patch", "delete"] as const;
+const JSON_TYPE = "application/json";
+
+type Method = (typeof METHODS)[number];
+type Model = ReturnType<typeof convertOpenApiToSmithy>;
+
+const spec = JSON.parse(fs.readFileSync(path.join(root, "specs/openapi.json"), "utf8"));
+
+/** `GET /v1/apps/{id}/builds` is documented at `.../get-v1-apps-_id_-builds`. */
+const docsUrl = (method: Method, route: string): string =>
+  `https://developer.apple.com/documentation/appstoreconnectapi/${method}${route
+    .replaceAll("/", "-")
+    .replace(/[{}]/g, "_")
+    .toLowerCase()}`;
+
+/**
+ * Leave one media type per success response, the one the SDK reads, and
+ * return the `Accept` it takes when that is not JSON.
+ *
+ * - JSON next to another type (price points also come as CSV): JSON.
+ * - `application/vnd.apple.*+json`: JSON, under its own `Accept`.
+ * - Anything else (gzip reports, CSV codes): a binary download.
+ */
+const normalizeResponse = (response: any): string | undefined => {
+  const content: Record<string, any> = response.content ?? {};
+  const types = Object.keys(content);
+  if (types.length === 0) return undefined;
+  if (JSON_TYPE in content) {
+    response.content = { [JSON_TYPE]: content[JSON_TYPE] };
+    return undefined;
+  }
+  if (types.length > 1) throw new Error(`cannot choose between media types ${types.join(", ")}`);
+  const type = types[0]!;
+  response.content = type.endsWith("+json")
+    ? { [JSON_TYPE]: content[type] }
+    : { [type]: { schema: { type: "string", format: "binary" } } };
+  return type;
+};
+
+/** Whether a success response is a page: its `links` are `PagedDocumentLinks`. */
+const isPage = (response: any): boolean => {
+  const ref: string | undefined = response.content?.[JSON_TYPE]?.schema?.$ref;
+  const schema = ref && spec.components.schemas[ref.slice(ref.lastIndexOf("/") + 1)];
+  return schema?.properties?.links?.$ref === "#/components/schemas/PagedDocumentLinks";
+};
+
+/** `"GET /v1/apps"` -> the `Accept` header, for operations that need one. */
+const accepts = new Map<string, string>();
+const buckets = new Map<string, Record<string, any>>();
+
+for (const [route, item] of Object.entries<any>(spec.paths)) {
+  for (const method of METHODS) {
+    const op = item[method];
+    if (!op || op.deprecated) continue;
+    const id = `${method.toUpperCase()} ${route}`;
+
+    op.description ??= `[${id}](${docsUrl(method, route)})`;
+
+    for (const [status, response] of Object.entries<any>(op.responses)) {
+      if (!status.startsWith("2")) continue;
+      const accept = normalizeResponse(response);
+      if (accept !== undefined) accepts.set(id, accept);
+      // The document leaves out the parameter that `links.next` carries.
+      if (isPage(response)) {
+        op.parameters.push({
+          name: "cursor",
+          in: "query",
+          description:
+            "where the page starts: the `cursor` in the previous page's `links.next`. `.pages()` and `.items()` send it for you",
+          schema: { type: "string" },
+        });
+      }
+    }
+
+    // The first tag is the resource; metrics operations also carry `Metrics`.
+    const tag: string | undefined = op.tags?.[0];
+    if (tag === undefined) throw new Error(`${id} has no tag, so no module to go in`);
+    const resource = tag.charAt(0).toLowerCase() + tag.slice(1);
+    const paths = buckets.get(resource) ?? {};
+    buckets.set(resource, paths);
+    paths[route] ??= { parameters: item.parameters ?? [] };
+    paths[route][method] = op;
+  }
+}
+
+/**
+ * Finish a converted model with what OpenAPI conversion has no option for:
+ * query members under Apple's own names (`"filter[bundleId]"`, not
+ * `filter_bundleId_`), the `Accept` headers, and pagination.
+ */
+const finishModel = (model: Model): void => {
+  for (const op of Object.values<any>(model.shapes)) {
+    if (op.type !== "operation") continue;
+    const http = op.traits["smithy.api#http"];
+    const accept = accepts.get(`${http.method} ${http.uri}`);
+    if (accept !== undefined) http.accept = accept;
+
+    const input = model.shapes[op.input?.target];
+    if (!input?.members) continue;
+    input.members = Object.fromEntries(
+      Object.entries<any>(input.members).map(([name, member]) => [
+        member.traits?.["smithy.api#httpQuery"] ?? name,
+        member,
+      ]),
+    );
+    if ("cursor" in input.members) {
+      op.traits["smithy.api#paginated"] = {
+        mode: "cursor",
+        inputToken: "cursor",
+        outputToken: "links.next",
+        items: "data",
+        ...("limit" in input.members ? { pageSize: "limit" } : {}),
+      };
+    }
+  }
+};
+
+clearModels(outDir);
+for (const resource of [...buckets.keys()].sort()) {
+  const model = convertOpenApiToSmithy(
+    { ...spec, paths: buckets.get(resource) },
+    {
+      namespace: `com.apple.appstoreconnect.${resource}`,
+      serviceName: resource,
+      deferNaming: true,
+      operationNames: operationName,
+      binaryTypes: true,
+      // Every failure has one body, `{ errors: [...] }`, whatever the
+      // operation, so the status errors are declared once, on the service
+      // (src/errors.ts).
+      statusToErrorClass: {},
+      // `assetToken` names an uploaded image, it grants nothing.
+      notSecretNouns: ["token"],
+    },
+  );
+  finishModel(model);
+  writeModel(path.join(outDir, `${resource}.json`), model);
+}
+
+await finalizeConvert({
+  root,
+  outDir,
+  operationNaming: "as-is",
+  telemetry: {
+    system: "appstoreconnect-api",
+    prefix: "AppStoreConnect",
+    labelNamespace: "appstoreconnect",
+    // Apple's request ID; it sends no `x-request-id`.
+    responseHeaders: [
+      {
+        header: "x-apple-jingle-correlation-key",
+        name: "http.response.header.x-apple-jingle-correlation-key",
+        transform: "list",
+      },
+    ],
+  },
+});

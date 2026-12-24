@@ -1,0 +1,74 @@
+#!/usr/bin/env bun
+/**
+ * generate: Smithy models -> the Effect SDK.
+ *
+ * Input:  the models scripts/convert.ts makes, in memory
+ * Output: src/services/<resource>.ts and src/services/index.ts
+ *
+ * The compiler is `@distilled.cloud/dev`; this file only says how App Store
+ * Connect maps onto it.
+ */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
+import { runTool } from "@distilled.cloud/dev/codegen/format";
+import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+
+const spec: SdkSpec = {
+  nullableTrait: "com.distilled.openapi#nullable",
+  errorMatchersTrait: "com.distilled.openapi#errorMatchers",
+
+  extraBindings: [
+    {
+      trait: "com.distilled.openapi#rawResponse",
+      binding: "rawResponse",
+      pipe: "T.RawResponse()",
+      rootPipe: "T.RawResponseRoot()",
+    },
+  ],
+
+  memberTraitPipes: {
+    "smithy.api#sensitive": "T.SensitiveValue",
+  },
+
+  // `included` holds resources of several types. The TS type is their union,
+  // which `type` discriminates; the schema passes the value through.
+  union: ({ name, caseTargets, tsRef }) => [
+    `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
+    `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
+  ],
+
+  paginationProfiles: {
+    cursor: {
+      strategy: "paginateNextLink",
+      requires: () => ["inputToken", "outputToken"],
+      itemsFallback: "data",
+    },
+  },
+
+  operationDecl: {
+    contextType: "AppStoreConnectOpContext",
+    commonErrorType: "AppStoreConnectOpError",
+    commonErrorClasses: [],
+    serviceErrors: "AppStoreConnectServiceErrors",
+    protocol: "AppStoreConnectProtocol",
+    retry: "Retry.Retry",
+  },
+
+  sourceNote: "specs/openapi.json",
+
+  postProcess: (code) =>
+    code.includes("Redacted.Redacted<")
+      ? code.replace(
+          `import * as S from "@distilled.cloud/core/schema-lite";\n`,
+          `import * as S from "@distilled.cloud/core/schema-lite";\nimport * as Redacted from "effect/Redacted";\n`,
+        )
+      : code,
+};
+
+runGeneratorCli({
+  description: "Generate the App Store Connect Effect SDK",
+  convert: () => import("./convert.ts"),
+  root: `${import.meta.dirname}/..`,
+  finalize: (dir) => runTool(["bun", "x", "oxfmt", dir]),
+  spec: () => spec,
+});
