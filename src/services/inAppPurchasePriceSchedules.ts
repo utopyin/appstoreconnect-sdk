@@ -127,8 +127,8 @@ export interface CreateInAppPurchasePriceScheduleRequest {
 }
 export type InAppPurchasePriceScheduleType = "inAppPurchasePriceSchedules";
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type InAppPurchasePriceScheduleRelationshipsBaseTerritoryDataType = "territories";
 export interface InAppPurchasePriceScheduleRelationshipsBaseTerritoryData {
@@ -136,13 +136,13 @@ export interface InAppPurchasePriceScheduleRelationshipsBaseTerritoryData {
   id: string;
 }
 export interface InAppPurchasePriceScheduleRelationshipsBaseTerritory {
-  links?: RelationshipLinks | undefined;
-  data?: InAppPurchasePriceScheduleRelationshipsBaseTerritoryData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: InAppPurchasePriceScheduleRelationshipsBaseTerritoryData | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -155,9 +155,9 @@ export interface InAppPurchasePriceScheduleRelationshipsManualPricesDataItem {
 export type InAppPurchasePriceScheduleRelationshipsManualPricesDataList =
   Array<InAppPurchasePriceScheduleRelationshipsManualPricesDataItem>;
 export interface InAppPurchasePriceScheduleRelationshipsManualPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchasePriceScheduleRelationshipsManualPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchasePriceScheduleRelationshipsManualPricesDataList | null | undefined;
 }
 export type InAppPurchasePriceScheduleRelationshipsAutomaticPricesDataItemType =
   "inAppPurchasePrices";
@@ -168,29 +168,29 @@ export interface InAppPurchasePriceScheduleRelationshipsAutomaticPricesDataItem 
 export type InAppPurchasePriceScheduleRelationshipsAutomaticPricesDataList =
   Array<InAppPurchasePriceScheduleRelationshipsAutomaticPricesDataItem>;
 export interface InAppPurchasePriceScheduleRelationshipsAutomaticPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchasePriceScheduleRelationshipsAutomaticPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchasePriceScheduleRelationshipsAutomaticPricesDataList | null | undefined;
 }
 export interface InAppPurchasePriceScheduleRelationships {
-  baseTerritory?: InAppPurchasePriceScheduleRelationshipsBaseTerritory | undefined;
-  manualPrices?: InAppPurchasePriceScheduleRelationshipsManualPrices | undefined;
-  automaticPrices?: InAppPurchasePriceScheduleRelationshipsAutomaticPrices | undefined;
+  baseTerritory?: InAppPurchasePriceScheduleRelationshipsBaseTerritory | null | undefined;
+  manualPrices?: InAppPurchasePriceScheduleRelationshipsManualPrices | null | undefined;
+  automaticPrices?: InAppPurchasePriceScheduleRelationshipsAutomaticPrices | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface InAppPurchasePriceSchedule {
   type: InAppPurchasePriceScheduleType;
   id: string;
-  relationships?: InAppPurchasePriceScheduleRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  relationships?: InAppPurchasePriceScheduleRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchasePriceType = "inAppPurchasePrices";
 export interface InAppPurchasePriceAttributes {
-  startDate?: string | undefined;
-  endDate?: string | undefined;
-  manual?: boolean | undefined;
+  startDate?: string | null | undefined;
+  endDate?: string | null | undefined;
+  manual?: boolean | null | undefined;
 }
 export type InAppPurchasePriceRelationshipsInAppPurchasePricePointDataType =
   "inAppPurchasePricePoints";
@@ -199,7 +199,7 @@ export interface InAppPurchasePriceRelationshipsInAppPurchasePricePointData {
   id: string;
 }
 export interface InAppPurchasePriceRelationshipsInAppPurchasePricePoint {
-  data?: InAppPurchasePriceRelationshipsInAppPurchasePricePointData | undefined;
+  data?: InAppPurchasePriceRelationshipsInAppPurchasePricePointData | null | undefined;
 }
 export type InAppPurchasePriceRelationshipsTerritoryDataType = "territories";
 export interface InAppPurchasePriceRelationshipsTerritoryData {
@@ -207,28 +207,31 @@ export interface InAppPurchasePriceRelationshipsTerritoryData {
   id: string;
 }
 export interface InAppPurchasePriceRelationshipsTerritory {
-  data?: InAppPurchasePriceRelationshipsTerritoryData | undefined;
+  data?: InAppPurchasePriceRelationshipsTerritoryData | null | undefined;
 }
 export interface InAppPurchasePriceRelationships {
-  inAppPurchasePricePoint?: InAppPurchasePriceRelationshipsInAppPurchasePricePoint | undefined;
-  territory?: InAppPurchasePriceRelationshipsTerritory | undefined;
+  inAppPurchasePricePoint?:
+    | InAppPurchasePriceRelationshipsInAppPurchasePricePoint
+    | null
+    | undefined;
+  territory?: InAppPurchasePriceRelationshipsTerritory | null | undefined;
 }
 export interface InAppPurchasePrice {
   type: InAppPurchasePriceType;
   id: string;
-  attributes?: InAppPurchasePriceAttributes | undefined;
-  relationships?: InAppPurchasePriceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchasePriceAttributes | null | undefined;
+  relationships?: InAppPurchasePriceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchasePriceScheduleResponseIncludedItem = InAppPurchasePrice | Territory;
 export type InAppPurchasePriceScheduleResponseIncludedList =
@@ -238,7 +241,7 @@ export interface DocumentLinks {
 }
 export interface InAppPurchasePriceScheduleResponse {
   data: InAppPurchasePriceSchedule;
-  included?: InAppPurchasePriceScheduleResponseIncludedList | undefined;
+  included?: InAppPurchasePriceScheduleResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetInAppPurchasePriceScheduleRequestFieldsInAppPurchasePriceSchedulesItem =
@@ -300,21 +303,21 @@ export interface GetInAppPurchasePriceScheduleBaseTerritoryRequest {
     | GetInAppPurchasePriceScheduleBaseTerritoryRequestFieldsTerritoriesList
     | undefined;
 }
-export interface TerritoryResponse {
-  data: Territory;
+export interface GetInAppPurchasePriceScheduleBaseTerritoryResponse {
+  data: Territory | null;
   links: DocumentLinks;
 }
 export interface GetInAppPurchasePriceScheduleBaseTerritoryLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type InAppPurchasePriceScheduleBaseTerritoryLinkageResponseDataType = "territories";
-export interface InAppPurchasePriceScheduleBaseTerritoryLinkageResponseData {
-  type: InAppPurchasePriceScheduleBaseTerritoryLinkageResponseDataType;
+export type GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponseDataType = "territories";
+export interface GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponseData {
+  type: GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponseDataType;
   id: string;
 }
-export interface InAppPurchasePriceScheduleBaseTerritoryLinkageResponse {
-  data: InAppPurchasePriceScheduleBaseTerritoryLinkageResponseData;
+export interface GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse {
+  data: GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponseData | null;
   links: DocumentLinks;
 }
 export interface ListInAppPurchasePriceScheduleAutomaticPriceLinkagesRequest {
@@ -335,13 +338,13 @@ export type InAppPurchasePriceScheduleAutomaticPricesLinkagesResponseDataList =
   Array<InAppPurchasePriceScheduleAutomaticPricesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface InAppPurchasePriceScheduleAutomaticPricesLinkagesResponse {
   data: InAppPurchasePriceScheduleAutomaticPricesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchasePriceScheduleAutomaticPricesRequestFilterTerritoryList = Array<string>;
 export type ListInAppPurchasePriceScheduleAutomaticPricesRequestFieldsInAppPurchasePricesItem =
@@ -404,8 +407,8 @@ export interface ListInAppPurchasePriceScheduleAutomaticPricesRequest {
 export type InAppPurchasePricesResponseDataList = Array<InAppPurchasePrice>;
 export type InAppPurchasePricePointType = "inAppPurchasePricePoints";
 export interface InAppPurchasePricePointAttributes {
-  customerPrice?: string | undefined;
-  proceeds?: string | undefined;
+  customerPrice?: string | null | undefined;
+  proceeds?: string | null | undefined;
 }
 export type InAppPurchasePricePointRelationshipsTerritoryDataType = "territories";
 export interface InAppPurchasePricePointRelationshipsTerritoryData {
@@ -413,30 +416,30 @@ export interface InAppPurchasePricePointRelationshipsTerritoryData {
   id: string;
 }
 export interface InAppPurchasePricePointRelationshipsTerritory {
-  data?: InAppPurchasePricePointRelationshipsTerritoryData | undefined;
+  data?: InAppPurchasePricePointRelationshipsTerritoryData | null | undefined;
 }
 export interface InAppPurchasePricePointRelationshipsEqualizations {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface InAppPurchasePricePointRelationships {
-  territory?: InAppPurchasePricePointRelationshipsTerritory | undefined;
-  equalizations?: InAppPurchasePricePointRelationshipsEqualizations | undefined;
+  territory?: InAppPurchasePricePointRelationshipsTerritory | null | undefined;
+  equalizations?: InAppPurchasePricePointRelationshipsEqualizations | null | undefined;
 }
 export interface InAppPurchasePricePoint {
   type: InAppPurchasePricePointType;
   id: string;
-  attributes?: InAppPurchasePricePointAttributes | undefined;
-  relationships?: InAppPurchasePricePointRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchasePricePointAttributes | null | undefined;
+  relationships?: InAppPurchasePricePointRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchasePricesResponseIncludedItem = InAppPurchasePricePoint | Territory;
 export type InAppPurchasePricesResponseIncludedList =
   Array<InAppPurchasePricesResponseIncludedItem>;
 export interface InAppPurchasePricesResponse {
   data: InAppPurchasePricesResponseDataList;
-  included?: InAppPurchasePricesResponseIncludedList | undefined;
+  included?: InAppPurchasePricesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListInAppPurchasePriceScheduleManualPriceLinkagesRequest {
   /** the id of the requested resource */
@@ -457,7 +460,7 @@ export type InAppPurchasePriceScheduleManualPricesLinkagesResponseDataList =
 export interface InAppPurchasePriceScheduleManualPricesLinkagesResponse {
   data: InAppPurchasePriceScheduleManualPricesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchasePriceScheduleManualPricesRequestFilterTerritoryList = Array<string>;
 export type ListInAppPurchasePriceScheduleManualPricesRequestFieldsInAppPurchasePricesItem =
@@ -555,12 +558,12 @@ export type GetInAppPurchasePriceScheduleBaseTerritoryError = AppStoreConnectOpE
 /** [GET /v1/inAppPurchasePriceSchedules/{id}/baseTerritory](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-inapppurchasepriceschedules-_id_-baseterritory) */
 export const getInAppPurchasePriceScheduleBaseTerritory: API.OperationMethod<
   GetInAppPurchasePriceScheduleBaseTerritoryRequest,
-  TerritoryResponse,
+  GetInAppPurchasePriceScheduleBaseTerritoryResponse,
   GetInAppPurchasePriceScheduleBaseTerritoryError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(74, __c9, 2) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryRequest>,
-  output: __S(75, __c9, 3) as any as S.Schema<TerritoryResponse>,
+  output: __S(75, __c9, 3) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -573,7 +576,7 @@ export type GetInAppPurchasePriceScheduleBaseTerritoryLinkageError = AppStoreCon
 /** [GET /v1/inAppPurchasePriceSchedules/{id}/relationships/baseTerritory](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-inapppurchasepriceschedules-_id_-relationships-baseterritory) */
 export const getInAppPurchasePriceScheduleBaseTerritoryLinkage: API.OperationMethod<
   GetInAppPurchasePriceScheduleBaseTerritoryLinkageRequest,
-  InAppPurchasePriceScheduleBaseTerritoryLinkageResponse,
+  GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse,
   GetInAppPurchasePriceScheduleBaseTerritoryLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -586,7 +589,7 @@ export const getInAppPurchasePriceScheduleBaseTerritoryLinkage: API.OperationMet
     81,
     __c10,
     1,
-  ) as any as S.Schema<InAppPurchasePriceScheduleBaseTerritoryLinkageResponse>,
+  ) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -781,31 +784,31 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(8, __c1, 0)),
-          data: S.optional(__S(32, __c4, 0)),
+          links: S.optional(S.NullOr(__S(8, __c1, 0))),
+          data: S.optional(S.NullOr(__S(32, __c4, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceScheduleRelationshipsBaseTerritory" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(8, __c1, 0)),
-          meta: S.optional(__S(41, __c5, 1)),
-          data: S.optional(__S(48, __c6, 0)),
+          links: S.optional(S.NullOr(__S(8, __c1, 0))),
+          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
+          data: S.optional(S.NullOr(__S(48, __c6, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceScheduleRelationshipsManualPrices" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          baseTerritory: S.optional(__S(9, __c1, 1)),
-          manualPrices: S.optional(__S(10, __c1, 2)),
-          automaticPrices: S.optional(__S(10, __c1, 2)),
+          baseTerritory: S.optional(S.NullOr(__S(9, __c1, 1))),
+          manualPrices: S.optional(S.NullOr(__S(10, __c1, 2))),
+          automaticPrices: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceScheduleRelationships" });
     case 4:
@@ -813,8 +816,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(__S(11, __c1, 3)),
-          links: S.optional(__S(24, __c3, 0)),
+          relationships: S.optional(S.NullOr(__S(11, __c1, 3))),
+          links: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceSchedule" });
     case 5:
@@ -823,7 +826,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(12, __c1, 4),
-          included: S.optional(__S(13, __c1, 5)),
+          included: S.optional(S.NullOr(__S(13, __c1, 5))),
           links: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "InAppPurchasePriceScheduleResponse" });
@@ -844,7 +847,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -867,9 +870,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -917,7 +920,7 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.String),
+          currency: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TerritoryAttributes" });
     case 1:
@@ -925,8 +928,8 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(72, __c9, 0)),
-          links: S.optional(__S(24, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(72, __c9, 0))),
+          links: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "Territory" });
     case 2:
@@ -945,10 +948,10 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(73, __c9, 1),
+          data: S.NullOr(__S(73, __c9, 1)),
           links: __S(16, __c2, 0),
         }),
-      ).annotate({ identifier: "TerritoryResponse" });
+      ).annotate({ identifier: "GetInAppPurchasePriceScheduleBaseTerritoryResponse" });
   }
 }
 function __c10(j: number): any {
@@ -968,10 +971,10 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(32, __c4, 0),
+          data: S.NullOr(__S(32, __c4, 0)),
           links: __S(16, __c2, 0),
         }),
-      ).annotate({ identifier: "InAppPurchasePriceScheduleBaseTerritoryLinkageResponse" });
+      ).annotate({ identifier: "GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse" });
   }
 }
 function __c11(j: number): any {
@@ -998,8 +1001,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -1011,7 +1014,7 @@ function __c13(j: number): any {
         S.Struct({
           data: __S(48, __c6, 0),
           links: __S(96, __c12, 0),
-          meta: S.optional(__S(41, __c5, 1)),
+          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceScheduleAutomaticPricesLinkagesResponse" });
   }
@@ -1048,22 +1051,22 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c4, 0)),
+          startDate: S.optional(S.NullOr(S.String)),
+          endDate: S.optional(S.NullOr(S.String)),
+          manual: S.optional(S.NullOr(S.Boolean)),
         }),
-      ).annotate({ identifier: "InAppPurchasePriceInlineCreateRelationshipsInAppPurchaseV2" });
+      ).annotate({ identifier: "InAppPurchasePriceAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(S.String),
-          endDate: S.optional(S.String),
-          manual: S.optional(S.Boolean),
+          data: S.optional(S.NullOr(__S(32, __c4, 0))),
         }),
-      ).annotate({ identifier: "InAppPurchasePriceAttributes" });
+      ).annotate({ identifier: "InAppPurchasePriceRelationshipsInAppPurchasePricePoint" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          inAppPurchasePricePoint: S.optional(__S(120, __c15, 0)),
-          territory: S.optional(__S(120, __c15, 0)),
+          inAppPurchasePricePoint: S.optional(S.NullOr(__S(121, __c15, 1))),
+          territory: S.optional(S.NullOr(__S(121, __c15, 1))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceRelationships" });
     case 3:
@@ -1071,9 +1074,9 @@ function __c15(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(121, __c15, 1)),
-          relationships: S.optional(__S(122, __c15, 2)),
-          links: S.optional(__S(24, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(120, __c15, 0))),
+          relationships: S.optional(S.NullOr(__S(122, __c15, 2))),
+          links: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePrice" });
     case 4:
@@ -1086,9 +1089,9 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(125, __c15, 5),
-          included: S.optional(__S(126, __c15, 6)),
+          included: S.optional(S.NullOr(__S(126, __c15, 6))),
           links: __S(96, __c12, 0),
-          meta: S.optional(__S(41, __c5, 1)),
+          meta: S.optional(S.NullOr(__S(41, __c5, 1))),
         }),
       ).annotate({ identifier: "InAppPurchasePricesResponse" });
   }

@@ -38,73 +38,79 @@ export interface ListDiagnosticSignatureLogsRequest {
   limit?: number | undefined;
 }
 export interface DiagnosticLogsProductDataItemDiagnosticInsightsItem {
-  insightsURL?: string | undefined;
-  insightsCategory?: string | undefined;
-  insightsString?: string | undefined;
+  insightsURL?: string | null | undefined;
+  insightsCategory?: string | null | undefined;
+  insightsString?: string | null | undefined;
 }
 export type DiagnosticLogsProductDataItemDiagnosticInsightsList =
   Array<DiagnosticLogsProductDataItemDiagnosticInsightsItem>;
 export type DiagnosticLogCallStackNodeSubFramesList = Array<DiagnosticLogCallStackNode>;
 export interface DiagnosticLogCallStackNode {
-  sampleCount?: number | undefined;
-  isBlameFrame?: boolean | undefined;
-  symbolName?: string | undefined;
-  insightsCategory?: string | undefined;
-  offsetIntoSymbol?: string | undefined;
-  binaryName?: string | undefined;
-  fileName?: string | undefined;
-  binaryUUID?: string | undefined;
-  lineNumber?: string | undefined;
-  address?: string | undefined;
-  offsetIntoBinaryTextSegment?: string | undefined;
-  rawFrame?: string | undefined;
-  subFrames?: DiagnosticLogCallStackNodeSubFramesList | undefined;
+  sampleCount?: number | null | undefined;
+  isBlameFrame?: boolean | null | undefined;
+  symbolName?: string | null | undefined;
+  insightsCategory?: string | null | undefined;
+  offsetIntoSymbol?: string | null | undefined;
+  binaryName?: string | null | undefined;
+  fileName?: string | null | undefined;
+  binaryUUID?: string | null | undefined;
+  lineNumber?: string | null | undefined;
+  address?: string | null | undefined;
+  offsetIntoBinaryTextSegment?: string | null | undefined;
+  rawFrame?: string | null | undefined;
+  subFrames?: DiagnosticLogCallStackNodeSubFramesList | null | undefined;
 }
 export type DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItemCallStacksItemCallStackRootFramesList =
   Array<DiagnosticLogCallStackNode>;
 export interface DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItemCallStacksItem {
   callStackRootFrames?:
     | DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItemCallStacksItemCallStackRootFramesList
+    | null
     | undefined;
 }
 export type DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItemCallStacksList =
   Array<DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItemCallStacksItem>;
 export interface DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItem {
-  callStackPerThread?: boolean | undefined;
+  callStackPerThread?: boolean | null | undefined;
   callStacks?:
     | DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItemCallStacksList
+    | null
     | undefined;
 }
 export type DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeList =
   Array<DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItem>;
 export interface DiagnosticLogsProductDataItemDiagnosticLogsItemDiagnosticMetaData {
-  bundleId?: string | undefined;
-  event?: string | undefined;
-  osVersion?: string | undefined;
-  appVersion?: string | undefined;
-  writesCaused?: string | undefined;
-  deviceType?: string | undefined;
-  platformArchitecture?: string | undefined;
-  eventDetail?: string | undefined;
-  buildVersion?: string | undefined;
+  bundleId?: string | null | undefined;
+  event?: string | null | undefined;
+  osVersion?: string | null | undefined;
+  appVersion?: string | null | undefined;
+  writesCaused?: string | null | undefined;
+  deviceType?: string | null | undefined;
+  platformArchitecture?: string | null | undefined;
+  eventDetail?: string | null | undefined;
+  buildVersion?: string | null | undefined;
 }
 export interface DiagnosticLogsProductDataItemDiagnosticLogsItem {
-  callStackTree?: DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeList | undefined;
+  callStackTree?:
+    | DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeList
+    | null
+    | undefined;
   diagnosticMetaData?:
     | DiagnosticLogsProductDataItemDiagnosticLogsItemDiagnosticMetaData
+    | null
     | undefined;
 }
 export type DiagnosticLogsProductDataItemDiagnosticLogsList =
   Array<DiagnosticLogsProductDataItemDiagnosticLogsItem>;
 export interface DiagnosticLogsProductDataItem {
-  signatureId?: string | undefined;
-  diagnosticInsights?: DiagnosticLogsProductDataItemDiagnosticInsightsList | undefined;
-  diagnosticLogs?: DiagnosticLogsProductDataItemDiagnosticLogsList | undefined;
+  signatureId?: string | null | undefined;
+  diagnosticInsights?: DiagnosticLogsProductDataItemDiagnosticInsightsList | null | undefined;
+  diagnosticLogs?: DiagnosticLogsProductDataItemDiagnosticLogsList | null | undefined;
 }
 export type DiagnosticLogsProductDataList = Array<DiagnosticLogsProductDataItem>;
 export interface DiagnosticLogs {
-  productData?: DiagnosticLogsProductDataList | undefined;
-  version?: string | undefined;
+  productData?: DiagnosticLogsProductDataList | null | undefined;
+  version?: string | null | undefined;
 }
 export type ListDiagnosticSignatureLogsError = AppStoreConnectOpError;
 /** [GET /v1/diagnosticSignatures/{id}/logs](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-diagnosticsignatures-_id_-logs) */
@@ -144,9 +150,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          insightsURL: S.optional(S.String),
-          insightsCategory: S.optional(S.String),
-          insightsString: S.optional(S.String),
+          insightsURL: S.optional(S.NullOr(S.String)),
+          insightsCategory: S.optional(S.NullOr(S.String)),
+          insightsString: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DiagnosticLogsProductDataItemDiagnosticInsightsItem" });
     case 2:
@@ -156,19 +162,19 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          sampleCount: S.optional(S.Number),
-          isBlameFrame: S.optional(S.Boolean),
-          symbolName: S.optional(S.String),
-          insightsCategory: S.optional(S.String),
-          offsetIntoSymbol: S.optional(S.String),
-          binaryName: S.optional(S.String),
-          fileName: S.optional(S.String),
-          binaryUUID: S.optional(S.String),
-          lineNumber: S.optional(S.String),
-          address: S.optional(S.String),
-          offsetIntoBinaryTextSegment: S.optional(S.String),
-          rawFrame: S.optional(S.String),
-          subFrames: S.optional(__S(3, __c0, 3)),
+          sampleCount: S.optional(S.NullOr(S.Number)),
+          isBlameFrame: S.optional(S.NullOr(S.Boolean)),
+          symbolName: S.optional(S.NullOr(S.String)),
+          insightsCategory: S.optional(S.NullOr(S.String)),
+          offsetIntoSymbol: S.optional(S.NullOr(S.String)),
+          binaryName: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          binaryUUID: S.optional(S.NullOr(S.String)),
+          lineNumber: S.optional(S.NullOr(S.String)),
+          address: S.optional(S.NullOr(S.String)),
+          offsetIntoBinaryTextSegment: S.optional(S.NullOr(S.String)),
+          rawFrame: S.optional(S.NullOr(S.String)),
+          subFrames: S.optional(S.NullOr(__S(3, __c0, 3))),
         }),
       ).annotate({ identifier: "DiagnosticLogCallStackNode" });
     case 5:
@@ -176,7 +182,7 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          callStackRootFrames: S.optional(__S(5, __c0, 5)),
+          callStackRootFrames: S.optional(S.NullOr(__S(5, __c0, 5))),
         }),
       ).annotate({
         identifier:
@@ -187,8 +193,8 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          callStackPerThread: S.optional(S.Boolean),
-          callStacks: S.optional(__S(7, __c0, 7)),
+          callStackPerThread: S.optional(S.NullOr(S.Boolean)),
+          callStacks: S.optional(S.NullOr(__S(7, __c0, 7))),
         }),
       ).annotate({
         identifier: "DiagnosticLogsProductDataItemDiagnosticLogsItemCallStackTreeItem",
@@ -198,15 +204,15 @@ function __c0(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          bundleId: S.optional(S.String),
-          event: S.optional(S.String),
-          osVersion: S.optional(S.String),
-          appVersion: S.optional(S.String),
-          writesCaused: S.optional(S.String),
-          deviceType: S.optional(S.String),
-          platformArchitecture: S.optional(S.String),
-          eventDetail: S.optional(S.String),
-          buildVersion: S.optional(S.String),
+          bundleId: S.optional(S.NullOr(S.String)),
+          event: S.optional(S.NullOr(S.String)),
+          osVersion: S.optional(S.NullOr(S.String)),
+          appVersion: S.optional(S.NullOr(S.String)),
+          writesCaused: S.optional(S.NullOr(S.String)),
+          deviceType: S.optional(S.NullOr(S.String)),
+          platformArchitecture: S.optional(S.NullOr(S.String)),
+          eventDetail: S.optional(S.NullOr(S.String)),
+          buildVersion: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier: "DiagnosticLogsProductDataItemDiagnosticLogsItemDiagnosticMetaData",
@@ -214,8 +220,8 @@ function __c0(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          callStackTree: S.optional(__S(9, __c0, 9)),
-          diagnosticMetaData: S.optional(__S(10, __c0, 10)),
+          callStackTree: S.optional(S.NullOr(__S(9, __c0, 9))),
+          diagnosticMetaData: S.optional(S.NullOr(__S(10, __c0, 10))),
         }),
       ).annotate({ identifier: "DiagnosticLogsProductDataItemDiagnosticLogsItem" });
     case 12:
@@ -223,9 +229,9 @@ function __c0(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          signatureId: S.optional(S.String),
-          diagnosticInsights: S.optional(__S(2, __c0, 2)),
-          diagnosticLogs: S.optional(__S(12, __c0, 12)),
+          signatureId: S.optional(S.NullOr(S.String)),
+          diagnosticInsights: S.optional(S.NullOr(__S(2, __c0, 2))),
+          diagnosticLogs: S.optional(S.NullOr(__S(12, __c0, 12))),
         }),
       ).annotate({ identifier: "DiagnosticLogsProductDataItem" });
     case 14:
@@ -233,8 +239,8 @@ function __c0(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          productData: S.optional(__S(14, __c0, 14)),
-          version: S.optional(S.String),
+          productData: S.optional(S.NullOr(__S(14, __c0, 14))),
+          version: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DiagnosticLogs" });
   }

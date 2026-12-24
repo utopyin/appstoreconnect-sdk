@@ -51,19 +51,19 @@ export interface GetAlternativeDistributionPackageDeltaRequest {
 }
 export type AlternativeDistributionPackageDeltaType = "alternativeDistributionPackageDeltas";
 export interface AlternativeDistributionPackageDeltaAttributes {
-  url?: string | undefined;
-  urlExpirationDate?: string | undefined;
-  alternativeDistributionKeyBlob?: string | undefined;
-  fileChecksum?: string | undefined;
+  url?: string | null | undefined;
+  urlExpirationDate?: string | null | undefined;
+  alternativeDistributionKeyBlob?: string | null | undefined;
+  fileChecksum?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AlternativeDistributionPackageDelta {
   type: AlternativeDistributionPackageDeltaType;
   id: string;
-  attributes?: AlternativeDistributionPackageDeltaAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AlternativeDistributionPackageDeltaAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -113,16 +113,16 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          urlExpirationDate: S.optional(S.String),
-          alternativeDistributionKeyBlob: S.optional(S.String),
-          fileChecksum: S.optional(S.String),
+          url: S.optional(S.NullOr(S.String)),
+          urlExpirationDate: S.optional(S.NullOr(S.String)),
+          alternativeDistributionKeyBlob: S.optional(S.NullOr(S.String)),
+          fileChecksum: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageDeltaAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 4:
@@ -130,8 +130,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(2, __c0, 2)),
-          links: S.optional(__S(3, __c0, 3)),
+          attributes: S.optional(S.NullOr(__S(2, __c0, 2))),
+          links: S.optional(S.NullOr(__S(3, __c0, 3))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageDelta" });
     case 5:

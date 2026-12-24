@@ -44,25 +44,25 @@ export interface GetAppAssetLibraryRequest {
 }
 export type AppAssetLibraryType = "appAssetLibraries";
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppAssetLibraryRelationshipsImages {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type AppAssetLibraryRelationshipsVideos = AppAssetLibraryRelationshipsImages;
 export interface AppAssetLibraryRelationships {
-  images?: AppAssetLibraryRelationshipsImages | undefined;
-  videos?: AppAssetLibraryRelationshipsImages | undefined;
+  images?: AppAssetLibraryRelationshipsImages | null | undefined;
+  videos?: AppAssetLibraryRelationshipsImages | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppAssetLibrary {
   type: AppAssetLibraryType;
   id: string;
-  relationships?: AppAssetLibraryRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  relationships?: AppAssetLibraryRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -88,13 +88,13 @@ export type AppAssetLibraryImagesLinkagesResponseDataList =
   Array<AppAssetLibraryImagesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -102,7 +102,7 @@ export interface PagingInformation {
 export interface AppAssetLibraryImagesLinkagesResponse {
   data: AppAssetLibraryImagesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppAssetLibraryImagesRequestFilterCategoryItem =
   | "CREATIVE_ASSETS"
@@ -212,9 +212,9 @@ export interface ListAppAssetLibraryImagesRequest {
 export type AppAssetLibraryImageType = "appAssetLibraryImages";
 export type AppAssetLibraryAssetCategory = "CREATIVE_ASSETS" | "APP_SCREENSHOTS_AND_PREVIEWS";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type AppAssetLibraryAssetState =
   | "AWAITING_UPLOAD"
@@ -230,171 +230,177 @@ export type AppAssetLibraryAssetState =
   | "REJECTED"
   | "ARCHIVED";
 export interface StateDetail {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppAssetLibraryImageAwaitingUploadAttributesStateDetailsList = Array<StateDetail>;
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type AppAssetLibraryImageAwaitingUploadAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppAssetLibraryImageAwaitingUploadAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageAwaitingUploadAttributesStateDetailsList | undefined;
-  uploadOperations?: AppAssetLibraryImageAwaitingUploadAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryImageAwaitingUploadAttributesStateDetailsList | null | undefined;
+  uploadOperations?:
+    | AppAssetLibraryImageAwaitingUploadAttributesUploadOperationsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryImageUploadCompleteAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryImageUploadCompleteAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppAssetLibraryImageUploadCompleteAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageUploadCompleteAttributesStateDetailsList | undefined;
-  uploadOperations?: AppAssetLibraryImageUploadCompleteAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryImageUploadCompleteAttributesStateDetailsList | null | undefined;
+  uploadOperations?:
+    | AppAssetLibraryImageUploadCompleteAttributesUploadOperationsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryImageFailedAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryImageFailedAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppAssetLibraryImageFailedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageFailedAttributesStateDetailsList | undefined;
-  uploadOperations?: AppAssetLibraryImageFailedAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryImageFailedAttributesStateDetailsList | null | undefined;
+  uploadOperations?: AppAssetLibraryImageFailedAttributesUploadOperationsList | null | undefined;
 }
 export type AppAssetLibraryImageCommonAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageCommonAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageCommonAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageCommonAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageReadyForReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageReadyForReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageReadyForReviewAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageReadyForReviewAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageWaitingForReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageWaitingForReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageWaitingForReviewAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageWaitingForReviewAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageInReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageInReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageInReviewAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageInReviewAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageAcceptedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageAcceptedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageAcceptedAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageAcceptedAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageApprovedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageApprovedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageApprovedAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageApprovedAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageRejectedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageRejectedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageRejectedAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageRejectedAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageArchivedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageArchivedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageArchivedAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageArchivedAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageAttributes =
   | AppAssetLibraryImageAwaitingUploadAttributes
@@ -416,19 +422,19 @@ export interface AppAssetLibraryImageRelationshipsPlacementsDataItem {
 export type AppAssetLibraryImageRelationshipsPlacementsDataList =
   Array<AppAssetLibraryImageRelationshipsPlacementsDataItem>;
 export interface AppAssetLibraryImageRelationshipsPlacements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppAssetLibraryImageRelationshipsPlacementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppAssetLibraryImageRelationshipsPlacementsDataList | null | undefined;
 }
 export interface AppAssetLibraryImageRelationships {
-  placements?: AppAssetLibraryImageRelationshipsPlacements | undefined;
+  placements?: AppAssetLibraryImageRelationshipsPlacements | null | undefined;
 }
 export interface AppAssetLibraryImage {
   type: AppAssetLibraryImageType;
   id: string;
-  attributes?: AppAssetLibraryImageAttributes | undefined;
-  relationships?: AppAssetLibraryImageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryImageAttributes | null | undefined;
+  relationships?: AppAssetLibraryImageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppAssetLibraryImagesResponseDataList = Array<AppAssetLibraryImage>;
 export type AppAssetLibraryPlacementType = "appAssetLibraryPlacements";
@@ -454,13 +460,13 @@ export type AppAssetLibraryPlacementState =
   | "PARENT_APPROVED";
 export type AppAssetLibraryPlacementAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryPlacementAttributes {
-  mediaType?: AppAssetLibraryMediaType | undefined;
-  placementType?: AppAssetLibraryPlacementType2 | undefined;
-  placementGroup?: string | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  state?: AppAssetLibraryPlacementState | undefined;
-  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | undefined;
+  mediaType?: AppAssetLibraryMediaType | null | undefined;
+  placementType?: AppAssetLibraryPlacementType2 | null | undefined;
+  placementGroup?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  state?: AppAssetLibraryPlacementState | null | undefined;
+  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -469,7 +475,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -478,7 +484,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -487,7 +496,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -498,6 +510,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionDataType =
@@ -507,7 +520,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsImageDataType = "appAssetLibraryImages";
 export interface AppAssetLibraryPlacementImageRelationshipsImageData {
@@ -515,23 +528,30 @@ export interface AppAssetLibraryPlacementImageRelationshipsImageData {
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsImage {
-  data?: AppAssetLibraryPlacementImageRelationshipsImageData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsImageData | null | undefined;
 }
 export interface AppAssetLibraryPlacementImageRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementImageRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  image?: AppAssetLibraryPlacementImageRelationshipsImage | undefined;
+  image?: AppAssetLibraryPlacementImageRelationshipsImage | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -540,7 +560,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -549,7 +569,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -558,7 +581,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -569,6 +595,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionDataType =
@@ -578,7 +605,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsVideoDataType = "appAssetLibraryVideos";
 export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
@@ -586,23 +613,30 @@ export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsVideo {
-  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | null | undefined;
 }
 export interface AppAssetLibraryPlacementVideoRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | undefined;
+  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | null | undefined;
 }
 export type AppAssetLibraryPlacementRelationships =
   | AppAssetLibraryPlacementImageRelationships
@@ -610,16 +644,16 @@ export type AppAssetLibraryPlacementRelationships =
 export interface AppAssetLibraryPlacement {
   type: AppAssetLibraryPlacementType;
   id: string;
-  attributes?: AppAssetLibraryPlacementAttributes | undefined;
-  relationships?: AppAssetLibraryPlacementRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryPlacementAttributes | null | undefined;
+  relationships?: AppAssetLibraryPlacementRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppAssetLibraryImagesResponseIncludedList = Array<AppAssetLibraryPlacement>;
 export interface AppAssetLibraryImagesResponse {
   data: AppAssetLibraryImagesResponseDataList;
-  included?: AppAssetLibraryImagesResponseIncludedList | undefined;
+  included?: AppAssetLibraryImagesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAppAssetLibraryVideoLinkagesRequest {
   /** the id of the requested resource */
@@ -639,7 +673,7 @@ export type AppAssetLibraryVideosLinkagesResponseDataList =
 export interface AppAssetLibraryVideosLinkagesResponse {
   data: AppAssetLibraryVideosLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppAssetLibraryVideosRequestFilterCategoryItem =
   | "CREATIVE_ASSETS"
@@ -754,186 +788,192 @@ export type AppMediaPreviewFrameImageStateErrorsList = Array<StateDetail>;
 export type AppMediaPreviewFrameImageStateWarningsList = Array<StateDetail>;
 export type AppMediaPreviewFrameImageStateState = "PROCESSING" | "COMPLETE" | "FAILED";
 export interface AppMediaPreviewFrameImageState {
-  errors?: AppMediaPreviewFrameImageStateErrorsList | undefined;
-  warnings?: AppMediaPreviewFrameImageStateWarningsList | undefined;
-  state?: AppMediaPreviewFrameImageStateState | undefined;
+  errors?: AppMediaPreviewFrameImageStateErrorsList | null | undefined;
+  warnings?: AppMediaPreviewFrameImageStateWarningsList | null | undefined;
+  state?: AppMediaPreviewFrameImageStateState | null | undefined;
 }
 export interface PreviewFrameImage {
-  image?: ImageAsset | undefined;
-  state?: AppMediaPreviewFrameImageState | undefined;
+  image?: ImageAsset | null | undefined;
+  state?: AppMediaPreviewFrameImageState | null | undefined;
 }
 export type AppAssetLibraryVideoAwaitingUploadAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryVideoAwaitingUploadAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppAssetLibraryVideoAwaitingUploadAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoAwaitingUploadAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
-  uploadOperations?: AppAssetLibraryVideoAwaitingUploadAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryVideoAwaitingUploadAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
+  uploadOperations?:
+    | AppAssetLibraryVideoAwaitingUploadAttributesUploadOperationsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryVideoUploadCompleteAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryVideoUploadCompleteAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppAssetLibraryVideoUploadCompleteAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoUploadCompleteAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
-  uploadOperations?: AppAssetLibraryVideoUploadCompleteAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryVideoUploadCompleteAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
+  uploadOperations?:
+    | AppAssetLibraryVideoUploadCompleteAttributesUploadOperationsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryVideoFailedAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryVideoFailedAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppAssetLibraryVideoFailedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoFailedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
-  uploadOperations?: AppAssetLibraryVideoFailedAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryVideoFailedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
+  uploadOperations?: AppAssetLibraryVideoFailedAttributesUploadOperationsList | null | undefined;
 }
 export type AppAssetLibraryVideoCommonAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoCommonAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoCommonAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoCommonAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoReadyForReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoReadyForReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoReadyForReviewAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoReadyForReviewAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoWaitingForReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoWaitingForReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoWaitingForReviewAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoWaitingForReviewAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoInReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoInReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoInReviewAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoInReviewAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoAcceptedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoAcceptedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoAcceptedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoAcceptedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoApprovedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoApprovedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoApprovedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoApprovedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoRejectedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoRejectedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoRejectedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoRejectedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoArchivedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoArchivedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoArchivedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoArchivedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoAttributes =
   | AppAssetLibraryVideoAwaitingUploadAttributes
@@ -955,27 +995,27 @@ export interface AppAssetLibraryVideoRelationshipsPlacementsDataItem {
 export type AppAssetLibraryVideoRelationshipsPlacementsDataList =
   Array<AppAssetLibraryVideoRelationshipsPlacementsDataItem>;
 export interface AppAssetLibraryVideoRelationshipsPlacements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppAssetLibraryVideoRelationshipsPlacementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppAssetLibraryVideoRelationshipsPlacementsDataList | null | undefined;
 }
 export interface AppAssetLibraryVideoRelationships {
-  placements?: AppAssetLibraryVideoRelationshipsPlacements | undefined;
+  placements?: AppAssetLibraryVideoRelationshipsPlacements | null | undefined;
 }
 export interface AppAssetLibraryVideo {
   type: AppAssetLibraryVideoType;
   id: string;
-  attributes?: AppAssetLibraryVideoAttributes | undefined;
-  relationships?: AppAssetLibraryVideoRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryVideoAttributes | null | undefined;
+  relationships?: AppAssetLibraryVideoRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppAssetLibraryVideosResponseDataList = Array<AppAssetLibraryVideo>;
 export type AppAssetLibraryVideosResponseIncludedList = Array<AppAssetLibraryPlacement>;
 export interface AppAssetLibraryVideosResponse {
   data: AppAssetLibraryVideosResponseDataList;
-  included?: AppAssetLibraryVideosResponseIncludedList | undefined;
+  included?: AppAssetLibraryVideosResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetAppAssetLibraryError = AppStoreConnectOpError;
 /** [GET /v1/appAssetLibraries/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appassetlibraries-_id_) */
@@ -1126,14 +1166,14 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(9, __c1, 1)),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "AppAssetLibraryRelationshipsImages" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          images: S.optional(__S(1, __c0, 1)),
-          videos: S.optional(__S(1, __c0, 1)),
+          images: S.optional(S.NullOr(__S(1, __c0, 1))),
+          videos: S.optional(S.NullOr(__S(1, __c0, 1))),
         }),
       ).annotate({ identifier: "AppAssetLibraryRelationships" });
     case 3:
@@ -1141,8 +1181,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(__S(2, __c0, 2)),
-          links: S.optional(__S(10, __c1, 2)),
+          relationships: S.optional(S.NullOr(__S(2, __c0, 2))),
+          links: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AppAssetLibrary" });
     case 4:
@@ -1167,14 +1207,14 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -1212,16 +1252,16 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 4:
@@ -1239,7 +1279,7 @@ function __c4(j: number): any {
         S.Struct({
           data: __S(25, __c3, 1),
           links: __S(26, __c3, 2),
-          meta: S.optional(__S(28, __c3, 4)),
+          meta: S.optional(S.NullOr(__S(28, __c3, 4))),
         }),
       ).annotate({ identifier: "AppAssetLibraryImagesLinkagesResponse" });
   }
@@ -1273,9 +1313,9 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.Unknown),
-          relationships: S.optional(__S(52, __c6, 4)),
-          links: S.optional(__S(10, __c1, 2)),
+          attributes: S.optional(S.NullOr(S.Unknown)),
+          relationships: S.optional(S.NullOr(__S(52, __c6, 4))),
+          links: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AppAssetLibraryImage" });
     case 2:
@@ -1284,9 +1324,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(42, __c5, 2),
-          included: S.optional(__S(55, __c6, 7)),
+          included: S.optional(S.NullOr(__S(55, __c6, 7))),
           links: __S(26, __c3, 2),
-          meta: S.optional(__S(28, __c3, 4)),
+          meta: S.optional(S.NullOr(__S(28, __c3, 4))),
         }),
       ).annotate({ identifier: "AppAssetLibraryImagesResponse" });
   }
@@ -1298,8 +1338,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "StateDetail" });
     case 2:
@@ -1307,27 +1347,27 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(9, __c1, 1)),
-          meta: S.optional(__S(28, __c3, 4)),
-          data: S.optional(__S(25, __c3, 1)),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
+          meta: S.optional(S.NullOr(__S(28, __c3, 4))),
+          data: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "AppAssetLibraryImageRelationshipsPlacements" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          placements: S.optional(__S(51, __c6, 3)),
+          placements: S.optional(S.NullOr(__S(51, __c6, 3))),
         }),
       ).annotate({ identifier: "AppAssetLibraryImageRelationships" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          mediaType: S.optional(S.String),
-          placementType: S.optional(S.String),
-          placementGroup: S.optional(S.String),
-          createdDate: S.optional(S.String),
-          lastModifiedDate: S.optional(S.String),
-          state: S.optional(S.String),
-          stateDetails: S.optional(__S(50, __c6, 2)),
+          mediaType: S.optional(S.NullOr(S.String)),
+          placementType: S.optional(S.NullOr(S.String)),
+          placementGroup: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          stateDetails: S.optional(S.NullOr(__S(50, __c6, 2))),
         }),
       ).annotate({ identifier: "AppAssetLibraryPlacementAttributes" });
     case 6:
@@ -1335,9 +1375,9 @@ function __c6(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(53, __c6, 5)),
-          relationships: S.optional(S.Unknown),
-          links: S.optional(__S(10, __c1, 2)),
+          attributes: S.optional(S.NullOr(__S(53, __c6, 5))),
+          relationships: S.optional(S.NullOr(S.Unknown)),
+          links: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AppAssetLibraryPlacement" });
     case 7:
@@ -1391,9 +1431,9 @@ function __c8(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.Unknown),
-          relationships: S.optional(__S(52, __c6, 4)),
-          links: S.optional(__S(10, __c1, 2)),
+          attributes: S.optional(S.NullOr(S.Unknown)),
+          relationships: S.optional(S.NullOr(__S(52, __c6, 4))),
+          links: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AppAssetLibraryVideo" });
     case 2:
@@ -1402,9 +1442,9 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(66, __c8, 2),
-          included: S.optional(__S(55, __c6, 7)),
+          included: S.optional(S.NullOr(__S(55, __c6, 7))),
           links: __S(26, __c3, 2),
-          meta: S.optional(__S(28, __c3, 4)),
+          meta: S.optional(S.NullOr(__S(28, __c3, 4))),
         }),
       ).annotate({ identifier: "AppAssetLibraryVideosResponse" });
   }

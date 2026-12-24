@@ -126,8 +126,8 @@ export interface GetAppPricePointV3Request {
 }
 export type AppPricePointV3Type = "appPricePoints";
 export interface AppPricePointV3Attributes {
-  customerPrice?: string | undefined;
-  proceeds?: string | undefined;
+  customerPrice?: string | null | undefined;
+  proceeds?: string | null | undefined;
 }
 export type AppPricePointV3RelationshipsAppDataType = "apps";
 export interface AppPricePointV3RelationshipsAppData {
@@ -135,14 +135,14 @@ export interface AppPricePointV3RelationshipsAppData {
   id: string;
 }
 export interface AppPricePointV3RelationshipsApp {
-  data?: AppPricePointV3RelationshipsAppData | undefined;
+  data?: AppPricePointV3RelationshipsAppData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppPricePointV3RelationshipsEqualizations {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type AppPricePointV3RelationshipsTerritoryDataType = "territories";
 export interface AppPricePointV3RelationshipsTerritoryData {
@@ -150,22 +150,22 @@ export interface AppPricePointV3RelationshipsTerritoryData {
   id: string;
 }
 export interface AppPricePointV3RelationshipsTerritory {
-  data?: AppPricePointV3RelationshipsTerritoryData | undefined;
+  data?: AppPricePointV3RelationshipsTerritoryData | null | undefined;
 }
 export interface AppPricePointV3Relationships {
-  app?: AppPricePointV3RelationshipsApp | undefined;
-  equalizations?: AppPricePointV3RelationshipsEqualizations | undefined;
-  territory?: AppPricePointV3RelationshipsTerritory | undefined;
+  app?: AppPricePointV3RelationshipsApp | null | undefined;
+  equalizations?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  territory?: AppPricePointV3RelationshipsTerritory | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppPricePointV3 {
   type: AppPricePointV3Type;
   id: string;
-  attributes?: AppPricePointV3Attributes | undefined;
-  relationships?: AppPricePointV3Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppPricePointV3Attributes | null | undefined;
+  relationships?: AppPricePointV3Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppType = "apps";
 export type SubscriptionStatusUrlVersion = "V1" | "V2";
@@ -174,25 +174,25 @@ export type AppAttributesContentRightsDeclaration =
   | "USES_THIRD_PARTY_CONTENT";
 export type AppAttributesGroupPurchaseInvitationMode = "APPLE_HOSTED" | "DEVELOPER_HOSTED";
 export interface AppAttributes {
-  accessibilityUrl?: string | undefined;
-  name?: string | undefined;
-  bundleId?: string | undefined;
-  sku?: string | undefined;
-  primaryLocale?: string | undefined;
-  isOrEverWasMadeForKids?: boolean | undefined;
-  subscriptionStatusUrl?: string | undefined;
-  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | undefined;
-  subscriptionStatusUrlForSandbox?: string | undefined;
-  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | undefined;
-  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | undefined;
-  streamlinedPurchasingEnabled?: boolean | undefined;
-  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | undefined;
+  accessibilityUrl?: string | null | undefined;
+  name?: string | null | undefined;
+  bundleId?: string | null | undefined;
+  sku?: string | null | undefined;
+  primaryLocale?: string | null | undefined;
+  isOrEverWasMadeForKids?: boolean | null | undefined;
+  subscriptionStatusUrl?: string | null | undefined;
+  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | null | undefined;
+  subscriptionStatusUrlForSandbox?: string | null | undefined;
+  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | null | undefined;
+  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | null | undefined;
+  streamlinedPurchasingEnabled?: boolean | null | undefined;
+  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | null | undefined;
 }
 export type AppRelationshipsAccessibilityDeclarations = AppPricePointV3RelationshipsEqualizations;
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -205,9 +205,9 @@ export interface AppRelationshipsAppEncryptionDeclarationsDataItem {
 export type AppRelationshipsAppEncryptionDeclarationsDataList =
   Array<AppRelationshipsAppEncryptionDeclarationsDataItem>;
 export interface AppRelationshipsAppEncryptionDeclarations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEncryptionDeclarationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEncryptionDeclarationsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreIconDataType = "buildIcons";
 export interface AppRelationshipsAppStoreIconData {
@@ -215,7 +215,7 @@ export interface AppRelationshipsAppStoreIconData {
   id: string;
 }
 export interface AppRelationshipsAppStoreIcon {
-  data?: AppRelationshipsAppStoreIconData | undefined;
+  data?: AppRelationshipsAppStoreIconData | null | undefined;
 }
 export type AppRelationshipsCiProductDataType = "ciProducts";
 export interface AppRelationshipsCiProductData {
@@ -223,8 +223,8 @@ export interface AppRelationshipsCiProductData {
   id: string;
 }
 export interface AppRelationshipsCiProduct {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsCiProductData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsCiProductData | null | undefined;
 }
 export type AppRelationshipsBetaTesters = AppPricePointV3RelationshipsEqualizations;
 export type AppRelationshipsBetaGroupsDataItemType = "betaGroups";
@@ -234,9 +234,9 @@ export interface AppRelationshipsBetaGroupsDataItem {
 }
 export type AppRelationshipsBetaGroupsDataList = Array<AppRelationshipsBetaGroupsDataItem>;
 export interface AppRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionsDataItemType = "appStoreVersions";
 export interface AppRelationshipsAppStoreVersionsDataItem {
@@ -246,9 +246,9 @@ export interface AppRelationshipsAppStoreVersionsDataItem {
 export type AppRelationshipsAppStoreVersionsDataList =
   Array<AppRelationshipsAppStoreVersionsDataItem>;
 export interface AppRelationshipsAppStoreVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionsDataList | null | undefined;
 }
 export type AppRelationshipsAppTags = AppPricePointV3RelationshipsEqualizations;
 export type AppRelationshipsPreReleaseVersionsDataItemType = "preReleaseVersions";
@@ -259,9 +259,9 @@ export interface AppRelationshipsPreReleaseVersionsDataItem {
 export type AppRelationshipsPreReleaseVersionsDataList =
   Array<AppRelationshipsPreReleaseVersionsDataItem>;
 export interface AppRelationshipsPreReleaseVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPreReleaseVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPreReleaseVersionsDataList | null | undefined;
 }
 export type AppRelationshipsBetaAppLocalizationsDataItemType = "betaAppLocalizations";
 export interface AppRelationshipsBetaAppLocalizationsDataItem {
@@ -271,9 +271,9 @@ export interface AppRelationshipsBetaAppLocalizationsDataItem {
 export type AppRelationshipsBetaAppLocalizationsDataList =
   Array<AppRelationshipsBetaAppLocalizationsDataItem>;
 export interface AppRelationshipsBetaAppLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaAppLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaAppLocalizationsDataList | null | undefined;
 }
 export type AppRelationshipsBuildsDataItemType = "builds";
 export interface AppRelationshipsBuildsDataItem {
@@ -282,9 +282,9 @@ export interface AppRelationshipsBuildsDataItem {
 }
 export type AppRelationshipsBuildsDataList = Array<AppRelationshipsBuildsDataItem>;
 export interface AppRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBuildsDataList | null | undefined;
 }
 export type AppRelationshipsBetaLicenseAgreementDataType = "betaLicenseAgreements";
 export interface AppRelationshipsBetaLicenseAgreementData {
@@ -292,8 +292,8 @@ export interface AppRelationshipsBetaLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsBetaLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsBetaAppReviewDetailDataType = "betaAppReviewDetails";
 export interface AppRelationshipsBetaAppReviewDetailData {
@@ -301,8 +301,8 @@ export interface AppRelationshipsBetaAppReviewDetailData {
   id: string;
 }
 export interface AppRelationshipsBetaAppReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaAppReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaAppReviewDetailData | null | undefined;
 }
 export type AppRelationshipsAppInfosDataItemType = "appInfos";
 export interface AppRelationshipsAppInfosDataItem {
@@ -311,9 +311,9 @@ export interface AppRelationshipsAppInfosDataItem {
 }
 export type AppRelationshipsAppInfosDataList = Array<AppRelationshipsAppInfosDataItem>;
 export interface AppRelationshipsAppInfos {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppInfosDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppInfosDataList | null | undefined;
 }
 export type AppRelationshipsAppClipsDataItemType = "appClips";
 export interface AppRelationshipsAppClipsDataItem {
@@ -322,9 +322,9 @@ export interface AppRelationshipsAppClipsDataItem {
 }
 export type AppRelationshipsAppClipsDataList = Array<AppRelationshipsAppClipsDataItem>;
 export interface AppRelationshipsAppClips {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppClipsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppClipsDataList | null | undefined;
 }
 export type AppRelationshipsAppPricePoints = AppPricePointV3RelationshipsEqualizations;
 export type AppRelationshipsEndUserLicenseAgreementDataType = "endUserLicenseAgreements";
@@ -333,8 +333,8 @@ export interface AppRelationshipsEndUserLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsEndUserLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsEndUserLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsEndUserLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsAppPriceSchedule = AppPricePointV3RelationshipsEqualizations;
 export type AppRelationshipsAppAvailabilityV2 = AppPricePointV3RelationshipsEqualizations;
@@ -345,9 +345,9 @@ export interface AppRelationshipsInAppPurchasesDataItem {
 }
 export type AppRelationshipsInAppPurchasesDataList = Array<AppRelationshipsInAppPurchasesDataItem>;
 export interface AppRelationshipsInAppPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGroupsDataItemType = "subscriptionGroups";
 export interface AppRelationshipsSubscriptionGroupsDataItem {
@@ -357,9 +357,9 @@ export interface AppRelationshipsSubscriptionGroupsDataItem {
 export type AppRelationshipsSubscriptionGroupsDataList =
   Array<AppRelationshipsSubscriptionGroupsDataItem>;
 export interface AppRelationshipsSubscriptionGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsSubscriptionGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsSubscriptionGroupsDataList | null | undefined;
 }
 export type AppRelationshipsRetentionMessagesDataItemType = "retentionMessages";
 export interface AppRelationshipsRetentionMessagesDataItem {
@@ -369,9 +369,9 @@ export interface AppRelationshipsRetentionMessagesDataItem {
 export type AppRelationshipsRetentionMessagesDataList =
   Array<AppRelationshipsRetentionMessagesDataItem>;
 export interface AppRelationshipsRetentionMessages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsRetentionMessagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsRetentionMessagesDataList | null | undefined;
 }
 export type AppRelationshipsGameCenterEnabledVersionsDataItemType = "gameCenterEnabledVersions";
 export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
@@ -381,9 +381,9 @@ export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
 export type AppRelationshipsGameCenterEnabledVersionsDataList =
   Array<AppRelationshipsGameCenterEnabledVersionsDataItem>;
 export interface AppRelationshipsGameCenterEnabledVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsGameCenterEnabledVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsGameCenterEnabledVersionsDataList | null | undefined;
 }
 export type AppRelationshipsPerformanceOverviews = AppPricePointV3RelationshipsEqualizations;
 export type AppRelationshipsPerfPowerMetrics = AppPricePointV3RelationshipsEqualizations;
@@ -395,9 +395,9 @@ export interface AppRelationshipsAppCustomProductPagesDataItem {
 export type AppRelationshipsAppCustomProductPagesDataList =
   Array<AppRelationshipsAppCustomProductPagesDataItem>;
 export interface AppRelationshipsAppCustomProductPages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppCustomProductPagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppCustomProductPagesDataList | null | undefined;
 }
 export type AppRelationshipsInAppPurchasesV2DataItemType = "inAppPurchases";
 export interface AppRelationshipsInAppPurchasesV2DataItem {
@@ -407,9 +407,9 @@ export interface AppRelationshipsInAppPurchasesV2DataItem {
 export type AppRelationshipsInAppPurchasesV2DataList =
   Array<AppRelationshipsInAppPurchasesV2DataItem>;
 export interface AppRelationshipsInAppPurchasesV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesV2DataList | null | undefined;
 }
 export type AppRelationshipsPromotedPurchasesDataItemType = "promotedPurchases";
 export interface AppRelationshipsPromotedPurchasesDataItem {
@@ -419,9 +419,9 @@ export interface AppRelationshipsPromotedPurchasesDataItem {
 export type AppRelationshipsPromotedPurchasesDataList =
   Array<AppRelationshipsPromotedPurchasesDataItem>;
 export interface AppRelationshipsPromotedPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPromotedPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPromotedPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsAppEventsDataItemType = "appEvents";
 export interface AppRelationshipsAppEventsDataItem {
@@ -430,9 +430,9 @@ export interface AppRelationshipsAppEventsDataItem {
 }
 export type AppRelationshipsAppEventsDataList = Array<AppRelationshipsAppEventsDataItem>;
 export interface AppRelationshipsAppEvents {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEventsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEventsDataList | null | undefined;
 }
 export type AppRelationshipsReviewSubmissionsDataItemType = "reviewSubmissions";
 export interface AppRelationshipsReviewSubmissionsDataItem {
@@ -442,9 +442,9 @@ export interface AppRelationshipsReviewSubmissionsDataItem {
 export type AppRelationshipsReviewSubmissionsDataList =
   Array<AppRelationshipsReviewSubmissionsDataItem>;
 export interface AppRelationshipsReviewSubmissions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsReviewSubmissionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsReviewSubmissionsDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGracePeriodDataType = "subscriptionGracePeriods";
 export interface AppRelationshipsSubscriptionGracePeriodData {
@@ -452,8 +452,8 @@ export interface AppRelationshipsSubscriptionGracePeriodData {
   id: string;
 }
 export interface AppRelationshipsSubscriptionGracePeriod {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsSubscriptionGracePeriodData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsSubscriptionGracePeriodData | null | undefined;
 }
 export type AppRelationshipsCustomerReviews = AppPricePointV3RelationshipsEqualizations;
 export type AppRelationshipsCustomerReviewSummarizations =
@@ -464,8 +464,8 @@ export interface AppRelationshipsGameCenterDetailData {
   id: string;
 }
 export interface AppRelationshipsGameCenterDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsGameCenterDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsGameCenterDetailData | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionExperimentsV2DataItemType = "appStoreVersionExperiments";
 export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
@@ -475,9 +475,9 @@ export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
 export type AppRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export type AppRelationshipsAlternativeDistributionKey = AppPricePointV3RelationshipsEqualizations;
 export type AppRelationshipsAnalyticsReportRequests = AppPricePointV3RelationshipsEqualizations;
@@ -500,74 +500,74 @@ export interface AppRelationshipsAndroidToIosAppMappingDetailsDataItem {
 export type AppRelationshipsAndroidToIosAppMappingDetailsDataList =
   Array<AppRelationshipsAndroidToIosAppMappingDetailsDataItem>;
 export interface AppRelationshipsAndroidToIosAppMappingDetails {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
 export interface AppRelationships {
-  accessibilityDeclarations?: AppPricePointV3RelationshipsEqualizations | undefined;
-  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | undefined;
-  appStoreIcon?: AppRelationshipsAppStoreIcon | undefined;
-  ciProduct?: AppRelationshipsCiProduct | undefined;
-  betaTesters?: AppPricePointV3RelationshipsEqualizations | undefined;
-  betaGroups?: AppRelationshipsBetaGroups | undefined;
-  appStoreVersions?: AppRelationshipsAppStoreVersions | undefined;
-  appTags?: AppPricePointV3RelationshipsEqualizations | undefined;
-  preReleaseVersions?: AppRelationshipsPreReleaseVersions | undefined;
-  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | undefined;
-  builds?: AppRelationshipsBuilds | undefined;
-  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | undefined;
-  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | undefined;
-  appInfos?: AppRelationshipsAppInfos | undefined;
-  appClips?: AppRelationshipsAppClips | undefined;
-  appPricePoints?: AppPricePointV3RelationshipsEqualizations | undefined;
-  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | undefined;
-  appPriceSchedule?: AppPricePointV3RelationshipsEqualizations | undefined;
-  appAvailabilityV2?: AppPricePointV3RelationshipsEqualizations | undefined;
-  inAppPurchases?: AppRelationshipsInAppPurchases | undefined;
-  subscriptionGroups?: AppRelationshipsSubscriptionGroups | undefined;
-  retentionMessages?: AppRelationshipsRetentionMessages | undefined;
-  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | undefined;
-  performanceOverviews?: AppPricePointV3RelationshipsEqualizations | undefined;
-  perfPowerMetrics?: AppPricePointV3RelationshipsEqualizations | undefined;
-  appCustomProductPages?: AppRelationshipsAppCustomProductPages | undefined;
-  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | undefined;
-  promotedPurchases?: AppRelationshipsPromotedPurchases | undefined;
-  appEvents?: AppRelationshipsAppEvents | undefined;
-  reviewSubmissions?: AppRelationshipsReviewSubmissions | undefined;
-  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | undefined;
-  customerReviews?: AppPricePointV3RelationshipsEqualizations | undefined;
-  customerReviewSummarizations?: AppPricePointV3RelationshipsEqualizations | undefined;
-  gameCenterDetail?: AppRelationshipsGameCenterDetail | undefined;
-  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | undefined;
-  alternativeDistributionKey?: AppPricePointV3RelationshipsEqualizations | undefined;
-  analyticsReportRequests?: AppPricePointV3RelationshipsEqualizations | undefined;
-  marketplaceSearchDetail?: AppPricePointV3RelationshipsEqualizations | undefined;
-  buildUploads?: AppPricePointV3RelationshipsEqualizations | undefined;
-  backgroundAssets?: AppPricePointV3RelationshipsEqualizations | undefined;
-  assetLibrary?: AppPricePointV3RelationshipsEqualizations | undefined;
-  betaFeedbackScreenshotSubmissions?: AppPricePointV3RelationshipsEqualizations | undefined;
-  betaFeedbackCrashSubmissions?: AppPricePointV3RelationshipsEqualizations | undefined;
-  searchKeywords?: AppPricePointV3RelationshipsEqualizations | undefined;
-  webhooks?: AppPricePointV3RelationshipsEqualizations | undefined;
-  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | undefined;
+  accessibilityDeclarations?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
+  appStoreIcon?: AppRelationshipsAppStoreIcon | null | undefined;
+  ciProduct?: AppRelationshipsCiProduct | null | undefined;
+  betaTesters?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  betaGroups?: AppRelationshipsBetaGroups | null | undefined;
+  appStoreVersions?: AppRelationshipsAppStoreVersions | null | undefined;
+  appTags?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  preReleaseVersions?: AppRelationshipsPreReleaseVersions | null | undefined;
+  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | null | undefined;
+  builds?: AppRelationshipsBuilds | null | undefined;
+  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | null | undefined;
+  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | null | undefined;
+  appInfos?: AppRelationshipsAppInfos | null | undefined;
+  appClips?: AppRelationshipsAppClips | null | undefined;
+  appPricePoints?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | null | undefined;
+  appPriceSchedule?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  appAvailabilityV2?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  inAppPurchases?: AppRelationshipsInAppPurchases | null | undefined;
+  subscriptionGroups?: AppRelationshipsSubscriptionGroups | null | undefined;
+  retentionMessages?: AppRelationshipsRetentionMessages | null | undefined;
+  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | null | undefined;
+  performanceOverviews?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  perfPowerMetrics?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  appCustomProductPages?: AppRelationshipsAppCustomProductPages | null | undefined;
+  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | null | undefined;
+  promotedPurchases?: AppRelationshipsPromotedPurchases | null | undefined;
+  appEvents?: AppRelationshipsAppEvents | null | undefined;
+  reviewSubmissions?: AppRelationshipsReviewSubmissions | null | undefined;
+  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | null | undefined;
+  customerReviews?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  customerReviewSummarizations?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  gameCenterDetail?: AppRelationshipsGameCenterDetail | null | undefined;
+  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | null | undefined;
+  alternativeDistributionKey?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  analyticsReportRequests?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  marketplaceSearchDetail?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  buildUploads?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  backgroundAssets?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  assetLibrary?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  betaFeedbackScreenshotSubmissions?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  betaFeedbackCrashSubmissions?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  searchKeywords?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  webhooks?: AppPricePointV3RelationshipsEqualizations | null | undefined;
+  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
 }
 export interface App {
   type: AppType;
   id: string;
-  attributes?: AppAttributes | undefined;
-  relationships?: AppRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAttributes | null | undefined;
+  relationships?: AppRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppPricePointV3ResponseIncludedItem = App | Territory;
 export type AppPricePointV3ResponseIncludedList = Array<AppPricePointV3ResponseIncludedItem>;
@@ -576,7 +576,7 @@ export interface DocumentLinks {
 }
 export interface AppPricePointV3Response {
   data: AppPricePointV3;
-  included?: AppPricePointV3ResponseIncludedList | undefined;
+  included?: AppPricePointV3ResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface ListAppPricePointV3EqualizationLinkagesRequest {
@@ -596,13 +596,13 @@ export type AppPricePointV3EqualizationsLinkagesResponseDataList =
   Array<AppPricePointV3EqualizationsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface AppPricePointV3EqualizationsLinkagesResponse {
   data: AppPricePointV3EqualizationsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppPricePointV3EqualizationsRequestFilterTerritoryList = Array<string>;
 export type ListAppPricePointV3EqualizationsRequestFieldsAppPricePointsItem =
@@ -710,9 +710,9 @@ export type AppPricePointsV3ResponseIncludedItem = App | Territory;
 export type AppPricePointsV3ResponseIncludedList = Array<AppPricePointsV3ResponseIncludedItem>;
 export interface AppPricePointsV3Response {
   data: AppPricePointsV3ResponseDataList;
-  included?: AppPricePointsV3ResponseIncludedList | undefined;
+  included?: AppPricePointsV3ResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetAppPricePointV3Error = AppStoreConnectOpError;
 /** [GET /v3/appPricePoints/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v3-apppricepoints-_id_) */
@@ -817,7 +817,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(23, __c2, 7),
-          included: S.optional(__S(1, __c0, 1)),
+          included: S.optional(S.NullOr(__S(1, __c0, 1))),
           links: __S(2, __c0, 2),
         }),
       ).annotate({ identifier: "AppPricePointV3Response" });
@@ -841,41 +841,41 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customerPrice: S.optional(S.String),
-          proceeds: S.optional(S.String),
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppPricePointV3Attributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8, __c1, 0)),
+          data: S.optional(S.NullOr(__S(8, __c1, 0))),
         }),
       ).annotate({ identifier: "AppPricePointV3RelationshipsApp" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19, __c2, 3)),
+          links: S.optional(S.NullOr(__S(19, __c2, 3))),
         }),
       ).annotate({ identifier: "AppPricePointV3RelationshipsEqualizations" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(18, __c2, 2)),
-          equalizations: S.optional(__S(20, __c2, 4)),
-          territory: S.optional(__S(18, __c2, 2)),
+          app: S.optional(S.NullOr(__S(18, __c2, 2))),
+          equalizations: S.optional(S.NullOr(__S(20, __c2, 4))),
+          territory: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
       ).annotate({ identifier: "AppPricePointV3Relationships" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 7:
@@ -883,9 +883,9 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(17, __c2, 1)),
-          relationships: S.optional(__S(21, __c2, 5)),
-          links: S.optional(__S(22, __c2, 6)),
+          attributes: S.optional(S.NullOr(__S(17, __c2, 1))),
+          relationships: S.optional(S.NullOr(__S(21, __c2, 5))),
+          links: S.optional(S.NullOr(__S(22, __c2, 6))),
         }),
       ).annotate({ identifier: "AppPricePointV3" });
   }
@@ -913,7 +913,7 @@ function __c3(j: number): any {
         S.Struct({
           data: __S(24, __c3, 0),
           links: __S(34, __c4, 2),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "AppPricePointV3EqualizationsLinkagesResponse" });
   }
@@ -923,9 +923,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -938,8 +938,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -971,9 +971,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(42, __c5, 2),
-          included: S.optional(__S(43, __c5, 3)),
+          included: S.optional(S.NullOr(__S(43, __c5, 3))),
           links: __S(34, __c4, 2),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "AppPricePointsV3Response" });
   }

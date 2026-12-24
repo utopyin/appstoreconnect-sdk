@@ -66,10 +66,10 @@ export type SubscriptionGroupLocalizationAttributesState =
   | "APPROVED"
   | "REJECTED";
 export interface SubscriptionGroupLocalizationAttributes {
-  name?: string | undefined;
-  customAppName?: string | undefined;
-  locale?: string | undefined;
-  state?: SubscriptionGroupLocalizationAttributesState | undefined;
+  name?: string | null | undefined;
+  customAppName?: string | null | undefined;
+  locale?: string | null | undefined;
+  state?: SubscriptionGroupLocalizationAttributesState | null | undefined;
 }
 export type SubscriptionGroupLocalizationRelationshipsSubscriptionGroupDataType =
   "subscriptionGroups";
@@ -78,33 +78,36 @@ export interface SubscriptionGroupLocalizationRelationshipsSubscriptionGroupData
   id: string;
 }
 export interface SubscriptionGroupLocalizationRelationshipsSubscriptionGroup {
-  data?: SubscriptionGroupLocalizationRelationshipsSubscriptionGroupData | undefined;
+  data?: SubscriptionGroupLocalizationRelationshipsSubscriptionGroupData | null | undefined;
 }
 export interface SubscriptionGroupLocalizationRelationships {
-  subscriptionGroup?: SubscriptionGroupLocalizationRelationshipsSubscriptionGroup | undefined;
+  subscriptionGroup?:
+    | SubscriptionGroupLocalizationRelationshipsSubscriptionGroup
+    | null
+    | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface SubscriptionGroupLocalization {
   type: SubscriptionGroupLocalizationType;
   id: string;
-  attributes?: SubscriptionGroupLocalizationAttributes | undefined;
-  relationships?: SubscriptionGroupLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionGroupLocalizationAttributes | null | undefined;
+  relationships?: SubscriptionGroupLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionGroupType = "subscriptionGroups";
 export interface SubscriptionGroupAttributes {
-  referenceName?: string | undefined;
+  referenceName?: string | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -117,9 +120,9 @@ export interface SubscriptionGroupRelationshipsSubscriptionsDataItem {
 export type SubscriptionGroupRelationshipsSubscriptionsDataList =
   Array<SubscriptionGroupRelationshipsSubscriptionsDataItem>;
 export interface SubscriptionGroupRelationshipsSubscriptions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionGroupRelationshipsSubscriptionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionGroupRelationshipsSubscriptionsDataList | null | undefined;
 }
 export type SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataItemType =
   "subscriptionGroupLocalizations";
@@ -130,9 +133,9 @@ export interface SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDat
 export type SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataList =
   Array<SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataItem>;
 export interface SubscriptionGroupRelationshipsSubscriptionGroupLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataList | null | undefined;
 }
 export type SubscriptionGroupRelationshipsVersionsDataItemType = "subscriptionGroupVersions";
 export interface SubscriptionGroupRelationshipsVersionsDataItem {
@@ -142,23 +145,24 @@ export interface SubscriptionGroupRelationshipsVersionsDataItem {
 export type SubscriptionGroupRelationshipsVersionsDataList =
   Array<SubscriptionGroupRelationshipsVersionsDataItem>;
 export interface SubscriptionGroupRelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionGroupRelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionGroupRelationshipsVersionsDataList | null | undefined;
 }
 export interface SubscriptionGroupRelationships {
-  subscriptions?: SubscriptionGroupRelationshipsSubscriptions | undefined;
+  subscriptions?: SubscriptionGroupRelationshipsSubscriptions | null | undefined;
   subscriptionGroupLocalizations?:
     | SubscriptionGroupRelationshipsSubscriptionGroupLocalizations
+    | null
     | undefined;
-  versions?: SubscriptionGroupRelationshipsVersions | undefined;
+  versions?: SubscriptionGroupRelationshipsVersions | null | undefined;
 }
 export interface SubscriptionGroup {
   type: SubscriptionGroupType;
   id: string;
-  attributes?: SubscriptionGroupAttributes | undefined;
-  relationships?: SubscriptionGroupRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionGroupAttributes | null | undefined;
+  relationships?: SubscriptionGroupRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionGroupLocalizationResponseIncludedList = Array<SubscriptionGroup>;
 export interface DocumentLinks {
@@ -166,7 +170,7 @@ export interface DocumentLinks {
 }
 export interface SubscriptionGroupLocalizationResponse {
   data: SubscriptionGroupLocalization;
-  included?: SubscriptionGroupLocalizationResponseIncludedList | undefined;
+  included?: SubscriptionGroupLocalizationResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type CreateSubscriptionGroupLocalizationV2RequestDataType = "subscriptionGroupLocalizations";
@@ -196,9 +200,9 @@ export interface CreateSubscriptionGroupLocalizationV2Request {
 }
 export type SubscriptionGroupLocalizationV2Type = "subscriptionGroupLocalizations";
 export interface SubscriptionGroupLocalizationV2Attributes {
-  name?: string | undefined;
-  customAppName?: string | undefined;
-  locale?: string | undefined;
+  name?: string | null | undefined;
+  customAppName?: string | null | undefined;
+  locale?: string | null | undefined;
 }
 export type SubscriptionGroupLocalizationV2RelationshipsVersionDataType =
   "subscriptionGroupVersions";
@@ -207,17 +211,17 @@ export interface SubscriptionGroupLocalizationV2RelationshipsVersionData {
   id: string;
 }
 export interface SubscriptionGroupLocalizationV2RelationshipsVersion {
-  data?: SubscriptionGroupLocalizationV2RelationshipsVersionData | undefined;
+  data?: SubscriptionGroupLocalizationV2RelationshipsVersionData | null | undefined;
 }
 export interface SubscriptionGroupLocalizationV2Relationships {
-  version?: SubscriptionGroupLocalizationV2RelationshipsVersion | undefined;
+  version?: SubscriptionGroupLocalizationV2RelationshipsVersion | null | undefined;
 }
 export interface SubscriptionGroupLocalizationV2 {
   type: SubscriptionGroupLocalizationV2Type;
   id: string;
-  attributes?: SubscriptionGroupLocalizationV2Attributes | undefined;
-  relationships?: SubscriptionGroupLocalizationV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionGroupLocalizationV2Attributes | null | undefined;
+  relationships?: SubscriptionGroupLocalizationV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionGroupVersionType = "subscriptionGroupVersions";
 export type SubscriptionGroupVersionAttributesState =
@@ -231,8 +235,8 @@ export type SubscriptionGroupVersionAttributesState =
   | "REJECTED"
   | "DEVELOPER_REJECTED";
 export interface SubscriptionGroupVersionAttributes {
-  version?: number | undefined;
-  state?: SubscriptionGroupVersionAttributesState | undefined;
+  version?: number | null | undefined;
+  state?: SubscriptionGroupVersionAttributesState | null | undefined;
 }
 export type SubscriptionGroupVersionRelationshipsSubscriptionGroupDataType = "subscriptionGroups";
 export interface SubscriptionGroupVersionRelationshipsSubscriptionGroupData {
@@ -240,7 +244,7 @@ export interface SubscriptionGroupVersionRelationshipsSubscriptionGroupData {
   id: string;
 }
 export interface SubscriptionGroupVersionRelationshipsSubscriptionGroup {
-  data?: SubscriptionGroupVersionRelationshipsSubscriptionGroupData | undefined;
+  data?: SubscriptionGroupVersionRelationshipsSubscriptionGroupData | null | undefined;
 }
 export type SubscriptionGroupVersionRelationshipsLocalizationsDataItemType =
   "subscriptionGroupLocalizations";
@@ -251,25 +255,25 @@ export interface SubscriptionGroupVersionRelationshipsLocalizationsDataItem {
 export type SubscriptionGroupVersionRelationshipsLocalizationsDataList =
   Array<SubscriptionGroupVersionRelationshipsLocalizationsDataItem>;
 export interface SubscriptionGroupVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionGroupVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionGroupVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export interface SubscriptionGroupVersionRelationships {
-  subscriptionGroup?: SubscriptionGroupVersionRelationshipsSubscriptionGroup | undefined;
-  localizations?: SubscriptionGroupVersionRelationshipsLocalizations | undefined;
+  subscriptionGroup?: SubscriptionGroupVersionRelationshipsSubscriptionGroup | null | undefined;
+  localizations?: SubscriptionGroupVersionRelationshipsLocalizations | null | undefined;
 }
 export interface SubscriptionGroupVersion {
   type: SubscriptionGroupVersionType;
   id: string;
-  attributes?: SubscriptionGroupVersionAttributes | undefined;
-  relationships?: SubscriptionGroupVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionGroupVersionAttributes | null | undefined;
+  relationships?: SubscriptionGroupVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionGroupLocalizationV2ResponseIncludedList = Array<SubscriptionGroupVersion>;
 export interface SubscriptionGroupLocalizationV2Response {
   data: SubscriptionGroupLocalizationV2;
-  included?: SubscriptionGroupLocalizationV2ResponseIncludedList | undefined;
+  included?: SubscriptionGroupLocalizationV2ResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteSubscriptionGroupLocalizationRequest {
@@ -585,28 +589,28 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c2, 0)),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationRelationshipsSubscriptionGroup" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 5:
@@ -620,9 +624,9 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(35, __c2, 3)),
-          meta: S.optional(__S(37, __c2, 5)),
-          data: S.optional(__S(38, __c2, 6)),
+          links: S.optional(S.NullOr(__S(35, __c2, 3))),
+          meta: S.optional(S.NullOr(__S(37, __c2, 5))),
+          data: S.optional(S.NullOr(__S(38, __c2, 6))),
         }),
       ).annotate({ identifier: "SubscriptionGroupRelationshipsSubscriptions" });
     case 8:
@@ -638,16 +642,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          customAppName: S.optional(S.String),
-          locale: S.optional(S.String),
-          state: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          customAppName: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subscriptionGroup: S.optional(__S(33, __c2, 1)),
+          subscriptionGroup: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationRelationships" });
     case 2:
@@ -655,23 +659,23 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(48, __c3, 0)),
-          relationships: S.optional(__S(49, __c3, 1)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(48, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(49, __c3, 1))),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalization" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
+          referenceName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionGroupAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subscriptions: S.optional(__S(39, __c2, 7)),
-          subscriptionGroupLocalizations: S.optional(__S(39, __c2, 7)),
-          versions: S.optional(__S(39, __c2, 7)),
+          subscriptions: S.optional(S.NullOr(__S(39, __c2, 7))),
+          subscriptionGroupLocalizations: S.optional(S.NullOr(__S(39, __c2, 7))),
+          versions: S.optional(S.NullOr(__S(39, __c2, 7))),
         }),
       ).annotate({ identifier: "SubscriptionGroupRelationships" });
     case 5:
@@ -679,9 +683,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(51, __c3, 3)),
-          relationships: S.optional(__S(52, __c3, 4)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(51, __c3, 3))),
+          relationships: S.optional(S.NullOr(__S(52, __c3, 4))),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionGroup" });
     case 6:
@@ -690,7 +694,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(50, __c3, 2),
-          included: S.optional(__S(54, __c3, 6)),
+          included: S.optional(S.NullOr(__S(54, __c3, 6))),
           links: __S(40, __c2, 8),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationResponse" });
@@ -725,15 +729,15 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          customAppName: S.optional(S.String),
-          locale: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          customAppName: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationV2Attributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(__S(33, __c2, 1)),
+          version: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationV2Relationships" });
     case 2:
@@ -741,23 +745,23 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(80, __c5, 0)),
-          relationships: S.optional(__S(81, __c5, 1)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(80, __c5, 0))),
+          relationships: S.optional(S.NullOr(__S(81, __c5, 1))),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationV2" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
-          state: S.optional(S.String),
+          version: S.optional(S.NullOr(S.Number)),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersionAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          subscriptionGroup: S.optional(__S(33, __c2, 1)),
-          localizations: S.optional(__S(39, __c2, 7)),
+          subscriptionGroup: S.optional(S.NullOr(__S(33, __c2, 1))),
+          localizations: S.optional(S.NullOr(__S(39, __c2, 7))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersionRelationships" });
     case 5:
@@ -765,9 +769,9 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(83, __c5, 3)),
-          relationships: S.optional(__S(84, __c5, 4)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(83, __c5, 3))),
+          relationships: S.optional(S.NullOr(__S(84, __c5, 4))),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersion" });
     case 6:
@@ -776,7 +780,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(82, __c5, 2),
-          included: S.optional(__S(86, __c5, 6)),
+          included: S.optional(S.NullOr(__S(86, __c5, 6))),
           links: __S(40, __c2, 8),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationV2Response" });

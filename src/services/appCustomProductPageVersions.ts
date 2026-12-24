@@ -87,9 +87,9 @@ export type AppCustomProductPageVersionAttributesState =
   | "REPLACED_WITH_NEW_VERSION"
   | "REJECTED";
 export interface AppCustomProductPageVersionAttributes {
-  version?: string | undefined;
-  state?: AppCustomProductPageVersionAttributesState | undefined;
-  deepLink?: string | undefined;
+  version?: string | null | undefined;
+  state?: AppCustomProductPageVersionAttributesState | null | undefined;
+  deepLink?: string | null | undefined;
 }
 export type AppCustomProductPageVersionRelationshipsAppCustomProductPageDataType =
   "appCustomProductPages";
@@ -98,16 +98,16 @@ export interface AppCustomProductPageVersionRelationshipsAppCustomProductPageDat
   id: string;
 }
 export interface AppCustomProductPageVersionRelationshipsAppCustomProductPage {
-  data?: AppCustomProductPageVersionRelationshipsAppCustomProductPageData | undefined;
+  data?: AppCustomProductPageVersionRelationshipsAppCustomProductPageData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -121,32 +121,37 @@ export interface AppCustomProductPageVersionRelationshipsAppCustomProductPageLoc
 export type AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizationsDataList =
   Array<AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizationsDataItem>;
 export interface AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
   data?:
     | AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizationsDataList
+    | null
     | undefined;
 }
 export interface AppCustomProductPageVersionRelationships {
-  appCustomProductPage?: AppCustomProductPageVersionRelationshipsAppCustomProductPage | undefined;
+  appCustomProductPage?:
+    | AppCustomProductPageVersionRelationshipsAppCustomProductPage
+    | null
+    | undefined;
   appCustomProductPageLocalizations?:
     | AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizations
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppCustomProductPageVersion {
   type: AppCustomProductPageVersionType;
   id: string;
-  attributes?: AppCustomProductPageVersionAttributes | undefined;
-  relationships?: AppCustomProductPageVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppCustomProductPageVersionAttributes | null | undefined;
+  relationships?: AppCustomProductPageVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppCustomProductPageLocalizationType = "appCustomProductPageLocalizations";
 export interface AppCustomProductPageLocalizationAttributes {
-  locale?: string | undefined;
-  promotionalText?: string | undefined;
+  locale?: string | null | undefined;
+  promotionalText?: string | null | undefined;
 }
 export type AppCustomProductPageLocalizationRelationshipsAppCustomProductPageVersionDataType =
   "appCustomProductPageVersions";
@@ -155,7 +160,10 @@ export interface AppCustomProductPageLocalizationRelationshipsAppCustomProductPa
   id: string;
 }
 export interface AppCustomProductPageLocalizationRelationshipsAppCustomProductPageVersion {
-  data?: AppCustomProductPageLocalizationRelationshipsAppCustomProductPageVersionData | undefined;
+  data?:
+    | AppCustomProductPageLocalizationRelationshipsAppCustomProductPageVersionData
+    | null
+    | undefined;
 }
 export type AppCustomProductPageLocalizationRelationshipsAppScreenshotSetsDataItemType =
   "appScreenshotSets";
@@ -166,9 +174,9 @@ export interface AppCustomProductPageLocalizationRelationshipsAppScreenshotSetsD
 export type AppCustomProductPageLocalizationRelationshipsAppScreenshotSetsDataList =
   Array<AppCustomProductPageLocalizationRelationshipsAppScreenshotSetsDataItem>;
 export interface AppCustomProductPageLocalizationRelationshipsAppScreenshotSets {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppCustomProductPageLocalizationRelationshipsAppScreenshotSetsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppCustomProductPageLocalizationRelationshipsAppScreenshotSetsDataList | null | undefined;
 }
 export type AppCustomProductPageLocalizationRelationshipsAppPreviewSetsDataItemType =
   "appPreviewSets";
@@ -179,9 +187,9 @@ export interface AppCustomProductPageLocalizationRelationshipsAppPreviewSetsData
 export type AppCustomProductPageLocalizationRelationshipsAppPreviewSetsDataList =
   Array<AppCustomProductPageLocalizationRelationshipsAppPreviewSetsDataItem>;
 export interface AppCustomProductPageLocalizationRelationshipsAppPreviewSets {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppCustomProductPageLocalizationRelationshipsAppPreviewSetsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppCustomProductPageLocalizationRelationshipsAppPreviewSetsDataList | null | undefined;
 }
 export type AppCustomProductPageLocalizationRelationshipsSearchKeywordsDataItemType = "appKeywords";
 export interface AppCustomProductPageLocalizationRelationshipsSearchKeywordsDataItem {
@@ -191,9 +199,9 @@ export interface AppCustomProductPageLocalizationRelationshipsSearchKeywordsData
 export type AppCustomProductPageLocalizationRelationshipsSearchKeywordsDataList =
   Array<AppCustomProductPageLocalizationRelationshipsSearchKeywordsDataItem>;
 export interface AppCustomProductPageLocalizationRelationshipsSearchKeywords {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppCustomProductPageLocalizationRelationshipsSearchKeywordsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppCustomProductPageLocalizationRelationshipsSearchKeywordsDataList | null | undefined;
 }
 export type AppCustomProductPageLocalizationRelationshipsPlacementsDataItemType =
   "appAssetLibraryPlacements";
@@ -204,31 +212,35 @@ export interface AppCustomProductPageLocalizationRelationshipsPlacementsDataItem
 export type AppCustomProductPageLocalizationRelationshipsPlacementsDataList =
   Array<AppCustomProductPageLocalizationRelationshipsPlacementsDataItem>;
 export interface AppCustomProductPageLocalizationRelationshipsPlacements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppCustomProductPageLocalizationRelationshipsPlacementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppCustomProductPageLocalizationRelationshipsPlacementsDataList | null | undefined;
 }
 export interface AppCustomProductPageLocalizationRelationships {
   appCustomProductPageVersion?:
     | AppCustomProductPageLocalizationRelationshipsAppCustomProductPageVersion
+    | null
     | undefined;
-  appScreenshotSets?: AppCustomProductPageLocalizationRelationshipsAppScreenshotSets | undefined;
-  appPreviewSets?: AppCustomProductPageLocalizationRelationshipsAppPreviewSets | undefined;
-  searchKeywords?: AppCustomProductPageLocalizationRelationshipsSearchKeywords | undefined;
-  placements?: AppCustomProductPageLocalizationRelationshipsPlacements | undefined;
+  appScreenshotSets?:
+    | AppCustomProductPageLocalizationRelationshipsAppScreenshotSets
+    | null
+    | undefined;
+  appPreviewSets?: AppCustomProductPageLocalizationRelationshipsAppPreviewSets | null | undefined;
+  searchKeywords?: AppCustomProductPageLocalizationRelationshipsSearchKeywords | null | undefined;
+  placements?: AppCustomProductPageLocalizationRelationshipsPlacements | null | undefined;
 }
 export interface AppCustomProductPageLocalization {
   type: AppCustomProductPageLocalizationType;
   id: string;
-  attributes?: AppCustomProductPageLocalizationAttributes | undefined;
-  relationships?: AppCustomProductPageLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppCustomProductPageLocalizationAttributes | null | undefined;
+  relationships?: AppCustomProductPageLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppCustomProductPageType = "appCustomProductPages";
 export interface AppCustomProductPageAttributes {
-  name?: string | undefined;
-  url?: string | undefined;
-  visible?: boolean | undefined;
+  name?: string | null | undefined;
+  url?: string | null | undefined;
+  visible?: boolean | null | undefined;
 }
 export type AppCustomProductPageRelationshipsAppDataType = "apps";
 export interface AppCustomProductPageRelationshipsAppData {
@@ -236,7 +248,7 @@ export interface AppCustomProductPageRelationshipsAppData {
   id: string;
 }
 export interface AppCustomProductPageRelationshipsApp {
-  data?: AppCustomProductPageRelationshipsAppData | undefined;
+  data?: AppCustomProductPageRelationshipsAppData | null | undefined;
 }
 export type AppCustomProductPageRelationshipsAppCustomProductPageVersionsDataItemType =
   "appCustomProductPageVersions";
@@ -247,22 +259,23 @@ export interface AppCustomProductPageRelationshipsAppCustomProductPageVersionsDa
 export type AppCustomProductPageRelationshipsAppCustomProductPageVersionsDataList =
   Array<AppCustomProductPageRelationshipsAppCustomProductPageVersionsDataItem>;
 export interface AppCustomProductPageRelationshipsAppCustomProductPageVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppCustomProductPageRelationshipsAppCustomProductPageVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppCustomProductPageRelationshipsAppCustomProductPageVersionsDataList | null | undefined;
 }
 export interface AppCustomProductPageRelationships {
-  app?: AppCustomProductPageRelationshipsApp | undefined;
+  app?: AppCustomProductPageRelationshipsApp | null | undefined;
   appCustomProductPageVersions?:
     | AppCustomProductPageRelationshipsAppCustomProductPageVersions
+    | null
     | undefined;
 }
 export interface AppCustomProductPage {
   type: AppCustomProductPageType;
   id: string;
-  attributes?: AppCustomProductPageAttributes | undefined;
-  relationships?: AppCustomProductPageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppCustomProductPageAttributes | null | undefined;
+  relationships?: AppCustomProductPageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppCustomProductPageVersionResponseIncludedItem =
   | AppCustomProductPageLocalization
@@ -274,7 +287,7 @@ export interface DocumentLinks {
 }
 export interface AppCustomProductPageVersionResponse {
   data: AppCustomProductPageVersion;
-  included?: AppCustomProductPageVersionResponseIncludedList | undefined;
+  included?: AppCustomProductPageVersionResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetAppCustomProductPageVersionRequestFieldsAppCustomProductPageVersionsItem =
@@ -351,13 +364,13 @@ export type AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkages
   Array<AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponse {
   data: AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppCustomProductPageVersionAppCustomProductPageLocalizationsRequestFilterLocaleList =
   Array<string>;
@@ -512,18 +525,18 @@ export type AppAssetLibraryPlacementState =
   | "PARENT_IN_REVIEW"
   | "PARENT_APPROVED";
 export interface StateDetail {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppAssetLibraryPlacementAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryPlacementAttributes {
-  mediaType?: AppAssetLibraryMediaType | undefined;
-  placementType?: AppAssetLibraryPlacementType2 | undefined;
-  placementGroup?: string | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  state?: AppAssetLibraryPlacementState | undefined;
-  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | undefined;
+  mediaType?: AppAssetLibraryMediaType | null | undefined;
+  placementType?: AppAssetLibraryPlacementType2 | null | undefined;
+  placementGroup?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  state?: AppAssetLibraryPlacementState | null | undefined;
+  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -532,7 +545,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -541,7 +554,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -550,7 +566,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -561,6 +580,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionDataType =
@@ -570,7 +590,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsImageDataType = "appAssetLibraryImages";
 export interface AppAssetLibraryPlacementImageRelationshipsImageData {
@@ -578,23 +598,30 @@ export interface AppAssetLibraryPlacementImageRelationshipsImageData {
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsImage {
-  data?: AppAssetLibraryPlacementImageRelationshipsImageData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsImageData | null | undefined;
 }
 export interface AppAssetLibraryPlacementImageRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementImageRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  image?: AppAssetLibraryPlacementImageRelationshipsImage | undefined;
+  image?: AppAssetLibraryPlacementImageRelationshipsImage | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -603,7 +630,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -612,7 +639,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -621,7 +651,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -632,6 +665,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionDataType =
@@ -641,7 +675,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsVideoDataType = "appAssetLibraryVideos";
 export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
@@ -649,23 +683,30 @@ export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsVideo {
-  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | null | undefined;
 }
 export interface AppAssetLibraryPlacementVideoRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | undefined;
+  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | null | undefined;
 }
 export type AppAssetLibraryPlacementRelationships =
   | AppAssetLibraryPlacementImageRelationships
@@ -673,15 +714,15 @@ export type AppAssetLibraryPlacementRelationships =
 export interface AppAssetLibraryPlacement {
   type: AppAssetLibraryPlacementType;
   id: string;
-  attributes?: AppAssetLibraryPlacementAttributes | undefined;
-  relationships?: AppAssetLibraryPlacementRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryPlacementAttributes | null | undefined;
+  relationships?: AppAssetLibraryPlacementRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppKeywordType = "appKeywords";
 export interface AppKeyword {
   type: AppKeywordType;
   id: string;
-  links?: ResourceLinks | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppPreviewSetType = "appPreviewSets";
 export type PreviewType =
@@ -702,7 +743,7 @@ export type PreviewType =
   | "APPLE_TV"
   | "APPLE_VISION_PRO";
 export interface AppPreviewSetAttributes {
-  previewType?: PreviewType | undefined;
+  previewType?: PreviewType | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -711,7 +752,7 @@ export interface AppPreviewSetRelationshipsAppStoreVersionLocalizationData {
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppStoreVersionLocalization {
-  data?: AppPreviewSetRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?: AppPreviewSetRelationshipsAppStoreVersionLocalizationData | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -720,7 +761,7 @@ export interface AppPreviewSetRelationshipsAppCustomProductPageLocalizationData 
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppCustomProductPageLocalization {
-  data?: AppPreviewSetRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?: AppPreviewSetRelationshipsAppCustomProductPageLocalizationData | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -729,7 +770,10 @@ export interface AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLoc
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalization {
-  data?: AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData | undefined;
+  data?:
+    | AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
+    | undefined;
 }
 export type AppPreviewSetRelationshipsAppPreviewsDataItemType = "appPreviews";
 export interface AppPreviewSetRelationshipsAppPreviewsDataItem {
@@ -739,26 +783,31 @@ export interface AppPreviewSetRelationshipsAppPreviewsDataItem {
 export type AppPreviewSetRelationshipsAppPreviewsDataList =
   Array<AppPreviewSetRelationshipsAppPreviewsDataItem>;
 export interface AppPreviewSetRelationshipsAppPreviews {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppPreviewSetRelationshipsAppPreviewsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppPreviewSetRelationshipsAppPreviewsDataList | null | undefined;
 }
 export interface AppPreviewSetRelationships {
-  appStoreVersionLocalization?: AppPreviewSetRelationshipsAppStoreVersionLocalization | undefined;
+  appStoreVersionLocalization?:
+    | AppPreviewSetRelationshipsAppStoreVersionLocalization
+    | null
+    | undefined;
   appCustomProductPageLocalization?:
     | AppPreviewSetRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
-  appPreviews?: AppPreviewSetRelationshipsAppPreviews | undefined;
+  appPreviews?: AppPreviewSetRelationshipsAppPreviews | null | undefined;
 }
 export interface AppPreviewSet {
   type: AppPreviewSetType;
   id: string;
-  attributes?: AppPreviewSetAttributes | undefined;
-  relationships?: AppPreviewSetRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppPreviewSetAttributes | null | undefined;
+  relationships?: AppPreviewSetRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppScreenshotSetType = "appScreenshotSets";
 export type ScreenshotDisplayType =
@@ -796,7 +845,7 @@ export type ScreenshotDisplayType =
   | "IMESSAGE_APP_IPAD_105"
   | "IMESSAGE_APP_IPAD_97";
 export interface AppScreenshotSetAttributes {
-  screenshotDisplayType?: ScreenshotDisplayType | undefined;
+  screenshotDisplayType?: ScreenshotDisplayType | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -805,7 +854,7 @@ export interface AppScreenshotSetRelationshipsAppStoreVersionLocalizationData {
   id: string;
 }
 export interface AppScreenshotSetRelationshipsAppStoreVersionLocalization {
-  data?: AppScreenshotSetRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?: AppScreenshotSetRelationshipsAppStoreVersionLocalizationData | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -814,7 +863,7 @@ export interface AppScreenshotSetRelationshipsAppCustomProductPageLocalizationDa
   id: string;
 }
 export interface AppScreenshotSetRelationshipsAppCustomProductPageLocalization {
-  data?: AppScreenshotSetRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?: AppScreenshotSetRelationshipsAppCustomProductPageLocalizationData | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -825,6 +874,7 @@ export interface AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatment
 export interface AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppScreenshotSetRelationshipsAppScreenshotsDataItemType = "appScreenshots";
@@ -835,28 +885,31 @@ export interface AppScreenshotSetRelationshipsAppScreenshotsDataItem {
 export type AppScreenshotSetRelationshipsAppScreenshotsDataList =
   Array<AppScreenshotSetRelationshipsAppScreenshotsDataItem>;
 export interface AppScreenshotSetRelationshipsAppScreenshots {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppScreenshotSetRelationshipsAppScreenshotsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppScreenshotSetRelationshipsAppScreenshotsDataList | null | undefined;
 }
 export interface AppScreenshotSetRelationships {
   appStoreVersionLocalization?:
     | AppScreenshotSetRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppScreenshotSetRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
-  appScreenshots?: AppScreenshotSetRelationshipsAppScreenshots | undefined;
+  appScreenshots?: AppScreenshotSetRelationshipsAppScreenshots | null | undefined;
 }
 export interface AppScreenshotSet {
   type: AppScreenshotSetType;
   id: string;
-  attributes?: AppScreenshotSetAttributes | undefined;
-  relationships?: AppScreenshotSetRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppScreenshotSetAttributes | null | undefined;
+  relationships?: AppScreenshotSetRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppCustomProductPageLocalizationsResponseIncludedItem =
   | AppAssetLibraryPlacement
@@ -868,9 +921,9 @@ export type AppCustomProductPageLocalizationsResponseIncludedList =
   Array<AppCustomProductPageLocalizationsResponseIncludedItem>;
 export interface AppCustomProductPageLocalizationsResponse {
   data: AppCustomProductPageLocalizationsResponseDataList;
-  included?: AppCustomProductPageLocalizationsResponseIncludedList | undefined;
+  included?: AppCustomProductPageLocalizationsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateAppCustomProductPageVersionRequestDataType = "appCustomProductPageVersions";
 export type UpdateAppCustomProductPageVersionRequestDataAttributes =
@@ -1071,9 +1124,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 3:
@@ -1089,22 +1142,22 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8, __c1, 0)),
+          data: S.optional(S.NullOr(__S(8, __c1, 0))),
         }),
       ).annotate({ identifier: "AppCustomProductPageVersionRelationshipsAppCustomProductPage" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(17, __c2, 1)),
-          meta: S.optional(__S(11, __c1, 3)),
-          data: S.optional(__S(9, __c1, 1)),
+          links: S.optional(S.NullOr(__S(17, __c2, 1))),
+          meta: S.optional(S.NullOr(__S(11, __c1, 3))),
+          data: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({
         identifier: "AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizations",
@@ -1112,7 +1165,7 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -1122,16 +1175,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          state: S.optional(S.String),
-          deepLink: S.optional(S.String),
+          version: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          deepLink: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppCustomProductPageVersionAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appCustomProductPage: S.optional(__S(16, __c2, 0)),
-          appCustomProductPageLocalizations: S.optional(__S(18, __c2, 2)),
+          appCustomProductPage: S.optional(S.NullOr(__S(16, __c2, 0))),
+          appCustomProductPageLocalizations: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
       ).annotate({ identifier: "AppCustomProductPageVersionRelationships" });
     case 2:
@@ -1139,9 +1192,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(24, __c3, 0)),
-          relationships: S.optional(__S(25, __c3, 1)),
-          links: S.optional(__S(19, __c2, 3)),
+          attributes: S.optional(S.NullOr(__S(24, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(25, __c3, 1))),
+          links: S.optional(S.NullOr(__S(19, __c2, 3))),
         }),
       ).annotate({ identifier: "AppCustomProductPageVersion" });
     case 3:
@@ -1156,7 +1209,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(26, __c3, 2),
-          included: S.optional(__S(27, __c3, 3)),
+          included: S.optional(S.NullOr(__S(27, __c3, 3))),
           links: __S(28, __c3, 4),
         }),
       ).annotate({ identifier: "AppCustomProductPageVersionResponse" });
@@ -1223,7 +1276,7 @@ function __c7(j: number): any {
         S.Struct({
           data: __S(9, __c1, 1),
           links: __S(64, __c8, 0),
-          meta: S.optional(__S(11, __c1, 3)),
+          meta: S.optional(S.NullOr(__S(11, __c1, 3))),
         }),
       ).annotate({
         identifier: "AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponse",
@@ -1236,8 +1289,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -1247,18 +1300,18 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(S.String),
-          promotionalText: S.optional(S.String),
+          locale: S.optional(S.NullOr(S.String)),
+          promotionalText: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppCustomProductPageLocalizationAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appCustomProductPageVersion: S.optional(__S(16, __c2, 0)),
-          appScreenshotSets: S.optional(__S(18, __c2, 2)),
-          appPreviewSets: S.optional(__S(18, __c2, 2)),
-          searchKeywords: S.optional(__S(18, __c2, 2)),
-          placements: S.optional(__S(18, __c2, 2)),
+          appCustomProductPageVersion: S.optional(S.NullOr(__S(16, __c2, 0))),
+          appScreenshotSets: S.optional(S.NullOr(__S(18, __c2, 2))),
+          appPreviewSets: S.optional(S.NullOr(__S(18, __c2, 2))),
+          searchKeywords: S.optional(S.NullOr(__S(18, __c2, 2))),
+          placements: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
       ).annotate({ identifier: "AppCustomProductPageLocalizationRelationships" });
     case 2:
@@ -1266,9 +1319,9 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(72, __c9, 0)),
-          relationships: S.optional(__S(73, __c9, 1)),
-          links: S.optional(__S(19, __c2, 3)),
+          attributes: S.optional(S.NullOr(__S(72, __c9, 0))),
+          relationships: S.optional(S.NullOr(__S(73, __c9, 1))),
+          links: S.optional(S.NullOr(__S(19, __c2, 3))),
         }),
       ).annotate({ identifier: "AppCustomProductPageLocalization" });
     case 3:
@@ -1319,9 +1372,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(77, __c9, 5),
-          included: S.optional(__S(78, __c9, 6)),
+          included: S.optional(S.NullOr(__S(78, __c9, 6))),
           links: __S(64, __c8, 0),
-          meta: S.optional(__S(11, __c1, 3)),
+          meta: S.optional(S.NullOr(__S(11, __c1, 3))),
         }),
       ).annotate({ identifier: "AppCustomProductPageLocalizationsResponse" });
   }

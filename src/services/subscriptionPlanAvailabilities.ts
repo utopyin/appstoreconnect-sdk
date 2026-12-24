@@ -76,17 +76,17 @@ export interface CreateSubscriptionPlanAvailabilityRequest {
 }
 export type SubscriptionPlanAvailabilityType = "subscriptionPlanAvailabilities";
 export interface SubscriptionPlanAvailabilityAttributes {
-  availableInNewTerritories?: boolean | undefined;
-  planType?: SubscriptionPlanType | undefined;
+  availableInNewTerritories?: boolean | null | undefined;
+  planType?: SubscriptionPlanType | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -100,32 +100,35 @@ export interface SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDa
 export type SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataList =
   Array<SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataItem>;
 export interface SubscriptionPlanAvailabilityRelationshipsAvailableTerritories {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataList | null | undefined;
 }
 export interface SubscriptionPlanAvailabilityRelationships {
-  availableTerritories?: SubscriptionPlanAvailabilityRelationshipsAvailableTerritories | undefined;
+  availableTerritories?:
+    | SubscriptionPlanAvailabilityRelationshipsAvailableTerritories
+    | null
+    | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface SubscriptionPlanAvailability {
   type: SubscriptionPlanAvailabilityType;
   id: string;
-  attributes?: SubscriptionPlanAvailabilityAttributes | undefined;
-  relationships?: SubscriptionPlanAvailabilityRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPlanAvailabilityAttributes | null | undefined;
+  relationships?: SubscriptionPlanAvailabilityRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPlanAvailabilityResponseIncludedList = Array<Territory>;
 export interface DocumentLinks {
@@ -133,7 +136,7 @@ export interface DocumentLinks {
 }
 export interface SubscriptionPlanAvailabilityResponse {
   data: SubscriptionPlanAvailability;
-  included?: SubscriptionPlanAvailabilityResponseIncludedList | undefined;
+  included?: SubscriptionPlanAvailabilityResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetSubscriptionPlanAvailabilityRequestFieldsSubscriptionPlanAvailabilitiesItem =
@@ -186,13 +189,13 @@ export interface ListSubscriptionPlanAvailabilityAvailableTerritoriesRequest {
 export type TerritoriesResponseDataList = Array<Territory>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface TerritoriesResponse {
   data: TerritoriesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListSubscriptionPlanAvailabilityAvailableTerritoryLinkagesRequest {
   /** the id of the requested resource */
@@ -213,7 +216,7 @@ export type SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponseData
 export interface SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponse {
   data: SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ReplaceSubscriptionPlanAvailabilityAvailableTerritoriesRequestDataItemType =
   "territories";
@@ -470,9 +473,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -488,13 +491,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.String),
+          currency: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TerritoryAttributes" });
     case 2:
@@ -502,8 +505,8 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(17, __c2, 1)),
-          links: S.optional(__S(16, __c2, 0)),
+          attributes: S.optional(S.NullOr(__S(17, __c2, 1))),
+          links: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "Territory" });
     case 3:
@@ -531,29 +534,29 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          availableInNewTerritories: S.optional(S.Boolean),
-          planType: S.optional(S.String),
+          availableInNewTerritories: S.optional(S.NullOr(S.Boolean)),
+          planType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionPlanAvailabilityAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c4, 1)),
-          meta: S.optional(__S(9, __c1, 1)),
-          data: S.optional(__S(25, __c3, 1)),
+          links: S.optional(S.NullOr(__S(33, __c4, 1))),
+          meta: S.optional(S.NullOr(__S(9, __c1, 1))),
+          data: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "SubscriptionPlanAvailabilityRelationshipsAvailableTerritories" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          availableTerritories: S.optional(__S(34, __c4, 2)),
+          availableTerritories: S.optional(S.NullOr(__S(34, __c4, 2))),
         }),
       ).annotate({ identifier: "SubscriptionPlanAvailabilityRelationships" });
     case 4:
@@ -561,9 +564,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(32, __c4, 0)),
-          relationships: S.optional(__S(35, __c4, 3)),
-          links: S.optional(__S(16, __c2, 0)),
+          attributes: S.optional(S.NullOr(__S(32, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(35, __c4, 3))),
+          links: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "SubscriptionPlanAvailability" });
     case 5:
@@ -576,7 +579,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(36, __c4, 4),
-          included: S.optional(__S(19, __c2, 3)),
+          included: S.optional(S.NullOr(__S(19, __c2, 3))),
           links: __S(37, __c4, 5),
         }),
       ).annotate({ identifier: "SubscriptionPlanAvailabilityResponse" });
@@ -628,7 +631,7 @@ function __c7(j: number): any {
         S.Struct({
           data: __S(19, __c2, 3),
           links: __S(64, __c8, 0),
-          meta: S.optional(__S(9, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "TerritoriesResponse" });
   }
@@ -639,8 +642,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -668,7 +671,7 @@ function __c9(j: number): any {
         S.Struct({
           data: __S(25, __c3, 1),
           links: __S(64, __c8, 0),
-          meta: S.optional(__S(9, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({
         identifier: "SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponse",

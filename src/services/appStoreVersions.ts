@@ -144,17 +144,17 @@ export type AppVersionState =
 export type AppStoreVersionAttributesReviewType = "APP_STORE" | "NOTARIZATION";
 export type AppStoreVersionAttributesReleaseType = "MANUAL" | "AFTER_APPROVAL" | "SCHEDULED";
 export interface AppStoreVersionAttributes {
-  platform?: Platform | undefined;
-  versionString?: string | undefined;
-  appStoreState?: AppStoreVersionState | undefined;
-  appVersionState?: AppVersionState | undefined;
-  copyright?: string | undefined;
-  reviewType?: AppStoreVersionAttributesReviewType | undefined;
-  releaseType?: AppStoreVersionAttributesReleaseType | undefined;
-  earliestReleaseDate?: string | undefined;
-  usesIdfa?: boolean | undefined;
-  downloadable?: boolean | undefined;
-  createdDate?: string | undefined;
+  platform?: Platform | null | undefined;
+  versionString?: string | null | undefined;
+  appStoreState?: AppStoreVersionState | null | undefined;
+  appVersionState?: AppVersionState | null | undefined;
+  copyright?: string | null | undefined;
+  reviewType?: AppStoreVersionAttributesReviewType | null | undefined;
+  releaseType?: AppStoreVersionAttributesReleaseType | null | undefined;
+  earliestReleaseDate?: string | null | undefined;
+  usesIdfa?: boolean | null | undefined;
+  downloadable?: boolean | null | undefined;
+  createdDate?: string | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppDataType = "apps";
 export interface AppStoreVersionRelationshipsAppData {
@@ -162,16 +162,16 @@ export interface AppStoreVersionRelationshipsAppData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsApp {
-  data?: AppStoreVersionRelationshipsAppData | undefined;
+  data?: AppStoreVersionRelationshipsAppData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -185,9 +185,9 @@ export interface AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataIte
 export type AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList | null | undefined;
 }
 export type AppStoreVersionRelationshipsBuildDataType = "builds";
 export interface AppStoreVersionRelationshipsBuildData {
@@ -195,8 +195,8 @@ export interface AppStoreVersionRelationshipsBuildData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsBuild {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsBuildData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsBuildData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseDataType =
   "appStoreVersionPhasedReleases";
@@ -205,8 +205,8 @@ export interface AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreVersionPhasedRelease {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData | null | undefined;
 }
 export type AppStoreVersionRelationshipsGameCenterAppVersionDataType = "gameCenterAppVersions";
 export interface AppStoreVersionRelationshipsGameCenterAppVersionData {
@@ -214,8 +214,8 @@ export interface AppStoreVersionRelationshipsGameCenterAppVersionData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsGameCenterAppVersion {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsGameCenterAppVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsGameCenterAppVersionData | null | undefined;
 }
 export type AppStoreVersionRelationshipsRoutingAppCoverageDataType = "routingAppCoverages";
 export interface AppStoreVersionRelationshipsRoutingAppCoverageData {
@@ -223,8 +223,8 @@ export interface AppStoreVersionRelationshipsRoutingAppCoverageData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsRoutingAppCoverage {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsRoutingAppCoverageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsRoutingAppCoverageData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreReviewDetailDataType = "appStoreReviewDetails";
 export interface AppStoreVersionRelationshipsAppStoreReviewDetailData {
@@ -232,8 +232,8 @@ export interface AppStoreVersionRelationshipsAppStoreReviewDetailData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreReviewDetailData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionSubmissionDataType =
   "appStoreVersionSubmissions";
@@ -242,8 +242,8 @@ export interface AppStoreVersionRelationshipsAppStoreVersionSubmissionData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreVersionSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionSubmissionData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppClipDefaultExperienceDataType =
   "appClipDefaultExperiences";
@@ -252,8 +252,8 @@ export interface AppStoreVersionRelationshipsAppClipDefaultExperienceData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppClipDefaultExperience {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppClipDefaultExperienceData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppClipDefaultExperienceData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItemType =
   "appStoreVersionExperiments";
@@ -264,9 +264,9 @@ export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItem 
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionExperiments {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataItemType =
   "appStoreVersionExperiments";
@@ -277,12 +277,12 @@ export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataIte
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export interface AppStoreVersionRelationshipsCustomerReviews {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type AppStoreVersionRelationshipsAlternativeDistributionPackageDataType =
   "alternativeDistributionPackages";
@@ -291,59 +291,72 @@ export interface AppStoreVersionRelationshipsAlternativeDistributionPackageData 
   id: string;
 }
 export interface AppStoreVersionRelationshipsAlternativeDistributionPackage {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAlternativeDistributionPackageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAlternativeDistributionPackageData | null | undefined;
 }
 export interface AppStoreVersionRelationships {
-  app?: AppStoreVersionRelationshipsApp | undefined;
+  app?: AppStoreVersionRelationshipsApp | null | undefined;
   appStoreVersionLocalizations?:
     | AppStoreVersionRelationshipsAppStoreVersionLocalizations
+    | null
     | undefined;
-  build?: AppStoreVersionRelationshipsBuild | undefined;
+  build?: AppStoreVersionRelationshipsBuild | null | undefined;
   appStoreVersionPhasedRelease?:
     | AppStoreVersionRelationshipsAppStoreVersionPhasedRelease
+    | null
     | undefined;
-  gameCenterAppVersion?: AppStoreVersionRelationshipsGameCenterAppVersion | undefined;
-  routingAppCoverage?: AppStoreVersionRelationshipsRoutingAppCoverage | undefined;
-  appStoreReviewDetail?: AppStoreVersionRelationshipsAppStoreReviewDetail | undefined;
-  appStoreVersionSubmission?: AppStoreVersionRelationshipsAppStoreVersionSubmission | undefined;
-  appClipDefaultExperience?: AppStoreVersionRelationshipsAppClipDefaultExperience | undefined;
-  appStoreVersionExperiments?: AppStoreVersionRelationshipsAppStoreVersionExperiments | undefined;
+  gameCenterAppVersion?: AppStoreVersionRelationshipsGameCenterAppVersion | null | undefined;
+  routingAppCoverage?: AppStoreVersionRelationshipsRoutingAppCoverage | null | undefined;
+  appStoreReviewDetail?: AppStoreVersionRelationshipsAppStoreReviewDetail | null | undefined;
+  appStoreVersionSubmission?:
+    | AppStoreVersionRelationshipsAppStoreVersionSubmission
+    | null
+    | undefined;
+  appClipDefaultExperience?:
+    | AppStoreVersionRelationshipsAppClipDefaultExperience
+    | null
+    | undefined;
+  appStoreVersionExperiments?:
+    | AppStoreVersionRelationshipsAppStoreVersionExperiments
+    | null
+    | undefined;
   appStoreVersionExperimentsV2?:
     | AppStoreVersionRelationshipsAppStoreVersionExperimentsV2
+    | null
     | undefined;
-  customerReviews?: AppStoreVersionRelationshipsCustomerReviews | undefined;
+  customerReviews?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
   alternativeDistributionPackage?:
     | AppStoreVersionRelationshipsAlternativeDistributionPackage
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppStoreVersion {
   type: AppStoreVersionType;
   id: string;
-  attributes?: AppStoreVersionAttributes | undefined;
-  relationships?: AppStoreVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionAttributes | null | undefined;
+  relationships?: AppStoreVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AlternativeDistributionPackageType = "alternativeDistributionPackages";
 export type ChecksumAlgorithm = "MD5" | "SHA_256";
 export interface ChecksumsFile {
-  hash?: string | undefined;
-  algorithm?: ChecksumAlgorithm | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumAlgorithm | null | undefined;
 }
 export type ChecksumsCompositeAlgorithm = "MD5";
 export interface ChecksumsComposite {
-  hash?: string | undefined;
-  algorithm?: ChecksumsCompositeAlgorithm | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumsCompositeAlgorithm | null | undefined;
 }
 export interface Checksums {
-  file?: ChecksumsFile | undefined;
-  composite?: ChecksumsComposite | undefined;
+  file?: ChecksumsFile | null | undefined;
+  composite?: ChecksumsComposite | null | undefined;
 }
 export interface AlternativeDistributionPackageAttributes {
-  sourceFileChecksum?: Checksums | undefined;
+  sourceFileChecksum?: Checksums | null | undefined;
 }
 export type AlternativeDistributionPackageRelationshipsVersionsDataItemType =
   "alternativeDistributionPackageVersions";
@@ -354,24 +367,24 @@ export interface AlternativeDistributionPackageRelationshipsVersionsDataItem {
 export type AlternativeDistributionPackageRelationshipsVersionsDataList =
   Array<AlternativeDistributionPackageRelationshipsVersionsDataItem>;
 export interface AlternativeDistributionPackageRelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AlternativeDistributionPackageRelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AlternativeDistributionPackageRelationshipsVersionsDataList | null | undefined;
 }
 export interface AlternativeDistributionPackageRelationships {
-  versions?: AlternativeDistributionPackageRelationshipsVersions | undefined;
+  versions?: AlternativeDistributionPackageRelationshipsVersions | null | undefined;
 }
 export interface AlternativeDistributionPackage {
   type: AlternativeDistributionPackageType;
   id: string;
-  attributes?: AlternativeDistributionPackageAttributes | undefined;
-  relationships?: AlternativeDistributionPackageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AlternativeDistributionPackageAttributes | null | undefined;
+  relationships?: AlternativeDistributionPackageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipDefaultExperienceType = "appClipDefaultExperiences";
 export type AppClipAction = "OPEN" | "VIEW" | "PLAY";
 export interface AppClipDefaultExperienceAttributes {
-  action?: AppClipAction | undefined;
+  action?: AppClipAction | null | undefined;
 }
 export type AppClipDefaultExperienceRelationshipsAppClipDataType = "appClips";
 export interface AppClipDefaultExperienceRelationshipsAppClipData {
@@ -379,7 +392,7 @@ export interface AppClipDefaultExperienceRelationshipsAppClipData {
   id: string;
 }
 export interface AppClipDefaultExperienceRelationshipsAppClip {
-  data?: AppClipDefaultExperienceRelationshipsAppClipData | undefined;
+  data?: AppClipDefaultExperienceRelationshipsAppClipData | null | undefined;
 }
 export type AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersionDataType =
   "appStoreVersions";
@@ -388,8 +401,8 @@ export interface AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersion
   id: string;
 }
 export interface AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersionData | null | undefined;
 }
 export type AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizationsDataItemType =
   "appClipDefaultExperienceLocalizations";
@@ -400,10 +413,11 @@ export interface AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLo
 export type AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizationsDataList =
   Array<AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizationsDataItem>;
 export interface AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
   data?:
     | AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizationsDataList
+    | null
     | undefined;
 }
 export type AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetailDataType =
@@ -413,38 +427,41 @@ export interface AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetai
   id: string;
 }
 export interface AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetailData | null | undefined;
 }
 export interface AppClipDefaultExperienceRelationships {
-  appClip?: AppClipDefaultExperienceRelationshipsAppClip | undefined;
+  appClip?: AppClipDefaultExperienceRelationshipsAppClip | null | undefined;
   releaseWithAppStoreVersion?:
     | AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersion
+    | null
     | undefined;
   appClipDefaultExperienceLocalizations?:
     | AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizations
+    | null
     | undefined;
   appClipAppStoreReviewDetail?:
     | AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetail
+    | null
     | undefined;
 }
 export interface AppClipDefaultExperience {
   type: AppClipDefaultExperienceType;
   id: string;
-  attributes?: AppClipDefaultExperienceAttributes | undefined;
-  relationships?: AppClipDefaultExperienceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipDefaultExperienceAttributes | null | undefined;
+  relationships?: AppClipDefaultExperienceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreReviewDetailType = "appStoreReviewDetails";
 export interface AppStoreReviewDetailAttributes {
-  contactFirstName?: string | undefined;
-  contactLastName?: string | undefined;
-  contactPhone?: string | undefined;
-  contactEmail?: string | undefined;
-  demoAccountName?: string | undefined;
-  demoAccountPassword?: Redacted.Redacted<string> | undefined;
-  demoAccountRequired?: boolean | undefined;
-  notes?: string | undefined;
+  contactFirstName?: string | null | undefined;
+  contactLastName?: string | null | undefined;
+  contactPhone?: string | null | undefined;
+  contactEmail?: string | null | undefined;
+  demoAccountName?: string | null | undefined;
+  demoAccountPassword?: Redacted.Redacted<string> | null | undefined;
+  demoAccountRequired?: boolean | null | undefined;
+  notes?: string | null | undefined;
 }
 export type AppStoreReviewDetailRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface AppStoreReviewDetailRelationshipsAppStoreVersionData {
@@ -452,7 +469,7 @@ export interface AppStoreReviewDetailRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface AppStoreReviewDetailRelationshipsAppStoreVersion {
-  data?: AppStoreReviewDetailRelationshipsAppStoreVersionData | undefined;
+  data?: AppStoreReviewDetailRelationshipsAppStoreVersionData | null | undefined;
 }
 export type AppStoreReviewDetailRelationshipsAppStoreReviewAttachmentsDataItemType =
   "appStoreReviewAttachments";
@@ -463,22 +480,23 @@ export interface AppStoreReviewDetailRelationshipsAppStoreReviewAttachmentsDataI
 export type AppStoreReviewDetailRelationshipsAppStoreReviewAttachmentsDataList =
   Array<AppStoreReviewDetailRelationshipsAppStoreReviewAttachmentsDataItem>;
 export interface AppStoreReviewDetailRelationshipsAppStoreReviewAttachments {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreReviewDetailRelationshipsAppStoreReviewAttachmentsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreReviewDetailRelationshipsAppStoreReviewAttachmentsDataList | null | undefined;
 }
 export interface AppStoreReviewDetailRelationships {
-  appStoreVersion?: AppStoreReviewDetailRelationshipsAppStoreVersion | undefined;
+  appStoreVersion?: AppStoreReviewDetailRelationshipsAppStoreVersion | null | undefined;
   appStoreReviewAttachments?:
     | AppStoreReviewDetailRelationshipsAppStoreReviewAttachments
+    | null
     | undefined;
 }
 export interface AppStoreReviewDetail {
   type: AppStoreReviewDetailType;
   id: string;
-  attributes?: AppStoreReviewDetailAttributes | undefined;
-  relationships?: AppStoreReviewDetailRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreReviewDetailAttributes | null | undefined;
+  relationships?: AppStoreReviewDetailRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionExperimentType = "appStoreVersionExperiments";
 export type AppStoreVersionExperimentAttributesState =
@@ -492,12 +510,12 @@ export type AppStoreVersionExperimentAttributesState =
   | "COMPLETED"
   | "STOPPED";
 export interface AppStoreVersionExperimentAttributes {
-  name?: string | undefined;
-  trafficProportion?: number | undefined;
-  state?: AppStoreVersionExperimentAttributesState | undefined;
-  reviewRequired?: boolean | undefined;
-  startDate?: string | undefined;
-  endDate?: string | undefined;
+  name?: string | null | undefined;
+  trafficProportion?: number | null | undefined;
+  state?: AppStoreVersionExperimentAttributesState | null | undefined;
+  reviewRequired?: boolean | null | undefined;
+  startDate?: string | null | undefined;
+  endDate?: string | null | undefined;
 }
 export type AppStoreVersionExperimentRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface AppStoreVersionExperimentRelationshipsAppStoreVersionData {
@@ -505,7 +523,7 @@ export interface AppStoreVersionExperimentRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface AppStoreVersionExperimentRelationshipsAppStoreVersion {
-  data?: AppStoreVersionExperimentRelationshipsAppStoreVersionData | undefined;
+  data?: AppStoreVersionExperimentRelationshipsAppStoreVersionData | null | undefined;
 }
 export type AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatmentsDataItemType =
   "appStoreVersionExperimentTreatments";
@@ -516,34 +534,36 @@ export interface AppStoreVersionExperimentRelationshipsAppStoreVersionExperiment
 export type AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatmentsDataList =
   Array<AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatmentsDataItem>;
 export interface AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatments {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
   data?:
     | AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatmentsDataList
+    | null
     | undefined;
 }
 export interface AppStoreVersionExperimentRelationships {
-  appStoreVersion?: AppStoreVersionExperimentRelationshipsAppStoreVersion | undefined;
+  appStoreVersion?: AppStoreVersionExperimentRelationshipsAppStoreVersion | null | undefined;
   appStoreVersionExperimentTreatments?:
     | AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatments
+    | null
     | undefined;
 }
 export interface AppStoreVersionExperiment {
   type: AppStoreVersionExperimentType;
   id: string;
-  attributes?: AppStoreVersionExperimentAttributes | undefined;
-  relationships?: AppStoreVersionExperimentRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionExperimentAttributes | null | undefined;
+  relationships?: AppStoreVersionExperimentRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionLocalizationType = "appStoreVersionLocalizations";
 export interface AppStoreVersionLocalizationAttributes {
-  description?: string | undefined;
-  locale?: string | undefined;
-  keywords?: string | undefined;
-  marketingUrl?: string | undefined;
-  promotionalText?: string | undefined;
-  supportUrl?: string | undefined;
-  whatsNew?: string | undefined;
+  description?: string | null | undefined;
+  locale?: string | null | undefined;
+  keywords?: string | null | undefined;
+  marketingUrl?: string | null | undefined;
+  promotionalText?: string | null | undefined;
+  supportUrl?: string | null | undefined;
+  whatsNew?: string | null | undefined;
 }
 export type AppStoreVersionLocalizationRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface AppStoreVersionLocalizationRelationshipsAppStoreVersionData {
@@ -551,7 +571,7 @@ export interface AppStoreVersionLocalizationRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface AppStoreVersionLocalizationRelationshipsAppStoreVersion {
-  data?: AppStoreVersionLocalizationRelationshipsAppStoreVersionData | undefined;
+  data?: AppStoreVersionLocalizationRelationshipsAppStoreVersionData | null | undefined;
 }
 export type AppStoreVersionLocalizationRelationshipsAppScreenshotSetsDataItemType =
   "appScreenshotSets";
@@ -562,9 +582,9 @@ export interface AppStoreVersionLocalizationRelationshipsAppScreenshotSetsDataIt
 export type AppStoreVersionLocalizationRelationshipsAppScreenshotSetsDataList =
   Array<AppStoreVersionLocalizationRelationshipsAppScreenshotSetsDataItem>;
 export interface AppStoreVersionLocalizationRelationshipsAppScreenshotSets {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionLocalizationRelationshipsAppScreenshotSetsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionLocalizationRelationshipsAppScreenshotSetsDataList | null | undefined;
 }
 export type AppStoreVersionLocalizationRelationshipsAppPreviewSetsDataItemType = "appPreviewSets";
 export interface AppStoreVersionLocalizationRelationshipsAppPreviewSetsDataItem {
@@ -574,9 +594,9 @@ export interface AppStoreVersionLocalizationRelationshipsAppPreviewSetsDataItem 
 export type AppStoreVersionLocalizationRelationshipsAppPreviewSetsDataList =
   Array<AppStoreVersionLocalizationRelationshipsAppPreviewSetsDataItem>;
 export interface AppStoreVersionLocalizationRelationshipsAppPreviewSets {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionLocalizationRelationshipsAppPreviewSetsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionLocalizationRelationshipsAppPreviewSetsDataList | null | undefined;
 }
 export type AppStoreVersionLocalizationRelationshipsSearchKeywordsDataItemType = "appKeywords";
 export interface AppStoreVersionLocalizationRelationshipsSearchKeywordsDataItem {
@@ -586,9 +606,9 @@ export interface AppStoreVersionLocalizationRelationshipsSearchKeywordsDataItem 
 export type AppStoreVersionLocalizationRelationshipsSearchKeywordsDataList =
   Array<AppStoreVersionLocalizationRelationshipsSearchKeywordsDataItem>;
 export interface AppStoreVersionLocalizationRelationshipsSearchKeywords {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionLocalizationRelationshipsSearchKeywordsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionLocalizationRelationshipsSearchKeywordsDataList | null | undefined;
 }
 export type AppStoreVersionLocalizationRelationshipsPlacementsDataItemType =
   "appAssetLibraryPlacements";
@@ -599,37 +619,37 @@ export interface AppStoreVersionLocalizationRelationshipsPlacementsDataItem {
 export type AppStoreVersionLocalizationRelationshipsPlacementsDataList =
   Array<AppStoreVersionLocalizationRelationshipsPlacementsDataItem>;
 export interface AppStoreVersionLocalizationRelationshipsPlacements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionLocalizationRelationshipsPlacementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionLocalizationRelationshipsPlacementsDataList | null | undefined;
 }
 export interface AppStoreVersionLocalizationRelationships {
-  appStoreVersion?: AppStoreVersionLocalizationRelationshipsAppStoreVersion | undefined;
-  appScreenshotSets?: AppStoreVersionLocalizationRelationshipsAppScreenshotSets | undefined;
-  appPreviewSets?: AppStoreVersionLocalizationRelationshipsAppPreviewSets | undefined;
-  searchKeywords?: AppStoreVersionLocalizationRelationshipsSearchKeywords | undefined;
-  placements?: AppStoreVersionLocalizationRelationshipsPlacements | undefined;
+  appStoreVersion?: AppStoreVersionLocalizationRelationshipsAppStoreVersion | null | undefined;
+  appScreenshotSets?: AppStoreVersionLocalizationRelationshipsAppScreenshotSets | null | undefined;
+  appPreviewSets?: AppStoreVersionLocalizationRelationshipsAppPreviewSets | null | undefined;
+  searchKeywords?: AppStoreVersionLocalizationRelationshipsSearchKeywords | null | undefined;
+  placements?: AppStoreVersionLocalizationRelationshipsPlacements | null | undefined;
 }
 export interface AppStoreVersionLocalization {
   type: AppStoreVersionLocalizationType;
   id: string;
-  attributes?: AppStoreVersionLocalizationAttributes | undefined;
-  relationships?: AppStoreVersionLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionLocalizationAttributes | null | undefined;
+  relationships?: AppStoreVersionLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionPhasedReleaseType = "appStoreVersionPhasedReleases";
 export type PhasedReleaseState = "INACTIVE" | "ACTIVE" | "PAUSED" | "COMPLETE";
 export interface AppStoreVersionPhasedReleaseAttributes {
-  phasedReleaseState?: PhasedReleaseState | undefined;
-  startDate?: string | undefined;
-  totalPauseDuration?: number | undefined;
-  currentDayNumber?: number | undefined;
+  phasedReleaseState?: PhasedReleaseState | null | undefined;
+  startDate?: string | null | undefined;
+  totalPauseDuration?: number | null | undefined;
+  currentDayNumber?: number | null | undefined;
 }
 export interface AppStoreVersionPhasedRelease {
   type: AppStoreVersionPhasedReleaseType;
   id: string;
-  attributes?: AppStoreVersionPhasedReleaseAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionPhasedReleaseAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionSubmissionType = "appStoreVersionSubmissions";
 export type AppStoreVersionSubmissionRelationshipsAppStoreVersionDataType = "appStoreVersions";
@@ -638,16 +658,16 @@ export interface AppStoreVersionSubmissionRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface AppStoreVersionSubmissionRelationshipsAppStoreVersion {
-  data?: AppStoreVersionSubmissionRelationshipsAppStoreVersionData | undefined;
+  data?: AppStoreVersionSubmissionRelationshipsAppStoreVersionData | null | undefined;
 }
 export interface AppStoreVersionSubmissionRelationships {
-  appStoreVersion?: AppStoreVersionSubmissionRelationshipsAppStoreVersion | undefined;
+  appStoreVersion?: AppStoreVersionSubmissionRelationshipsAppStoreVersion | null | undefined;
 }
 export interface AppStoreVersionSubmission {
   type: AppStoreVersionSubmissionType;
   id: string;
-  relationships?: AppStoreVersionSubmissionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  relationships?: AppStoreVersionSubmissionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppType = "apps";
 export type SubscriptionStatusUrlVersion = "V1" | "V2";
@@ -656,19 +676,19 @@ export type AppAttributesContentRightsDeclaration =
   | "USES_THIRD_PARTY_CONTENT";
 export type AppAttributesGroupPurchaseInvitationMode = "APPLE_HOSTED" | "DEVELOPER_HOSTED";
 export interface AppAttributes {
-  accessibilityUrl?: string | undefined;
-  name?: string | undefined;
-  bundleId?: string | undefined;
-  sku?: string | undefined;
-  primaryLocale?: string | undefined;
-  isOrEverWasMadeForKids?: boolean | undefined;
-  subscriptionStatusUrl?: string | undefined;
-  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | undefined;
-  subscriptionStatusUrlForSandbox?: string | undefined;
-  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | undefined;
-  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | undefined;
-  streamlinedPurchasingEnabled?: boolean | undefined;
-  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | undefined;
+  accessibilityUrl?: string | null | undefined;
+  name?: string | null | undefined;
+  bundleId?: string | null | undefined;
+  sku?: string | null | undefined;
+  primaryLocale?: string | null | undefined;
+  isOrEverWasMadeForKids?: boolean | null | undefined;
+  subscriptionStatusUrl?: string | null | undefined;
+  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | null | undefined;
+  subscriptionStatusUrlForSandbox?: string | null | undefined;
+  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | null | undefined;
+  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | null | undefined;
+  streamlinedPurchasingEnabled?: boolean | null | undefined;
+  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | null | undefined;
 }
 export type AppRelationshipsAccessibilityDeclarations = AppStoreVersionRelationshipsCustomerReviews;
 export type AppRelationshipsAppEncryptionDeclarationsDataItemType = "appEncryptionDeclarations";
@@ -679,9 +699,9 @@ export interface AppRelationshipsAppEncryptionDeclarationsDataItem {
 export type AppRelationshipsAppEncryptionDeclarationsDataList =
   Array<AppRelationshipsAppEncryptionDeclarationsDataItem>;
 export interface AppRelationshipsAppEncryptionDeclarations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEncryptionDeclarationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEncryptionDeclarationsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreIconDataType = "buildIcons";
 export interface AppRelationshipsAppStoreIconData {
@@ -689,7 +709,7 @@ export interface AppRelationshipsAppStoreIconData {
   id: string;
 }
 export interface AppRelationshipsAppStoreIcon {
-  data?: AppRelationshipsAppStoreIconData | undefined;
+  data?: AppRelationshipsAppStoreIconData | null | undefined;
 }
 export type AppRelationshipsCiProductDataType = "ciProducts";
 export interface AppRelationshipsCiProductData {
@@ -697,8 +717,8 @@ export interface AppRelationshipsCiProductData {
   id: string;
 }
 export interface AppRelationshipsCiProduct {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsCiProductData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsCiProductData | null | undefined;
 }
 export type AppRelationshipsBetaTesters = AppStoreVersionRelationshipsCustomerReviews;
 export type AppRelationshipsBetaGroupsDataItemType = "betaGroups";
@@ -708,9 +728,9 @@ export interface AppRelationshipsBetaGroupsDataItem {
 }
 export type AppRelationshipsBetaGroupsDataList = Array<AppRelationshipsBetaGroupsDataItem>;
 export interface AppRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionsDataItemType = "appStoreVersions";
 export interface AppRelationshipsAppStoreVersionsDataItem {
@@ -720,9 +740,9 @@ export interface AppRelationshipsAppStoreVersionsDataItem {
 export type AppRelationshipsAppStoreVersionsDataList =
   Array<AppRelationshipsAppStoreVersionsDataItem>;
 export interface AppRelationshipsAppStoreVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionsDataList | null | undefined;
 }
 export type AppRelationshipsAppTags = AppStoreVersionRelationshipsCustomerReviews;
 export type AppRelationshipsPreReleaseVersionsDataItemType = "preReleaseVersions";
@@ -733,9 +753,9 @@ export interface AppRelationshipsPreReleaseVersionsDataItem {
 export type AppRelationshipsPreReleaseVersionsDataList =
   Array<AppRelationshipsPreReleaseVersionsDataItem>;
 export interface AppRelationshipsPreReleaseVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPreReleaseVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPreReleaseVersionsDataList | null | undefined;
 }
 export type AppRelationshipsBetaAppLocalizationsDataItemType = "betaAppLocalizations";
 export interface AppRelationshipsBetaAppLocalizationsDataItem {
@@ -745,9 +765,9 @@ export interface AppRelationshipsBetaAppLocalizationsDataItem {
 export type AppRelationshipsBetaAppLocalizationsDataList =
   Array<AppRelationshipsBetaAppLocalizationsDataItem>;
 export interface AppRelationshipsBetaAppLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaAppLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaAppLocalizationsDataList | null | undefined;
 }
 export type AppRelationshipsBuildsDataItemType = "builds";
 export interface AppRelationshipsBuildsDataItem {
@@ -756,9 +776,9 @@ export interface AppRelationshipsBuildsDataItem {
 }
 export type AppRelationshipsBuildsDataList = Array<AppRelationshipsBuildsDataItem>;
 export interface AppRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBuildsDataList | null | undefined;
 }
 export type AppRelationshipsBetaLicenseAgreementDataType = "betaLicenseAgreements";
 export interface AppRelationshipsBetaLicenseAgreementData {
@@ -766,8 +786,8 @@ export interface AppRelationshipsBetaLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsBetaLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsBetaAppReviewDetailDataType = "betaAppReviewDetails";
 export interface AppRelationshipsBetaAppReviewDetailData {
@@ -775,8 +795,8 @@ export interface AppRelationshipsBetaAppReviewDetailData {
   id: string;
 }
 export interface AppRelationshipsBetaAppReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaAppReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaAppReviewDetailData | null | undefined;
 }
 export type AppRelationshipsAppInfosDataItemType = "appInfos";
 export interface AppRelationshipsAppInfosDataItem {
@@ -785,9 +805,9 @@ export interface AppRelationshipsAppInfosDataItem {
 }
 export type AppRelationshipsAppInfosDataList = Array<AppRelationshipsAppInfosDataItem>;
 export interface AppRelationshipsAppInfos {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppInfosDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppInfosDataList | null | undefined;
 }
 export type AppRelationshipsAppClipsDataItemType = "appClips";
 export interface AppRelationshipsAppClipsDataItem {
@@ -796,9 +816,9 @@ export interface AppRelationshipsAppClipsDataItem {
 }
 export type AppRelationshipsAppClipsDataList = Array<AppRelationshipsAppClipsDataItem>;
 export interface AppRelationshipsAppClips {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppClipsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppClipsDataList | null | undefined;
 }
 export type AppRelationshipsAppPricePoints = AppStoreVersionRelationshipsCustomerReviews;
 export type AppRelationshipsEndUserLicenseAgreementDataType = "endUserLicenseAgreements";
@@ -807,8 +827,8 @@ export interface AppRelationshipsEndUserLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsEndUserLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsEndUserLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsEndUserLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsAppPriceSchedule = AppStoreVersionRelationshipsCustomerReviews;
 export type AppRelationshipsAppAvailabilityV2 = AppStoreVersionRelationshipsCustomerReviews;
@@ -819,9 +839,9 @@ export interface AppRelationshipsInAppPurchasesDataItem {
 }
 export type AppRelationshipsInAppPurchasesDataList = Array<AppRelationshipsInAppPurchasesDataItem>;
 export interface AppRelationshipsInAppPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGroupsDataItemType = "subscriptionGroups";
 export interface AppRelationshipsSubscriptionGroupsDataItem {
@@ -831,9 +851,9 @@ export interface AppRelationshipsSubscriptionGroupsDataItem {
 export type AppRelationshipsSubscriptionGroupsDataList =
   Array<AppRelationshipsSubscriptionGroupsDataItem>;
 export interface AppRelationshipsSubscriptionGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsSubscriptionGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsSubscriptionGroupsDataList | null | undefined;
 }
 export type AppRelationshipsRetentionMessagesDataItemType = "retentionMessages";
 export interface AppRelationshipsRetentionMessagesDataItem {
@@ -843,9 +863,9 @@ export interface AppRelationshipsRetentionMessagesDataItem {
 export type AppRelationshipsRetentionMessagesDataList =
   Array<AppRelationshipsRetentionMessagesDataItem>;
 export interface AppRelationshipsRetentionMessages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsRetentionMessagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsRetentionMessagesDataList | null | undefined;
 }
 export type AppRelationshipsGameCenterEnabledVersionsDataItemType = "gameCenterEnabledVersions";
 export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
@@ -855,9 +875,9 @@ export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
 export type AppRelationshipsGameCenterEnabledVersionsDataList =
   Array<AppRelationshipsGameCenterEnabledVersionsDataItem>;
 export interface AppRelationshipsGameCenterEnabledVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsGameCenterEnabledVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsGameCenterEnabledVersionsDataList | null | undefined;
 }
 export type AppRelationshipsPerformanceOverviews = AppStoreVersionRelationshipsCustomerReviews;
 export type AppRelationshipsPerfPowerMetrics = AppStoreVersionRelationshipsCustomerReviews;
@@ -869,9 +889,9 @@ export interface AppRelationshipsAppCustomProductPagesDataItem {
 export type AppRelationshipsAppCustomProductPagesDataList =
   Array<AppRelationshipsAppCustomProductPagesDataItem>;
 export interface AppRelationshipsAppCustomProductPages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppCustomProductPagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppCustomProductPagesDataList | null | undefined;
 }
 export type AppRelationshipsInAppPurchasesV2DataItemType = "inAppPurchases";
 export interface AppRelationshipsInAppPurchasesV2DataItem {
@@ -881,9 +901,9 @@ export interface AppRelationshipsInAppPurchasesV2DataItem {
 export type AppRelationshipsInAppPurchasesV2DataList =
   Array<AppRelationshipsInAppPurchasesV2DataItem>;
 export interface AppRelationshipsInAppPurchasesV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesV2DataList | null | undefined;
 }
 export type AppRelationshipsPromotedPurchasesDataItemType = "promotedPurchases";
 export interface AppRelationshipsPromotedPurchasesDataItem {
@@ -893,9 +913,9 @@ export interface AppRelationshipsPromotedPurchasesDataItem {
 export type AppRelationshipsPromotedPurchasesDataList =
   Array<AppRelationshipsPromotedPurchasesDataItem>;
 export interface AppRelationshipsPromotedPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPromotedPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPromotedPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsAppEventsDataItemType = "appEvents";
 export interface AppRelationshipsAppEventsDataItem {
@@ -904,9 +924,9 @@ export interface AppRelationshipsAppEventsDataItem {
 }
 export type AppRelationshipsAppEventsDataList = Array<AppRelationshipsAppEventsDataItem>;
 export interface AppRelationshipsAppEvents {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEventsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEventsDataList | null | undefined;
 }
 export type AppRelationshipsReviewSubmissionsDataItemType = "reviewSubmissions";
 export interface AppRelationshipsReviewSubmissionsDataItem {
@@ -916,9 +936,9 @@ export interface AppRelationshipsReviewSubmissionsDataItem {
 export type AppRelationshipsReviewSubmissionsDataList =
   Array<AppRelationshipsReviewSubmissionsDataItem>;
 export interface AppRelationshipsReviewSubmissions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsReviewSubmissionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsReviewSubmissionsDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGracePeriodDataType = "subscriptionGracePeriods";
 export interface AppRelationshipsSubscriptionGracePeriodData {
@@ -926,8 +946,8 @@ export interface AppRelationshipsSubscriptionGracePeriodData {
   id: string;
 }
 export interface AppRelationshipsSubscriptionGracePeriod {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsSubscriptionGracePeriodData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsSubscriptionGracePeriodData | null | undefined;
 }
 export type AppRelationshipsCustomerReviews = AppStoreVersionRelationshipsCustomerReviews;
 export type AppRelationshipsCustomerReviewSummarizations =
@@ -938,8 +958,8 @@ export interface AppRelationshipsGameCenterDetailData {
   id: string;
 }
 export interface AppRelationshipsGameCenterDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsGameCenterDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsGameCenterDetailData | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionExperimentsV2DataItemType = "appStoreVersionExperiments";
 export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
@@ -949,9 +969,9 @@ export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
 export type AppRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export type AppRelationshipsAlternativeDistributionKey =
   AppStoreVersionRelationshipsCustomerReviews;
@@ -975,86 +995,89 @@ export interface AppRelationshipsAndroidToIosAppMappingDetailsDataItem {
 export type AppRelationshipsAndroidToIosAppMappingDetailsDataList =
   Array<AppRelationshipsAndroidToIosAppMappingDetailsDataItem>;
 export interface AppRelationshipsAndroidToIosAppMappingDetails {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
 export interface AppRelationships {
-  accessibilityDeclarations?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | undefined;
-  appStoreIcon?: AppRelationshipsAppStoreIcon | undefined;
-  ciProduct?: AppRelationshipsCiProduct | undefined;
-  betaTesters?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  betaGroups?: AppRelationshipsBetaGroups | undefined;
-  appStoreVersions?: AppRelationshipsAppStoreVersions | undefined;
-  appTags?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  preReleaseVersions?: AppRelationshipsPreReleaseVersions | undefined;
-  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | undefined;
-  builds?: AppRelationshipsBuilds | undefined;
-  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | undefined;
-  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | undefined;
-  appInfos?: AppRelationshipsAppInfos | undefined;
-  appClips?: AppRelationshipsAppClips | undefined;
-  appPricePoints?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | undefined;
-  appPriceSchedule?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  appAvailabilityV2?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  inAppPurchases?: AppRelationshipsInAppPurchases | undefined;
-  subscriptionGroups?: AppRelationshipsSubscriptionGroups | undefined;
-  retentionMessages?: AppRelationshipsRetentionMessages | undefined;
-  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | undefined;
-  performanceOverviews?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  perfPowerMetrics?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  appCustomProductPages?: AppRelationshipsAppCustomProductPages | undefined;
-  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | undefined;
-  promotedPurchases?: AppRelationshipsPromotedPurchases | undefined;
-  appEvents?: AppRelationshipsAppEvents | undefined;
-  reviewSubmissions?: AppRelationshipsReviewSubmissions | undefined;
-  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | undefined;
-  customerReviews?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  customerReviewSummarizations?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  gameCenterDetail?: AppRelationshipsGameCenterDetail | undefined;
-  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | undefined;
-  alternativeDistributionKey?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  analyticsReportRequests?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  marketplaceSearchDetail?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  buildUploads?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  backgroundAssets?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  assetLibrary?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  betaFeedbackScreenshotSubmissions?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  betaFeedbackCrashSubmissions?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  searchKeywords?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  webhooks?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | undefined;
+  accessibilityDeclarations?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
+  appStoreIcon?: AppRelationshipsAppStoreIcon | null | undefined;
+  ciProduct?: AppRelationshipsCiProduct | null | undefined;
+  betaTesters?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  betaGroups?: AppRelationshipsBetaGroups | null | undefined;
+  appStoreVersions?: AppRelationshipsAppStoreVersions | null | undefined;
+  appTags?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  preReleaseVersions?: AppRelationshipsPreReleaseVersions | null | undefined;
+  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | null | undefined;
+  builds?: AppRelationshipsBuilds | null | undefined;
+  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | null | undefined;
+  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | null | undefined;
+  appInfos?: AppRelationshipsAppInfos | null | undefined;
+  appClips?: AppRelationshipsAppClips | null | undefined;
+  appPricePoints?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | null | undefined;
+  appPriceSchedule?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  appAvailabilityV2?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  inAppPurchases?: AppRelationshipsInAppPurchases | null | undefined;
+  subscriptionGroups?: AppRelationshipsSubscriptionGroups | null | undefined;
+  retentionMessages?: AppRelationshipsRetentionMessages | null | undefined;
+  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | null | undefined;
+  performanceOverviews?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  perfPowerMetrics?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  appCustomProductPages?: AppRelationshipsAppCustomProductPages | null | undefined;
+  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | null | undefined;
+  promotedPurchases?: AppRelationshipsPromotedPurchases | null | undefined;
+  appEvents?: AppRelationshipsAppEvents | null | undefined;
+  reviewSubmissions?: AppRelationshipsReviewSubmissions | null | undefined;
+  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | null | undefined;
+  customerReviews?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  customerReviewSummarizations?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  gameCenterDetail?: AppRelationshipsGameCenterDetail | null | undefined;
+  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | null | undefined;
+  alternativeDistributionKey?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  analyticsReportRequests?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  marketplaceSearchDetail?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  buildUploads?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  backgroundAssets?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  assetLibrary?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  betaFeedbackScreenshotSubmissions?:
+    | AppStoreVersionRelationshipsCustomerReviews
+    | null
+    | undefined;
+  betaFeedbackCrashSubmissions?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  searchKeywords?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  webhooks?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
 }
 export interface App {
   type: AppType;
   id: string;
-  attributes?: AppAttributes | undefined;
-  relationships?: AppRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAttributes | null | undefined;
+  relationships?: AppRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildType = "builds";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type BuildAttributesProcessingState = "PROCESSING" | "FAILED" | "INVALID" | "VALID";
 export type BuildAudienceType = "INTERNAL_ONLY" | "APP_STORE_ELIGIBLE";
 export interface BuildAttributes {
-  version?: string | undefined;
-  uploadedDate?: string | undefined;
-  expirationDate?: string | undefined;
-  expired?: boolean | undefined;
-  minOsVersion?: string | undefined;
-  lsMinimumSystemVersion?: string | undefined;
-  computedMinMacOsVersion?: string | undefined;
-  computedMinVisionOsVersion?: string | undefined;
-  iconAssetToken?: ImageAsset | undefined;
-  processingState?: BuildAttributesProcessingState | undefined;
-  buildAudienceType?: BuildAudienceType | undefined;
-  usesNonExemptEncryption?: boolean | undefined;
+  version?: string | null | undefined;
+  uploadedDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  expired?: boolean | null | undefined;
+  minOsVersion?: string | null | undefined;
+  lsMinimumSystemVersion?: string | null | undefined;
+  computedMinMacOsVersion?: string | null | undefined;
+  computedMinVisionOsVersion?: string | null | undefined;
+  iconAssetToken?: ImageAsset | null | undefined;
+  processingState?: BuildAttributesProcessingState | null | undefined;
+  buildAudienceType?: BuildAudienceType | null | undefined;
+  usesNonExemptEncryption?: boolean | null | undefined;
 }
 export type BuildRelationshipsPreReleaseVersionDataType = "preReleaseVersions";
 export interface BuildRelationshipsPreReleaseVersionData {
@@ -1062,8 +1085,8 @@ export interface BuildRelationshipsPreReleaseVersionData {
   id: string;
 }
 export interface BuildRelationshipsPreReleaseVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsPreReleaseVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsPreReleaseVersionData | null | undefined;
 }
 export type BuildRelationshipsIndividualTestersDataItemType = "betaTesters";
 export interface BuildRelationshipsIndividualTestersDataItem {
@@ -1073,9 +1096,9 @@ export interface BuildRelationshipsIndividualTestersDataItem {
 export type BuildRelationshipsIndividualTestersDataList =
   Array<BuildRelationshipsIndividualTestersDataItem>;
 export interface BuildRelationshipsIndividualTesters {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIndividualTestersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIndividualTestersDataList | null | undefined;
 }
 export type BuildRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BuildRelationshipsBetaGroupsDataItem {
@@ -1084,9 +1107,9 @@ export interface BuildRelationshipsBetaGroupsDataItem {
 }
 export type BuildRelationshipsBetaGroupsDataList = Array<BuildRelationshipsBetaGroupsDataItem>;
 export interface BuildRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BuildRelationshipsBetaBuildLocalizationsDataItemType = "betaBuildLocalizations";
 export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
@@ -1096,9 +1119,9 @@ export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
 export type BuildRelationshipsBetaBuildLocalizationsDataList =
   Array<BuildRelationshipsBetaBuildLocalizationsDataItem>;
 export interface BuildRelationshipsBetaBuildLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaBuildLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaBuildLocalizationsDataList | null | undefined;
 }
 export type BuildRelationshipsAppEncryptionDeclarationDataType = "appEncryptionDeclarations";
 export interface BuildRelationshipsAppEncryptionDeclarationData {
@@ -1106,8 +1129,8 @@ export interface BuildRelationshipsAppEncryptionDeclarationData {
   id: string;
 }
 export interface BuildRelationshipsAppEncryptionDeclaration {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppEncryptionDeclarationData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppEncryptionDeclarationData | null | undefined;
 }
 export type BuildRelationshipsBetaAppReviewSubmissionDataType = "betaAppReviewSubmissions";
 export interface BuildRelationshipsBetaAppReviewSubmissionData {
@@ -1115,8 +1138,8 @@ export interface BuildRelationshipsBetaAppReviewSubmissionData {
   id: string;
 }
 export interface BuildRelationshipsBetaAppReviewSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBetaAppReviewSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBetaAppReviewSubmissionData | null | undefined;
 }
 export type BuildRelationshipsAppDataType = "apps";
 export interface BuildRelationshipsAppData {
@@ -1124,8 +1147,8 @@ export interface BuildRelationshipsAppData {
   id: string;
 }
 export interface BuildRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppData | null | undefined;
 }
 export type BuildRelationshipsBuildBetaDetailDataType = "buildBetaDetails";
 export interface BuildRelationshipsBuildBetaDetailData {
@@ -1133,8 +1156,8 @@ export interface BuildRelationshipsBuildBetaDetailData {
   id: string;
 }
 export interface BuildRelationshipsBuildBetaDetail {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBuildBetaDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBuildBetaDetailData | null | undefined;
 }
 export type BuildRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface BuildRelationshipsAppStoreVersionData {
@@ -1142,8 +1165,8 @@ export interface BuildRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface BuildRelationshipsAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppStoreVersionData | null | undefined;
 }
 export type BuildRelationshipsIconsDataItemType = "buildIcons";
 export interface BuildRelationshipsIconsDataItem {
@@ -1152,9 +1175,9 @@ export interface BuildRelationshipsIconsDataItem {
 }
 export type BuildRelationshipsIconsDataList = Array<BuildRelationshipsIconsDataItem>;
 export interface BuildRelationshipsIcons {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIconsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIconsDataList | null | undefined;
 }
 export type BuildRelationshipsBuildBundlesDataItemType = "buildBundles";
 export interface BuildRelationshipsBuildBundlesDataItem {
@@ -1163,8 +1186,8 @@ export interface BuildRelationshipsBuildBundlesDataItem {
 }
 export type BuildRelationshipsBuildBundlesDataList = Array<BuildRelationshipsBuildBundlesDataItem>;
 export interface BuildRelationshipsBuildBundles {
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBuildBundlesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBuildBundlesDataList | null | undefined;
 }
 export type BuildRelationshipsBuildUploadDataType = "buildUploads";
 export interface BuildRelationshipsBuildUploadData {
@@ -1172,36 +1195,36 @@ export interface BuildRelationshipsBuildUploadData {
   id: string;
 }
 export interface BuildRelationshipsBuildUpload {
-  data?: BuildRelationshipsBuildUploadData | undefined;
+  data?: BuildRelationshipsBuildUploadData | null | undefined;
 }
 export type BuildRelationshipsPerfPowerMetrics = AppStoreVersionRelationshipsCustomerReviews;
 export type BuildRelationshipsDiagnosticSignatures = AppStoreVersionRelationshipsCustomerReviews;
 export interface BuildRelationships {
-  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | undefined;
-  individualTesters?: BuildRelationshipsIndividualTesters | undefined;
-  betaGroups?: BuildRelationshipsBetaGroups | undefined;
-  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | undefined;
-  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | undefined;
-  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | undefined;
-  app?: BuildRelationshipsApp | undefined;
-  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | undefined;
-  appStoreVersion?: BuildRelationshipsAppStoreVersion | undefined;
-  icons?: BuildRelationshipsIcons | undefined;
-  buildBundles?: BuildRelationshipsBuildBundles | undefined;
-  buildUpload?: BuildRelationshipsBuildUpload | undefined;
-  perfPowerMetrics?: AppStoreVersionRelationshipsCustomerReviews | undefined;
-  diagnosticSignatures?: AppStoreVersionRelationshipsCustomerReviews | undefined;
+  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | null | undefined;
+  individualTesters?: BuildRelationshipsIndividualTesters | null | undefined;
+  betaGroups?: BuildRelationshipsBetaGroups | null | undefined;
+  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | null | undefined;
+  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | null | undefined;
+  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | null | undefined;
+  app?: BuildRelationshipsApp | null | undefined;
+  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | null | undefined;
+  appStoreVersion?: BuildRelationshipsAppStoreVersion | null | undefined;
+  icons?: BuildRelationshipsIcons | null | undefined;
+  buildBundles?: BuildRelationshipsBuildBundles | null | undefined;
+  buildUpload?: BuildRelationshipsBuildUpload | null | undefined;
+  perfPowerMetrics?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
+  diagnosticSignatures?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
 }
 export interface Build {
   type: BuildType;
   id: string;
-  attributes?: BuildAttributes | undefined;
-  relationships?: BuildRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildAttributes | null | undefined;
+  relationships?: BuildRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterAppVersionType = "gameCenterAppVersions";
 export interface GameCenterAppVersionAttributes {
-  enabled?: boolean | undefined;
+  enabled?: boolean | null | undefined;
 }
 export type GameCenterAppVersionRelationshipsCompatibilityVersionsDataItemType =
   "gameCenterAppVersions";
@@ -1212,9 +1235,9 @@ export interface GameCenterAppVersionRelationshipsCompatibilityVersionsDataItem 
 export type GameCenterAppVersionRelationshipsCompatibilityVersionsDataList =
   Array<GameCenterAppVersionRelationshipsCompatibilityVersionsDataItem>;
 export interface GameCenterAppVersionRelationshipsCompatibilityVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterAppVersionRelationshipsCompatibilityVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterAppVersionRelationshipsCompatibilityVersionsDataList | null | undefined;
 }
 export type GameCenterAppVersionRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface GameCenterAppVersionRelationshipsAppStoreVersionData {
@@ -1222,52 +1245,52 @@ export interface GameCenterAppVersionRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface GameCenterAppVersionRelationshipsAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterAppVersionRelationshipsAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterAppVersionRelationshipsAppStoreVersionData | null | undefined;
 }
 export interface GameCenterAppVersionRelationships {
-  compatibilityVersions?: GameCenterAppVersionRelationshipsCompatibilityVersions | undefined;
-  appStoreVersion?: GameCenterAppVersionRelationshipsAppStoreVersion | undefined;
+  compatibilityVersions?: GameCenterAppVersionRelationshipsCompatibilityVersions | null | undefined;
+  appStoreVersion?: GameCenterAppVersionRelationshipsAppStoreVersion | null | undefined;
 }
 export interface GameCenterAppVersion {
   type: GameCenterAppVersionType;
   id: string;
-  attributes?: GameCenterAppVersionAttributes | undefined;
-  relationships?: GameCenterAppVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAppVersionAttributes | null | undefined;
+  relationships?: GameCenterAppVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RoutingAppCoverageType = "routingAppCoverages";
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type RoutingAppCoverageAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface RoutingAppCoverageAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  uploadOperations?: RoutingAppCoverageAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  uploadOperations?: RoutingAppCoverageAttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export type RoutingAppCoverageRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface RoutingAppCoverageRelationshipsAppStoreVersionData {
@@ -1275,17 +1298,17 @@ export interface RoutingAppCoverageRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface RoutingAppCoverageRelationshipsAppStoreVersion {
-  data?: RoutingAppCoverageRelationshipsAppStoreVersionData | undefined;
+  data?: RoutingAppCoverageRelationshipsAppStoreVersionData | null | undefined;
 }
 export interface RoutingAppCoverageRelationships {
-  appStoreVersion?: RoutingAppCoverageRelationshipsAppStoreVersion | undefined;
+  appStoreVersion?: RoutingAppCoverageRelationshipsAppStoreVersion | null | undefined;
 }
 export interface RoutingAppCoverage {
   type: RoutingAppCoverageType;
   id: string;
-  attributes?: RoutingAppCoverageAttributes | undefined;
-  relationships?: RoutingAppCoverageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RoutingAppCoverageAttributes | null | undefined;
+  relationships?: RoutingAppCoverageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionResponseIncludedItem =
   | AlternativeDistributionPackage
@@ -1305,7 +1328,7 @@ export interface DocumentLinks {
 }
 export interface AppStoreVersionResponse {
   data: AppStoreVersion;
-  included?: AppStoreVersionResponseIncludedList | undefined;
+  included?: AppStoreVersionResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteAppStoreVersionRequest {
@@ -1639,11 +1662,11 @@ export interface GetAppStoreVersionAlternativeDistributionPackageRequest {
 export type AlternativeDistributionPackageVersionType = "alternativeDistributionPackageVersions";
 export type AlternativeDistributionPackageVersionAttributesState = "COMPLETED" | "REPLACED";
 export interface AlternativeDistributionPackageVersionAttributes {
-  url?: string | undefined;
-  urlExpirationDate?: string | undefined;
-  version?: string | undefined;
-  fileChecksum?: string | undefined;
-  state?: AlternativeDistributionPackageVersionAttributesState | undefined;
+  url?: string | null | undefined;
+  urlExpirationDate?: string | null | undefined;
+  version?: string | null | undefined;
+  fileChecksum?: string | null | undefined;
+  state?: AlternativeDistributionPackageVersionAttributesState | null | undefined;
 }
 export type AlternativeDistributionPackageVersionRelationshipsVariantsDataItemType =
   "alternativeDistributionPackageVariants";
@@ -1654,9 +1677,9 @@ export interface AlternativeDistributionPackageVersionRelationshipsVariantsDataI
 export type AlternativeDistributionPackageVersionRelationshipsVariantsDataList =
   Array<AlternativeDistributionPackageVersionRelationshipsVariantsDataItem>;
 export interface AlternativeDistributionPackageVersionRelationshipsVariants {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AlternativeDistributionPackageVersionRelationshipsVariantsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AlternativeDistributionPackageVersionRelationshipsVariantsDataList | null | undefined;
 }
 export type AlternativeDistributionPackageVersionRelationshipsDeltasDataItemType =
   "alternativeDistributionPackageDeltas";
@@ -1667,9 +1690,9 @@ export interface AlternativeDistributionPackageVersionRelationshipsDeltasDataIte
 export type AlternativeDistributionPackageVersionRelationshipsDeltasDataList =
   Array<AlternativeDistributionPackageVersionRelationshipsDeltasDataItem>;
 export interface AlternativeDistributionPackageVersionRelationshipsDeltas {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AlternativeDistributionPackageVersionRelationshipsDeltasDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AlternativeDistributionPackageVersionRelationshipsDeltasDataList | null | undefined;
 }
 export type AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackageDataType =
   "alternativeDistributionPackages";
@@ -1680,41 +1703,46 @@ export interface AlternativeDistributionPackageVersionRelationshipsAlternativeDi
 export interface AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackage {
   data?:
     | AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackageData
+    | null
     | undefined;
 }
 export interface AlternativeDistributionPackageVersionRelationships {
-  variants?: AlternativeDistributionPackageVersionRelationshipsVariants | undefined;
-  deltas?: AlternativeDistributionPackageVersionRelationshipsDeltas | undefined;
+  variants?: AlternativeDistributionPackageVersionRelationshipsVariants | null | undefined;
+  deltas?: AlternativeDistributionPackageVersionRelationshipsDeltas | null | undefined;
   alternativeDistributionPackage?:
     | AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackage
+    | null
     | undefined;
 }
 export interface AlternativeDistributionPackageVersion {
   type: AlternativeDistributionPackageVersionType;
   id: string;
-  attributes?: AlternativeDistributionPackageVersionAttributes | undefined;
-  relationships?: AlternativeDistributionPackageVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AlternativeDistributionPackageVersionAttributes | null | undefined;
+  relationships?: AlternativeDistributionPackageVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
-export type AlternativeDistributionPackageResponseIncludedList =
+export type GetAppStoreVersionAlternativeDistributionPackageResponseIncludedList =
   Array<AlternativeDistributionPackageVersion>;
-export interface AlternativeDistributionPackageResponse {
-  data: AlternativeDistributionPackage;
-  included?: AlternativeDistributionPackageResponseIncludedList | undefined;
+export interface GetAppStoreVersionAlternativeDistributionPackageResponse {
+  data: AlternativeDistributionPackage | null;
+  included?:
+    | GetAppStoreVersionAlternativeDistributionPackageResponseIncludedList
+    | null
+    | undefined;
   links: DocumentLinks;
 }
 export interface GetAppStoreVersionAlternativeDistributionPackageLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppStoreVersionAlternativeDistributionPackageLinkageResponseDataType =
+export type GetAppStoreVersionAlternativeDistributionPackageLinkageResponseDataType =
   "alternativeDistributionPackages";
-export interface AppStoreVersionAlternativeDistributionPackageLinkageResponseData {
-  type: AppStoreVersionAlternativeDistributionPackageLinkageResponseDataType;
+export interface GetAppStoreVersionAlternativeDistributionPackageLinkageResponseData {
+  type: GetAppStoreVersionAlternativeDistributionPackageLinkageResponseDataType;
   id: string;
 }
-export interface AppStoreVersionAlternativeDistributionPackageLinkageResponse {
-  data: AppStoreVersionAlternativeDistributionPackageLinkageResponseData;
+export interface GetAppStoreVersionAlternativeDistributionPackageLinkageResponse {
+  data: GetAppStoreVersionAlternativeDistributionPackageLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppStoreVersionAppClipDefaultExperienceRequestFieldsAppClipDefaultExperiencesItem =
@@ -1821,7 +1849,7 @@ export interface GetAppStoreVersionAppClipDefaultExperienceRequest {
 export type AppClipAppStoreReviewDetailType = "appClipAppStoreReviewDetails";
 export type AppClipAppStoreReviewDetailAttributesInvocationUrlsList = Array<string>;
 export interface AppClipAppStoreReviewDetailAttributes {
-  invocationUrls?: AppClipAppStoreReviewDetailAttributesInvocationUrlsList | undefined;
+  invocationUrls?: AppClipAppStoreReviewDetailAttributesInvocationUrlsList | null | undefined;
 }
 export type AppClipAppStoreReviewDetailRelationshipsAppClipDefaultExperienceDataType =
   "appClipDefaultExperiences";
@@ -1830,24 +1858,25 @@ export interface AppClipAppStoreReviewDetailRelationshipsAppClipDefaultExperienc
   id: string;
 }
 export interface AppClipAppStoreReviewDetailRelationshipsAppClipDefaultExperience {
-  data?: AppClipAppStoreReviewDetailRelationshipsAppClipDefaultExperienceData | undefined;
+  data?: AppClipAppStoreReviewDetailRelationshipsAppClipDefaultExperienceData | null | undefined;
 }
 export interface AppClipAppStoreReviewDetailRelationships {
   appClipDefaultExperience?:
     | AppClipAppStoreReviewDetailRelationshipsAppClipDefaultExperience
+    | null
     | undefined;
 }
 export interface AppClipAppStoreReviewDetail {
   type: AppClipAppStoreReviewDetailType;
   id: string;
-  attributes?: AppClipAppStoreReviewDetailAttributes | undefined;
-  relationships?: AppClipAppStoreReviewDetailRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipAppStoreReviewDetailAttributes | null | undefined;
+  relationships?: AppClipAppStoreReviewDetailRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipDefaultExperienceLocalizationType = "appClipDefaultExperienceLocalizations";
 export interface AppClipDefaultExperienceLocalizationAttributes {
-  locale?: string | undefined;
-  subtitle?: string | undefined;
+  locale?: string | null | undefined;
+  subtitle?: string | null | undefined;
 }
 export type AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperienceDataType =
   "appClipDefaultExperiences";
@@ -1856,7 +1885,10 @@ export interface AppClipDefaultExperienceLocalizationRelationshipsAppClipDefault
   id: string;
 }
 export interface AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperience {
-  data?: AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperienceData | undefined;
+  data?:
+    | AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperienceData
+    | null
+    | undefined;
 }
 export type AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImageDataType =
   "appClipHeaderImages";
@@ -1865,27 +1897,29 @@ export interface AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderI
   id: string;
 }
 export interface AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImage {
-  links?: RelationshipLinks | undefined;
-  data?: AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImageData | null | undefined;
 }
 export interface AppClipDefaultExperienceLocalizationRelationships {
   appClipDefaultExperience?:
     | AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperience
+    | null
     | undefined;
   appClipHeaderImage?:
     | AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImage
+    | null
     | undefined;
 }
 export interface AppClipDefaultExperienceLocalization {
   type: AppClipDefaultExperienceLocalizationType;
   id: string;
-  attributes?: AppClipDefaultExperienceLocalizationAttributes | undefined;
-  relationships?: AppClipDefaultExperienceLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipDefaultExperienceLocalizationAttributes | null | undefined;
+  relationships?: AppClipDefaultExperienceLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipType = "appClips";
 export interface AppClipAttributes {
-  bundleId?: string | undefined;
+  bundleId?: string | null | undefined;
 }
 export type AppClipRelationshipsAppDataType = "apps";
 export interface AppClipRelationshipsAppData {
@@ -1893,7 +1927,7 @@ export interface AppClipRelationshipsAppData {
   id: string;
 }
 export interface AppClipRelationshipsApp {
-  data?: AppClipRelationshipsAppData | undefined;
+  data?: AppClipRelationshipsAppData | null | undefined;
 }
 export type AppClipRelationshipsAppClipDefaultExperiencesDataItemType = "appClipDefaultExperiences";
 export interface AppClipRelationshipsAppClipDefaultExperiencesDataItem {
@@ -1903,48 +1937,48 @@ export interface AppClipRelationshipsAppClipDefaultExperiencesDataItem {
 export type AppClipRelationshipsAppClipDefaultExperiencesDataList =
   Array<AppClipRelationshipsAppClipDefaultExperiencesDataItem>;
 export interface AppClipRelationshipsAppClipDefaultExperiences {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppClipRelationshipsAppClipDefaultExperiencesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppClipRelationshipsAppClipDefaultExperiencesDataList | null | undefined;
 }
 export type AppClipRelationshipsAppClipAdvancedExperiences =
   AppStoreVersionRelationshipsCustomerReviews;
 export interface AppClipRelationships {
-  app?: AppClipRelationshipsApp | undefined;
-  appClipDefaultExperiences?: AppClipRelationshipsAppClipDefaultExperiences | undefined;
-  appClipAdvancedExperiences?: AppStoreVersionRelationshipsCustomerReviews | undefined;
+  app?: AppClipRelationshipsApp | null | undefined;
+  appClipDefaultExperiences?: AppClipRelationshipsAppClipDefaultExperiences | null | undefined;
+  appClipAdvancedExperiences?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
 }
 export interface AppClip {
   type: AppClipType;
   id: string;
-  attributes?: AppClipAttributes | undefined;
-  relationships?: AppClipRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipAttributes | null | undefined;
+  relationships?: AppClipRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
-export type AppClipDefaultExperienceResponseIncludedItem =
+export type GetAppStoreVersionAppClipDefaultExperienceResponseIncludedItem =
   | AppClipAppStoreReviewDetail
   | AppClipDefaultExperienceLocalization
   | AppClip
   | AppStoreVersion;
-export type AppClipDefaultExperienceResponseIncludedList =
-  Array<AppClipDefaultExperienceResponseIncludedItem>;
-export interface AppClipDefaultExperienceResponse {
-  data: AppClipDefaultExperience;
-  included?: AppClipDefaultExperienceResponseIncludedList | undefined;
+export type GetAppStoreVersionAppClipDefaultExperienceResponseIncludedList =
+  Array<GetAppStoreVersionAppClipDefaultExperienceResponseIncludedItem>;
+export interface GetAppStoreVersionAppClipDefaultExperienceResponse {
+  data: AppClipDefaultExperience | null;
+  included?: GetAppStoreVersionAppClipDefaultExperienceResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface GetAppStoreVersionAppClipDefaultExperienceLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppStoreVersionAppClipDefaultExperienceLinkageResponseDataType =
+export type GetAppStoreVersionAppClipDefaultExperienceLinkageResponseDataType =
   "appClipDefaultExperiences";
-export interface AppStoreVersionAppClipDefaultExperienceLinkageResponseData {
-  type: AppStoreVersionAppClipDefaultExperienceLinkageResponseDataType;
+export interface GetAppStoreVersionAppClipDefaultExperienceLinkageResponseData {
+  type: GetAppStoreVersionAppClipDefaultExperienceLinkageResponseDataType;
   id: string;
 }
-export interface AppStoreVersionAppClipDefaultExperienceLinkageResponse {
-  data: AppStoreVersionAppClipDefaultExperienceLinkageResponseData;
+export interface GetAppStoreVersionAppClipDefaultExperienceLinkageResponse {
+  data: GetAppStoreVersionAppClipDefaultExperienceLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppStoreVersionAppStoreReviewDetailRequestFieldsAppStoreReviewDetailsItem =
@@ -2029,11 +2063,11 @@ export interface GetAppStoreVersionAppStoreReviewDetailRequest {
 export type AppStoreReviewAttachmentType = "appStoreReviewAttachments";
 export type AppStoreReviewAttachmentAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppStoreReviewAttachmentAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  uploadOperations?: AppStoreReviewAttachmentAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  uploadOperations?: AppStoreReviewAttachmentAttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export type AppStoreReviewAttachmentRelationshipsAppStoreReviewDetailDataType =
   "appStoreReviewDetails";
@@ -2042,37 +2076,42 @@ export interface AppStoreReviewAttachmentRelationshipsAppStoreReviewDetailData {
   id: string;
 }
 export interface AppStoreReviewAttachmentRelationshipsAppStoreReviewDetail {
-  data?: AppStoreReviewAttachmentRelationshipsAppStoreReviewDetailData | undefined;
+  data?: AppStoreReviewAttachmentRelationshipsAppStoreReviewDetailData | null | undefined;
 }
 export interface AppStoreReviewAttachmentRelationships {
-  appStoreReviewDetail?: AppStoreReviewAttachmentRelationshipsAppStoreReviewDetail | undefined;
+  appStoreReviewDetail?:
+    | AppStoreReviewAttachmentRelationshipsAppStoreReviewDetail
+    | null
+    | undefined;
 }
 export interface AppStoreReviewAttachment {
   type: AppStoreReviewAttachmentType;
   id: string;
-  attributes?: AppStoreReviewAttachmentAttributes | undefined;
-  relationships?: AppStoreReviewAttachmentRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreReviewAttachmentAttributes | null | undefined;
+  relationships?: AppStoreReviewAttachmentRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
-export type AppStoreReviewDetailResponseIncludedItem = AppStoreReviewAttachment | AppStoreVersion;
-export type AppStoreReviewDetailResponseIncludedList =
-  Array<AppStoreReviewDetailResponseIncludedItem>;
-export interface AppStoreReviewDetailResponse {
-  data: AppStoreReviewDetail;
-  included?: AppStoreReviewDetailResponseIncludedList | undefined;
+export type GetAppStoreVersionAppStoreReviewDetailResponseIncludedItem =
+  | AppStoreReviewAttachment
+  | AppStoreVersion;
+export type GetAppStoreVersionAppStoreReviewDetailResponseIncludedList =
+  Array<GetAppStoreVersionAppStoreReviewDetailResponseIncludedItem>;
+export interface GetAppStoreVersionAppStoreReviewDetailResponse {
+  data: AppStoreReviewDetail | null;
+  included?: GetAppStoreVersionAppStoreReviewDetailResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface GetAppStoreVersionAppStoreReviewDetailLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppStoreVersionAppStoreReviewDetailLinkageResponseDataType = "appStoreReviewDetails";
-export interface AppStoreVersionAppStoreReviewDetailLinkageResponseData {
-  type: AppStoreVersionAppStoreReviewDetailLinkageResponseDataType;
+export type GetAppStoreVersionAppStoreReviewDetailLinkageResponseDataType = "appStoreReviewDetails";
+export interface GetAppStoreVersionAppStoreReviewDetailLinkageResponseData {
+  type: GetAppStoreVersionAppStoreReviewDetailLinkageResponseDataType;
   id: string;
 }
-export interface AppStoreVersionAppStoreReviewDetailLinkageResponse {
-  data: AppStoreVersionAppStoreReviewDetailLinkageResponseData;
+export interface GetAppStoreVersionAppStoreReviewDetailLinkageResponse {
+  data: GetAppStoreVersionAppStoreReviewDetailLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppStoreVersionAppStoreVersionPhasedReleaseRequestFieldsAppStoreVersionPhasedReleasesItem =
@@ -2093,22 +2132,22 @@ export interface GetAppStoreVersionAppStoreVersionPhasedReleaseRequest {
     | GetAppStoreVersionAppStoreVersionPhasedReleaseRequestFieldsAppStoreVersionPhasedReleasesList
     | undefined;
 }
-export interface AppStoreVersionPhasedReleaseWithoutIncludesResponse {
-  data: AppStoreVersionPhasedRelease;
+export interface GetAppStoreVersionAppStoreVersionPhasedReleaseResponse {
+  data: AppStoreVersionPhasedRelease | null;
   links: DocumentLinks;
 }
 export interface GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppStoreVersionAppStoreVersionPhasedReleaseLinkageResponseDataType =
+export type GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageResponseDataType =
   "appStoreVersionPhasedReleases";
-export interface AppStoreVersionAppStoreVersionPhasedReleaseLinkageResponseData {
-  type: AppStoreVersionAppStoreVersionPhasedReleaseLinkageResponseDataType;
+export interface GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageResponseData {
+  type: GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageResponseDataType;
   id: string;
 }
-export interface AppStoreVersionAppStoreVersionPhasedReleaseLinkageResponse {
-  data: AppStoreVersionAppStoreVersionPhasedReleaseLinkageResponseData;
+export interface GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageResponse {
+  data: GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppStoreVersionBuildRequestFieldsBuildsItem =
@@ -2147,21 +2186,21 @@ export interface GetAppStoreVersionBuildRequest {
   /** the fields to include for returned resources of type builds */
   "fields[builds]"?: GetAppStoreVersionBuildRequestFieldsBuildsList | undefined;
 }
-export interface BuildWithoutIncludesResponse {
-  data: Build;
+export interface GetAppStoreVersionBuildResponse {
+  data: Build | null;
   links: DocumentLinks;
 }
 export interface GetAppStoreVersionBuildLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppStoreVersionBuildLinkageResponseDataType = "builds";
-export interface AppStoreVersionBuildLinkageResponseData {
-  type: AppStoreVersionBuildLinkageResponseDataType;
+export type GetAppStoreVersionBuildLinkageResponseDataType = "builds";
+export interface GetAppStoreVersionBuildLinkageResponseData {
+  type: GetAppStoreVersionBuildLinkageResponseDataType;
   id: string;
 }
-export interface AppStoreVersionBuildLinkageResponse {
-  data: AppStoreVersionBuildLinkageResponseData;
+export interface GetAppStoreVersionBuildLinkageResponse {
+  data: GetAppStoreVersionBuildLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppStoreVersionGameCenterAppVersionRequestFieldsGameCenterAppVersionsItem =
@@ -2221,25 +2260,27 @@ export interface GetAppStoreVersionGameCenterAppVersionRequest {
   /** maximum number of related compatibilityVersions returned (when they are included) */
   "limit[compatibilityVersions]"?: number | undefined;
 }
-export type GameCenterAppVersionResponseIncludedItem = AppStoreVersion | GameCenterAppVersion;
-export type GameCenterAppVersionResponseIncludedList =
-  Array<GameCenterAppVersionResponseIncludedItem>;
-export interface GameCenterAppVersionResponse {
-  data: GameCenterAppVersion;
-  included?: GameCenterAppVersionResponseIncludedList | undefined;
+export type GetAppStoreVersionGameCenterAppVersionResponseIncludedItem =
+  | AppStoreVersion
+  | GameCenterAppVersion;
+export type GetAppStoreVersionGameCenterAppVersionResponseIncludedList =
+  Array<GetAppStoreVersionGameCenterAppVersionResponseIncludedItem>;
+export interface GetAppStoreVersionGameCenterAppVersionResponse {
+  data: GameCenterAppVersion | null;
+  included?: GetAppStoreVersionGameCenterAppVersionResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface GetAppStoreVersionGameCenterAppVersionLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppStoreVersionGameCenterAppVersionLinkageResponseDataType = "gameCenterAppVersions";
-export interface AppStoreVersionGameCenterAppVersionLinkageResponseData {
-  type: AppStoreVersionGameCenterAppVersionLinkageResponseDataType;
+export type GetAppStoreVersionGameCenterAppVersionLinkageResponseDataType = "gameCenterAppVersions";
+export interface GetAppStoreVersionGameCenterAppVersionLinkageResponseData {
+  type: GetAppStoreVersionGameCenterAppVersionLinkageResponseDataType;
   id: string;
 }
-export interface AppStoreVersionGameCenterAppVersionLinkageResponse {
-  data: AppStoreVersionGameCenterAppVersionLinkageResponseData;
+export interface GetAppStoreVersionGameCenterAppVersionLinkageResponse {
+  data: GetAppStoreVersionGameCenterAppVersionLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppStoreVersionRoutingAppCoverageRequestFieldsRoutingAppCoveragesItem =
@@ -2298,23 +2339,23 @@ export interface GetAppStoreVersionRoutingAppCoverageRequest {
   /** comma-separated list of relationships to include */
   include?: GetAppStoreVersionRoutingAppCoverageRequestIncludeList | undefined;
 }
-export type RoutingAppCoverageResponseIncludedList = Array<AppStoreVersion>;
-export interface RoutingAppCoverageResponse {
-  data: RoutingAppCoverage;
-  included?: RoutingAppCoverageResponseIncludedList | undefined;
+export type GetAppStoreVersionRoutingAppCoverageResponseIncludedList = Array<AppStoreVersion>;
+export interface GetAppStoreVersionRoutingAppCoverageResponse {
+  data: RoutingAppCoverage | null;
+  included?: GetAppStoreVersionRoutingAppCoverageResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface GetAppStoreVersionRoutingAppCoverageLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppStoreVersionRoutingAppCoverageLinkageResponseDataType = "routingAppCoverages";
-export interface AppStoreVersionRoutingAppCoverageLinkageResponseData {
-  type: AppStoreVersionRoutingAppCoverageLinkageResponseDataType;
+export type GetAppStoreVersionRoutingAppCoverageLinkageResponseDataType = "routingAppCoverages";
+export interface GetAppStoreVersionRoutingAppCoverageLinkageResponseData {
+  type: GetAppStoreVersionRoutingAppCoverageLinkageResponseDataType;
   id: string;
 }
-export interface AppStoreVersionRoutingAppCoverageLinkageResponse {
-  data: AppStoreVersionRoutingAppCoverageLinkageResponseData;
+export interface GetAppStoreVersionRoutingAppCoverageLinkageResponse {
+  data: GetAppStoreVersionRoutingAppCoverageLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type ListAppStoreVersionAppStoreVersionExperimentsV2RequestFilterStateItem =
@@ -2504,13 +2545,13 @@ export type AppStoreVersionExperimentV2AttributesState =
   | "COMPLETED"
   | "STOPPED";
 export interface AppStoreVersionExperimentV2Attributes {
-  name?: string | undefined;
-  platform?: Platform | undefined;
-  trafficProportion?: number | undefined;
-  state?: AppStoreVersionExperimentV2AttributesState | undefined;
-  reviewRequired?: boolean | undefined;
-  startDate?: string | undefined;
-  endDate?: string | undefined;
+  name?: string | null | undefined;
+  platform?: Platform | null | undefined;
+  trafficProportion?: number | null | undefined;
+  state?: AppStoreVersionExperimentV2AttributesState | null | undefined;
+  reviewRequired?: boolean | null | undefined;
+  startDate?: string | null | undefined;
+  endDate?: string | null | undefined;
 }
 export type AppStoreVersionExperimentV2RelationshipsAppDataType = "apps";
 export interface AppStoreVersionExperimentV2RelationshipsAppData {
@@ -2518,7 +2559,7 @@ export interface AppStoreVersionExperimentV2RelationshipsAppData {
   id: string;
 }
 export interface AppStoreVersionExperimentV2RelationshipsApp {
-  data?: AppStoreVersionExperimentV2RelationshipsAppData | undefined;
+  data?: AppStoreVersionExperimentV2RelationshipsAppData | null | undefined;
 }
 export type AppStoreVersionExperimentV2RelationshipsLatestControlVersionDataType =
   "appStoreVersions";
@@ -2527,7 +2568,7 @@ export interface AppStoreVersionExperimentV2RelationshipsLatestControlVersionDat
   id: string;
 }
 export interface AppStoreVersionExperimentV2RelationshipsLatestControlVersion {
-  data?: AppStoreVersionExperimentV2RelationshipsLatestControlVersionData | undefined;
+  data?: AppStoreVersionExperimentV2RelationshipsLatestControlVersionData | null | undefined;
 }
 export type AppStoreVersionExperimentV2RelationshipsControlVersionsDataItemType =
   "appStoreVersions";
@@ -2538,8 +2579,8 @@ export interface AppStoreVersionExperimentV2RelationshipsControlVersionsDataItem
 export type AppStoreVersionExperimentV2RelationshipsControlVersionsDataList =
   Array<AppStoreVersionExperimentV2RelationshipsControlVersionsDataItem>;
 export interface AppStoreVersionExperimentV2RelationshipsControlVersions {
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionExperimentV2RelationshipsControlVersionsDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionExperimentV2RelationshipsControlVersionsDataList | null | undefined;
 }
 export type AppStoreVersionExperimentV2RelationshipsAppStoreVersionExperimentTreatmentsDataItemType =
   "appStoreVersionExperimentTreatments";
@@ -2550,34 +2591,39 @@ export interface AppStoreVersionExperimentV2RelationshipsAppStoreVersionExperime
 export type AppStoreVersionExperimentV2RelationshipsAppStoreVersionExperimentTreatmentsDataList =
   Array<AppStoreVersionExperimentV2RelationshipsAppStoreVersionExperimentTreatmentsDataItem>;
 export interface AppStoreVersionExperimentV2RelationshipsAppStoreVersionExperimentTreatments {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
   data?:
     | AppStoreVersionExperimentV2RelationshipsAppStoreVersionExperimentTreatmentsDataList
+    | null
     | undefined;
 }
 export interface AppStoreVersionExperimentV2Relationships {
-  app?: AppStoreVersionExperimentV2RelationshipsApp | undefined;
-  latestControlVersion?: AppStoreVersionExperimentV2RelationshipsLatestControlVersion | undefined;
-  controlVersions?: AppStoreVersionExperimentV2RelationshipsControlVersions | undefined;
+  app?: AppStoreVersionExperimentV2RelationshipsApp | null | undefined;
+  latestControlVersion?:
+    | AppStoreVersionExperimentV2RelationshipsLatestControlVersion
+    | null
+    | undefined;
+  controlVersions?: AppStoreVersionExperimentV2RelationshipsControlVersions | null | undefined;
   appStoreVersionExperimentTreatments?:
     | AppStoreVersionExperimentV2RelationshipsAppStoreVersionExperimentTreatments
+    | null
     | undefined;
 }
 export interface AppStoreVersionExperimentV2 {
   type: AppStoreVersionExperimentV2Type;
   id: string;
-  attributes?: AppStoreVersionExperimentV2Attributes | undefined;
-  relationships?: AppStoreVersionExperimentV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionExperimentV2Attributes | null | undefined;
+  relationships?: AppStoreVersionExperimentV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionExperimentsV2ResponseDataList = Array<AppStoreVersionExperimentV2>;
 export type AppStoreVersionExperimentTreatmentType = "appStoreVersionExperimentTreatments";
 export interface AppStoreVersionExperimentTreatmentAttributes {
-  name?: string | undefined;
-  appIcon?: ImageAsset | undefined;
-  appIconName?: string | undefined;
-  promotedDate?: string | undefined;
+  name?: string | null | undefined;
+  appIcon?: ImageAsset | null | undefined;
+  appIconName?: string | null | undefined;
+  promotedDate?: string | null | undefined;
 }
 export type AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentDataType =
   "appStoreVersionExperiments";
@@ -2586,7 +2632,10 @@ export interface AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionE
   id: string;
 }
 export interface AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperiment {
-  data?: AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentData | undefined;
+  data?:
+    | AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentData
+    | null
+    | undefined;
 }
 export type AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentV2DataType =
   "appStoreVersionExperiments";
@@ -2595,7 +2644,10 @@ export interface AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionE
   id: string;
 }
 export interface AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentV2 {
-  data?: AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentV2Data | undefined;
+  data?:
+    | AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentV2Data
+    | null
+    | undefined;
 }
 export type AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentTreatmentLocalizationsDataItemType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -2606,29 +2658,33 @@ export interface AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionE
 export type AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentTreatmentLocalizationsDataList =
   Array<AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentTreatmentLocalizationsDataItem>;
 export interface AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentTreatmentLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
   data?:
     | AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentTreatmentLocalizationsDataList
+    | null
     | undefined;
 }
 export interface AppStoreVersionExperimentTreatmentRelationships {
   appStoreVersionExperiment?:
     | AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperiment
+    | null
     | undefined;
   appStoreVersionExperimentV2?:
     | AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentV2
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalizations?:
     | AppStoreVersionExperimentTreatmentRelationshipsAppStoreVersionExperimentTreatmentLocalizations
+    | null
     | undefined;
 }
 export interface AppStoreVersionExperimentTreatment {
   type: AppStoreVersionExperimentTreatmentType;
   id: string;
-  attributes?: AppStoreVersionExperimentTreatmentAttributes | undefined;
-  relationships?: AppStoreVersionExperimentTreatmentRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionExperimentTreatmentAttributes | null | undefined;
+  relationships?: AppStoreVersionExperimentTreatmentRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionExperimentsV2ResponseIncludedItem =
   | AppStoreVersionExperimentTreatment
@@ -2638,14 +2694,14 @@ export type AppStoreVersionExperimentsV2ResponseIncludedList =
   Array<AppStoreVersionExperimentsV2ResponseIncludedItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface AppStoreVersionExperimentsV2Response {
   data: AppStoreVersionExperimentsV2ResponseDataList;
-  included?: AppStoreVersionExperimentsV2ResponseIncludedList | undefined;
+  included?: AppStoreVersionExperimentsV2ResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAppStoreVersionAppStoreVersionExperimentV2LinkagesRequest {
   /** the id of the requested resource */
@@ -2666,7 +2722,7 @@ export type AppStoreVersionAppStoreVersionExperimentsV2LinkagesResponseDataList 
 export interface AppStoreVersionAppStoreVersionExperimentsV2LinkagesResponse {
   data: AppStoreVersionAppStoreVersionExperimentsV2LinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAppStoreVersionAppStoreVersionLocalizationLinkagesRequest {
   /** the id of the requested resource */
@@ -2687,7 +2743,7 @@ export type AppStoreVersionAppStoreVersionLocalizationsLinkagesResponseDataList 
 export interface AppStoreVersionAppStoreVersionLocalizationsLinkagesResponse {
   data: AppStoreVersionAppStoreVersionLocalizationsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppStoreVersionAppStoreVersionLocalizationsRequestFilterLocaleList = Array<string>;
 export type ListAppStoreVersionAppStoreVersionLocalizationsRequestFieldsAppStoreVersionLocalizationsItem =
@@ -2859,13 +2915,13 @@ export type AppAssetLibraryPlacementState =
 export type StateDetail = AppMediaStateError;
 export type AppAssetLibraryPlacementAttributesStateDetailsList = Array<AppMediaStateError>;
 export interface AppAssetLibraryPlacementAttributes {
-  mediaType?: AppAssetLibraryMediaType | undefined;
-  placementType?: AppAssetLibraryPlacementType2 | undefined;
-  placementGroup?: string | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  state?: AppAssetLibraryPlacementState | undefined;
-  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | undefined;
+  mediaType?: AppAssetLibraryMediaType | null | undefined;
+  placementType?: AppAssetLibraryPlacementType2 | null | undefined;
+  placementGroup?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  state?: AppAssetLibraryPlacementState | null | undefined;
+  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -2874,7 +2930,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -2883,7 +2939,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -2892,7 +2951,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -2903,6 +2965,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionDataType =
@@ -2912,7 +2975,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsImageDataType = "appAssetLibraryImages";
 export interface AppAssetLibraryPlacementImageRelationshipsImageData {
@@ -2920,23 +2983,30 @@ export interface AppAssetLibraryPlacementImageRelationshipsImageData {
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsImage {
-  data?: AppAssetLibraryPlacementImageRelationshipsImageData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsImageData | null | undefined;
 }
 export interface AppAssetLibraryPlacementImageRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementImageRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  image?: AppAssetLibraryPlacementImageRelationshipsImage | undefined;
+  image?: AppAssetLibraryPlacementImageRelationshipsImage | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -2945,7 +3015,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -2954,7 +3024,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -2963,7 +3036,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -2974,6 +3050,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionDataType =
@@ -2983,7 +3060,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsVideoDataType = "appAssetLibraryVideos";
 export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
@@ -2991,23 +3068,30 @@ export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsVideo {
-  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | null | undefined;
 }
 export interface AppAssetLibraryPlacementVideoRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | undefined;
+  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | null | undefined;
 }
 export type AppAssetLibraryPlacementRelationships =
   | AppAssetLibraryPlacementImageRelationships
@@ -3015,15 +3099,15 @@ export type AppAssetLibraryPlacementRelationships =
 export interface AppAssetLibraryPlacement {
   type: AppAssetLibraryPlacementType;
   id: string;
-  attributes?: AppAssetLibraryPlacementAttributes | undefined;
-  relationships?: AppAssetLibraryPlacementRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryPlacementAttributes | null | undefined;
+  relationships?: AppAssetLibraryPlacementRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppKeywordType = "appKeywords";
 export interface AppKeyword {
   type: AppKeywordType;
   id: string;
-  links?: ResourceLinks | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppPreviewSetType = "appPreviewSets";
 export type PreviewType =
@@ -3044,7 +3128,7 @@ export type PreviewType =
   | "APPLE_TV"
   | "APPLE_VISION_PRO";
 export interface AppPreviewSetAttributes {
-  previewType?: PreviewType | undefined;
+  previewType?: PreviewType | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -3053,7 +3137,7 @@ export interface AppPreviewSetRelationshipsAppStoreVersionLocalizationData {
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppStoreVersionLocalization {
-  data?: AppPreviewSetRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?: AppPreviewSetRelationshipsAppStoreVersionLocalizationData | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -3062,7 +3146,7 @@ export interface AppPreviewSetRelationshipsAppCustomProductPageLocalizationData 
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppCustomProductPageLocalization {
-  data?: AppPreviewSetRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?: AppPreviewSetRelationshipsAppCustomProductPageLocalizationData | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -3071,7 +3155,10 @@ export interface AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLoc
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalization {
-  data?: AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData | undefined;
+  data?:
+    | AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
+    | undefined;
 }
 export type AppPreviewSetRelationshipsAppPreviewsDataItemType = "appPreviews";
 export interface AppPreviewSetRelationshipsAppPreviewsDataItem {
@@ -3081,26 +3168,31 @@ export interface AppPreviewSetRelationshipsAppPreviewsDataItem {
 export type AppPreviewSetRelationshipsAppPreviewsDataList =
   Array<AppPreviewSetRelationshipsAppPreviewsDataItem>;
 export interface AppPreviewSetRelationshipsAppPreviews {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppPreviewSetRelationshipsAppPreviewsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppPreviewSetRelationshipsAppPreviewsDataList | null | undefined;
 }
 export interface AppPreviewSetRelationships {
-  appStoreVersionLocalization?: AppPreviewSetRelationshipsAppStoreVersionLocalization | undefined;
+  appStoreVersionLocalization?:
+    | AppPreviewSetRelationshipsAppStoreVersionLocalization
+    | null
+    | undefined;
   appCustomProductPageLocalization?:
     | AppPreviewSetRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
-  appPreviews?: AppPreviewSetRelationshipsAppPreviews | undefined;
+  appPreviews?: AppPreviewSetRelationshipsAppPreviews | null | undefined;
 }
 export interface AppPreviewSet {
   type: AppPreviewSetType;
   id: string;
-  attributes?: AppPreviewSetAttributes | undefined;
-  relationships?: AppPreviewSetRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppPreviewSetAttributes | null | undefined;
+  relationships?: AppPreviewSetRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppScreenshotSetType = "appScreenshotSets";
 export type ScreenshotDisplayType =
@@ -3138,7 +3230,7 @@ export type ScreenshotDisplayType =
   | "IMESSAGE_APP_IPAD_105"
   | "IMESSAGE_APP_IPAD_97";
 export interface AppScreenshotSetAttributes {
-  screenshotDisplayType?: ScreenshotDisplayType | undefined;
+  screenshotDisplayType?: ScreenshotDisplayType | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -3147,7 +3239,7 @@ export interface AppScreenshotSetRelationshipsAppStoreVersionLocalizationData {
   id: string;
 }
 export interface AppScreenshotSetRelationshipsAppStoreVersionLocalization {
-  data?: AppScreenshotSetRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?: AppScreenshotSetRelationshipsAppStoreVersionLocalizationData | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -3156,7 +3248,7 @@ export interface AppScreenshotSetRelationshipsAppCustomProductPageLocalizationDa
   id: string;
 }
 export interface AppScreenshotSetRelationshipsAppCustomProductPageLocalization {
-  data?: AppScreenshotSetRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?: AppScreenshotSetRelationshipsAppCustomProductPageLocalizationData | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -3167,6 +3259,7 @@ export interface AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatment
 export interface AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppScreenshotSetRelationshipsAppScreenshotsDataItemType = "appScreenshots";
@@ -3177,28 +3270,31 @@ export interface AppScreenshotSetRelationshipsAppScreenshotsDataItem {
 export type AppScreenshotSetRelationshipsAppScreenshotsDataList =
   Array<AppScreenshotSetRelationshipsAppScreenshotsDataItem>;
 export interface AppScreenshotSetRelationshipsAppScreenshots {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppScreenshotSetRelationshipsAppScreenshotsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppScreenshotSetRelationshipsAppScreenshotsDataList | null | undefined;
 }
 export interface AppScreenshotSetRelationships {
   appStoreVersionLocalization?:
     | AppScreenshotSetRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppScreenshotSetRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
-  appScreenshots?: AppScreenshotSetRelationshipsAppScreenshots | undefined;
+  appScreenshots?: AppScreenshotSetRelationshipsAppScreenshots | null | undefined;
 }
 export interface AppScreenshotSet {
   type: AppScreenshotSetType;
   id: string;
-  attributes?: AppScreenshotSetAttributes | undefined;
-  relationships?: AppScreenshotSetRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppScreenshotSetAttributes | null | undefined;
+  relationships?: AppScreenshotSetRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionLocalizationsResponseIncludedItem =
   | AppAssetLibraryPlacement
@@ -3210,9 +3306,9 @@ export type AppStoreVersionLocalizationsResponseIncludedList =
   Array<AppStoreVersionLocalizationsResponseIncludedItem>;
 export interface AppStoreVersionLocalizationsResponse {
   data: AppStoreVersionLocalizationsResponseDataList;
-  included?: AppStoreVersionLocalizationsResponseIncludedList | undefined;
+  included?: AppStoreVersionLocalizationsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAppStoreVersionCustomerReviewLinkagesRequest {
   /** the id of the requested resource */
@@ -3232,7 +3328,7 @@ export type AppStoreVersionCustomerReviewsLinkagesResponseDataList =
 export interface AppStoreVersionCustomerReviewsLinkagesResponse {
   data: AppStoreVersionCustomerReviewsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppStoreVersionCustomerReviewsRequestFilterTerritoryItem =
   | "ABW"
@@ -3779,12 +3875,12 @@ export type TerritoryCode =
   | "ZMB"
   | "ZWE";
 export interface CustomerReviewAttributes {
-  rating?: number | undefined;
-  title?: string | undefined;
-  body?: string | undefined;
-  reviewerNickname?: string | undefined;
-  createdDate?: string | undefined;
-  territory?: TerritoryCode | undefined;
+  rating?: number | null | undefined;
+  title?: string | null | undefined;
+  body?: string | null | undefined;
+  reviewerNickname?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  territory?: TerritoryCode | null | undefined;
 }
 export type CustomerReviewRelationshipsResponseDataType = "customerReviewResponses";
 export interface CustomerReviewRelationshipsResponseData {
@@ -3792,8 +3888,8 @@ export interface CustomerReviewRelationshipsResponseData {
   id: string;
 }
 export interface CustomerReviewRelationshipsResponse {
-  links?: RelationshipLinks | undefined;
-  data?: CustomerReviewRelationshipsResponseData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CustomerReviewRelationshipsResponseData | null | undefined;
 }
 export type CustomerReviewRelationshipsReviewTerritoryDataType = "territories";
 export interface CustomerReviewRelationshipsReviewTerritoryData {
@@ -3801,26 +3897,26 @@ export interface CustomerReviewRelationshipsReviewTerritoryData {
   id: string;
 }
 export interface CustomerReviewRelationshipsReviewTerritory {
-  data?: CustomerReviewRelationshipsReviewTerritoryData | undefined;
+  data?: CustomerReviewRelationshipsReviewTerritoryData | null | undefined;
 }
 export interface CustomerReviewRelationships {
-  response?: CustomerReviewRelationshipsResponse | undefined;
-  reviewTerritory?: CustomerReviewRelationshipsReviewTerritory | undefined;
+  response?: CustomerReviewRelationshipsResponse | null | undefined;
+  reviewTerritory?: CustomerReviewRelationshipsReviewTerritory | null | undefined;
 }
 export interface CustomerReview {
   type: CustomerReviewType;
   id: string;
-  attributes?: CustomerReviewAttributes | undefined;
-  relationships?: CustomerReviewRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CustomerReviewAttributes | null | undefined;
+  relationships?: CustomerReviewRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CustomerReviewsResponseDataList = Array<CustomerReview>;
 export type CustomerReviewResponseV1Type = "customerReviewResponses";
 export type CustomerReviewResponseV1AttributesState = "PUBLISHED" | "PENDING_PUBLISH";
 export interface CustomerReviewResponseV1Attributes {
-  responseBody?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  state?: CustomerReviewResponseV1AttributesState | undefined;
+  responseBody?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  state?: CustomerReviewResponseV1AttributesState | null | undefined;
 }
 export type CustomerReviewResponseV1RelationshipsReviewDataType = "customerReviews";
 export interface CustomerReviewResponseV1RelationshipsReviewData {
@@ -3828,35 +3924,35 @@ export interface CustomerReviewResponseV1RelationshipsReviewData {
   id: string;
 }
 export interface CustomerReviewResponseV1RelationshipsReview {
-  data?: CustomerReviewResponseV1RelationshipsReviewData | undefined;
+  data?: CustomerReviewResponseV1RelationshipsReviewData | null | undefined;
 }
 export interface CustomerReviewResponseV1Relationships {
-  review?: CustomerReviewResponseV1RelationshipsReview | undefined;
+  review?: CustomerReviewResponseV1RelationshipsReview | null | undefined;
 }
 export interface CustomerReviewResponseV1 {
   type: CustomerReviewResponseV1Type;
   id: string;
-  attributes?: CustomerReviewResponseV1Attributes | undefined;
-  relationships?: CustomerReviewResponseV1Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CustomerReviewResponseV1Attributes | null | undefined;
+  relationships?: CustomerReviewResponseV1Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CustomerReviewsResponseIncludedItem = CustomerReviewResponseV1 | Territory;
 export type CustomerReviewsResponseIncludedList = Array<CustomerReviewsResponseIncludedItem>;
 export interface CustomerReviewsResponse {
   data: CustomerReviewsResponseDataList;
-  included?: CustomerReviewsResponseIncludedList | undefined;
+  included?: CustomerReviewsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type SetAppStoreVersionAppClipDefaultExperienceRequestDataType = "appClipDefaultExperiences";
 export interface SetAppStoreVersionAppClipDefaultExperienceRequestData {
@@ -3965,8 +4061,8 @@ export const deleteAppStoreVersion: API.OperationMethod<
   DeleteAppStoreVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<DeleteAppStoreVersionRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<DeleteAppStoreVersionResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<DeleteAppStoreVersionRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<DeleteAppStoreVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3983,7 +4079,7 @@ export const getAppStoreVersion: API.OperationMethod<
   GetAppStoreVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<GetAppStoreVersionRequest>,
+  input: __S(464, __c29, 0) as any as S.Schema<GetAppStoreVersionRequest>,
   output: __S(49, __c3, 1) as any as S.Schema<AppStoreVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -3997,16 +4093,20 @@ export type GetAppStoreVersionAlternativeDistributionPackageError = AppStoreConn
 /** [GET /v1/appStoreVersions/{id}/alternativeDistributionPackage](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-alternativedistributionpackage) */
 export const getAppStoreVersionAlternativeDistributionPackage: API.OperationMethod<
   GetAppStoreVersionAlternativeDistributionPackageRequest,
-  AlternativeDistributionPackageResponse,
+  GetAppStoreVersionAlternativeDistributionPackageResponse,
   GetAppStoreVersionAlternativeDistributionPackageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    597,
-    __c37,
+    613,
+    __c38,
     5,
   ) as any as S.Schema<GetAppStoreVersionAlternativeDistributionPackageRequest>,
-  output: __S(602, __c37, 10) as any as S.Schema<AlternativeDistributionPackageResponse>,
+  output: __S(
+    618,
+    __c38,
+    10,
+  ) as any as S.Schema<GetAppStoreVersionAlternativeDistributionPackageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4019,20 +4119,20 @@ export type GetAppStoreVersionAlternativeDistributionPackageLinkageError = AppSt
 /** [GET /v1/appStoreVersions/{id}/relationships/alternativeDistributionPackage](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-relationships-alternativedistributionpackage) */
 export const getAppStoreVersionAlternativeDistributionPackageLinkage: API.OperationMethod<
   GetAppStoreVersionAlternativeDistributionPackageLinkageRequest,
-  AppStoreVersionAlternativeDistributionPackageLinkageResponse,
+  GetAppStoreVersionAlternativeDistributionPackageLinkageResponse,
   GetAppStoreVersionAlternativeDistributionPackageLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    608,
-    __c38,
-    0,
-  ) as any as S.Schema<GetAppStoreVersionAlternativeDistributionPackageLinkageRequest>,
-  output: __S(
     624,
     __c39,
     0,
-  ) as any as S.Schema<AppStoreVersionAlternativeDistributionPackageLinkageResponse>,
+  ) as any as S.Schema<GetAppStoreVersionAlternativeDistributionPackageLinkageRequest>,
+  output: __S(
+    640,
+    __c40,
+    0,
+  ) as any as S.Schema<GetAppStoreVersionAlternativeDistributionPackageLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4045,12 +4145,12 @@ export type GetAppStoreVersionAppClipDefaultExperienceError = AppStoreConnectOpE
 /** [GET /v1/appStoreVersions/{id}/appClipDefaultExperience](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-appclipdefaultexperience) */
 export const getAppStoreVersionAppClipDefaultExperience: API.OperationMethod<
   GetAppStoreVersionAppClipDefaultExperienceRequest,
-  AppClipDefaultExperienceResponse,
+  GetAppStoreVersionAppClipDefaultExperienceResponse,
   GetAppStoreVersionAppClipDefaultExperienceError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(643, __c40, 3) as any as S.Schema<GetAppStoreVersionAppClipDefaultExperienceRequest>,
-  output: __S(645, __c40, 5) as any as S.Schema<AppClipDefaultExperienceResponse>,
+  input: __S(659, __c41, 3) as any as S.Schema<GetAppStoreVersionAppClipDefaultExperienceRequest>,
+  output: __S(661, __c41, 5) as any as S.Schema<GetAppStoreVersionAppClipDefaultExperienceResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4063,20 +4163,20 @@ export type GetAppStoreVersionAppClipDefaultExperienceLinkageError = AppStoreCon
 /** [GET /v1/appStoreVersions/{id}/relationships/appClipDefaultExperience](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-relationships-appclipdefaultexperience) */
 export const getAppStoreVersionAppClipDefaultExperienceLinkage: API.OperationMethod<
   GetAppStoreVersionAppClipDefaultExperienceLinkageRequest,
-  AppStoreVersionAppClipDefaultExperienceLinkageResponse,
+  GetAppStoreVersionAppClipDefaultExperienceLinkageResponse,
   GetAppStoreVersionAppClipDefaultExperienceLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    656,
-    __c41,
+    672,
+    __c42,
     0,
   ) as any as S.Schema<GetAppStoreVersionAppClipDefaultExperienceLinkageRequest>,
   output: __S(
-    624,
-    __c39,
+    640,
+    __c40,
     0,
-  ) as any as S.Schema<AppStoreVersionAppClipDefaultExperienceLinkageResponse>,
+  ) as any as S.Schema<GetAppStoreVersionAppClipDefaultExperienceLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4089,12 +4189,12 @@ export type GetAppStoreVersionAppStoreReviewDetailError = AppStoreConnectOpError
 /** [GET /v1/appStoreVersions/{id}/appStoreReviewDetail](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-appstorereviewdetail) */
 export const getAppStoreVersionAppStoreReviewDetail: API.OperationMethod<
   GetAppStoreVersionAppStoreReviewDetailRequest,
-  AppStoreReviewDetailResponse,
+  GetAppStoreVersionAppStoreReviewDetailResponse,
   GetAppStoreVersionAppStoreReviewDetailError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(675, __c42, 3) as any as S.Schema<GetAppStoreVersionAppStoreReviewDetailRequest>,
-  output: __S(677, __c42, 5) as any as S.Schema<AppStoreReviewDetailResponse>,
+  input: __S(691, __c43, 3) as any as S.Schema<GetAppStoreVersionAppStoreReviewDetailRequest>,
+  output: __S(693, __c43, 5) as any as S.Schema<GetAppStoreVersionAppStoreReviewDetailResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4107,16 +4207,20 @@ export type GetAppStoreVersionAppStoreReviewDetailLinkageError = AppStoreConnect
 /** [GET /v1/appStoreVersions/{id}/relationships/appStoreReviewDetail](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-relationships-appstorereviewdetail) */
 export const getAppStoreVersionAppStoreReviewDetailLinkage: API.OperationMethod<
   GetAppStoreVersionAppStoreReviewDetailLinkageRequest,
-  AppStoreVersionAppStoreReviewDetailLinkageResponse,
+  GetAppStoreVersionAppStoreReviewDetailLinkageResponse,
   GetAppStoreVersionAppStoreReviewDetailLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    688,
-    __c43,
+    704,
+    __c44,
     0,
   ) as any as S.Schema<GetAppStoreVersionAppStoreReviewDetailLinkageRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<AppStoreVersionAppStoreReviewDetailLinkageResponse>,
+  output: __S(
+    640,
+    __c40,
+    0,
+  ) as any as S.Schema<GetAppStoreVersionAppStoreReviewDetailLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4129,20 +4233,20 @@ export type GetAppStoreVersionAppStoreVersionPhasedReleaseError = AppStoreConnec
 /** [GET /v1/appStoreVersions/{id}/appStoreVersionPhasedRelease](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-appstoreversionphasedrelease) */
 export const getAppStoreVersionAppStoreVersionPhasedRelease: API.OperationMethod<
   GetAppStoreVersionAppStoreVersionPhasedReleaseRequest,
-  AppStoreVersionPhasedReleaseWithoutIncludesResponse,
+  GetAppStoreVersionAppStoreVersionPhasedReleaseResponse,
   GetAppStoreVersionAppStoreVersionPhasedReleaseError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    706,
-    __c44,
+    722,
+    __c45,
     2,
   ) as any as S.Schema<GetAppStoreVersionAppStoreVersionPhasedReleaseRequest>,
   output: __S(
-    707,
-    __c44,
+    723,
+    __c45,
     3,
-  ) as any as S.Schema<AppStoreVersionPhasedReleaseWithoutIncludesResponse>,
+  ) as any as S.Schema<GetAppStoreVersionAppStoreVersionPhasedReleaseResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4155,20 +4259,20 @@ export type GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageError = AppStor
 /** [GET /v1/appStoreVersions/{id}/relationships/appStoreVersionPhasedRelease](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-relationships-appstoreversionphasedrelease) */
 export const getAppStoreVersionAppStoreVersionPhasedReleaseLinkage: API.OperationMethod<
   GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageRequest,
-  AppStoreVersionAppStoreVersionPhasedReleaseLinkageResponse,
+  GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageResponse,
   GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    240,
-    __c15,
+    256,
+    __c16,
     0,
   ) as any as S.Schema<GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageRequest>,
   output: __S(
-    624,
-    __c39,
+    640,
+    __c40,
     0,
-  ) as any as S.Schema<AppStoreVersionAppStoreVersionPhasedReleaseLinkageResponse>,
+  ) as any as S.Schema<GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4181,12 +4285,12 @@ export type GetAppStoreVersionBuildError = AppStoreConnectOpError;
 /** [GET /v1/appStoreVersions/{id}/build](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-build) */
 export const getAppStoreVersionBuild: API.OperationMethod<
   GetAppStoreVersionBuildRequest,
-  BuildWithoutIncludesResponse,
+  GetAppStoreVersionBuildResponse,
   GetAppStoreVersionBuildError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(260, __c16, 4) as any as S.Schema<GetAppStoreVersionBuildRequest>,
-  output: __S(261, __c16, 5) as any as S.Schema<BuildWithoutIncludesResponse>,
+  input: __S(276, __c17, 4) as any as S.Schema<GetAppStoreVersionBuildRequest>,
+  output: __S(277, __c17, 5) as any as S.Schema<GetAppStoreVersionBuildResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4199,12 +4303,12 @@ export type GetAppStoreVersionBuildLinkageError = AppStoreConnectOpError;
 /** [GET /v1/appStoreVersions/{id}/relationships/build](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-relationships-build) */
 export const getAppStoreVersionBuildLinkage: API.OperationMethod<
   GetAppStoreVersionBuildLinkageRequest,
-  AppStoreVersionBuildLinkageResponse,
+  GetAppStoreVersionBuildLinkageResponse,
   GetAppStoreVersionBuildLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetAppStoreVersionBuildLinkageRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<AppStoreVersionBuildLinkageResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetAppStoreVersionBuildLinkageRequest>,
+  output: __S(640, __c40, 0) as any as S.Schema<GetAppStoreVersionBuildLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4217,12 +4321,12 @@ export type GetAppStoreVersionGameCenterAppVersionError = AppStoreConnectOpError
 /** [GET /v1/appStoreVersions/{id}/gameCenterAppVersion](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-gamecenterappversion) */
 export const getAppStoreVersionGameCenterAppVersion: API.OperationMethod<
   GetAppStoreVersionGameCenterAppVersionRequest,
-  GameCenterAppVersionResponse,
+  GetAppStoreVersionGameCenterAppVersionResponse,
   GetAppStoreVersionGameCenterAppVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(307, __c19, 3) as any as S.Schema<GetAppStoreVersionGameCenterAppVersionRequest>,
-  output: __S(309, __c19, 5) as any as S.Schema<GameCenterAppVersionResponse>,
+  input: __S(323, __c20, 3) as any as S.Schema<GetAppStoreVersionGameCenterAppVersionRequest>,
+  output: __S(325, __c20, 5) as any as S.Schema<GetAppStoreVersionGameCenterAppVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4235,16 +4339,20 @@ export type GetAppStoreVersionGameCenterAppVersionLinkageError = AppStoreConnect
 /** [GET /v1/appStoreVersions/{id}/relationships/gameCenterAppVersion](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-relationships-gamecenterappversion) */
 export const getAppStoreVersionGameCenterAppVersionLinkage: API.OperationMethod<
   GetAppStoreVersionGameCenterAppVersionLinkageRequest,
-  AppStoreVersionGameCenterAppVersionLinkageResponse,
+  GetAppStoreVersionGameCenterAppVersionLinkageResponse,
   GetAppStoreVersionGameCenterAppVersionLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    320,
-    __c20,
+    336,
+    __c21,
     0,
   ) as any as S.Schema<GetAppStoreVersionGameCenterAppVersionLinkageRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<AppStoreVersionGameCenterAppVersionLinkageResponse>,
+  output: __S(
+    640,
+    __c40,
+    0,
+  ) as any as S.Schema<GetAppStoreVersionGameCenterAppVersionLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4257,12 +4365,12 @@ export type GetAppStoreVersionRoutingAppCoverageError = AppStoreConnectOpError;
 /** [GET /v1/appStoreVersions/{id}/routingAppCoverage](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-routingappcoverage) */
 export const getAppStoreVersionRoutingAppCoverage: API.OperationMethod<
   GetAppStoreVersionRoutingAppCoverageRequest,
-  RoutingAppCoverageResponse,
+  GetAppStoreVersionRoutingAppCoverageResponse,
   GetAppStoreVersionRoutingAppCoverageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(346, __c21, 10) as any as S.Schema<GetAppStoreVersionRoutingAppCoverageRequest>,
-  output: __S(348, __c21, 12) as any as S.Schema<RoutingAppCoverageResponse>,
+  input: __S(362, __c22, 10) as any as S.Schema<GetAppStoreVersionRoutingAppCoverageRequest>,
+  output: __S(364, __c22, 12) as any as S.Schema<GetAppStoreVersionRoutingAppCoverageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4275,12 +4383,16 @@ export type GetAppStoreVersionRoutingAppCoverageLinkageError = AppStoreConnectOp
 /** [GET /v1/appStoreVersions/{id}/relationships/routingAppCoverage](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appstoreversions-_id_-relationships-routingappcoverage) */
 export const getAppStoreVersionRoutingAppCoverageLinkage: API.OperationMethod<
   GetAppStoreVersionRoutingAppCoverageLinkageRequest,
-  AppStoreVersionRoutingAppCoverageLinkageResponse,
+  GetAppStoreVersionRoutingAppCoverageLinkageResponse,
   GetAppStoreVersionRoutingAppCoverageLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetAppStoreVersionRoutingAppCoverageLinkageRequest>,
-  output: __S(624, __c39, 0) as any as S.Schema<AppStoreVersionRoutingAppCoverageLinkageResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetAppStoreVersionRoutingAppCoverageLinkageRequest>,
+  output: __S(
+    640,
+    __c40,
+    0,
+  ) as any as S.Schema<GetAppStoreVersionRoutingAppCoverageLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4300,11 +4412,11 @@ export const listAppStoreVersionAppStoreVersionExperimentsV2: API.PaginatedOpera
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      368,
-      __c23,
+      384,
+      __c24,
       0,
     ) as any as S.Schema<ListAppStoreVersionAppStoreVersionExperimentsV2Request>,
-    output: __S(374, __c23, 6) as any as S.Schema<AppStoreVersionExperimentsV2Response>,
+    output: __S(390, __c24, 6) as any as S.Schema<AppStoreVersionExperimentsV2Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4333,13 +4445,13 @@ export const listAppStoreVersionAppStoreVersionExperimentV2Linkages: API.Paginat
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      400,
-      __c25,
+      416,
+      __c26,
       0,
     ) as any as S.Schema<ListAppStoreVersionAppStoreVersionExperimentV2LinkagesRequest>,
     output: __S(
-      416,
-      __c26,
+      432,
+      __c27,
       0,
     ) as any as S.Schema<AppStoreVersionAppStoreVersionExperimentsV2LinkagesResponse>,
     errors: [],
@@ -4370,13 +4482,13 @@ export const listAppStoreVersionAppStoreVersionLocalizationLinkages: API.Paginat
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      432,
-      __c27,
+      448,
+      __c28,
       0,
     ) as any as S.Schema<ListAppStoreVersionAppStoreVersionLocalizationLinkagesRequest>,
     output: __S(
-      416,
-      __c26,
+      432,
+      __c27,
       0,
     ) as any as S.Schema<AppStoreVersionAppStoreVersionLocalizationsLinkagesResponse>,
     errors: [],
@@ -4407,11 +4519,11 @@ export const listAppStoreVersionAppStoreVersionLocalizations: API.PaginatedOpera
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      483,
-      __c30,
+      499,
+      __c31,
       3,
     ) as any as S.Schema<ListAppStoreVersionAppStoreVersionLocalizationsRequest>,
-    output: __S(486, __c30, 6) as any as S.Schema<AppStoreVersionLocalizationsResponse>,
+    output: __S(502, __c31, 6) as any as S.Schema<AppStoreVersionLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4439,8 +4551,8 @@ export const listAppStoreVersionCustomerReviewLinkages: API.PaginatedOperationMe
   AppStoreVersionCustomerReviewsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(512, __c32, 0) as any as S.Schema<ListAppStoreVersionCustomerReviewLinkagesRequest>,
-    output: __S(416, __c26, 0) as any as S.Schema<AppStoreVersionCustomerReviewsLinkagesResponse>,
+    input: __S(528, __c33, 0) as any as S.Schema<ListAppStoreVersionCustomerReviewLinkagesRequest>,
+    output: __S(432, __c27, 0) as any as S.Schema<AppStoreVersionCustomerReviewsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4468,8 +4580,8 @@ export const listAppStoreVersionCustomerReviews: API.PaginatedOperationMethod<
   CustomerReview
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(528, __c33, 0) as any as S.Schema<ListAppStoreVersionCustomerReviewsRequest>,
-    output: __S(534, __c33, 6) as any as S.Schema<CustomerReviewsResponse>,
+    input: __S(544, __c34, 0) as any as S.Schema<ListAppStoreVersionCustomerReviewsRequest>,
+    output: __S(550, __c34, 6) as any as S.Schema<CustomerReviewsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4495,8 +4607,8 @@ export const setAppStoreVersionAppClipDefaultExperience: API.OperationMethod<
   SetAppStoreVersionAppClipDefaultExperienceError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c34, 0) as any as S.Schema<SetAppStoreVersionAppClipDefaultExperienceRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<SetAppStoreVersionAppClipDefaultExperienceResponse>,
+  input: __S(560, __c35, 0) as any as S.Schema<SetAppStoreVersionAppClipDefaultExperienceRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<SetAppStoreVersionAppClipDefaultExperienceResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4513,8 +4625,8 @@ export const setAppStoreVersionBuild: API.OperationMethod<
   SetAppStoreVersionBuildError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c35, 0) as any as S.Schema<SetAppStoreVersionBuildRequest>,
-  output: __S(224, __c14, 0) as any as S.Schema<SetAppStoreVersionBuildResponse>,
+  input: __S(576, __c36, 0) as any as S.Schema<SetAppStoreVersionBuildRequest>,
+  output: __S(240, __c15, 0) as any as S.Schema<SetAppStoreVersionBuildResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4531,7 +4643,7 @@ export const updateAppStoreVersion: API.OperationMethod<
   UpdateAppStoreVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(579, __c36, 3) as any as S.Schema<UpdateAppStoreVersionRequest>,
+  input: __S(595, __c37, 3) as any as S.Schema<UpdateAppStoreVersionRequest>,
   output: __S(49, __c3, 1) as any as S.Schema<AppStoreVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -4575,7 +4687,7 @@ function __c0(j: number): any {
         S.Struct({
           app: __S(1, __c0, 1),
           appStoreVersionLocalizations: S.optional(__S(2, __c0, 2)),
-          build: S.optional(__S(160, __c10, 0)),
+          build: S.optional(__S(208, __c13, 0)),
         }),
       ).annotate({ identifier: "CreateAppStoreVersionRequestDataRelationships" });
     case 4:
@@ -4599,7 +4711,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(128, __c8, 0)),
+          links: S.optional(S.NullOr(__S(128, __c8, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionRelationshipsCustomerReviews" });
   }
@@ -4609,35 +4721,35 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          platform: S.optional(S.String),
-          versionString: S.optional(S.String),
-          appStoreState: S.optional(S.String),
-          appVersionState: S.optional(S.String),
-          copyright: S.optional(S.String),
-          reviewType: S.optional(S.String),
-          releaseType: S.optional(S.String),
-          earliestReleaseDate: S.optional(S.String),
-          usesIdfa: S.optional(S.Boolean),
-          downloadable: S.optional(S.Boolean),
-          createdDate: S.optional(S.String),
+          platform: S.optional(S.NullOr(S.String)),
+          versionString: S.optional(S.NullOr(S.String)),
+          appStoreState: S.optional(S.NullOr(S.String)),
+          appVersionState: S.optional(S.NullOr(S.String)),
+          copyright: S.optional(S.NullOr(S.String)),
+          reviewType: S.optional(S.NullOr(S.String)),
+          releaseType: S.optional(S.NullOr(S.String)),
+          earliestReleaseDate: S.optional(S.NullOr(S.String)),
+          usesIdfa: S.optional(S.NullOr(S.Boolean)),
+          downloadable: S.optional(S.NullOr(S.Boolean)),
+          createdDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppStoreVersionAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(160, __c10, 0)),
-          appStoreVersionLocalizations: S.optional(__S(144, __c9, 0)),
-          build: S.optional(__S(192, __c12, 0)),
-          appStoreVersionPhasedRelease: S.optional(__S(192, __c12, 0)),
-          gameCenterAppVersion: S.optional(__S(192, __c12, 0)),
-          routingAppCoverage: S.optional(__S(192, __c12, 0)),
-          appStoreReviewDetail: S.optional(__S(192, __c12, 0)),
-          appStoreVersionSubmission: S.optional(__S(192, __c12, 0)),
-          appClipDefaultExperience: S.optional(__S(192, __c12, 0)),
-          appStoreVersionExperiments: S.optional(__S(144, __c9, 0)),
-          appStoreVersionExperimentsV2: S.optional(__S(144, __c9, 0)),
-          customerReviews: S.optional(__S(16, __c1, 0)),
-          alternativeDistributionPackage: S.optional(__S(192, __c12, 0)),
+          app: S.optional(S.NullOr(__S(160, __c10, 0))),
+          appStoreVersionLocalizations: S.optional(S.NullOr(__S(144, __c9, 0))),
+          build: S.optional(S.NullOr(__S(192, __c12, 0))),
+          appStoreVersionPhasedRelease: S.optional(S.NullOr(__S(192, __c12, 0))),
+          gameCenterAppVersion: S.optional(S.NullOr(__S(192, __c12, 0))),
+          routingAppCoverage: S.optional(S.NullOr(__S(192, __c12, 0))),
+          appStoreReviewDetail: S.optional(S.NullOr(__S(192, __c12, 0))),
+          appStoreVersionSubmission: S.optional(S.NullOr(__S(192, __c12, 0))),
+          appClipDefaultExperience: S.optional(S.NullOr(__S(192, __c12, 0))),
+          appStoreVersionExperiments: S.optional(S.NullOr(__S(144, __c9, 0))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(144, __c9, 0))),
+          customerReviews: S.optional(S.NullOr(__S(16, __c1, 0))),
+          alternativeDistributionPackage: S.optional(S.NullOr(__S(192, __c12, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionRelationships" });
     case 2:
@@ -4645,9 +4757,9 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(32, __c2, 0)),
-          relationships: S.optional(__S(33, __c2, 1)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(32, __c2, 0))),
+          relationships: S.optional(S.NullOr(__S(33, __c2, 1))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersion" });
   }
@@ -4660,7 +4772,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(34, __c2, 2),
-          included: S.optional(__S(48, __c3, 0)),
+          included: S.optional(S.NullOr(__S(48, __c3, 0))),
           links: __S(80, __c5, 0),
         }),
       ).annotate({ identifier: "AppStoreVersionResponse" });
@@ -4692,9 +4804,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -4716,8 +4828,8 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
   }
@@ -4727,9 +4839,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(128, __c8, 0)),
-          meta: S.optional(__S(97, __c6, 1)),
-          data: S.optional(__S(112, __c7, 0)),
+          links: S.optional(S.NullOr(__S(128, __c8, 0))),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
+          data: S.optional(S.NullOr(__S(112, __c7, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionRelationshipsAppStoreVersionLocalizations" });
   }
@@ -4739,9 +4851,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(64, __c4, 0)),
+          data: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
-      ).annotate({ identifier: "CreateAppStoreVersionRequestDataRelationshipsBuild" });
+      ).annotate({ identifier: "AppStoreVersionRelationshipsApp" });
   }
 }
 function __c11(j: number): any {
@@ -4749,7 +4861,7 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -4759,8 +4871,8 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(128, __c8, 0)),
-          data: S.optional(__S(64, __c4, 0)),
+          links: S.optional(S.NullOr(__S(128, __c8, 0))),
+          data: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionRelationshipsBuild" });
   }
@@ -4770,12 +4882,22 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          data: S.optional(__S(64, __c4, 0)),
+        }),
+      ).annotate({ identifier: "CreateAppStoreVersionRequestDataRelationshipsBuild" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/appStoreVersions/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteAppStoreVersionRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4783,7 +4905,7 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4799,50 +4921,50 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetAppStoreVersionAppStoreVersionPhasedReleaseLinkageRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          uploadedDate: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          expired: S.optional(S.Boolean),
-          minOsVersion: S.optional(S.String),
-          lsMinimumSystemVersion: S.optional(S.String),
-          computedMinMacOsVersion: S.optional(S.String),
-          computedMinVisionOsVersion: S.optional(S.String),
-          iconAssetToken: S.optional(__S(256, __c16, 0)),
-          processingState: S.optional(S.String),
-          buildAudienceType: S.optional(S.String),
-          usesNonExemptEncryption: S.optional(S.Boolean),
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(272, __c17, 0))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BuildAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          preReleaseVersion: S.optional(__S(192, __c12, 0)),
-          individualTesters: S.optional(__S(144, __c9, 0)),
-          betaGroups: S.optional(__S(144, __c9, 0)),
-          betaBuildLocalizations: S.optional(__S(144, __c9, 0)),
-          appEncryptionDeclaration: S.optional(__S(192, __c12, 0)),
-          betaAppReviewSubmission: S.optional(__S(192, __c12, 0)),
-          app: S.optional(__S(192, __c12, 0)),
-          buildBetaDetail: S.optional(__S(192, __c12, 0)),
-          appStoreVersion: S.optional(__S(192, __c12, 0)),
-          icons: S.optional(__S(144, __c9, 0)),
-          buildBundles: S.optional(__S(272, __c17, 0)),
-          buildUpload: S.optional(__S(160, __c10, 0)),
-          perfPowerMetrics: S.optional(__S(16, __c1, 0)),
-          diagnosticSignatures: S.optional(__S(16, __c1, 0)),
+          preReleaseVersion: S.optional(S.NullOr(__S(192, __c12, 0))),
+          individualTesters: S.optional(S.NullOr(__S(144, __c9, 0))),
+          betaGroups: S.optional(S.NullOr(__S(144, __c9, 0))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(144, __c9, 0))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(192, __c12, 0))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(192, __c12, 0))),
+          app: S.optional(S.NullOr(__S(192, __c12, 0))),
+          buildBetaDetail: S.optional(S.NullOr(__S(192, __c12, 0))),
+          appStoreVersion: S.optional(S.NullOr(__S(192, __c12, 0))),
+          icons: S.optional(S.NullOr(__S(144, __c9, 0))),
+          buildBundles: S.optional(S.NullOr(__S(288, __c18, 0))),
+          buildUpload: S.optional(S.NullOr(__S(160, __c10, 0))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(16, __c1, 0))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "BuildRelationships" });
     case 3:
@@ -4850,39 +4972,39 @@ function __c16(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(257, __c16, 1)),
-          relationships: S.optional(__S(258, __c16, 2)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(273, __c17, 1))),
+          relationships: S.optional(S.NullOr(__S(274, __c17, 2))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "Build" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[builds]": S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/appStoreVersions/{id}/build", code: 200 })),
       ).annotate({ identifier: "GetAppStoreVersionBuildRequest" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(259, __c16, 3),
+          data: S.NullOr(__S(275, __c17, 3)),
           links: __S(80, __c5, 0),
         }),
-      ).annotate({ identifier: "BuildWithoutIncludesResponse" });
+      ).annotate({ identifier: "GetAppStoreVersionBuildResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(97, __c6, 1)),
-          data: S.optional(__S(112, __c7, 0)),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
+          data: S.optional(S.NullOr(__S(112, __c7, 0))),
         }),
       ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4898,19 +5020,19 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetAppStoreVersionBuildLinkageRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
+          enabled: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "GameCenterAppVersionAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          compatibilityVersions: S.optional(__S(144, __c9, 0)),
-          appStoreVersion: S.optional(__S(192, __c12, 0)),
+          compatibilityVersions: S.optional(S.NullOr(__S(144, __c9, 0))),
+          appStoreVersion: S.optional(S.NullOr(__S(192, __c12, 0))),
         }),
       ).annotate({ identifier: "GameCenterAppVersionRelationships" });
     case 2:
@@ -4918,9 +5040,9 @@ function __c19(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(304, __c19, 0)),
-          relationships: S.optional(__S(305, __c19, 1)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(320, __c20, 0))),
+          relationships: S.optional(S.NullOr(__S(321, __c20, 1))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "GameCenterAppVersion" });
     case 3:
@@ -4928,12 +5050,12 @@ function __c19(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterAppVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[compatibilityVersions]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -4948,14 +5070,14 @@ function __c19(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(306, __c19, 2),
-          included: S.optional(__S(308, __c19, 4)),
+          data: S.NullOr(__S(322, __c20, 2)),
+          included: S.optional(S.NullOr(__S(324, __c20, 4))),
           links: __S(80, __c5, 0),
         }),
-      ).annotate({ identifier: "GameCenterAppVersionResponse" });
+      ).annotate({ identifier: "GetAppStoreVersionGameCenterAppVersionResponse" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4971,60 +5093,60 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetAppStoreVersionGameCenterAppVersionLinkageRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersion: S.optional(__S(160, __c10, 0)),
+          appStoreVersion: S.optional(S.NullOr(__S(160, __c10, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionSubmissionRelationships" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 2:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(338, __c21, 2)),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(354, __c22, 2))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 4:
-      return S.Array(__S(339, __c21, 3));
+      return S.Array(__S(355, __c22, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 6:
-      return S.Array(__S(341, __c21, 5));
+      return S.Array(__S(357, __c22, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(342, __c21, 6)),
-          warnings: S.optional(__S(342, __c21, 6)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(358, __c22, 6))),
+          warnings: S.optional(S.NullOr(__S(358, __c22, 6))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.Number),
-          fileName: S.optional(S.String),
-          sourceFileChecksum: S.optional(S.String),
-          uploadOperations: S.optional(__S(340, __c21, 4)),
-          assetDeliveryState: S.optional(__S(343, __c21, 7)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(356, __c22, 4))),
+          assetDeliveryState: S.optional(S.NullOr(__S(359, __c22, 7))),
         }),
       ).annotate({ identifier: "RoutingAppCoverageAttributes" });
     case 9:
@@ -5032,9 +5154,9 @@ function __c21(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(344, __c21, 8)),
-          relationships: S.optional(__S(336, __c21, 0)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(360, __c22, 8))),
+          relationships: S.optional(S.NullOr(__S(352, __c22, 0))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "RoutingAppCoverage" });
     case 10:
@@ -5042,12 +5164,12 @@ function __c21(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[routingAppCoverages]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appStoreVersions/{id}/routingAppCoverage", code: 200 }),
         ),
@@ -5057,14 +5179,14 @@ function __c21(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          data: __S(345, __c21, 9),
-          included: S.optional(__S(347, __c21, 11)),
+          data: S.NullOr(__S(361, __c22, 9)),
+          included: S.optional(S.NullOr(__S(363, __c22, 11))),
           links: __S(80, __c5, 0),
         }),
-      ).annotate({ identifier: "RoutingAppCoverageResponse" });
+      ).annotate({ identifier: "GetAppStoreVersionRoutingAppCoverageResponse" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5080,25 +5202,25 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetAppStoreVersionRoutingAppCoverageLinkageRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[state]": S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[state]": S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperimentTreatments]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[controlVersions]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperimentTreatments]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -5113,22 +5235,22 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          platform: S.optional(S.String),
-          trafficProportion: S.optional(S.Number),
-          state: S.optional(S.String),
-          reviewRequired: S.optional(S.Boolean),
-          startDate: S.optional(S.String),
-          endDate: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          trafficProportion: S.optional(S.NullOr(S.Number)),
+          state: S.optional(S.NullOr(S.String)),
+          reviewRequired: S.optional(S.NullOr(S.Boolean)),
+          startDate: S.optional(S.NullOr(S.String)),
+          endDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentV2Attributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(160, __c10, 0)),
-          latestControlVersion: S.optional(__S(160, __c10, 0)),
-          controlVersions: S.optional(__S(272, __c17, 0)),
-          appStoreVersionExperimentTreatments: S.optional(__S(144, __c9, 0)),
+          app: S.optional(S.NullOr(__S(160, __c10, 0))),
+          latestControlVersion: S.optional(S.NullOr(__S(160, __c10, 0))),
+          controlVersions: S.optional(S.NullOr(__S(288, __c18, 0))),
+          appStoreVersionExperimentTreatments: S.optional(S.NullOr(__S(144, __c9, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentV2Relationships" });
     case 3:
@@ -5136,39 +5258,39 @@ function __c23(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(369, __c23, 1)),
-          relationships: S.optional(__S(370, __c23, 2)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(385, __c24, 1))),
+          relationships: S.optional(S.NullOr(__S(386, __c24, 2))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentV2" });
     case 4:
-      return S.Array(__S(371, __c23, 3));
+      return S.Array(__S(387, __c24, 3));
     case 5:
       return S.Array(S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(372, __c23, 4),
-          included: S.optional(__S(373, __c23, 5)),
-          links: __S(384, __c24, 0),
-          meta: S.optional(__S(97, __c6, 1)),
+          data: __S(388, __c24, 4),
+          included: S.optional(S.NullOr(__S(389, __c24, 5))),
+          links: __S(400, __c25, 0),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentsV2Response" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5186,19 +5308,19 @@ function __c25(j: number): any {
       ).annotate({ identifier: "ListAppStoreVersionAppStoreVersionExperimentV2LinkagesRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           data: __S(112, __c7, 0),
-          links: __S(384, __c24, 0),
-          meta: S.optional(__S(97, __c6, 1)),
+          links: __S(400, __c25, 0),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "AppStoreVersionAppStoreVersionExperimentsV2LinkagesResponse" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5216,45 +5338,45 @@ function __c27(j: number): any {
       ).annotate({ identifier: "ListAppStoreVersionAppStoreVersionLocalizationLinkagesRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appStoreVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionLocalizations]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionPhasedReleases]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAppVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[routingAppCoverages]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreReviewDetails]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionSubmissions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appClipDefaultExperiences]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackages]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appStoreVersionExperiments]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperimentsV2]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionLocalizations]": S.optional(S.Number.pipe(T.Query())),
@@ -5262,34 +5384,34 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetAppStoreVersionRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          description: S.optional(S.String),
-          locale: S.optional(S.String),
-          keywords: S.optional(S.String),
-          marketingUrl: S.optional(S.String),
-          promotionalText: S.optional(S.String),
-          supportUrl: S.optional(S.String),
-          whatsNew: S.optional(S.String),
+          description: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          keywords: S.optional(S.NullOr(S.String)),
+          marketingUrl: S.optional(S.NullOr(S.String)),
+          promotionalText: S.optional(S.NullOr(S.String)),
+          supportUrl: S.optional(S.NullOr(S.String)),
+          whatsNew: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppStoreVersionLocalizationAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersion: S.optional(__S(160, __c10, 0)),
-          appScreenshotSets: S.optional(__S(144, __c9, 0)),
-          appPreviewSets: S.optional(__S(144, __c9, 0)),
-          searchKeywords: S.optional(__S(144, __c9, 0)),
-          placements: S.optional(__S(144, __c9, 0)),
+          appStoreVersion: S.optional(S.NullOr(__S(160, __c10, 0))),
+          appScreenshotSets: S.optional(S.NullOr(__S(144, __c9, 0))),
+          appPreviewSets: S.optional(S.NullOr(__S(144, __c9, 0))),
+          searchKeywords: S.optional(S.NullOr(__S(144, __c9, 0))),
+          placements: S.optional(S.NullOr(__S(144, __c9, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionLocalizationRelationships" });
     case 2:
@@ -5297,34 +5419,34 @@ function __c30(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(480, __c30, 0)),
-          relationships: S.optional(__S(481, __c30, 1)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(496, __c31, 0))),
+          relationships: S.optional(S.NullOr(__S(497, __c31, 1))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionLocalization" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[locale]": S.optional(__S(496, __c31, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[locale]": S.optional(__S(512, __c32, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionLocalizations]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appScreenshotSets]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appPreviewSets]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appKeywords]": S.optional(__S(496, __c31, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appKeywords]": S.optional(__S(512, __c32, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appAssetLibraryPlacements]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appScreenshotSets]": S.optional(S.Number.pipe(T.Query())),
           "limit[appPreviewSets]": S.optional(S.Number.pipe(T.Query())),
           "limit[searchKeywords]": S.optional(S.Number.pipe(T.Query())),
@@ -5339,27 +5461,27 @@ function __c30(j: number): any {
         ),
       ).annotate({ identifier: "ListAppStoreVersionAppStoreVersionLocalizationsRequest" });
     case 4:
-      return S.Array(__S(482, __c30, 2));
+      return S.Array(__S(498, __c31, 2));
     case 5:
       return S.Array(S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(484, __c30, 4),
-          included: S.optional(__S(485, __c30, 5)),
-          links: __S(384, __c24, 0),
-          meta: S.optional(__S(97, __c6, 1)),
+          data: __S(500, __c31, 4),
+          included: S.optional(S.NullOr(__S(501, __c31, 5))),
+          links: __S(400, __c25, 0),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "AppStoreVersionLocalizationsResponse" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5377,28 +5499,28 @@ function __c32(j: number): any {
       ).annotate({ identifier: "ListAppStoreVersionCustomerReviewLinkagesRequest" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[rating]": S.optional(__S(496, __c31, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[rating]": S.optional(__S(512, __c32, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[reviewTerritory]": S.optional(
-            __S(496, __c31, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(512, __c32, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "exists[publishedResponse]": S.optional(S.Boolean.pipe(T.Query())),
-          sort: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[customerReviews]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[customerReviewResponses]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/appStoreVersions/{id}/customerReviews", code: 200 }),
@@ -5407,19 +5529,19 @@ function __c33(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rating: S.optional(S.Number),
-          title: S.optional(S.String),
-          body: S.optional(S.String),
-          reviewerNickname: S.optional(S.String),
-          createdDate: S.optional(S.String),
-          territory: S.optional(S.String),
+          rating: S.optional(S.NullOr(S.Number)),
+          title: S.optional(S.NullOr(S.String)),
+          body: S.optional(S.NullOr(S.String)),
+          reviewerNickname: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          territory: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CustomerReviewAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(192, __c12, 0)),
-          reviewTerritory: S.optional(__S(160, __c10, 0)),
+          response: S.optional(S.NullOr(__S(192, __c12, 0))),
+          reviewTerritory: S.optional(S.NullOr(__S(160, __c10, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationships" });
     case 3:
@@ -5427,27 +5549,27 @@ function __c33(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(529, __c33, 1)),
-          relationships: S.optional(__S(530, __c33, 2)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(545, __c34, 1))),
+          relationships: S.optional(S.NullOr(__S(546, __c34, 2))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "CustomerReview" });
     case 4:
-      return S.Array(__S(531, __c33, 3));
+      return S.Array(__S(547, __c34, 3));
     case 5:
       return S.Array(S.Unknown);
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(532, __c33, 4),
-          included: S.optional(__S(533, __c33, 5)),
-          links: __S(384, __c24, 0),
-          meta: S.optional(__S(97, __c6, 1)),
+          data: __S(548, __c34, 4),
+          included: S.optional(S.NullOr(__S(549, __c34, 5))),
+          links: __S(400, __c25, 0),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "CustomerReviewsResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5464,7 +5586,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "SetAppStoreVersionAppClipDefaultExperienceRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5481,7 +5603,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "SetAppStoreVersionBuildRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5498,8 +5620,8 @@ function __c36(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          build: S.optional(__S(160, __c10, 0)),
-          appClipDefaultExperience: S.optional(__S(160, __c10, 0)),
+          build: S.optional(__S(208, __c13, 0)),
+          appClipDefaultExperience: S.optional(__S(208, __c13, 0)),
         }),
       ).annotate({ identifier: "UpdateAppStoreVersionRequestDataRelationships" });
     case 2:
@@ -5507,45 +5629,45 @@ function __c36(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(576, __c36, 0)),
-          relationships: S.optional(__S(577, __c36, 1)),
+          attributes: S.optional(__S(592, __c37, 0)),
+          relationships: S.optional(__S(593, __c37, 1)),
         }),
       ).annotate({ identifier: "UpdateAppStoreVersionRequestData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(578, __c36, 2),
+          data: __S(594, __c37, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appStoreVersions/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppStoreVersionRequest" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hash: S.optional(S.String),
-          algorithm: S.optional(S.String),
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ChecksumsFile" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          file: S.optional(__S(592, __c37, 0)),
-          composite: S.optional(__S(592, __c37, 0)),
+          file: S.optional(S.NullOr(__S(608, __c38, 0))),
+          composite: S.optional(S.NullOr(__S(608, __c38, 0))),
         }),
       ).annotate({ identifier: "Checksums" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sourceFileChecksum: S.optional(__S(593, __c37, 1)),
+          sourceFileChecksum: S.optional(S.NullOr(__S(609, __c38, 1))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          versions: S.optional(__S(144, __c9, 0)),
+          versions: S.optional(S.NullOr(__S(144, __c9, 0))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageRelationships" });
     case 4:
@@ -5553,9 +5675,9 @@ function __c37(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(594, __c37, 2)),
-          relationships: S.optional(__S(595, __c37, 3)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(610, __c38, 2))),
+          relationships: S.optional(S.NullOr(__S(611, __c38, 3))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackage" });
     case 5:
@@ -5563,12 +5685,12 @@ function __c37(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[alternativeDistributionPackages]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackageVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[versions]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5581,19 +5703,19 @@ function __c37(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          urlExpirationDate: S.optional(S.String),
-          version: S.optional(S.String),
-          fileChecksum: S.optional(S.String),
-          state: S.optional(S.String),
+          url: S.optional(S.NullOr(S.String)),
+          urlExpirationDate: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.NullOr(S.String)),
+          fileChecksum: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionAttributes" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          variants: S.optional(__S(144, __c9, 0)),
-          deltas: S.optional(__S(144, __c9, 0)),
-          alternativeDistributionPackage: S.optional(__S(160, __c10, 0)),
+          variants: S.optional(S.NullOr(__S(144, __c9, 0))),
+          deltas: S.optional(S.NullOr(__S(144, __c9, 0))),
+          alternativeDistributionPackage: S.optional(S.NullOr(__S(160, __c10, 0))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionRelationships" });
     case 8:
@@ -5601,24 +5723,24 @@ function __c37(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(598, __c37, 6)),
-          relationships: S.optional(__S(599, __c37, 7)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(614, __c38, 6))),
+          relationships: S.optional(S.NullOr(__S(615, __c38, 7))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersion" });
     case 9:
-      return S.Array(__S(600, __c37, 8));
+      return S.Array(__S(616, __c38, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(596, __c37, 4),
-          included: S.optional(__S(601, __c37, 9)),
+          data: S.NullOr(__S(612, __c38, 4)),
+          included: S.optional(S.NullOr(__S(617, __c38, 9))),
           links: __S(80, __c5, 0),
         }),
-      ).annotate({ identifier: "AlternativeDistributionPackageResponse" });
+      ).annotate({ identifier: "GetAppStoreVersionAlternativeDistributionPackageResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5634,32 +5756,32 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetAppStoreVersionAlternativeDistributionPackageLinkageRequest" });
   }
 }
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(64, __c4, 0),
-          links: __S(80, __c5, 0),
-        }),
-      ).annotate({ identifier: "AppStoreVersionAlternativeDistributionPackageLinkageResponse" });
-  }
-}
 function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
+          data: S.NullOr(__S(64, __c4, 0)),
+          links: __S(80, __c5, 0),
+        }),
+      ).annotate({ identifier: "GetAppStoreVersionAlternativeDistributionPackageLinkageResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          action: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appClip: S.optional(__S(160, __c10, 0)),
-          releaseWithAppStoreVersion: S.optional(__S(192, __c12, 0)),
-          appClipDefaultExperienceLocalizations: S.optional(__S(144, __c9, 0)),
-          appClipAppStoreReviewDetail: S.optional(__S(192, __c12, 0)),
+          appClip: S.optional(S.NullOr(__S(160, __c10, 0))),
+          releaseWithAppStoreVersion: S.optional(S.NullOr(__S(192, __c12, 0))),
+          appClipDefaultExperienceLocalizations: S.optional(S.NullOr(__S(144, __c9, 0))),
+          appClipAppStoreReviewDetail: S.optional(S.NullOr(__S(192, __c12, 0))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceRelationships" });
     case 2:
@@ -5667,9 +5789,9 @@ function __c40(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(640, __c40, 0)),
-          relationships: S.optional(__S(641, __c40, 1)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(656, __c41, 0))),
+          relationships: S.optional(S.NullOr(__S(657, __c41, 1))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperience" });
     case 3:
@@ -5677,19 +5799,19 @@ function __c40(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appClipDefaultExperiences]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appClips]": S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appClips]": S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appClipDefaultExperienceLocalizations]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appClipAppStoreReviewDetails]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appClipDefaultExperienceLocalizations]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5704,14 +5826,14 @@ function __c40(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(642, __c40, 2),
-          included: S.optional(__S(644, __c40, 4)),
+          data: S.NullOr(__S(658, __c41, 2)),
+          included: S.optional(S.NullOr(__S(660, __c41, 4))),
           links: __S(80, __c5, 0),
         }),
-      ).annotate({ identifier: "AppClipDefaultExperienceResponse" });
+      ).annotate({ identifier: "GetAppStoreVersionAppClipDefaultExperienceResponse" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5727,26 +5849,26 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GetAppStoreVersionAppClipDefaultExperienceLinkageRequest" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contactFirstName: S.optional(S.String),
-          contactLastName: S.optional(S.String),
-          contactPhone: S.optional(S.String),
-          contactEmail: S.optional(S.String),
-          demoAccountName: S.optional(S.String),
-          demoAccountPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          demoAccountRequired: S.optional(S.Boolean),
-          notes: S.optional(S.String),
+          contactFirstName: S.optional(S.NullOr(S.String)),
+          contactLastName: S.optional(S.NullOr(S.String)),
+          contactPhone: S.optional(S.NullOr(S.String)),
+          contactEmail: S.optional(S.NullOr(S.String)),
+          demoAccountName: S.optional(S.NullOr(S.String)),
+          demoAccountPassword: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          demoAccountRequired: S.optional(S.NullOr(S.Boolean)),
+          notes: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppStoreReviewDetailAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersion: S.optional(__S(160, __c10, 0)),
-          appStoreReviewAttachments: S.optional(__S(144, __c9, 0)),
+          appStoreVersion: S.optional(S.NullOr(__S(160, __c10, 0))),
+          appStoreReviewAttachments: S.optional(S.NullOr(__S(144, __c9, 0))),
         }),
       ).annotate({ identifier: "AppStoreReviewDetailRelationships" });
     case 2:
@@ -5754,9 +5876,9 @@ function __c42(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(672, __c42, 0)),
-          relationships: S.optional(__S(673, __c42, 1)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(688, __c43, 0))),
+          relationships: S.optional(S.NullOr(__S(689, __c43, 1))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "AppStoreReviewDetail" });
     case 3:
@@ -5764,15 +5886,15 @@ function __c42(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appStoreReviewDetails]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreReviewAttachments]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appStoreReviewAttachments]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5787,14 +5909,14 @@ function __c42(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(674, __c42, 2),
-          included: S.optional(__S(676, __c42, 4)),
+          data: S.NullOr(__S(690, __c43, 2)),
+          included: S.optional(S.NullOr(__S(692, __c43, 4))),
           links: __S(80, __c5, 0),
         }),
-      ).annotate({ identifier: "AppStoreReviewDetailResponse" });
+      ).annotate({ identifier: "GetAppStoreVersionAppStoreReviewDetailResponse" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5810,15 +5932,15 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetAppStoreVersionAppStoreReviewDetailLinkageRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          phasedReleaseState: S.optional(S.String),
-          startDate: S.optional(S.String),
-          totalPauseDuration: S.optional(S.Number),
-          currentDayNumber: S.optional(S.Number),
+          phasedReleaseState: S.optional(S.NullOr(S.String)),
+          startDate: S.optional(S.NullOr(S.String)),
+          totalPauseDuration: S.optional(S.NullOr(S.Number)),
+          currentDayNumber: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "AppStoreVersionPhasedReleaseAttributes" });
     case 1:
@@ -5826,8 +5948,8 @@ function __c44(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(704, __c44, 0)),
-          links: S.optional(__S(176, __c11, 0)),
+          attributes: S.optional(S.NullOr(__S(720, __c45, 0))),
+          links: S.optional(S.NullOr(__S(176, __c11, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionPhasedRelease" });
     case 2:
@@ -5835,7 +5957,7 @@ function __c44(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appStoreVersionPhasedReleases]": S.optional(
-            __S(464, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(480, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({
@@ -5848,10 +5970,10 @@ function __c44(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(705, __c44, 1),
+          data: S.NullOr(__S(721, __c45, 1)),
           links: __S(80, __c5, 0),
         }),
-      ).annotate({ identifier: "AppStoreVersionPhasedReleaseWithoutIncludesResponse" });
+      ).annotate({ identifier: "GetAppStoreVersionAppStoreVersionPhasedReleaseResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

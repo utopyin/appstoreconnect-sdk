@@ -87,18 +87,18 @@ export interface CreateCertificateRequest {
 export type CertificateType = "certificates";
 export type BundleIdPlatform = "IOS" | "MAC_OS" | "UNIVERSAL";
 export interface CertificateAttributes {
-  name?: string | undefined;
-  certificateType?: CertificateType2 | undefined;
-  displayName?: string | undefined;
-  serialNumber?: string | undefined;
-  platform?: BundleIdPlatform | undefined;
-  expirationDate?: string | undefined;
-  certificateContent?: string | undefined;
-  activated?: boolean | undefined;
+  name?: string | null | undefined;
+  certificateType?: CertificateType2 | null | undefined;
+  displayName?: string | null | undefined;
+  serialNumber?: string | null | undefined;
+  platform?: BundleIdPlatform | null | undefined;
+  expirationDate?: string | null | undefined;
+  certificateContent?: string | null | undefined;
+  activated?: boolean | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type CertificateRelationshipsPassTypeIdDataType = "passTypeIds";
 export interface CertificateRelationshipsPassTypeIdData {
@@ -106,31 +106,31 @@ export interface CertificateRelationshipsPassTypeIdData {
   id: string;
 }
 export interface CertificateRelationshipsPassTypeId {
-  links?: RelationshipLinks | undefined;
-  data?: CertificateRelationshipsPassTypeIdData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CertificateRelationshipsPassTypeIdData | null | undefined;
 }
 export interface CertificateRelationships {
-  passTypeId?: CertificateRelationshipsPassTypeId | undefined;
+  passTypeId?: CertificateRelationshipsPassTypeId | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface Certificate {
   type: CertificateType;
   id: string;
-  attributes?: CertificateAttributes | undefined;
-  relationships?: CertificateRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CertificateAttributes | null | undefined;
+  relationships?: CertificateRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type PassTypeIdType = "passTypeIds";
 export interface PassTypeIdAttributes {
-  name?: string | undefined;
-  identifier?: string | undefined;
+  name?: string | null | undefined;
+  identifier?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -143,19 +143,19 @@ export interface PassTypeIdRelationshipsCertificatesDataItem {
 export type PassTypeIdRelationshipsCertificatesDataList =
   Array<PassTypeIdRelationshipsCertificatesDataItem>;
 export interface PassTypeIdRelationshipsCertificates {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: PassTypeIdRelationshipsCertificatesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: PassTypeIdRelationshipsCertificatesDataList | null | undefined;
 }
 export interface PassTypeIdRelationships {
-  certificates?: PassTypeIdRelationshipsCertificates | undefined;
+  certificates?: PassTypeIdRelationshipsCertificates | null | undefined;
 }
 export interface PassTypeId {
   type: PassTypeIdType;
   id: string;
-  attributes?: PassTypeIdAttributes | undefined;
-  relationships?: PassTypeIdRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: PassTypeIdAttributes | null | undefined;
+  relationships?: PassTypeIdRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CertificateResponseIncludedList = Array<PassTypeId>;
 export interface DocumentLinks {
@@ -163,7 +163,7 @@ export interface DocumentLinks {
 }
 export interface CertificateResponse {
   data: Certificate;
-  included?: CertificateResponseIncludedList | undefined;
+  included?: CertificateResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteCertificateRequest {
@@ -238,23 +238,23 @@ export interface GetCertificatePassTypeIdRequest {
   /** maximum number of related certificates returned (when they are included) */
   "limit[certificates]"?: number | undefined;
 }
-export type PassTypeIdResponseIncludedList = Array<Certificate>;
-export interface PassTypeIdResponse {
-  data: PassTypeId;
-  included?: PassTypeIdResponseIncludedList | undefined;
+export type GetCertificatePassTypeIdResponseIncludedList = Array<Certificate>;
+export interface GetCertificatePassTypeIdResponse {
+  data: PassTypeId | null;
+  included?: GetCertificatePassTypeIdResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface GetCertificatePassTypeIdLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type CertificatePassTypeIdLinkageResponseDataType = "passTypeIds";
-export interface CertificatePassTypeIdLinkageResponseData {
-  type: CertificatePassTypeIdLinkageResponseDataType;
+export type GetCertificatePassTypeIdLinkageResponseDataType = "passTypeIds";
+export interface GetCertificatePassTypeIdLinkageResponseData {
+  type: GetCertificatePassTypeIdLinkageResponseDataType;
   id: string;
 }
-export interface CertificatePassTypeIdLinkageResponse {
-  data: CertificatePassTypeIdLinkageResponseData;
+export interface GetCertificatePassTypeIdLinkageResponse {
+  data: GetCertificatePassTypeIdLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type ListCertificatesRequestFilterDisplayNameList = Array<string>;
@@ -341,14 +341,14 @@ export type CertificatesResponseDataList = Array<Certificate>;
 export type CertificatesResponseIncludedList = Array<PassTypeId>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface CertificatesResponse {
   data: CertificatesResponseDataList;
-  included?: CertificatesResponseIncludedList | undefined;
+  included?: CertificatesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateCertificateRequestDataType = "certificates";
 export interface UpdateCertificateRequestDataAttributes {
@@ -422,12 +422,12 @@ export type GetCertificatePassTypeIdError = AppStoreConnectOpError;
 /** [GET /v1/certificates/{id}/passTypeId](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-certificates-_id_-passtypeid) */
 export const getCertificatePassTypeId: API.OperationMethod<
   GetCertificatePassTypeIdRequest,
-  PassTypeIdResponse,
+  GetCertificatePassTypeIdResponse,
   GetCertificatePassTypeIdError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<GetCertificatePassTypeIdRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<PassTypeIdResponse>,
+  output: __S(145, __c9, 1) as any as S.Schema<GetCertificatePassTypeIdResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -440,12 +440,12 @@ export type GetCertificatePassTypeIdLinkageError = AppStoreConnectOpError;
 /** [GET /v1/certificates/{id}/relationships/passTypeId](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-certificates-_id_-relationships-passtypeid) */
 export const getCertificatePassTypeIdLinkage: API.OperationMethod<
   GetCertificatePassTypeIdLinkageRequest,
-  CertificatePassTypeIdLinkageResponse,
+  GetCertificatePassTypeIdLinkageResponse,
   GetCertificatePassTypeIdLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<GetCertificatePassTypeIdLinkageRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<CertificatePassTypeIdLinkageResponse>,
+  output: __S(177, __c11, 1) as any as S.Schema<GetCertificatePassTypeIdLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -566,40 +566,40 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          certificateType: S.optional(S.String),
-          displayName: S.optional(S.String),
-          serialNumber: S.optional(S.String),
-          platform: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          certificateContent: S.optional(S.String),
-          activated: S.optional(S.Boolean),
+          name: S.optional(S.NullOr(S.String)),
+          certificateType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          serialNumber: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          certificateContent: S.optional(S.NullOr(S.String)),
+          activated: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CertificateAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(49, __c3, 1)),
-          data: S.optional(__S(16, __c1, 0)),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "CertificateRelationshipsPassTypeId" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          passTypeId: S.optional(__S(50, __c3, 2)),
+          passTypeId: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "CertificateRelationships" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -607,24 +607,24 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(48, __c3, 0)),
-          relationships: S.optional(__S(51, __c3, 3)),
-          links: S.optional(__S(52, __c3, 4)),
+          attributes: S.optional(S.NullOr(__S(48, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(51, __c3, 3))),
+          links: S.optional(S.NullOr(__S(52, __c3, 4))),
         }),
       ).annotate({ identifier: "Certificate" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          identifier: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          identifier: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PassTypeIdAttributes" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 8:
@@ -638,15 +638,15 @@ function __c3(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(49, __c3, 1)),
-          meta: S.optional(__S(56, __c3, 8)),
-          data: S.optional(__S(57, __c3, 9)),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          meta: S.optional(S.NullOr(__S(56, __c3, 8))),
+          data: S.optional(S.NullOr(__S(57, __c3, 9))),
         }),
       ).annotate({ identifier: "PassTypeIdRelationshipsCertificates" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          certificates: S.optional(__S(58, __c3, 10)),
+          certificates: S.optional(S.NullOr(__S(58, __c3, 10))),
         }),
       ).annotate({ identifier: "PassTypeIdRelationships" });
     case 12:
@@ -654,9 +654,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(54, __c3, 6)),
-          relationships: S.optional(__S(59, __c3, 11)),
-          links: S.optional(__S(52, __c3, 4)),
+          attributes: S.optional(S.NullOr(__S(54, __c3, 6))),
+          relationships: S.optional(S.NullOr(__S(59, __c3, 11))),
+          links: S.optional(S.NullOr(__S(52, __c3, 4))),
         }),
       ).annotate({ identifier: "PassTypeId" });
   }
@@ -673,7 +673,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(53, __c3, 5),
-          included: S.optional(__S(64, __c4, 0)),
+          included: S.optional(S.NullOr(__S(64, __c4, 0))),
           links: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "CertificateResponse" });
@@ -725,11 +725,11 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(60, __c3, 12),
-          included: S.optional(__S(160, __c10, 0)),
+          data: S.NullOr(__S(60, __c3, 12)),
+          included: S.optional(S.NullOr(__S(160, __c10, 0))),
           links: __S(32, __c2, 0),
         }),
-      ).annotate({ identifier: "PassTypeIdResponse" });
+      ).annotate({ identifier: "GetCertificatePassTypeIdResponse" });
   }
 }
 function __c10(j: number): any {
@@ -755,10 +755,10 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c1, 0),
+          data: S.NullOr(__S(16, __c1, 0)),
           links: __S(32, __c2, 0),
         }),
-      ).annotate({ identifier: "CertificatePassTypeIdLinkageResponse" });
+      ).annotate({ identifier: "GetCertificatePassTypeIdLinkageResponse" });
   }
 }
 function __c12(j: number): any {
@@ -788,17 +788,17 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           data: __S(160, __c10, 0),
-          included: S.optional(__S(64, __c4, 0)),
+          included: S.optional(S.NullOr(__S(64, __c4, 0))),
           links: __S(194, __c12, 2),
-          meta: S.optional(__S(56, __c3, 8)),
+          meta: S.optional(S.NullOr(__S(56, __c3, 8))),
         }),
       ).annotate({ identifier: "CertificatesResponse" });
   }

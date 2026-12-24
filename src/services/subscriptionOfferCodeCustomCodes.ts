@@ -62,11 +62,11 @@ export interface CreateSubscriptionOfferCodeCustomCodeRequest {
 }
 export type SubscriptionOfferCodeCustomCodeType = "subscriptionOfferCodeCustomCodes";
 export interface SubscriptionOfferCodeCustomCodeAttributes {
-  customCode?: string | undefined;
-  numberOfCodes?: number | undefined;
-  createdDate?: string | undefined;
-  expirationDate?: string | undefined;
-  active?: boolean | undefined;
+  customCode?: string | null | undefined;
+  numberOfCodes?: number | null | undefined;
+  createdDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  active?: boolean | null | undefined;
 }
 export type SubscriptionOfferCodeCustomCodeRelationshipsOfferCodeDataType =
   "subscriptionOfferCodes";
@@ -75,20 +75,20 @@ export interface SubscriptionOfferCodeCustomCodeRelationshipsOfferCodeData {
   id: string;
 }
 export interface SubscriptionOfferCodeCustomCodeRelationshipsOfferCode {
-  data?: SubscriptionOfferCodeCustomCodeRelationshipsOfferCodeData | undefined;
+  data?: SubscriptionOfferCodeCustomCodeRelationshipsOfferCodeData | null | undefined;
 }
 export interface SubscriptionOfferCodeCustomCodeRelationships {
-  offerCode?: SubscriptionOfferCodeCustomCodeRelationshipsOfferCode | undefined;
+  offerCode?: SubscriptionOfferCodeCustomCodeRelationshipsOfferCode | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface SubscriptionOfferCodeCustomCode {
   type: SubscriptionOfferCodeCustomCodeType;
   id: string;
-  attributes?: SubscriptionOfferCodeCustomCodeAttributes | undefined;
-  relationships?: SubscriptionOfferCodeCustomCodeRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionOfferCodeCustomCodeAttributes | null | undefined;
+  relationships?: SubscriptionOfferCodeCustomCodeRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionOfferCodeType = "subscriptionOfferCodes";
 export type SubscriptionCustomerEligibility = "NEW" | "EXISTING" | "EXPIRED";
@@ -107,18 +107,21 @@ export type SubscriptionOfferDuration =
 export type SubscriptionOfferMode = "PAY_AS_YOU_GO" | "PAY_UP_FRONT" | "FREE_TRIAL";
 export type SubscriptionPlanType = "MONTHLY" | "UPFRONT";
 export interface SubscriptionOfferCodeAttributes {
-  name?: string | undefined;
-  customerEligibilities?: SubscriptionOfferCodeAttributesCustomerEligibilitiesList | undefined;
-  offerEligibility?: SubscriptionOfferEligibility | undefined;
-  duration?: SubscriptionOfferDuration | undefined;
-  offerMode?: SubscriptionOfferMode | undefined;
-  numberOfPeriods?: number | undefined;
-  totalNumberOfCodes?: number | undefined;
-  productionCodeCount?: number | undefined;
-  sandboxCodeCount?: number | undefined;
-  active?: boolean | undefined;
-  autoRenewEnabled?: boolean | undefined;
-  targetSubscriptionPlanType?: SubscriptionPlanType | undefined;
+  name?: string | null | undefined;
+  customerEligibilities?:
+    | SubscriptionOfferCodeAttributesCustomerEligibilitiesList
+    | null
+    | undefined;
+  offerEligibility?: SubscriptionOfferEligibility | null | undefined;
+  duration?: SubscriptionOfferDuration | null | undefined;
+  offerMode?: SubscriptionOfferMode | null | undefined;
+  numberOfPeriods?: number | null | undefined;
+  totalNumberOfCodes?: number | null | undefined;
+  productionCodeCount?: number | null | undefined;
+  sandboxCodeCount?: number | null | undefined;
+  active?: boolean | null | undefined;
+  autoRenewEnabled?: boolean | null | undefined;
+  targetSubscriptionPlanType?: SubscriptionPlanType | null | undefined;
 }
 export type SubscriptionOfferCodeRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionOfferCodeRelationshipsSubscriptionData {
@@ -126,16 +129,16 @@ export interface SubscriptionOfferCodeRelationshipsSubscriptionData {
   id: string;
 }
 export interface SubscriptionOfferCodeRelationshipsSubscription {
-  data?: SubscriptionOfferCodeRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionOfferCodeRelationshipsSubscriptionData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -149,9 +152,9 @@ export interface SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataItem {
 export type SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataList =
   Array<SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataItem>;
 export interface SubscriptionOfferCodeRelationshipsOneTimeUseCodes {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataList | null | undefined;
 }
 export type SubscriptionOfferCodeRelationshipsCustomCodesDataItemType =
   "subscriptionOfferCodeCustomCodes";
@@ -162,9 +165,9 @@ export interface SubscriptionOfferCodeRelationshipsCustomCodesDataItem {
 export type SubscriptionOfferCodeRelationshipsCustomCodesDataList =
   Array<SubscriptionOfferCodeRelationshipsCustomCodesDataItem>;
 export interface SubscriptionOfferCodeRelationshipsCustomCodes {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionOfferCodeRelationshipsCustomCodesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionOfferCodeRelationshipsCustomCodesDataList | null | undefined;
 }
 export type SubscriptionOfferCodeRelationshipsPricesDataItemType = "subscriptionOfferCodePrices";
 export interface SubscriptionOfferCodeRelationshipsPricesDataItem {
@@ -174,22 +177,22 @@ export interface SubscriptionOfferCodeRelationshipsPricesDataItem {
 export type SubscriptionOfferCodeRelationshipsPricesDataList =
   Array<SubscriptionOfferCodeRelationshipsPricesDataItem>;
 export interface SubscriptionOfferCodeRelationshipsPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionOfferCodeRelationshipsPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionOfferCodeRelationshipsPricesDataList | null | undefined;
 }
 export interface SubscriptionOfferCodeRelationships {
-  subscription?: SubscriptionOfferCodeRelationshipsSubscription | undefined;
-  oneTimeUseCodes?: SubscriptionOfferCodeRelationshipsOneTimeUseCodes | undefined;
-  customCodes?: SubscriptionOfferCodeRelationshipsCustomCodes | undefined;
-  prices?: SubscriptionOfferCodeRelationshipsPrices | undefined;
+  subscription?: SubscriptionOfferCodeRelationshipsSubscription | null | undefined;
+  oneTimeUseCodes?: SubscriptionOfferCodeRelationshipsOneTimeUseCodes | null | undefined;
+  customCodes?: SubscriptionOfferCodeRelationshipsCustomCodes | null | undefined;
+  prices?: SubscriptionOfferCodeRelationshipsPrices | null | undefined;
 }
 export interface SubscriptionOfferCode {
   type: SubscriptionOfferCodeType;
   id: string;
-  attributes?: SubscriptionOfferCodeAttributes | undefined;
-  relationships?: SubscriptionOfferCodeRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionOfferCodeAttributes | null | undefined;
+  relationships?: SubscriptionOfferCodeRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionOfferCodeCustomCodeResponseIncludedList = Array<SubscriptionOfferCode>;
 export interface DocumentLinks {
@@ -197,7 +200,7 @@ export interface DocumentLinks {
 }
 export interface SubscriptionOfferCodeCustomCodeResponse {
   data: SubscriptionOfferCodeCustomCode;
-  included?: SubscriptionOfferCodeCustomCodeResponseIncludedList | undefined;
+  included?: SubscriptionOfferCodeCustomCodeResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetSubscriptionOfferCodeCustomCodeRequestFieldsSubscriptionOfferCodeCustomCodesItem =
@@ -374,29 +377,29 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customCode: S.optional(S.String),
-          numberOfCodes: S.optional(S.Number),
-          createdDate: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          active: S.optional(S.Boolean),
+          customCode: S.optional(S.NullOr(S.String)),
+          numberOfCodes: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          active: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeCustomCodeAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c1, 0)),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeCustomCodeRelationshipsOfferCode" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          offerCode: S.optional(__S(34, __c1, 2)),
+          offerCode: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeCustomCodeRelationships" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -404,9 +407,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(33, __c1, 1)),
-          relationships: S.optional(__S(35, __c1, 3)),
-          links: S.optional(__S(36, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(33, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(35, __c1, 3))),
+          links: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeCustomCode" });
     case 6:
@@ -414,33 +417,33 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          customerEligibilities: S.optional(__S(38, __c1, 6)),
-          offerEligibility: S.optional(S.String),
-          duration: S.optional(S.String),
-          offerMode: S.optional(S.String),
-          numberOfPeriods: S.optional(S.Number),
-          totalNumberOfCodes: S.optional(S.Number),
-          productionCodeCount: S.optional(S.Number),
-          sandboxCodeCount: S.optional(S.Number),
-          active: S.optional(S.Boolean),
-          autoRenewEnabled: S.optional(S.Boolean),
-          targetSubscriptionPlanType: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          customerEligibilities: S.optional(S.NullOr(__S(38, __c1, 6))),
+          offerEligibility: S.optional(S.NullOr(S.String)),
+          duration: S.optional(S.NullOr(S.String)),
+          offerMode: S.optional(S.NullOr(S.String)),
+          numberOfPeriods: S.optional(S.NullOr(S.Number)),
+          totalNumberOfCodes: S.optional(S.NullOr(S.Number)),
+          productionCodeCount: S.optional(S.NullOr(S.Number)),
+          sandboxCodeCount: S.optional(S.NullOr(S.Number)),
+          active: S.optional(S.NullOr(S.Boolean)),
+          autoRenewEnabled: S.optional(S.NullOr(S.Boolean)),
+          targetSubscriptionPlanType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeAttributes" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 10:
@@ -454,18 +457,18 @@ function __c1(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(40, __c1, 8)),
-          meta: S.optional(__S(42, __c1, 10)),
-          data: S.optional(__S(43, __c1, 11)),
+          links: S.optional(S.NullOr(__S(40, __c1, 8))),
+          meta: S.optional(S.NullOr(__S(42, __c1, 10))),
+          data: S.optional(S.NullOr(__S(43, __c1, 11))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeRelationshipsOneTimeUseCodes" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          subscription: S.optional(__S(34, __c1, 2)),
-          oneTimeUseCodes: S.optional(__S(44, __c1, 12)),
-          customCodes: S.optional(__S(44, __c1, 12)),
-          prices: S.optional(__S(44, __c1, 12)),
+          subscription: S.optional(S.NullOr(__S(34, __c1, 2))),
+          oneTimeUseCodes: S.optional(S.NullOr(__S(44, __c1, 12))),
+          customCodes: S.optional(S.NullOr(__S(44, __c1, 12))),
+          prices: S.optional(S.NullOr(__S(44, __c1, 12))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeRelationships" });
     case 14:
@@ -473,9 +476,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(39, __c1, 7)),
-          relationships: S.optional(__S(45, __c1, 13)),
-          links: S.optional(__S(36, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(39, __c1, 7))),
+          relationships: S.optional(S.NullOr(__S(45, __c1, 13))),
+          links: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCode" });
     case 15:
@@ -490,7 +493,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(37, __c1, 5),
-          included: S.optional(__S(47, __c1, 15)),
+          included: S.optional(S.NullOr(__S(47, __c1, 15))),
           links: __S(48, __c1, 16),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeCustomCodeResponse" });

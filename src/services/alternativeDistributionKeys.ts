@@ -57,16 +57,16 @@ export interface CreateAlternativeDistributionKeyRequest {
 }
 export type AlternativeDistributionKeyType = "alternativeDistributionKeys";
 export interface AlternativeDistributionKeyAttributes {
-  publicKey?: string | undefined;
+  publicKey?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AlternativeDistributionKey {
   type: AlternativeDistributionKeyType;
   id: string;
-  attributes?: AlternativeDistributionKeyAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AlternativeDistributionKeyAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -112,13 +112,13 @@ export interface ListAlternativeDistributionKeysRequest {
 export type AlternativeDistributionKeysResponseDataList = Array<AlternativeDistributionKey>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -126,7 +126,7 @@ export interface PagingInformation {
 export interface AlternativeDistributionKeysResponse {
   data: AlternativeDistributionKeysResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type CreateAlternativeDistributionKeyError = AppStoreConnectOpError;
 /** [POST /v1/alternativeDistributionKeys](https://developer.apple.com/documentation/appstoreconnectapi/post-v1-alternativedistributionkeys) */
@@ -277,13 +277,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publicKey: S.optional(S.String),
+          publicKey: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AlternativeDistributionKeyAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -291,8 +291,8 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(16, __c2, 0)),
-          links: S.optional(__S(17, __c2, 1)),
+          attributes: S.optional(S.NullOr(__S(16, __c2, 0))),
+          links: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
       ).annotate({ identifier: "AlternativeDistributionKey" });
   }
@@ -351,16 +351,16 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 4:
@@ -374,7 +374,7 @@ function __c6(j: number): any {
         S.Struct({
           data: __S(49, __c6, 1),
           links: __S(50, __c6, 2),
-          meta: S.optional(__S(52, __c6, 4)),
+          meta: S.optional(S.NullOr(__S(52, __c6, 4))),
         }),
       ).annotate({ identifier: "AlternativeDistributionKeysResponse" });
   }

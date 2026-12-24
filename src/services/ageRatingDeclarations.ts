@@ -339,55 +339,65 @@ export type AgeRatingDeclarationAttributesKoreaAgeRatingOverride =
   | "FIFTEEN_PLUS"
   | "NINETEEN_PLUS";
 export interface AgeRatingDeclarationAttributes {
-  advertising?: boolean | undefined;
+  advertising?: boolean | null | undefined;
   alcoholTobaccoOrDrugUseOrReferences?:
     | AgeRatingDeclarationAttributesAlcoholTobaccoOrDrugUseOrReferences
+    | null
     | undefined;
-  contests?: AgeRatingDeclarationAttributesContests | undefined;
-  datingAndRelationships?: boolean | undefined;
-  gambling?: boolean | undefined;
-  gamblingSimulated?: AgeRatingDeclarationAttributesGamblingSimulated | undefined;
-  gunsOrOtherWeapons?: AgeRatingDeclarationAttributesGunsOrOtherWeapons | undefined;
-  healthOrWellnessTopics?: boolean | undefined;
-  kidsAgeBand?: KidsAgeBand | undefined;
-  lootBox?: boolean | undefined;
+  contests?: AgeRatingDeclarationAttributesContests | null | undefined;
+  datingAndRelationships?: boolean | null | undefined;
+  gambling?: boolean | null | undefined;
+  gamblingSimulated?: AgeRatingDeclarationAttributesGamblingSimulated | null | undefined;
+  gunsOrOtherWeapons?: AgeRatingDeclarationAttributesGunsOrOtherWeapons | null | undefined;
+  healthOrWellnessTopics?: boolean | null | undefined;
+  kidsAgeBand?: KidsAgeBand | null | undefined;
+  lootBox?: boolean | null | undefined;
   medicalOrTreatmentInformation?:
     | AgeRatingDeclarationAttributesMedicalOrTreatmentInformation
+    | null
     | undefined;
-  messagingAndChat?: boolean | undefined;
-  parentalControls?: boolean | undefined;
-  profanityOrCrudeHumor?: AgeRatingDeclarationAttributesProfanityOrCrudeHumor | undefined;
-  ageAssurance?: boolean | undefined;
+  messagingAndChat?: boolean | null | undefined;
+  parentalControls?: boolean | null | undefined;
+  profanityOrCrudeHumor?: AgeRatingDeclarationAttributesProfanityOrCrudeHumor | null | undefined;
+  ageAssurance?: boolean | null | undefined;
   sexualContentGraphicAndNudity?:
     | AgeRatingDeclarationAttributesSexualContentGraphicAndNudity
+    | null
     | undefined;
-  sexualContentOrNudity?: AgeRatingDeclarationAttributesSexualContentOrNudity | undefined;
-  sharedLocation?: boolean | undefined;
-  socialMedia?: boolean | undefined;
-  socialMediaAgeRestricted?: boolean | undefined;
-  horrorOrFearThemes?: AgeRatingDeclarationAttributesHorrorOrFearThemes | undefined;
-  matureOrSuggestiveThemes?: AgeRatingDeclarationAttributesMatureOrSuggestiveThemes | undefined;
-  unrestrictedWebAccess?: boolean | undefined;
-  userGeneratedContent?: boolean | undefined;
-  violenceCartoonOrFantasy?: AgeRatingDeclarationAttributesViolenceCartoonOrFantasy | undefined;
+  sexualContentOrNudity?: AgeRatingDeclarationAttributesSexualContentOrNudity | null | undefined;
+  sharedLocation?: boolean | null | undefined;
+  socialMedia?: boolean | null | undefined;
+  socialMediaAgeRestricted?: boolean | null | undefined;
+  horrorOrFearThemes?: AgeRatingDeclarationAttributesHorrorOrFearThemes | null | undefined;
+  matureOrSuggestiveThemes?:
+    | AgeRatingDeclarationAttributesMatureOrSuggestiveThemes
+    | null
+    | undefined;
+  unrestrictedWebAccess?: boolean | null | undefined;
+  userGeneratedContent?: boolean | null | undefined;
+  violenceCartoonOrFantasy?:
+    | AgeRatingDeclarationAttributesViolenceCartoonOrFantasy
+    | null
+    | undefined;
   violenceRealisticProlongedGraphicOrSadistic?:
     | AgeRatingDeclarationAttributesViolenceRealisticProlongedGraphicOrSadistic
+    | null
     | undefined;
-  violenceRealistic?: AgeRatingDeclarationAttributesViolenceRealistic | undefined;
-  ageRatingOverride?: AgeRatingDeclarationAttributesAgeRatingOverride | undefined;
-  ageRatingOverrideV2?: AgeRatingDeclarationAttributesAgeRatingOverrideV2 | undefined;
-  koreaAgeRatingOverride?: AgeRatingDeclarationAttributesKoreaAgeRatingOverride | undefined;
-  gracRatingClassificationNumber?: string | undefined;
-  developerAgeRatingInfoUrl?: string | undefined;
+  violenceRealistic?: AgeRatingDeclarationAttributesViolenceRealistic | null | undefined;
+  ageRatingOverride?: AgeRatingDeclarationAttributesAgeRatingOverride | null | undefined;
+  ageRatingOverrideV2?: AgeRatingDeclarationAttributesAgeRatingOverrideV2 | null | undefined;
+  koreaAgeRatingOverride?: AgeRatingDeclarationAttributesKoreaAgeRatingOverride | null | undefined;
+  gracRatingClassificationNumber?: string | null | undefined;
+  developerAgeRatingInfoUrl?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AgeRatingDeclaration {
   type: AgeRatingDeclarationType;
   id: string;
-  attributes?: AgeRatingDeclarationAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AgeRatingDeclarationAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -405,7 +415,7 @@ export const updateAgeRatingDeclaration: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2, __c0, 2) as any as S.Schema<UpdateAgeRatingDeclarationRequest>,
-  output: __S(7, __c0, 7) as any as S.Schema<AgeRatingDeclarationResponse>,
+  output: __S(6, __c0, 6) as any as S.Schema<AgeRatingDeclarationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -472,66 +482,29 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          advertising: S.optional(S.Boolean),
-          alcoholTobaccoOrDrugUseOrReferences: S.optional(S.String),
-          contests: S.optional(S.String),
-          datingAndRelationships: S.optional(S.Boolean),
-          gambling: S.optional(S.Boolean),
-          gamblingSimulated: S.optional(S.String),
-          gunsOrOtherWeapons: S.optional(S.String),
-          healthOrWellnessTopics: S.optional(S.Boolean),
-          kidsAgeBand: S.optional(S.String),
-          lootBox: S.optional(S.Boolean),
-          medicalOrTreatmentInformation: S.optional(S.String),
-          messagingAndChat: S.optional(S.Boolean),
-          parentalControls: S.optional(S.Boolean),
-          profanityOrCrudeHumor: S.optional(S.String),
-          ageAssurance: S.optional(S.Boolean),
-          sexualContentGraphicAndNudity: S.optional(S.String),
-          sexualContentOrNudity: S.optional(S.String),
-          sharedLocation: S.optional(S.Boolean),
-          socialMedia: S.optional(S.Boolean),
-          socialMediaAgeRestricted: S.optional(S.Boolean),
-          horrorOrFearThemes: S.optional(S.String),
-          matureOrSuggestiveThemes: S.optional(S.String),
-          unrestrictedWebAccess: S.optional(S.Boolean),
-          userGeneratedContent: S.optional(S.Boolean),
-          violenceCartoonOrFantasy: S.optional(S.String),
-          violenceRealisticProlongedGraphicOrSadistic: S.optional(S.String),
-          violenceRealistic: S.optional(S.String),
-          ageRatingOverride: S.optional(S.String),
-          ageRatingOverrideV2: S.optional(S.String),
-          koreaAgeRatingOverride: S.optional(S.String),
-          gracRatingClassificationNumber: S.optional(S.String),
-          developerAgeRatingInfoUrl: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgeRatingDeclarationAttributes" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(3, __c0, 3)),
-          links: S.optional(__S(4, __c0, 4)),
+          attributes: S.optional(S.NullOr(__S(0, __c0, 0))),
+          links: S.optional(S.NullOr(__S(3, __c0, 3))),
         }),
       ).annotate({ identifier: "AgeRatingDeclaration" });
-    case 6:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
         }),
       ).annotate({ identifier: "DocumentLinks" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(5, __c0, 5),
-          links: __S(6, __c0, 6),
+          data: __S(4, __c0, 4),
+          links: __S(5, __c0, 5),
         }),
       ).annotate({ identifier: "AgeRatingDeclarationResponse" });
   }

@@ -84,22 +84,22 @@ export interface CreateCiBuildRunRequest {
 }
 export type CiBuildRunType = "ciBuildRuns";
 export interface CiGitUser {
-  displayName?: string | undefined;
-  avatarUrl?: string | undefined;
+  displayName?: string | null | undefined;
+  avatarUrl?: string | null | undefined;
 }
 export interface CiBuildRunAttributesSourceCommit {
-  commitSha?: string | undefined;
-  message?: string | undefined;
-  author?: CiGitUser | undefined;
-  committer?: CiGitUser | undefined;
-  webUrl?: string | undefined;
+  commitSha?: string | null | undefined;
+  message?: string | null | undefined;
+  author?: CiGitUser | null | undefined;
+  committer?: CiGitUser | null | undefined;
+  webUrl?: string | null | undefined;
 }
 export type CiBuildRunAttributesDestinationCommit = CiBuildRunAttributesSourceCommit;
 export interface CiIssueCounts {
-  analyzerWarnings?: number | undefined;
-  errors?: number | undefined;
-  testFailures?: number | undefined;
-  warnings?: number | undefined;
+  analyzerWarnings?: number | null | undefined;
+  errors?: number | null | undefined;
+  testFailures?: number | null | undefined;
+  warnings?: number | null | undefined;
 }
 export type CiExecutionProgress = "PENDING" | "RUNNING" | "COMPLETE";
 export type CiCompletionStatus = "SUCCEEDED" | "FAILED" | "ERRORED" | "CANCELED" | "SKIPPED";
@@ -112,27 +112,27 @@ export type CiBuildRunAttributesStartReason =
   | "SCHEDULE";
 export type CiBuildRunAttributesCancelReason = "AUTOMATICALLY_BY_NEWER_BUILD" | "MANUALLY_BY_USER";
 export interface CiBuildRunAttributes {
-  number?: number | undefined;
-  createdDate?: string | undefined;
-  startedDate?: string | undefined;
-  finishedDate?: string | undefined;
-  sourceCommit?: CiBuildRunAttributesSourceCommit | undefined;
-  destinationCommit?: CiBuildRunAttributesSourceCommit | undefined;
-  isPullRequestBuild?: boolean | undefined;
-  issueCounts?: CiIssueCounts | undefined;
-  executionProgress?: CiExecutionProgress | undefined;
-  completionStatus?: CiCompletionStatus | undefined;
-  startReason?: CiBuildRunAttributesStartReason | undefined;
-  cancelReason?: CiBuildRunAttributesCancelReason | undefined;
+  number?: number | null | undefined;
+  createdDate?: string | null | undefined;
+  startedDate?: string | null | undefined;
+  finishedDate?: string | null | undefined;
+  sourceCommit?: CiBuildRunAttributesSourceCommit | null | undefined;
+  destinationCommit?: CiBuildRunAttributesSourceCommit | null | undefined;
+  isPullRequestBuild?: boolean | null | undefined;
+  issueCounts?: CiIssueCounts | null | undefined;
+  executionProgress?: CiExecutionProgress | null | undefined;
+  completionStatus?: CiCompletionStatus | null | undefined;
+  startReason?: CiBuildRunAttributesStartReason | null | undefined;
+  cancelReason?: CiBuildRunAttributesCancelReason | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -144,9 +144,9 @@ export interface CiBuildRunRelationshipsBuildsDataItem {
 }
 export type CiBuildRunRelationshipsBuildsDataList = Array<CiBuildRunRelationshipsBuildsDataItem>;
 export interface CiBuildRunRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: CiBuildRunRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: CiBuildRunRelationshipsBuildsDataList | null | undefined;
 }
 export type CiBuildRunRelationshipsWorkflowDataType = "ciWorkflows";
 export interface CiBuildRunRelationshipsWorkflowData {
@@ -154,7 +154,7 @@ export interface CiBuildRunRelationshipsWorkflowData {
   id: string;
 }
 export interface CiBuildRunRelationshipsWorkflow {
-  data?: CiBuildRunRelationshipsWorkflowData | undefined;
+  data?: CiBuildRunRelationshipsWorkflowData | null | undefined;
 }
 export type CiBuildRunRelationshipsProductDataType = "ciProducts";
 export interface CiBuildRunRelationshipsProductData {
@@ -162,7 +162,7 @@ export interface CiBuildRunRelationshipsProductData {
   id: string;
 }
 export interface CiBuildRunRelationshipsProduct {
-  data?: CiBuildRunRelationshipsProductData | undefined;
+  data?: CiBuildRunRelationshipsProductData | null | undefined;
 }
 export type CiBuildRunRelationshipsSourceBranchOrTagDataType = "scmGitReferences";
 export interface CiBuildRunRelationshipsSourceBranchOrTagData {
@@ -170,7 +170,7 @@ export interface CiBuildRunRelationshipsSourceBranchOrTagData {
   id: string;
 }
 export interface CiBuildRunRelationshipsSourceBranchOrTag {
-  data?: CiBuildRunRelationshipsSourceBranchOrTagData | undefined;
+  data?: CiBuildRunRelationshipsSourceBranchOrTagData | null | undefined;
 }
 export type CiBuildRunRelationshipsDestinationBranchDataType = "scmGitReferences";
 export interface CiBuildRunRelationshipsDestinationBranchData {
@@ -178,10 +178,10 @@ export interface CiBuildRunRelationshipsDestinationBranchData {
   id: string;
 }
 export interface CiBuildRunRelationshipsDestinationBranch {
-  data?: CiBuildRunRelationshipsDestinationBranchData | undefined;
+  data?: CiBuildRunRelationshipsDestinationBranchData | null | undefined;
 }
 export interface CiBuildRunRelationshipsActions {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type CiBuildRunRelationshipsPullRequestDataType = "scmPullRequests";
 export interface CiBuildRunRelationshipsPullRequestData {
@@ -189,48 +189,48 @@ export interface CiBuildRunRelationshipsPullRequestData {
   id: string;
 }
 export interface CiBuildRunRelationshipsPullRequest {
-  data?: CiBuildRunRelationshipsPullRequestData | undefined;
+  data?: CiBuildRunRelationshipsPullRequestData | null | undefined;
 }
 export interface CiBuildRunRelationships {
-  builds?: CiBuildRunRelationshipsBuilds | undefined;
-  workflow?: CiBuildRunRelationshipsWorkflow | undefined;
-  product?: CiBuildRunRelationshipsProduct | undefined;
-  sourceBranchOrTag?: CiBuildRunRelationshipsSourceBranchOrTag | undefined;
-  destinationBranch?: CiBuildRunRelationshipsDestinationBranch | undefined;
-  actions?: CiBuildRunRelationshipsActions | undefined;
-  pullRequest?: CiBuildRunRelationshipsPullRequest | undefined;
+  builds?: CiBuildRunRelationshipsBuilds | null | undefined;
+  workflow?: CiBuildRunRelationshipsWorkflow | null | undefined;
+  product?: CiBuildRunRelationshipsProduct | null | undefined;
+  sourceBranchOrTag?: CiBuildRunRelationshipsSourceBranchOrTag | null | undefined;
+  destinationBranch?: CiBuildRunRelationshipsDestinationBranch | null | undefined;
+  actions?: CiBuildRunRelationshipsActions | null | undefined;
+  pullRequest?: CiBuildRunRelationshipsPullRequest | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface CiBuildRun {
   type: CiBuildRunType;
   id: string;
-  attributes?: CiBuildRunAttributes | undefined;
-  relationships?: CiBuildRunRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiBuildRunAttributes | null | undefined;
+  relationships?: CiBuildRunRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildType = "builds";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type BuildAttributesProcessingState = "PROCESSING" | "FAILED" | "INVALID" | "VALID";
 export type BuildAudienceType = "INTERNAL_ONLY" | "APP_STORE_ELIGIBLE";
 export interface BuildAttributes {
-  version?: string | undefined;
-  uploadedDate?: string | undefined;
-  expirationDate?: string | undefined;
-  expired?: boolean | undefined;
-  minOsVersion?: string | undefined;
-  lsMinimumSystemVersion?: string | undefined;
-  computedMinMacOsVersion?: string | undefined;
-  computedMinVisionOsVersion?: string | undefined;
-  iconAssetToken?: ImageAsset | undefined;
-  processingState?: BuildAttributesProcessingState | undefined;
-  buildAudienceType?: BuildAudienceType | undefined;
-  usesNonExemptEncryption?: boolean | undefined;
+  version?: string | null | undefined;
+  uploadedDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  expired?: boolean | null | undefined;
+  minOsVersion?: string | null | undefined;
+  lsMinimumSystemVersion?: string | null | undefined;
+  computedMinMacOsVersion?: string | null | undefined;
+  computedMinVisionOsVersion?: string | null | undefined;
+  iconAssetToken?: ImageAsset | null | undefined;
+  processingState?: BuildAttributesProcessingState | null | undefined;
+  buildAudienceType?: BuildAudienceType | null | undefined;
+  usesNonExemptEncryption?: boolean | null | undefined;
 }
 export type BuildRelationshipsPreReleaseVersionDataType = "preReleaseVersions";
 export interface BuildRelationshipsPreReleaseVersionData {
@@ -238,8 +238,8 @@ export interface BuildRelationshipsPreReleaseVersionData {
   id: string;
 }
 export interface BuildRelationshipsPreReleaseVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsPreReleaseVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsPreReleaseVersionData | null | undefined;
 }
 export type BuildRelationshipsIndividualTestersDataItemType = "betaTesters";
 export interface BuildRelationshipsIndividualTestersDataItem {
@@ -249,9 +249,9 @@ export interface BuildRelationshipsIndividualTestersDataItem {
 export type BuildRelationshipsIndividualTestersDataList =
   Array<BuildRelationshipsIndividualTestersDataItem>;
 export interface BuildRelationshipsIndividualTesters {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIndividualTestersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIndividualTestersDataList | null | undefined;
 }
 export type BuildRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BuildRelationshipsBetaGroupsDataItem {
@@ -260,9 +260,9 @@ export interface BuildRelationshipsBetaGroupsDataItem {
 }
 export type BuildRelationshipsBetaGroupsDataList = Array<BuildRelationshipsBetaGroupsDataItem>;
 export interface BuildRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BuildRelationshipsBetaBuildLocalizationsDataItemType = "betaBuildLocalizations";
 export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
@@ -272,9 +272,9 @@ export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
 export type BuildRelationshipsBetaBuildLocalizationsDataList =
   Array<BuildRelationshipsBetaBuildLocalizationsDataItem>;
 export interface BuildRelationshipsBetaBuildLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaBuildLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaBuildLocalizationsDataList | null | undefined;
 }
 export type BuildRelationshipsAppEncryptionDeclarationDataType = "appEncryptionDeclarations";
 export interface BuildRelationshipsAppEncryptionDeclarationData {
@@ -282,8 +282,8 @@ export interface BuildRelationshipsAppEncryptionDeclarationData {
   id: string;
 }
 export interface BuildRelationshipsAppEncryptionDeclaration {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppEncryptionDeclarationData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppEncryptionDeclarationData | null | undefined;
 }
 export type BuildRelationshipsBetaAppReviewSubmissionDataType = "betaAppReviewSubmissions";
 export interface BuildRelationshipsBetaAppReviewSubmissionData {
@@ -291,8 +291,8 @@ export interface BuildRelationshipsBetaAppReviewSubmissionData {
   id: string;
 }
 export interface BuildRelationshipsBetaAppReviewSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBetaAppReviewSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBetaAppReviewSubmissionData | null | undefined;
 }
 export type BuildRelationshipsAppDataType = "apps";
 export interface BuildRelationshipsAppData {
@@ -300,8 +300,8 @@ export interface BuildRelationshipsAppData {
   id: string;
 }
 export interface BuildRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppData | null | undefined;
 }
 export type BuildRelationshipsBuildBetaDetailDataType = "buildBetaDetails";
 export interface BuildRelationshipsBuildBetaDetailData {
@@ -309,8 +309,8 @@ export interface BuildRelationshipsBuildBetaDetailData {
   id: string;
 }
 export interface BuildRelationshipsBuildBetaDetail {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBuildBetaDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBuildBetaDetailData | null | undefined;
 }
 export type BuildRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface BuildRelationshipsAppStoreVersionData {
@@ -318,8 +318,8 @@ export interface BuildRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface BuildRelationshipsAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppStoreVersionData | null | undefined;
 }
 export type BuildRelationshipsIconsDataItemType = "buildIcons";
 export interface BuildRelationshipsIconsDataItem {
@@ -328,9 +328,9 @@ export interface BuildRelationshipsIconsDataItem {
 }
 export type BuildRelationshipsIconsDataList = Array<BuildRelationshipsIconsDataItem>;
 export interface BuildRelationshipsIcons {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIconsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIconsDataList | null | undefined;
 }
 export type BuildRelationshipsBuildBundlesDataItemType = "buildBundles";
 export interface BuildRelationshipsBuildBundlesDataItem {
@@ -339,8 +339,8 @@ export interface BuildRelationshipsBuildBundlesDataItem {
 }
 export type BuildRelationshipsBuildBundlesDataList = Array<BuildRelationshipsBuildBundlesDataItem>;
 export interface BuildRelationshipsBuildBundles {
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBuildBundlesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBuildBundlesDataList | null | undefined;
 }
 export type BuildRelationshipsBuildUploadDataType = "buildUploads";
 export interface BuildRelationshipsBuildUploadData {
@@ -348,39 +348,39 @@ export interface BuildRelationshipsBuildUploadData {
   id: string;
 }
 export interface BuildRelationshipsBuildUpload {
-  data?: BuildRelationshipsBuildUploadData | undefined;
+  data?: BuildRelationshipsBuildUploadData | null | undefined;
 }
 export type BuildRelationshipsPerfPowerMetrics = CiBuildRunRelationshipsActions;
 export type BuildRelationshipsDiagnosticSignatures = CiBuildRunRelationshipsActions;
 export interface BuildRelationships {
-  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | undefined;
-  individualTesters?: BuildRelationshipsIndividualTesters | undefined;
-  betaGroups?: BuildRelationshipsBetaGroups | undefined;
-  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | undefined;
-  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | undefined;
-  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | undefined;
-  app?: BuildRelationshipsApp | undefined;
-  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | undefined;
-  appStoreVersion?: BuildRelationshipsAppStoreVersion | undefined;
-  icons?: BuildRelationshipsIcons | undefined;
-  buildBundles?: BuildRelationshipsBuildBundles | undefined;
-  buildUpload?: BuildRelationshipsBuildUpload | undefined;
-  perfPowerMetrics?: CiBuildRunRelationshipsActions | undefined;
-  diagnosticSignatures?: CiBuildRunRelationshipsActions | undefined;
+  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | null | undefined;
+  individualTesters?: BuildRelationshipsIndividualTesters | null | undefined;
+  betaGroups?: BuildRelationshipsBetaGroups | null | undefined;
+  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | null | undefined;
+  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | null | undefined;
+  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | null | undefined;
+  app?: BuildRelationshipsApp | null | undefined;
+  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | null | undefined;
+  appStoreVersion?: BuildRelationshipsAppStoreVersion | null | undefined;
+  icons?: BuildRelationshipsIcons | null | undefined;
+  buildBundles?: BuildRelationshipsBuildBundles | null | undefined;
+  buildUpload?: BuildRelationshipsBuildUpload | null | undefined;
+  perfPowerMetrics?: CiBuildRunRelationshipsActions | null | undefined;
+  diagnosticSignatures?: CiBuildRunRelationshipsActions | null | undefined;
 }
 export interface Build {
   type: BuildType;
   id: string;
-  attributes?: BuildAttributes | undefined;
-  relationships?: BuildRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildAttributes | null | undefined;
+  relationships?: BuildRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiProductType = "ciProducts";
 export type CiProductAttributesProductType = "APP" | "FRAMEWORK";
 export interface CiProductAttributes {
-  name?: string | undefined;
-  createdDate?: string | undefined;
-  productType?: CiProductAttributesProductType | undefined;
+  name?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  productType?: CiProductAttributesProductType | null | undefined;
 }
 export type CiProductRelationshipsAppDataType = "apps";
 export interface CiProductRelationshipsAppData {
@@ -388,8 +388,8 @@ export interface CiProductRelationshipsAppData {
   id: string;
 }
 export interface CiProductRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: CiProductRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CiProductRelationshipsAppData | null | undefined;
 }
 export type CiProductRelationshipsBundleIdDataType = "bundleIds";
 export interface CiProductRelationshipsBundleIdData {
@@ -397,7 +397,7 @@ export interface CiProductRelationshipsBundleIdData {
   id: string;
 }
 export interface CiProductRelationshipsBundleId {
-  data?: CiProductRelationshipsBundleIdData | undefined;
+  data?: CiProductRelationshipsBundleIdData | null | undefined;
 }
 export type CiProductRelationshipsWorkflows = CiBuildRunRelationshipsActions;
 export type CiProductRelationshipsPrimaryRepositoriesDataItemType = "scmRepositories";
@@ -408,71 +408,71 @@ export interface CiProductRelationshipsPrimaryRepositoriesDataItem {
 export type CiProductRelationshipsPrimaryRepositoriesDataList =
   Array<CiProductRelationshipsPrimaryRepositoriesDataItem>;
 export interface CiProductRelationshipsPrimaryRepositories {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: CiProductRelationshipsPrimaryRepositoriesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: CiProductRelationshipsPrimaryRepositoriesDataList | null | undefined;
 }
 export type CiProductRelationshipsAdditionalRepositories = CiBuildRunRelationshipsActions;
 export type CiProductRelationshipsBuildRuns = CiBuildRunRelationshipsActions;
 export interface CiProductRelationships {
-  app?: CiProductRelationshipsApp | undefined;
-  bundleId?: CiProductRelationshipsBundleId | undefined;
-  workflows?: CiBuildRunRelationshipsActions | undefined;
-  primaryRepositories?: CiProductRelationshipsPrimaryRepositories | undefined;
-  additionalRepositories?: CiBuildRunRelationshipsActions | undefined;
-  buildRuns?: CiBuildRunRelationshipsActions | undefined;
+  app?: CiProductRelationshipsApp | null | undefined;
+  bundleId?: CiProductRelationshipsBundleId | null | undefined;
+  workflows?: CiBuildRunRelationshipsActions | null | undefined;
+  primaryRepositories?: CiProductRelationshipsPrimaryRepositories | null | undefined;
+  additionalRepositories?: CiBuildRunRelationshipsActions | null | undefined;
+  buildRuns?: CiBuildRunRelationshipsActions | null | undefined;
 }
 export interface CiProduct {
   type: CiProductType;
   id: string;
-  attributes?: CiProductAttributes | undefined;
-  relationships?: CiProductRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiProductAttributes | null | undefined;
+  relationships?: CiProductRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiWorkflowType = "ciWorkflows";
 export interface CiBranchPatternsPatternsItem {
-  pattern?: string | undefined;
-  isPrefix?: boolean | undefined;
+  pattern?: string | null | undefined;
+  isPrefix?: boolean | null | undefined;
 }
 export type CiBranchPatternsPatternsList = Array<CiBranchPatternsPatternsItem>;
 export interface CiBranchPatterns {
-  isAllMatch?: boolean | undefined;
-  patterns?: CiBranchPatternsPatternsList | undefined;
+  isAllMatch?: boolean | null | undefined;
+  patterns?: CiBranchPatternsPatternsList | null | undefined;
 }
 export type CiFilesAndFoldersRuleMode =
   | "START_IF_ANY_FILE_MATCHES"
   | "DO_NOT_START_IF_ALL_FILES_MATCH";
 export interface CiStartConditionFileMatcher {
-  directory?: string | undefined;
-  fileExtension?: string | undefined;
-  fileName?: string | undefined;
+  directory?: string | null | undefined;
+  fileExtension?: string | null | undefined;
+  fileName?: string | null | undefined;
 }
 export type CiFilesAndFoldersRuleMatchersList = Array<CiStartConditionFileMatcher>;
 export interface CiFilesAndFoldersRule {
-  mode?: CiFilesAndFoldersRuleMode | undefined;
-  matchers?: CiFilesAndFoldersRuleMatchersList | undefined;
+  mode?: CiFilesAndFoldersRuleMode | null | undefined;
+  matchers?: CiFilesAndFoldersRuleMatchersList | null | undefined;
 }
 export interface CiBranchStartCondition {
-  source?: CiBranchPatterns | undefined;
-  filesAndFoldersRule?: CiFilesAndFoldersRule | undefined;
-  autoCancel?: boolean | undefined;
+  source?: CiBranchPatterns | null | undefined;
+  filesAndFoldersRule?: CiFilesAndFoldersRule | null | undefined;
+  autoCancel?: boolean | null | undefined;
 }
 export type CiTagPatternsPatternsItem = CiBranchPatternsPatternsItem;
 export type CiTagPatternsPatternsList = Array<CiBranchPatternsPatternsItem>;
 export interface CiTagPatterns {
-  isAllMatch?: boolean | undefined;
-  patterns?: CiTagPatternsPatternsList | undefined;
+  isAllMatch?: boolean | null | undefined;
+  patterns?: CiTagPatternsPatternsList | null | undefined;
 }
 export interface CiTagStartCondition {
-  source?: CiTagPatterns | undefined;
-  filesAndFoldersRule?: CiFilesAndFoldersRule | undefined;
-  autoCancel?: boolean | undefined;
+  source?: CiTagPatterns | null | undefined;
+  filesAndFoldersRule?: CiFilesAndFoldersRule | null | undefined;
+  autoCancel?: boolean | null | undefined;
 }
 export interface CiPullRequestStartCondition {
-  source?: CiBranchPatterns | undefined;
-  destination?: CiBranchPatterns | undefined;
-  filesAndFoldersRule?: CiFilesAndFoldersRule | undefined;
-  autoCancel?: boolean | undefined;
+  source?: CiBranchPatterns | null | undefined;
+  destination?: CiBranchPatterns | null | undefined;
+  filesAndFoldersRule?: CiFilesAndFoldersRule | null | undefined;
+  autoCancel?: boolean | null | undefined;
 }
 export type CiScheduledStartConditionScheduleFrequency = "WEEKLY" | "DAILY" | "HOURLY";
 export type CiScheduledStartConditionScheduleDaysItem =
@@ -486,25 +486,25 @@ export type CiScheduledStartConditionScheduleDaysItem =
 export type CiScheduledStartConditionScheduleDaysList =
   Array<CiScheduledStartConditionScheduleDaysItem>;
 export interface CiScheduledStartConditionSchedule {
-  frequency?: CiScheduledStartConditionScheduleFrequency | undefined;
-  days?: CiScheduledStartConditionScheduleDaysList | undefined;
-  hour?: number | undefined;
-  minute?: number | undefined;
-  timezone?: string | undefined;
+  frequency?: CiScheduledStartConditionScheduleFrequency | null | undefined;
+  days?: CiScheduledStartConditionScheduleDaysList | null | undefined;
+  hour?: number | null | undefined;
+  minute?: number | null | undefined;
+  timezone?: string | null | undefined;
 }
 export interface CiScheduledStartCondition {
-  source?: CiBranchPatterns | undefined;
-  schedule?: CiScheduledStartConditionSchedule | undefined;
+  source?: CiBranchPatterns | null | undefined;
+  schedule?: CiScheduledStartConditionSchedule | null | undefined;
 }
 export interface CiManualBranchStartCondition {
-  source?: CiBranchPatterns | undefined;
+  source?: CiBranchPatterns | null | undefined;
 }
 export interface CiManualTagStartCondition {
-  source?: CiTagPatterns | undefined;
+  source?: CiTagPatterns | null | undefined;
 }
 export interface CiManualPullRequestStartCondition {
-  source?: CiBranchPatterns | undefined;
-  destination?: CiBranchPatterns | undefined;
+  source?: CiBranchPatterns | null | undefined;
+  destination?: CiBranchPatterns | null | undefined;
 }
 export type CiActionType = "BUILD" | "ANALYZE" | "TEST" | "ARCHIVE";
 export type CiActionDestination =
@@ -521,46 +521,46 @@ export type CiActionDestination =
 export type CiActionTestConfigurationKind = "USE_SCHEME_SETTINGS" | "SPECIFIC_TEST_PLANS";
 export type CiTestDestinationKind = "SIMULATOR" | "MAC";
 export interface CiTestDestination {
-  deviceTypeName?: string | undefined;
-  deviceTypeIdentifier?: string | undefined;
-  runtimeName?: string | undefined;
-  runtimeIdentifier?: string | undefined;
-  kind?: CiTestDestinationKind | undefined;
+  deviceTypeName?: string | null | undefined;
+  deviceTypeIdentifier?: string | null | undefined;
+  runtimeName?: string | null | undefined;
+  runtimeIdentifier?: string | null | undefined;
+  kind?: CiTestDestinationKind | null | undefined;
 }
 export type CiActionTestConfigurationTestDestinationsList = Array<CiTestDestination>;
 export interface CiActionTestConfiguration {
-  kind?: CiActionTestConfigurationKind | undefined;
-  testPlanName?: string | undefined;
-  testDestinations?: CiActionTestConfigurationTestDestinationsList | undefined;
+  kind?: CiActionTestConfigurationKind | null | undefined;
+  testPlanName?: string | null | undefined;
+  testDestinations?: CiActionTestConfigurationTestDestinationsList | null | undefined;
 }
 export type CiActionPlatform = "MACOS" | "IOS" | "TVOS" | "WATCHOS" | "VISIONOS";
 export interface CiAction {
-  name?: string | undefined;
-  actionType?: CiActionType | undefined;
-  destination?: CiActionDestination | undefined;
-  buildDistributionAudience?: BuildAudienceType | undefined;
-  testConfiguration?: CiActionTestConfiguration | undefined;
-  scheme?: string | undefined;
-  platform?: CiActionPlatform | undefined;
-  isRequiredToPass?: boolean | undefined;
+  name?: string | null | undefined;
+  actionType?: CiActionType | null | undefined;
+  destination?: CiActionDestination | null | undefined;
+  buildDistributionAudience?: BuildAudienceType | null | undefined;
+  testConfiguration?: CiActionTestConfiguration | null | undefined;
+  scheme?: string | null | undefined;
+  platform?: CiActionPlatform | null | undefined;
+  isRequiredToPass?: boolean | null | undefined;
 }
 export type CiWorkflowAttributesActionsList = Array<CiAction>;
 export interface CiWorkflowAttributes {
-  name?: string | undefined;
-  description?: string | undefined;
-  branchStartCondition?: CiBranchStartCondition | undefined;
-  tagStartCondition?: CiTagStartCondition | undefined;
-  pullRequestStartCondition?: CiPullRequestStartCondition | undefined;
-  scheduledStartCondition?: CiScheduledStartCondition | undefined;
-  manualBranchStartCondition?: CiManualBranchStartCondition | undefined;
-  manualTagStartCondition?: CiManualTagStartCondition | undefined;
-  manualPullRequestStartCondition?: CiManualPullRequestStartCondition | undefined;
-  actions?: CiWorkflowAttributesActionsList | undefined;
-  isEnabled?: boolean | undefined;
-  isLockedForEditing?: boolean | undefined;
-  clean?: boolean | undefined;
-  containerFilePath?: string | undefined;
-  lastModifiedDate?: string | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
+  branchStartCondition?: CiBranchStartCondition | null | undefined;
+  tagStartCondition?: CiTagStartCondition | null | undefined;
+  pullRequestStartCondition?: CiPullRequestStartCondition | null | undefined;
+  scheduledStartCondition?: CiScheduledStartCondition | null | undefined;
+  manualBranchStartCondition?: CiManualBranchStartCondition | null | undefined;
+  manualTagStartCondition?: CiManualTagStartCondition | null | undefined;
+  manualPullRequestStartCondition?: CiManualPullRequestStartCondition | null | undefined;
+  actions?: CiWorkflowAttributesActionsList | null | undefined;
+  isEnabled?: boolean | null | undefined;
+  isLockedForEditing?: boolean | null | undefined;
+  clean?: boolean | null | undefined;
+  containerFilePath?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
 }
 export type CiWorkflowRelationshipsProductDataType = "ciProducts";
 export interface CiWorkflowRelationshipsProductData {
@@ -568,7 +568,7 @@ export interface CiWorkflowRelationshipsProductData {
   id: string;
 }
 export interface CiWorkflowRelationshipsProduct {
-  data?: CiWorkflowRelationshipsProductData | undefined;
+  data?: CiWorkflowRelationshipsProductData | null | undefined;
 }
 export type CiWorkflowRelationshipsRepositoryDataType = "scmRepositories";
 export interface CiWorkflowRelationshipsRepositoryData {
@@ -576,8 +576,8 @@ export interface CiWorkflowRelationshipsRepositoryData {
   id: string;
 }
 export interface CiWorkflowRelationshipsRepository {
-  links?: RelationshipLinks | undefined;
-  data?: CiWorkflowRelationshipsRepositoryData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CiWorkflowRelationshipsRepositoryData | null | undefined;
 }
 export type CiWorkflowRelationshipsXcodeVersionDataType = "ciXcodeVersions";
 export interface CiWorkflowRelationshipsXcodeVersionData {
@@ -585,7 +585,7 @@ export interface CiWorkflowRelationshipsXcodeVersionData {
   id: string;
 }
 export interface CiWorkflowRelationshipsXcodeVersion {
-  data?: CiWorkflowRelationshipsXcodeVersionData | undefined;
+  data?: CiWorkflowRelationshipsXcodeVersionData | null | undefined;
 }
 export type CiWorkflowRelationshipsMacOsVersionDataType = "ciMacOsVersions";
 export interface CiWorkflowRelationshipsMacOsVersionData {
@@ -593,30 +593,30 @@ export interface CiWorkflowRelationshipsMacOsVersionData {
   id: string;
 }
 export interface CiWorkflowRelationshipsMacOsVersion {
-  data?: CiWorkflowRelationshipsMacOsVersionData | undefined;
+  data?: CiWorkflowRelationshipsMacOsVersionData | null | undefined;
 }
 export type CiWorkflowRelationshipsBuildRuns = CiBuildRunRelationshipsActions;
 export interface CiWorkflowRelationships {
-  product?: CiWorkflowRelationshipsProduct | undefined;
-  repository?: CiWorkflowRelationshipsRepository | undefined;
-  xcodeVersion?: CiWorkflowRelationshipsXcodeVersion | undefined;
-  macOsVersion?: CiWorkflowRelationshipsMacOsVersion | undefined;
-  buildRuns?: CiBuildRunRelationshipsActions | undefined;
+  product?: CiWorkflowRelationshipsProduct | null | undefined;
+  repository?: CiWorkflowRelationshipsRepository | null | undefined;
+  xcodeVersion?: CiWorkflowRelationshipsXcodeVersion | null | undefined;
+  macOsVersion?: CiWorkflowRelationshipsMacOsVersion | null | undefined;
+  buildRuns?: CiBuildRunRelationshipsActions | null | undefined;
 }
 export interface CiWorkflow {
   type: CiWorkflowType;
   id: string;
-  attributes?: CiWorkflowAttributes | undefined;
-  relationships?: CiWorkflowRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiWorkflowAttributes | null | undefined;
+  relationships?: CiWorkflowRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ScmGitReferenceType = "scmGitReferences";
 export type CiGitRefKind = "BRANCH" | "TAG";
 export interface ScmGitReferenceAttributes {
-  name?: string | undefined;
-  canonicalName?: string | undefined;
-  isDeleted?: boolean | undefined;
-  kind?: CiGitRefKind | undefined;
+  name?: string | null | undefined;
+  canonicalName?: string | null | undefined;
+  isDeleted?: boolean | null | undefined;
+  kind?: CiGitRefKind | null | undefined;
 }
 export type ScmGitReferenceRelationshipsRepositoryDataType = "scmRepositories";
 export interface ScmGitReferenceRelationshipsRepositoryData {
@@ -624,31 +624,31 @@ export interface ScmGitReferenceRelationshipsRepositoryData {
   id: string;
 }
 export interface ScmGitReferenceRelationshipsRepository {
-  data?: ScmGitReferenceRelationshipsRepositoryData | undefined;
+  data?: ScmGitReferenceRelationshipsRepositoryData | null | undefined;
 }
 export interface ScmGitReferenceRelationships {
-  repository?: ScmGitReferenceRelationshipsRepository | undefined;
+  repository?: ScmGitReferenceRelationshipsRepository | null | undefined;
 }
 export interface ScmGitReference {
   type: ScmGitReferenceType;
   id: string;
-  attributes?: ScmGitReferenceAttributes | undefined;
-  relationships?: ScmGitReferenceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ScmGitReferenceAttributes | null | undefined;
+  relationships?: ScmGitReferenceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ScmPullRequestType = "scmPullRequests";
 export interface ScmPullRequestAttributes {
-  title?: string | undefined;
-  number?: number | undefined;
-  webUrl?: string | undefined;
-  sourceRepositoryOwner?: string | undefined;
-  sourceRepositoryName?: string | undefined;
-  sourceBranchName?: string | undefined;
-  destinationRepositoryOwner?: string | undefined;
-  destinationRepositoryName?: string | undefined;
-  destinationBranchName?: string | undefined;
-  isClosed?: boolean | undefined;
-  isCrossRepository?: boolean | undefined;
+  title?: string | null | undefined;
+  number?: number | null | undefined;
+  webUrl?: string | null | undefined;
+  sourceRepositoryOwner?: string | null | undefined;
+  sourceRepositoryName?: string | null | undefined;
+  sourceBranchName?: string | null | undefined;
+  destinationRepositoryOwner?: string | null | undefined;
+  destinationRepositoryName?: string | null | undefined;
+  destinationBranchName?: string | null | undefined;
+  isClosed?: boolean | null | undefined;
+  isCrossRepository?: boolean | null | undefined;
 }
 export type ScmPullRequestRelationshipsRepositoryDataType = "scmRepositories";
 export interface ScmPullRequestRelationshipsRepositoryData {
@@ -656,17 +656,17 @@ export interface ScmPullRequestRelationshipsRepositoryData {
   id: string;
 }
 export interface ScmPullRequestRelationshipsRepository {
-  data?: ScmPullRequestRelationshipsRepositoryData | undefined;
+  data?: ScmPullRequestRelationshipsRepositoryData | null | undefined;
 }
 export interface ScmPullRequestRelationships {
-  repository?: ScmPullRequestRelationshipsRepository | undefined;
+  repository?: ScmPullRequestRelationshipsRepository | null | undefined;
 }
 export interface ScmPullRequest {
   type: ScmPullRequestType;
   id: string;
-  attributes?: ScmPullRequestAttributes | undefined;
-  relationships?: ScmPullRequestRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ScmPullRequestAttributes | null | undefined;
+  relationships?: ScmPullRequestRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiBuildRunResponseIncludedItem =
   | Build
@@ -680,7 +680,7 @@ export interface DocumentLinks {
 }
 export interface CiBuildRunResponse {
   data: CiBuildRun;
-  included?: CiBuildRunResponseIncludedList | undefined;
+  included?: CiBuildRunResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetCiBuildRunRequestFieldsCiBuildRunsItem =
@@ -845,13 +845,13 @@ export type CiBuildRunActionsLinkagesResponseDataList =
   Array<CiBuildRunActionsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface CiBuildRunActionsLinkagesResponse {
   data: CiBuildRunActionsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListCiBuildRunActionsRequestFieldsCiBuildActionsItem =
   | "name"
@@ -912,14 +912,14 @@ export interface ListCiBuildRunActionsRequest {
 }
 export type CiBuildActionType = "ciBuildActions";
 export interface CiBuildActionAttributes {
-  name?: string | undefined;
-  actionType?: CiActionType | undefined;
-  startedDate?: string | undefined;
-  finishedDate?: string | undefined;
-  issueCounts?: CiIssueCounts | undefined;
-  executionProgress?: CiExecutionProgress | undefined;
-  completionStatus?: CiCompletionStatus | undefined;
-  isRequiredToPass?: boolean | undefined;
+  name?: string | null | undefined;
+  actionType?: CiActionType | null | undefined;
+  startedDate?: string | null | undefined;
+  finishedDate?: string | null | undefined;
+  issueCounts?: CiIssueCounts | null | undefined;
+  executionProgress?: CiExecutionProgress | null | undefined;
+  completionStatus?: CiCompletionStatus | null | undefined;
+  isRequiredToPass?: boolean | null | undefined;
 }
 export type CiBuildActionRelationshipsBuildRunDataType = "ciBuildRuns";
 export interface CiBuildActionRelationshipsBuildRunData {
@@ -927,32 +927,32 @@ export interface CiBuildActionRelationshipsBuildRunData {
   id: string;
 }
 export interface CiBuildActionRelationshipsBuildRun {
-  links?: RelationshipLinks | undefined;
-  data?: CiBuildActionRelationshipsBuildRunData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CiBuildActionRelationshipsBuildRunData | null | undefined;
 }
 export type CiBuildActionRelationshipsArtifacts = CiBuildRunRelationshipsActions;
 export type CiBuildActionRelationshipsIssues = CiBuildRunRelationshipsActions;
 export type CiBuildActionRelationshipsTestResults = CiBuildRunRelationshipsActions;
 export interface CiBuildActionRelationships {
-  buildRun?: CiBuildActionRelationshipsBuildRun | undefined;
-  artifacts?: CiBuildRunRelationshipsActions | undefined;
-  issues?: CiBuildRunRelationshipsActions | undefined;
-  testResults?: CiBuildRunRelationshipsActions | undefined;
+  buildRun?: CiBuildActionRelationshipsBuildRun | null | undefined;
+  artifacts?: CiBuildRunRelationshipsActions | null | undefined;
+  issues?: CiBuildRunRelationshipsActions | null | undefined;
+  testResults?: CiBuildRunRelationshipsActions | null | undefined;
 }
 export interface CiBuildAction {
   type: CiBuildActionType;
   id: string;
-  attributes?: CiBuildActionAttributes | undefined;
-  relationships?: CiBuildActionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiBuildActionAttributes | null | undefined;
+  relationships?: CiBuildActionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiBuildActionsResponseDataList = Array<CiBuildAction>;
 export type CiBuildActionsResponseIncludedList = Array<CiBuildRun>;
 export interface CiBuildActionsResponse {
   data: CiBuildActionsResponseDataList;
-  included?: CiBuildActionsResponseIncludedList | undefined;
+  included?: CiBuildActionsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListCiBuildRunBuildLinkagesRequest {
   /** the id of the requested resource */
@@ -972,7 +972,7 @@ export type CiBuildRunBuildsLinkagesResponseDataList =
 export interface CiBuildRunBuildsLinkagesResponse {
   data: CiBuildRunBuildsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListCiBuildRunBuildsRequestFilterVersionList = Array<string>;
 export type ListCiBuildRunBuildsRequestFilterExpiredList = Array<string>;
@@ -1399,20 +1399,20 @@ export type AppEncryptionDeclarationState =
   | "INVALID"
   | "EXPIRED";
 export interface AppEncryptionDeclarationAttributes {
-  appDescription?: string | undefined;
-  createdDate?: string | undefined;
-  usesEncryption?: boolean | undefined;
-  exempt?: boolean | undefined;
-  containsProprietaryCryptography?: boolean | undefined;
-  containsThirdPartyCryptography?: boolean | undefined;
-  availableOnFrenchStore?: boolean | undefined;
-  platform?: Platform | undefined;
-  uploadedDate?: string | undefined;
-  documentUrl?: string | undefined;
-  documentName?: string | undefined;
-  documentType?: string | undefined;
-  appEncryptionDeclarationState?: AppEncryptionDeclarationState | undefined;
-  codeValue?: string | undefined;
+  appDescription?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  usesEncryption?: boolean | null | undefined;
+  exempt?: boolean | null | undefined;
+  containsProprietaryCryptography?: boolean | null | undefined;
+  containsThirdPartyCryptography?: boolean | null | undefined;
+  availableOnFrenchStore?: boolean | null | undefined;
+  platform?: Platform | null | undefined;
+  uploadedDate?: string | null | undefined;
+  documentUrl?: string | null | undefined;
+  documentName?: string | null | undefined;
+  documentType?: string | null | undefined;
+  appEncryptionDeclarationState?: AppEncryptionDeclarationState | null | undefined;
+  codeValue?: string | null | undefined;
 }
 export type AppEncryptionDeclarationRelationshipsAppDataType = "apps";
 export interface AppEncryptionDeclarationRelationshipsAppData {
@@ -1420,8 +1420,8 @@ export interface AppEncryptionDeclarationRelationshipsAppData {
   id: string;
 }
 export interface AppEncryptionDeclarationRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: AppEncryptionDeclarationRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppEncryptionDeclarationRelationshipsAppData | null | undefined;
 }
 export type AppEncryptionDeclarationRelationshipsBuildsDataItemType = "builds";
 export interface AppEncryptionDeclarationRelationshipsBuildsDataItem {
@@ -1431,9 +1431,9 @@ export interface AppEncryptionDeclarationRelationshipsBuildsDataItem {
 export type AppEncryptionDeclarationRelationshipsBuildsDataList =
   Array<AppEncryptionDeclarationRelationshipsBuildsDataItem>;
 export interface AppEncryptionDeclarationRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppEncryptionDeclarationRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppEncryptionDeclarationRelationshipsBuildsDataList | null | undefined;
 }
 export type AppEncryptionDeclarationRelationshipsAppEncryptionDeclarationDocumentDataType =
   "appEncryptionDeclarationDocuments";
@@ -1442,22 +1442,26 @@ export interface AppEncryptionDeclarationRelationshipsAppEncryptionDeclarationDo
   id: string;
 }
 export interface AppEncryptionDeclarationRelationshipsAppEncryptionDeclarationDocument {
-  links?: RelationshipLinks | undefined;
-  data?: AppEncryptionDeclarationRelationshipsAppEncryptionDeclarationDocumentData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?:
+    | AppEncryptionDeclarationRelationshipsAppEncryptionDeclarationDocumentData
+    | null
+    | undefined;
 }
 export interface AppEncryptionDeclarationRelationships {
-  app?: AppEncryptionDeclarationRelationshipsApp | undefined;
-  builds?: AppEncryptionDeclarationRelationshipsBuilds | undefined;
+  app?: AppEncryptionDeclarationRelationshipsApp | null | undefined;
+  builds?: AppEncryptionDeclarationRelationshipsBuilds | null | undefined;
   appEncryptionDeclarationDocument?:
     | AppEncryptionDeclarationRelationshipsAppEncryptionDeclarationDocument
+    | null
     | undefined;
 }
 export interface AppEncryptionDeclaration {
   type: AppEncryptionDeclarationType;
   id: string;
-  attributes?: AppEncryptionDeclarationAttributes | undefined;
-  relationships?: AppEncryptionDeclarationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppEncryptionDeclarationAttributes | null | undefined;
+  relationships?: AppEncryptionDeclarationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionType = "appStoreVersions";
 export type AppStoreVersionState =
@@ -1500,17 +1504,17 @@ export type AppVersionState =
 export type AppStoreVersionAttributesReviewType = "APP_STORE" | "NOTARIZATION";
 export type AppStoreVersionAttributesReleaseType = "MANUAL" | "AFTER_APPROVAL" | "SCHEDULED";
 export interface AppStoreVersionAttributes {
-  platform?: Platform | undefined;
-  versionString?: string | undefined;
-  appStoreState?: AppStoreVersionState | undefined;
-  appVersionState?: AppVersionState | undefined;
-  copyright?: string | undefined;
-  reviewType?: AppStoreVersionAttributesReviewType | undefined;
-  releaseType?: AppStoreVersionAttributesReleaseType | undefined;
-  earliestReleaseDate?: string | undefined;
-  usesIdfa?: boolean | undefined;
-  downloadable?: boolean | undefined;
-  createdDate?: string | undefined;
+  platform?: Platform | null | undefined;
+  versionString?: string | null | undefined;
+  appStoreState?: AppStoreVersionState | null | undefined;
+  appVersionState?: AppVersionState | null | undefined;
+  copyright?: string | null | undefined;
+  reviewType?: AppStoreVersionAttributesReviewType | null | undefined;
+  releaseType?: AppStoreVersionAttributesReleaseType | null | undefined;
+  earliestReleaseDate?: string | null | undefined;
+  usesIdfa?: boolean | null | undefined;
+  downloadable?: boolean | null | undefined;
+  createdDate?: string | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppDataType = "apps";
 export interface AppStoreVersionRelationshipsAppData {
@@ -1518,7 +1522,7 @@ export interface AppStoreVersionRelationshipsAppData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsApp {
-  data?: AppStoreVersionRelationshipsAppData | undefined;
+  data?: AppStoreVersionRelationshipsAppData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataItemType =
   "appStoreVersionLocalizations";
@@ -1529,9 +1533,9 @@ export interface AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataIte
 export type AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList | null | undefined;
 }
 export type AppStoreVersionRelationshipsBuildDataType = "builds";
 export interface AppStoreVersionRelationshipsBuildData {
@@ -1539,8 +1543,8 @@ export interface AppStoreVersionRelationshipsBuildData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsBuild {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsBuildData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsBuildData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseDataType =
   "appStoreVersionPhasedReleases";
@@ -1549,8 +1553,8 @@ export interface AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreVersionPhasedRelease {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData | null | undefined;
 }
 export type AppStoreVersionRelationshipsGameCenterAppVersionDataType = "gameCenterAppVersions";
 export interface AppStoreVersionRelationshipsGameCenterAppVersionData {
@@ -1558,8 +1562,8 @@ export interface AppStoreVersionRelationshipsGameCenterAppVersionData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsGameCenterAppVersion {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsGameCenterAppVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsGameCenterAppVersionData | null | undefined;
 }
 export type AppStoreVersionRelationshipsRoutingAppCoverageDataType = "routingAppCoverages";
 export interface AppStoreVersionRelationshipsRoutingAppCoverageData {
@@ -1567,8 +1571,8 @@ export interface AppStoreVersionRelationshipsRoutingAppCoverageData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsRoutingAppCoverage {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsRoutingAppCoverageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsRoutingAppCoverageData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreReviewDetailDataType = "appStoreReviewDetails";
 export interface AppStoreVersionRelationshipsAppStoreReviewDetailData {
@@ -1576,8 +1580,8 @@ export interface AppStoreVersionRelationshipsAppStoreReviewDetailData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreReviewDetailData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionSubmissionDataType =
   "appStoreVersionSubmissions";
@@ -1586,8 +1590,8 @@ export interface AppStoreVersionRelationshipsAppStoreVersionSubmissionData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreVersionSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionSubmissionData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppClipDefaultExperienceDataType =
   "appClipDefaultExperiences";
@@ -1596,8 +1600,8 @@ export interface AppStoreVersionRelationshipsAppClipDefaultExperienceData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppClipDefaultExperience {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppClipDefaultExperienceData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppClipDefaultExperienceData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItemType =
   "appStoreVersionExperiments";
@@ -1608,9 +1612,9 @@ export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItem 
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionExperiments {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataItemType =
   "appStoreVersionExperiments";
@@ -1621,9 +1625,9 @@ export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataIte
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export type AppStoreVersionRelationshipsCustomerReviews = CiBuildRunRelationshipsActions;
 export type AppStoreVersionRelationshipsAlternativeDistributionPackageDataType =
@@ -1633,38 +1637,51 @@ export interface AppStoreVersionRelationshipsAlternativeDistributionPackageData 
   id: string;
 }
 export interface AppStoreVersionRelationshipsAlternativeDistributionPackage {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAlternativeDistributionPackageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAlternativeDistributionPackageData | null | undefined;
 }
 export interface AppStoreVersionRelationships {
-  app?: AppStoreVersionRelationshipsApp | undefined;
+  app?: AppStoreVersionRelationshipsApp | null | undefined;
   appStoreVersionLocalizations?:
     | AppStoreVersionRelationshipsAppStoreVersionLocalizations
+    | null
     | undefined;
-  build?: AppStoreVersionRelationshipsBuild | undefined;
+  build?: AppStoreVersionRelationshipsBuild | null | undefined;
   appStoreVersionPhasedRelease?:
     | AppStoreVersionRelationshipsAppStoreVersionPhasedRelease
+    | null
     | undefined;
-  gameCenterAppVersion?: AppStoreVersionRelationshipsGameCenterAppVersion | undefined;
-  routingAppCoverage?: AppStoreVersionRelationshipsRoutingAppCoverage | undefined;
-  appStoreReviewDetail?: AppStoreVersionRelationshipsAppStoreReviewDetail | undefined;
-  appStoreVersionSubmission?: AppStoreVersionRelationshipsAppStoreVersionSubmission | undefined;
-  appClipDefaultExperience?: AppStoreVersionRelationshipsAppClipDefaultExperience | undefined;
-  appStoreVersionExperiments?: AppStoreVersionRelationshipsAppStoreVersionExperiments | undefined;
+  gameCenterAppVersion?: AppStoreVersionRelationshipsGameCenterAppVersion | null | undefined;
+  routingAppCoverage?: AppStoreVersionRelationshipsRoutingAppCoverage | null | undefined;
+  appStoreReviewDetail?: AppStoreVersionRelationshipsAppStoreReviewDetail | null | undefined;
+  appStoreVersionSubmission?:
+    | AppStoreVersionRelationshipsAppStoreVersionSubmission
+    | null
+    | undefined;
+  appClipDefaultExperience?:
+    | AppStoreVersionRelationshipsAppClipDefaultExperience
+    | null
+    | undefined;
+  appStoreVersionExperiments?:
+    | AppStoreVersionRelationshipsAppStoreVersionExperiments
+    | null
+    | undefined;
   appStoreVersionExperimentsV2?:
     | AppStoreVersionRelationshipsAppStoreVersionExperimentsV2
+    | null
     | undefined;
-  customerReviews?: CiBuildRunRelationshipsActions | undefined;
+  customerReviews?: CiBuildRunRelationshipsActions | null | undefined;
   alternativeDistributionPackage?:
     | AppStoreVersionRelationshipsAlternativeDistributionPackage
+    | null
     | undefined;
 }
 export interface AppStoreVersion {
   type: AppStoreVersionType;
   id: string;
-  attributes?: AppStoreVersionAttributes | undefined;
-  relationships?: AppStoreVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionAttributes | null | undefined;
+  relationships?: AppStoreVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppType = "apps";
 export type SubscriptionStatusUrlVersion = "V1" | "V2";
@@ -1673,19 +1690,19 @@ export type AppAttributesContentRightsDeclaration =
   | "USES_THIRD_PARTY_CONTENT";
 export type AppAttributesGroupPurchaseInvitationMode = "APPLE_HOSTED" | "DEVELOPER_HOSTED";
 export interface AppAttributes {
-  accessibilityUrl?: string | undefined;
-  name?: string | undefined;
-  bundleId?: string | undefined;
-  sku?: string | undefined;
-  primaryLocale?: string | undefined;
-  isOrEverWasMadeForKids?: boolean | undefined;
-  subscriptionStatusUrl?: string | undefined;
-  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | undefined;
-  subscriptionStatusUrlForSandbox?: string | undefined;
-  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | undefined;
-  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | undefined;
-  streamlinedPurchasingEnabled?: boolean | undefined;
-  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | undefined;
+  accessibilityUrl?: string | null | undefined;
+  name?: string | null | undefined;
+  bundleId?: string | null | undefined;
+  sku?: string | null | undefined;
+  primaryLocale?: string | null | undefined;
+  isOrEverWasMadeForKids?: boolean | null | undefined;
+  subscriptionStatusUrl?: string | null | undefined;
+  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | null | undefined;
+  subscriptionStatusUrlForSandbox?: string | null | undefined;
+  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | null | undefined;
+  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | null | undefined;
+  streamlinedPurchasingEnabled?: boolean | null | undefined;
+  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | null | undefined;
 }
 export type AppRelationshipsAccessibilityDeclarations = CiBuildRunRelationshipsActions;
 export type AppRelationshipsAppEncryptionDeclarationsDataItemType = "appEncryptionDeclarations";
@@ -1696,9 +1713,9 @@ export interface AppRelationshipsAppEncryptionDeclarationsDataItem {
 export type AppRelationshipsAppEncryptionDeclarationsDataList =
   Array<AppRelationshipsAppEncryptionDeclarationsDataItem>;
 export interface AppRelationshipsAppEncryptionDeclarations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEncryptionDeclarationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEncryptionDeclarationsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreIconDataType = "buildIcons";
 export interface AppRelationshipsAppStoreIconData {
@@ -1706,7 +1723,7 @@ export interface AppRelationshipsAppStoreIconData {
   id: string;
 }
 export interface AppRelationshipsAppStoreIcon {
-  data?: AppRelationshipsAppStoreIconData | undefined;
+  data?: AppRelationshipsAppStoreIconData | null | undefined;
 }
 export type AppRelationshipsCiProductDataType = "ciProducts";
 export interface AppRelationshipsCiProductData {
@@ -1714,8 +1731,8 @@ export interface AppRelationshipsCiProductData {
   id: string;
 }
 export interface AppRelationshipsCiProduct {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsCiProductData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsCiProductData | null | undefined;
 }
 export type AppRelationshipsBetaTesters = CiBuildRunRelationshipsActions;
 export type AppRelationshipsBetaGroupsDataItemType = "betaGroups";
@@ -1725,9 +1742,9 @@ export interface AppRelationshipsBetaGroupsDataItem {
 }
 export type AppRelationshipsBetaGroupsDataList = Array<AppRelationshipsBetaGroupsDataItem>;
 export interface AppRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionsDataItemType = "appStoreVersions";
 export interface AppRelationshipsAppStoreVersionsDataItem {
@@ -1737,9 +1754,9 @@ export interface AppRelationshipsAppStoreVersionsDataItem {
 export type AppRelationshipsAppStoreVersionsDataList =
   Array<AppRelationshipsAppStoreVersionsDataItem>;
 export interface AppRelationshipsAppStoreVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionsDataList | null | undefined;
 }
 export type AppRelationshipsAppTags = CiBuildRunRelationshipsActions;
 export type AppRelationshipsPreReleaseVersionsDataItemType = "preReleaseVersions";
@@ -1750,9 +1767,9 @@ export interface AppRelationshipsPreReleaseVersionsDataItem {
 export type AppRelationshipsPreReleaseVersionsDataList =
   Array<AppRelationshipsPreReleaseVersionsDataItem>;
 export interface AppRelationshipsPreReleaseVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPreReleaseVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPreReleaseVersionsDataList | null | undefined;
 }
 export type AppRelationshipsBetaAppLocalizationsDataItemType = "betaAppLocalizations";
 export interface AppRelationshipsBetaAppLocalizationsDataItem {
@@ -1762,9 +1779,9 @@ export interface AppRelationshipsBetaAppLocalizationsDataItem {
 export type AppRelationshipsBetaAppLocalizationsDataList =
   Array<AppRelationshipsBetaAppLocalizationsDataItem>;
 export interface AppRelationshipsBetaAppLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaAppLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaAppLocalizationsDataList | null | undefined;
 }
 export type AppRelationshipsBuildsDataItemType = "builds";
 export interface AppRelationshipsBuildsDataItem {
@@ -1773,9 +1790,9 @@ export interface AppRelationshipsBuildsDataItem {
 }
 export type AppRelationshipsBuildsDataList = Array<AppRelationshipsBuildsDataItem>;
 export interface AppRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBuildsDataList | null | undefined;
 }
 export type AppRelationshipsBetaLicenseAgreementDataType = "betaLicenseAgreements";
 export interface AppRelationshipsBetaLicenseAgreementData {
@@ -1783,8 +1800,8 @@ export interface AppRelationshipsBetaLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsBetaLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsBetaAppReviewDetailDataType = "betaAppReviewDetails";
 export interface AppRelationshipsBetaAppReviewDetailData {
@@ -1792,8 +1809,8 @@ export interface AppRelationshipsBetaAppReviewDetailData {
   id: string;
 }
 export interface AppRelationshipsBetaAppReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaAppReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaAppReviewDetailData | null | undefined;
 }
 export type AppRelationshipsAppInfosDataItemType = "appInfos";
 export interface AppRelationshipsAppInfosDataItem {
@@ -1802,9 +1819,9 @@ export interface AppRelationshipsAppInfosDataItem {
 }
 export type AppRelationshipsAppInfosDataList = Array<AppRelationshipsAppInfosDataItem>;
 export interface AppRelationshipsAppInfos {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppInfosDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppInfosDataList | null | undefined;
 }
 export type AppRelationshipsAppClipsDataItemType = "appClips";
 export interface AppRelationshipsAppClipsDataItem {
@@ -1813,9 +1830,9 @@ export interface AppRelationshipsAppClipsDataItem {
 }
 export type AppRelationshipsAppClipsDataList = Array<AppRelationshipsAppClipsDataItem>;
 export interface AppRelationshipsAppClips {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppClipsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppClipsDataList | null | undefined;
 }
 export type AppRelationshipsAppPricePoints = CiBuildRunRelationshipsActions;
 export type AppRelationshipsEndUserLicenseAgreementDataType = "endUserLicenseAgreements";
@@ -1824,8 +1841,8 @@ export interface AppRelationshipsEndUserLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsEndUserLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsEndUserLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsEndUserLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsAppPriceSchedule = CiBuildRunRelationshipsActions;
 export type AppRelationshipsAppAvailabilityV2 = CiBuildRunRelationshipsActions;
@@ -1836,9 +1853,9 @@ export interface AppRelationshipsInAppPurchasesDataItem {
 }
 export type AppRelationshipsInAppPurchasesDataList = Array<AppRelationshipsInAppPurchasesDataItem>;
 export interface AppRelationshipsInAppPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGroupsDataItemType = "subscriptionGroups";
 export interface AppRelationshipsSubscriptionGroupsDataItem {
@@ -1848,9 +1865,9 @@ export interface AppRelationshipsSubscriptionGroupsDataItem {
 export type AppRelationshipsSubscriptionGroupsDataList =
   Array<AppRelationshipsSubscriptionGroupsDataItem>;
 export interface AppRelationshipsSubscriptionGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsSubscriptionGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsSubscriptionGroupsDataList | null | undefined;
 }
 export type AppRelationshipsRetentionMessagesDataItemType = "retentionMessages";
 export interface AppRelationshipsRetentionMessagesDataItem {
@@ -1860,9 +1877,9 @@ export interface AppRelationshipsRetentionMessagesDataItem {
 export type AppRelationshipsRetentionMessagesDataList =
   Array<AppRelationshipsRetentionMessagesDataItem>;
 export interface AppRelationshipsRetentionMessages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsRetentionMessagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsRetentionMessagesDataList | null | undefined;
 }
 export type AppRelationshipsGameCenterEnabledVersionsDataItemType = "gameCenterEnabledVersions";
 export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
@@ -1872,9 +1889,9 @@ export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
 export type AppRelationshipsGameCenterEnabledVersionsDataList =
   Array<AppRelationshipsGameCenterEnabledVersionsDataItem>;
 export interface AppRelationshipsGameCenterEnabledVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsGameCenterEnabledVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsGameCenterEnabledVersionsDataList | null | undefined;
 }
 export type AppRelationshipsPerformanceOverviews = CiBuildRunRelationshipsActions;
 export type AppRelationshipsPerfPowerMetrics = CiBuildRunRelationshipsActions;
@@ -1886,9 +1903,9 @@ export interface AppRelationshipsAppCustomProductPagesDataItem {
 export type AppRelationshipsAppCustomProductPagesDataList =
   Array<AppRelationshipsAppCustomProductPagesDataItem>;
 export interface AppRelationshipsAppCustomProductPages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppCustomProductPagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppCustomProductPagesDataList | null | undefined;
 }
 export type AppRelationshipsInAppPurchasesV2DataItemType = "inAppPurchases";
 export interface AppRelationshipsInAppPurchasesV2DataItem {
@@ -1898,9 +1915,9 @@ export interface AppRelationshipsInAppPurchasesV2DataItem {
 export type AppRelationshipsInAppPurchasesV2DataList =
   Array<AppRelationshipsInAppPurchasesV2DataItem>;
 export interface AppRelationshipsInAppPurchasesV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesV2DataList | null | undefined;
 }
 export type AppRelationshipsPromotedPurchasesDataItemType = "promotedPurchases";
 export interface AppRelationshipsPromotedPurchasesDataItem {
@@ -1910,9 +1927,9 @@ export interface AppRelationshipsPromotedPurchasesDataItem {
 export type AppRelationshipsPromotedPurchasesDataList =
   Array<AppRelationshipsPromotedPurchasesDataItem>;
 export interface AppRelationshipsPromotedPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPromotedPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPromotedPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsAppEventsDataItemType = "appEvents";
 export interface AppRelationshipsAppEventsDataItem {
@@ -1921,9 +1938,9 @@ export interface AppRelationshipsAppEventsDataItem {
 }
 export type AppRelationshipsAppEventsDataList = Array<AppRelationshipsAppEventsDataItem>;
 export interface AppRelationshipsAppEvents {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEventsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEventsDataList | null | undefined;
 }
 export type AppRelationshipsReviewSubmissionsDataItemType = "reviewSubmissions";
 export interface AppRelationshipsReviewSubmissionsDataItem {
@@ -1933,9 +1950,9 @@ export interface AppRelationshipsReviewSubmissionsDataItem {
 export type AppRelationshipsReviewSubmissionsDataList =
   Array<AppRelationshipsReviewSubmissionsDataItem>;
 export interface AppRelationshipsReviewSubmissions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsReviewSubmissionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsReviewSubmissionsDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGracePeriodDataType = "subscriptionGracePeriods";
 export interface AppRelationshipsSubscriptionGracePeriodData {
@@ -1943,8 +1960,8 @@ export interface AppRelationshipsSubscriptionGracePeriodData {
   id: string;
 }
 export interface AppRelationshipsSubscriptionGracePeriod {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsSubscriptionGracePeriodData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsSubscriptionGracePeriodData | null | undefined;
 }
 export type AppRelationshipsCustomerReviews = CiBuildRunRelationshipsActions;
 export type AppRelationshipsCustomerReviewSummarizations = CiBuildRunRelationshipsActions;
@@ -1954,8 +1971,8 @@ export interface AppRelationshipsGameCenterDetailData {
   id: string;
 }
 export interface AppRelationshipsGameCenterDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsGameCenterDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsGameCenterDetailData | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionExperimentsV2DataItemType = "appStoreVersionExperiments";
 export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
@@ -1965,9 +1982,9 @@ export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
 export type AppRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export type AppRelationshipsAlternativeDistributionKey = CiBuildRunRelationshipsActions;
 export type AppRelationshipsAnalyticsReportRequests = CiBuildRunRelationshipsActions;
@@ -1988,70 +2005,70 @@ export interface AppRelationshipsAndroidToIosAppMappingDetailsDataItem {
 export type AppRelationshipsAndroidToIosAppMappingDetailsDataList =
   Array<AppRelationshipsAndroidToIosAppMappingDetailsDataItem>;
 export interface AppRelationshipsAndroidToIosAppMappingDetails {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
 export interface AppRelationships {
-  accessibilityDeclarations?: CiBuildRunRelationshipsActions | undefined;
-  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | undefined;
-  appStoreIcon?: AppRelationshipsAppStoreIcon | undefined;
-  ciProduct?: AppRelationshipsCiProduct | undefined;
-  betaTesters?: CiBuildRunRelationshipsActions | undefined;
-  betaGroups?: AppRelationshipsBetaGroups | undefined;
-  appStoreVersions?: AppRelationshipsAppStoreVersions | undefined;
-  appTags?: CiBuildRunRelationshipsActions | undefined;
-  preReleaseVersions?: AppRelationshipsPreReleaseVersions | undefined;
-  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | undefined;
-  builds?: AppRelationshipsBuilds | undefined;
-  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | undefined;
-  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | undefined;
-  appInfos?: AppRelationshipsAppInfos | undefined;
-  appClips?: AppRelationshipsAppClips | undefined;
-  appPricePoints?: CiBuildRunRelationshipsActions | undefined;
-  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | undefined;
-  appPriceSchedule?: CiBuildRunRelationshipsActions | undefined;
-  appAvailabilityV2?: CiBuildRunRelationshipsActions | undefined;
-  inAppPurchases?: AppRelationshipsInAppPurchases | undefined;
-  subscriptionGroups?: AppRelationshipsSubscriptionGroups | undefined;
-  retentionMessages?: AppRelationshipsRetentionMessages | undefined;
-  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | undefined;
-  performanceOverviews?: CiBuildRunRelationshipsActions | undefined;
-  perfPowerMetrics?: CiBuildRunRelationshipsActions | undefined;
-  appCustomProductPages?: AppRelationshipsAppCustomProductPages | undefined;
-  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | undefined;
-  promotedPurchases?: AppRelationshipsPromotedPurchases | undefined;
-  appEvents?: AppRelationshipsAppEvents | undefined;
-  reviewSubmissions?: AppRelationshipsReviewSubmissions | undefined;
-  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | undefined;
-  customerReviews?: CiBuildRunRelationshipsActions | undefined;
-  customerReviewSummarizations?: CiBuildRunRelationshipsActions | undefined;
-  gameCenterDetail?: AppRelationshipsGameCenterDetail | undefined;
-  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | undefined;
-  alternativeDistributionKey?: CiBuildRunRelationshipsActions | undefined;
-  analyticsReportRequests?: CiBuildRunRelationshipsActions | undefined;
-  marketplaceSearchDetail?: CiBuildRunRelationshipsActions | undefined;
-  buildUploads?: CiBuildRunRelationshipsActions | undefined;
-  backgroundAssets?: CiBuildRunRelationshipsActions | undefined;
-  assetLibrary?: CiBuildRunRelationshipsActions | undefined;
-  betaFeedbackScreenshotSubmissions?: CiBuildRunRelationshipsActions | undefined;
-  betaFeedbackCrashSubmissions?: CiBuildRunRelationshipsActions | undefined;
-  searchKeywords?: CiBuildRunRelationshipsActions | undefined;
-  webhooks?: CiBuildRunRelationshipsActions | undefined;
-  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | undefined;
+  accessibilityDeclarations?: CiBuildRunRelationshipsActions | null | undefined;
+  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
+  appStoreIcon?: AppRelationshipsAppStoreIcon | null | undefined;
+  ciProduct?: AppRelationshipsCiProduct | null | undefined;
+  betaTesters?: CiBuildRunRelationshipsActions | null | undefined;
+  betaGroups?: AppRelationshipsBetaGroups | null | undefined;
+  appStoreVersions?: AppRelationshipsAppStoreVersions | null | undefined;
+  appTags?: CiBuildRunRelationshipsActions | null | undefined;
+  preReleaseVersions?: AppRelationshipsPreReleaseVersions | null | undefined;
+  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | null | undefined;
+  builds?: AppRelationshipsBuilds | null | undefined;
+  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | null | undefined;
+  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | null | undefined;
+  appInfos?: AppRelationshipsAppInfos | null | undefined;
+  appClips?: AppRelationshipsAppClips | null | undefined;
+  appPricePoints?: CiBuildRunRelationshipsActions | null | undefined;
+  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | null | undefined;
+  appPriceSchedule?: CiBuildRunRelationshipsActions | null | undefined;
+  appAvailabilityV2?: CiBuildRunRelationshipsActions | null | undefined;
+  inAppPurchases?: AppRelationshipsInAppPurchases | null | undefined;
+  subscriptionGroups?: AppRelationshipsSubscriptionGroups | null | undefined;
+  retentionMessages?: AppRelationshipsRetentionMessages | null | undefined;
+  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | null | undefined;
+  performanceOverviews?: CiBuildRunRelationshipsActions | null | undefined;
+  perfPowerMetrics?: CiBuildRunRelationshipsActions | null | undefined;
+  appCustomProductPages?: AppRelationshipsAppCustomProductPages | null | undefined;
+  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | null | undefined;
+  promotedPurchases?: AppRelationshipsPromotedPurchases | null | undefined;
+  appEvents?: AppRelationshipsAppEvents | null | undefined;
+  reviewSubmissions?: AppRelationshipsReviewSubmissions | null | undefined;
+  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | null | undefined;
+  customerReviews?: CiBuildRunRelationshipsActions | null | undefined;
+  customerReviewSummarizations?: CiBuildRunRelationshipsActions | null | undefined;
+  gameCenterDetail?: AppRelationshipsGameCenterDetail | null | undefined;
+  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | null | undefined;
+  alternativeDistributionKey?: CiBuildRunRelationshipsActions | null | undefined;
+  analyticsReportRequests?: CiBuildRunRelationshipsActions | null | undefined;
+  marketplaceSearchDetail?: CiBuildRunRelationshipsActions | null | undefined;
+  buildUploads?: CiBuildRunRelationshipsActions | null | undefined;
+  backgroundAssets?: CiBuildRunRelationshipsActions | null | undefined;
+  assetLibrary?: CiBuildRunRelationshipsActions | null | undefined;
+  betaFeedbackScreenshotSubmissions?: CiBuildRunRelationshipsActions | null | undefined;
+  betaFeedbackCrashSubmissions?: CiBuildRunRelationshipsActions | null | undefined;
+  searchKeywords?: CiBuildRunRelationshipsActions | null | undefined;
+  webhooks?: CiBuildRunRelationshipsActions | null | undefined;
+  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
 }
 export interface App {
   type: AppType;
   id: string;
-  attributes?: AppAttributes | undefined;
-  relationships?: AppRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAttributes | null | undefined;
+  relationships?: AppRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaAppReviewSubmissionType = "betaAppReviewSubmissions";
 export type BetaReviewState = "WAITING_FOR_REVIEW" | "IN_REVIEW" | "REJECTED" | "APPROVED";
 export interface BetaAppReviewSubmissionAttributes {
-  betaReviewState?: BetaReviewState | undefined;
-  submittedDate?: string | undefined;
+  betaReviewState?: BetaReviewState | null | undefined;
+  submittedDate?: string | null | undefined;
 }
 export type BetaAppReviewSubmissionRelationshipsBuildDataType = "builds";
 export interface BetaAppReviewSubmissionRelationshipsBuildData {
@@ -2059,23 +2076,23 @@ export interface BetaAppReviewSubmissionRelationshipsBuildData {
   id: string;
 }
 export interface BetaAppReviewSubmissionRelationshipsBuild {
-  links?: RelationshipLinks | undefined;
-  data?: BetaAppReviewSubmissionRelationshipsBuildData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BetaAppReviewSubmissionRelationshipsBuildData | null | undefined;
 }
 export interface BetaAppReviewSubmissionRelationships {
-  build?: BetaAppReviewSubmissionRelationshipsBuild | undefined;
+  build?: BetaAppReviewSubmissionRelationshipsBuild | null | undefined;
 }
 export interface BetaAppReviewSubmission {
   type: BetaAppReviewSubmissionType;
   id: string;
-  attributes?: BetaAppReviewSubmissionAttributes | undefined;
-  relationships?: BetaAppReviewSubmissionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaAppReviewSubmissionAttributes | null | undefined;
+  relationships?: BetaAppReviewSubmissionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaBuildLocalizationType = "betaBuildLocalizations";
 export interface BetaBuildLocalizationAttributes {
-  whatsNew?: string | undefined;
-  locale?: string | undefined;
+  whatsNew?: string | null | undefined;
+  locale?: string | null | undefined;
 }
 export type BetaBuildLocalizationRelationshipsBuildDataType = "builds";
 export interface BetaBuildLocalizationRelationshipsBuildData {
@@ -2083,33 +2100,33 @@ export interface BetaBuildLocalizationRelationshipsBuildData {
   id: string;
 }
 export interface BetaBuildLocalizationRelationshipsBuild {
-  links?: RelationshipLinks | undefined;
-  data?: BetaBuildLocalizationRelationshipsBuildData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BetaBuildLocalizationRelationshipsBuildData | null | undefined;
 }
 export interface BetaBuildLocalizationRelationships {
-  build?: BetaBuildLocalizationRelationshipsBuild | undefined;
+  build?: BetaBuildLocalizationRelationshipsBuild | null | undefined;
 }
 export interface BetaBuildLocalization {
   type: BetaBuildLocalizationType;
   id: string;
-  attributes?: BetaBuildLocalizationAttributes | undefined;
-  relationships?: BetaBuildLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaBuildLocalizationAttributes | null | undefined;
+  relationships?: BetaBuildLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaGroupType = "betaGroups";
 export interface BetaGroupAttributes {
-  name?: string | undefined;
-  createdDate?: string | undefined;
-  isInternalGroup?: boolean | undefined;
-  hasAccessToAllBuilds?: boolean | undefined;
-  publicLinkEnabled?: boolean | undefined;
-  publicLinkId?: string | undefined;
-  publicLinkLimitEnabled?: boolean | undefined;
-  publicLinkLimit?: number | undefined;
-  publicLink?: string | undefined;
-  feedbackEnabled?: boolean | undefined;
-  iosBuildsAvailableForAppleSiliconMac?: boolean | undefined;
-  iosBuildsAvailableForAppleVision?: boolean | undefined;
+  name?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  isInternalGroup?: boolean | null | undefined;
+  hasAccessToAllBuilds?: boolean | null | undefined;
+  publicLinkEnabled?: boolean | null | undefined;
+  publicLinkId?: string | null | undefined;
+  publicLinkLimitEnabled?: boolean | null | undefined;
+  publicLinkLimit?: number | null | undefined;
+  publicLink?: string | null | undefined;
+  feedbackEnabled?: boolean | null | undefined;
+  iosBuildsAvailableForAppleSiliconMac?: boolean | null | undefined;
+  iosBuildsAvailableForAppleVision?: boolean | null | undefined;
 }
 export type BetaGroupRelationshipsAppDataType = "apps";
 export interface BetaGroupRelationshipsAppData {
@@ -2117,8 +2134,8 @@ export interface BetaGroupRelationshipsAppData {
   id: string;
 }
 export interface BetaGroupRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BetaGroupRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BetaGroupRelationshipsAppData | null | undefined;
 }
 export type BetaGroupRelationshipsBuildsDataItemType = "builds";
 export interface BetaGroupRelationshipsBuildsDataItem {
@@ -2127,9 +2144,9 @@ export interface BetaGroupRelationshipsBuildsDataItem {
 }
 export type BetaGroupRelationshipsBuildsDataList = Array<BetaGroupRelationshipsBuildsDataItem>;
 export interface BetaGroupRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BetaGroupRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BetaGroupRelationshipsBuildsDataList | null | undefined;
 }
 export type BetaGroupRelationshipsBetaTestersDataItemType = "betaTesters";
 export interface BetaGroupRelationshipsBetaTestersDataItem {
@@ -2139,9 +2156,9 @@ export interface BetaGroupRelationshipsBetaTestersDataItem {
 export type BetaGroupRelationshipsBetaTestersDataList =
   Array<BetaGroupRelationshipsBetaTestersDataItem>;
 export interface BetaGroupRelationshipsBetaTesters {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BetaGroupRelationshipsBetaTestersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BetaGroupRelationshipsBetaTestersDataList | null | undefined;
 }
 export type BetaGroupRelationshipsBetaRecruitmentCriteriaDataType = "betaRecruitmentCriteria";
 export interface BetaGroupRelationshipsBetaRecruitmentCriteriaData {
@@ -2149,24 +2166,24 @@ export interface BetaGroupRelationshipsBetaRecruitmentCriteriaData {
   id: string;
 }
 export interface BetaGroupRelationshipsBetaRecruitmentCriteria {
-  links?: RelationshipLinks | undefined;
-  data?: BetaGroupRelationshipsBetaRecruitmentCriteriaData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BetaGroupRelationshipsBetaRecruitmentCriteriaData | null | undefined;
 }
 export type BetaGroupRelationshipsBetaRecruitmentCriterionCompatibleBuildCheck =
   CiBuildRunRelationshipsActions;
 export interface BetaGroupRelationships {
-  app?: BetaGroupRelationshipsApp | undefined;
-  builds?: BetaGroupRelationshipsBuilds | undefined;
-  betaTesters?: BetaGroupRelationshipsBetaTesters | undefined;
-  betaRecruitmentCriteria?: BetaGroupRelationshipsBetaRecruitmentCriteria | undefined;
-  betaRecruitmentCriterionCompatibleBuildCheck?: CiBuildRunRelationshipsActions | undefined;
+  app?: BetaGroupRelationshipsApp | null | undefined;
+  builds?: BetaGroupRelationshipsBuilds | null | undefined;
+  betaTesters?: BetaGroupRelationshipsBetaTesters | null | undefined;
+  betaRecruitmentCriteria?: BetaGroupRelationshipsBetaRecruitmentCriteria | null | undefined;
+  betaRecruitmentCriterionCompatibleBuildCheck?: CiBuildRunRelationshipsActions | null | undefined;
 }
 export interface BetaGroup {
   type: BetaGroupType;
   id: string;
-  attributes?: BetaGroupAttributes | undefined;
-  relationships?: BetaGroupRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaGroupAttributes | null | undefined;
+  relationships?: BetaGroupRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaTesterType = "betaTesters";
 export type BetaInviteType = "EMAIL" | "PUBLIC_LINK";
@@ -2178,19 +2195,19 @@ export type BetaTesterAttributesAppDevicesItemPlatform =
   | "WATCH_OS"
   | "VISION_OS";
 export interface BetaTesterAttributesAppDevicesItem {
-  model?: string | undefined;
-  platform?: BetaTesterAttributesAppDevicesItemPlatform | undefined;
-  osVersion?: string | undefined;
-  appBuildVersion?: string | undefined;
+  model?: string | null | undefined;
+  platform?: BetaTesterAttributesAppDevicesItemPlatform | null | undefined;
+  osVersion?: string | null | undefined;
+  appBuildVersion?: string | null | undefined;
 }
 export type BetaTesterAttributesAppDevicesList = Array<BetaTesterAttributesAppDevicesItem>;
 export interface BetaTesterAttributes {
-  firstName?: string | undefined;
-  lastName?: string | undefined;
-  email?: string | undefined;
-  inviteType?: BetaInviteType | undefined;
-  state?: BetaTesterState | undefined;
-  appDevices?: BetaTesterAttributesAppDevicesList | undefined;
+  firstName?: string | null | undefined;
+  lastName?: string | null | undefined;
+  email?: string | null | undefined;
+  inviteType?: BetaInviteType | null | undefined;
+  state?: BetaTesterState | null | undefined;
+  appDevices?: BetaTesterAttributesAppDevicesList | null | undefined;
 }
 export type BetaTesterRelationshipsAppsDataItemType = "apps";
 export interface BetaTesterRelationshipsAppsDataItem {
@@ -2199,9 +2216,9 @@ export interface BetaTesterRelationshipsAppsDataItem {
 }
 export type BetaTesterRelationshipsAppsDataList = Array<BetaTesterRelationshipsAppsDataItem>;
 export interface BetaTesterRelationshipsApps {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BetaTesterRelationshipsAppsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BetaTesterRelationshipsAppsDataList | null | undefined;
 }
 export type BetaTesterRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BetaTesterRelationshipsBetaGroupsDataItem {
@@ -2211,9 +2228,9 @@ export interface BetaTesterRelationshipsBetaGroupsDataItem {
 export type BetaTesterRelationshipsBetaGroupsDataList =
   Array<BetaTesterRelationshipsBetaGroupsDataItem>;
 export interface BetaTesterRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BetaTesterRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BetaTesterRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BetaTesterRelationshipsBuildsDataItemType = "builds";
 export interface BetaTesterRelationshipsBuildsDataItem {
@@ -2222,21 +2239,21 @@ export interface BetaTesterRelationshipsBuildsDataItem {
 }
 export type BetaTesterRelationshipsBuildsDataList = Array<BetaTesterRelationshipsBuildsDataItem>;
 export interface BetaTesterRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BetaTesterRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BetaTesterRelationshipsBuildsDataList | null | undefined;
 }
 export interface BetaTesterRelationships {
-  apps?: BetaTesterRelationshipsApps | undefined;
-  betaGroups?: BetaTesterRelationshipsBetaGroups | undefined;
-  builds?: BetaTesterRelationshipsBuilds | undefined;
+  apps?: BetaTesterRelationshipsApps | null | undefined;
+  betaGroups?: BetaTesterRelationshipsBetaGroups | null | undefined;
+  builds?: BetaTesterRelationshipsBuilds | null | undefined;
 }
 export interface BetaTester {
   type: BetaTesterType;
   id: string;
-  attributes?: BetaTesterAttributes | undefined;
-  relationships?: BetaTesterRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaTesterAttributes | null | undefined;
+  relationships?: BetaTesterRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildBetaDetailType = "buildBetaDetails";
 export type InternalBetaState =
@@ -2262,9 +2279,9 @@ export type ExternalBetaState =
   | "BETA_APPROVED"
   | "NOT_APPLICABLE";
 export interface BuildBetaDetailAttributes {
-  autoNotifyEnabled?: boolean | undefined;
-  internalBuildState?: InternalBetaState | undefined;
-  externalBuildState?: ExternalBetaState | undefined;
+  autoNotifyEnabled?: boolean | null | undefined;
+  internalBuildState?: InternalBetaState | null | undefined;
+  externalBuildState?: ExternalBetaState | null | undefined;
 }
 export type BuildBetaDetailRelationshipsBuildDataType = "builds";
 export interface BuildBetaDetailRelationshipsBuildData {
@@ -2272,18 +2289,18 @@ export interface BuildBetaDetailRelationshipsBuildData {
   id: string;
 }
 export interface BuildBetaDetailRelationshipsBuild {
-  links?: RelationshipLinks | undefined;
-  data?: BuildBetaDetailRelationshipsBuildData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildBetaDetailRelationshipsBuildData | null | undefined;
 }
 export interface BuildBetaDetailRelationships {
-  build?: BuildBetaDetailRelationshipsBuild | undefined;
+  build?: BuildBetaDetailRelationshipsBuild | null | undefined;
 }
 export interface BuildBetaDetail {
   type: BuildBetaDetailType;
   id: string;
-  attributes?: BuildBetaDetailAttributes | undefined;
-  relationships?: BuildBetaDetailRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildBetaDetailAttributes | null | undefined;
+  relationships?: BuildBetaDetailRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildBundleType = "buildBundles";
 export type BuildBundleType2 = "APP" | "APP_CLIP" | "WATCH_APP";
@@ -2296,26 +2313,26 @@ export type BuildBundleAttributesEntitlementsMap = {
   [key: string]: BuildBundleAttributesEntitlementsValueMap | undefined;
 };
 export interface BuildBundleAttributes {
-  bundleId?: string | undefined;
-  bundleType?: BuildBundleType2 | undefined;
-  sdkBuild?: string | undefined;
-  platformBuild?: string | undefined;
-  fileName?: string | undefined;
-  hasSirikit?: boolean | undefined;
-  hasOnDemandResources?: boolean | undefined;
-  hasPrerenderedIcon?: boolean | undefined;
-  usesLocationServices?: boolean | undefined;
-  isIosBuildMacAppStoreCompatible?: boolean | undefined;
-  includesSymbols?: boolean | undefined;
-  dSYMUrl?: string | undefined;
-  supportedArchitectures?: BuildBundleAttributesSupportedArchitecturesList | undefined;
-  requiredCapabilities?: BuildBundleAttributesRequiredCapabilitiesList | undefined;
-  deviceProtocols?: BuildBundleAttributesDeviceProtocolsList | undefined;
-  locales?: BuildBundleAttributesLocalesList | undefined;
-  entitlements?: BuildBundleAttributesEntitlementsMap | undefined;
-  baDownloadAllowance?: number | undefined;
-  baMaxInstallSize?: number | undefined;
-  minimumOsVersion?: string | undefined;
+  bundleId?: string | null | undefined;
+  bundleType?: BuildBundleType2 | null | undefined;
+  sdkBuild?: string | null | undefined;
+  platformBuild?: string | null | undefined;
+  fileName?: string | null | undefined;
+  hasSirikit?: boolean | null | undefined;
+  hasOnDemandResources?: boolean | null | undefined;
+  hasPrerenderedIcon?: boolean | null | undefined;
+  usesLocationServices?: boolean | null | undefined;
+  isIosBuildMacAppStoreCompatible?: boolean | null | undefined;
+  includesSymbols?: boolean | null | undefined;
+  dSYMUrl?: string | null | undefined;
+  supportedArchitectures?: BuildBundleAttributesSupportedArchitecturesList | null | undefined;
+  requiredCapabilities?: BuildBundleAttributesRequiredCapabilitiesList | null | undefined;
+  deviceProtocols?: BuildBundleAttributesDeviceProtocolsList | null | undefined;
+  locales?: BuildBundleAttributesLocalesList | null | undefined;
+  entitlements?: BuildBundleAttributesEntitlementsMap | null | undefined;
+  baDownloadAllowance?: number | null | undefined;
+  baMaxInstallSize?: number | null | undefined;
+  minimumOsVersion?: string | null | undefined;
 }
 export type BuildBundleRelationshipsAppClipDomainCacheStatusDataType = "appClipDomainStatuses";
 export interface BuildBundleRelationshipsAppClipDomainCacheStatusData {
@@ -2323,8 +2340,8 @@ export interface BuildBundleRelationshipsAppClipDomainCacheStatusData {
   id: string;
 }
 export interface BuildBundleRelationshipsAppClipDomainCacheStatus {
-  links?: RelationshipLinks | undefined;
-  data?: BuildBundleRelationshipsAppClipDomainCacheStatusData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildBundleRelationshipsAppClipDomainCacheStatusData | null | undefined;
 }
 export type BuildBundleRelationshipsAppClipDomainDebugStatusDataType = "appClipDomainStatuses";
 export interface BuildBundleRelationshipsAppClipDomainDebugStatusData {
@@ -2332,8 +2349,8 @@ export interface BuildBundleRelationshipsAppClipDomainDebugStatusData {
   id: string;
 }
 export interface BuildBundleRelationshipsAppClipDomainDebugStatus {
-  links?: RelationshipLinks | undefined;
-  data?: BuildBundleRelationshipsAppClipDomainDebugStatusData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildBundleRelationshipsAppClipDomainDebugStatusData | null | undefined;
 }
 export type BuildBundleRelationshipsBetaAppClipInvocationsDataItemType = "betaAppClipInvocations";
 export interface BuildBundleRelationshipsBetaAppClipInvocationsDataItem {
@@ -2343,9 +2360,9 @@ export interface BuildBundleRelationshipsBetaAppClipInvocationsDataItem {
 export type BuildBundleRelationshipsBetaAppClipInvocationsDataList =
   Array<BuildBundleRelationshipsBetaAppClipInvocationsDataItem>;
 export interface BuildBundleRelationshipsBetaAppClipInvocations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildBundleRelationshipsBetaAppClipInvocationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildBundleRelationshipsBetaAppClipInvocationsDataList | null | undefined;
 }
 export type BuildBundleRelationshipsBuildBundleFileSizesDataItemType = "buildBundleFileSizes";
 export interface BuildBundleRelationshipsBuildBundleFileSizesDataItem {
@@ -2355,22 +2372,22 @@ export interface BuildBundleRelationshipsBuildBundleFileSizesDataItem {
 export type BuildBundleRelationshipsBuildBundleFileSizesDataList =
   Array<BuildBundleRelationshipsBuildBundleFileSizesDataItem>;
 export interface BuildBundleRelationshipsBuildBundleFileSizes {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildBundleRelationshipsBuildBundleFileSizesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildBundleRelationshipsBuildBundleFileSizesDataList | null | undefined;
 }
 export interface BuildBundleRelationships {
-  appClipDomainCacheStatus?: BuildBundleRelationshipsAppClipDomainCacheStatus | undefined;
-  appClipDomainDebugStatus?: BuildBundleRelationshipsAppClipDomainDebugStatus | undefined;
-  betaAppClipInvocations?: BuildBundleRelationshipsBetaAppClipInvocations | undefined;
-  buildBundleFileSizes?: BuildBundleRelationshipsBuildBundleFileSizes | undefined;
+  appClipDomainCacheStatus?: BuildBundleRelationshipsAppClipDomainCacheStatus | null | undefined;
+  appClipDomainDebugStatus?: BuildBundleRelationshipsAppClipDomainDebugStatus | null | undefined;
+  betaAppClipInvocations?: BuildBundleRelationshipsBetaAppClipInvocations | null | undefined;
+  buildBundleFileSizes?: BuildBundleRelationshipsBuildBundleFileSizes | null | undefined;
 }
 export interface BuildBundle {
   type: BuildBundleType;
   id: string;
-  attributes?: BuildBundleAttributes | undefined;
-  relationships?: BuildBundleRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildBundleAttributes | null | undefined;
+  relationships?: BuildBundleRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildIconType = "buildIcons";
 export type IconAssetType =
@@ -2381,39 +2398,39 @@ export type IconAssetType =
   | "TV_OS_TOP_SHELF"
   | "ALTERNATE_EXPERIMENT";
 export interface BuildIconAttributes {
-  iconAsset?: ImageAsset | undefined;
-  iconType?: IconAssetType | undefined;
-  masked?: boolean | undefined;
-  name?: string | undefined;
+  iconAsset?: ImageAsset | null | undefined;
+  iconType?: IconAssetType | null | undefined;
+  masked?: boolean | null | undefined;
+  name?: string | null | undefined;
 }
 export interface BuildIcon {
   type: BuildIconType;
   id: string;
-  attributes?: BuildIconAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildIconAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildUploadType = "buildUploads";
 export interface StateDetail {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type BuildUploadAttributesStateErrorsList = Array<StateDetail>;
 export type BuildUploadAttributesStateWarningsList = Array<StateDetail>;
 export type BuildUploadAttributesStateInfosList = Array<StateDetail>;
 export type BuildUploadState = "AWAITING_UPLOAD" | "PROCESSING" | "FAILED" | "COMPLETE";
 export interface BuildUploadAttributesState {
-  errors?: BuildUploadAttributesStateErrorsList | undefined;
-  warnings?: BuildUploadAttributesStateWarningsList | undefined;
-  infos?: BuildUploadAttributesStateInfosList | undefined;
-  state?: BuildUploadState | undefined;
+  errors?: BuildUploadAttributesStateErrorsList | null | undefined;
+  warnings?: BuildUploadAttributesStateWarningsList | null | undefined;
+  infos?: BuildUploadAttributesStateInfosList | null | undefined;
+  state?: BuildUploadState | null | undefined;
 }
 export interface BuildUploadAttributes {
-  cfBundleShortVersionString?: string | undefined;
-  cfBundleVersion?: string | undefined;
-  createdDate?: string | undefined;
-  state?: BuildUploadAttributesState | undefined;
-  platform?: Platform | undefined;
-  uploadedDate?: string | undefined;
+  cfBundleShortVersionString?: string | null | undefined;
+  cfBundleVersion?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  state?: BuildUploadAttributesState | null | undefined;
+  platform?: Platform | null | undefined;
+  uploadedDate?: string | null | undefined;
 }
 export type BuildUploadRelationshipsBuildDataType = "builds";
 export interface BuildUploadRelationshipsBuildData {
@@ -2421,7 +2438,7 @@ export interface BuildUploadRelationshipsBuildData {
   id: string;
 }
 export interface BuildUploadRelationshipsBuild {
-  data?: BuildUploadRelationshipsBuildData | undefined;
+  data?: BuildUploadRelationshipsBuildData | null | undefined;
 }
 export type BuildUploadRelationshipsAssetFileDataType = "buildUploadFiles";
 export interface BuildUploadRelationshipsAssetFileData {
@@ -2429,7 +2446,7 @@ export interface BuildUploadRelationshipsAssetFileData {
   id: string;
 }
 export interface BuildUploadRelationshipsAssetFile {
-  data?: BuildUploadRelationshipsAssetFileData | undefined;
+  data?: BuildUploadRelationshipsAssetFileData | null | undefined;
 }
 export type BuildUploadRelationshipsAssetDescriptionFileDataType = "buildUploadFiles";
 export interface BuildUploadRelationshipsAssetDescriptionFileData {
@@ -2437,7 +2454,7 @@ export interface BuildUploadRelationshipsAssetDescriptionFileData {
   id: string;
 }
 export interface BuildUploadRelationshipsAssetDescriptionFile {
-  data?: BuildUploadRelationshipsAssetDescriptionFileData | undefined;
+  data?: BuildUploadRelationshipsAssetDescriptionFileData | null | undefined;
 }
 export type BuildUploadRelationshipsAssetSpiFileDataType = "buildUploadFiles";
 export interface BuildUploadRelationshipsAssetSpiFileData {
@@ -2445,27 +2462,27 @@ export interface BuildUploadRelationshipsAssetSpiFileData {
   id: string;
 }
 export interface BuildUploadRelationshipsAssetSpiFile {
-  data?: BuildUploadRelationshipsAssetSpiFileData | undefined;
+  data?: BuildUploadRelationshipsAssetSpiFileData | null | undefined;
 }
 export type BuildUploadRelationshipsBuildUploadFiles = CiBuildRunRelationshipsActions;
 export interface BuildUploadRelationships {
-  build?: BuildUploadRelationshipsBuild | undefined;
-  assetFile?: BuildUploadRelationshipsAssetFile | undefined;
-  assetDescriptionFile?: BuildUploadRelationshipsAssetDescriptionFile | undefined;
-  assetSpiFile?: BuildUploadRelationshipsAssetSpiFile | undefined;
-  buildUploadFiles?: CiBuildRunRelationshipsActions | undefined;
+  build?: BuildUploadRelationshipsBuild | null | undefined;
+  assetFile?: BuildUploadRelationshipsAssetFile | null | undefined;
+  assetDescriptionFile?: BuildUploadRelationshipsAssetDescriptionFile | null | undefined;
+  assetSpiFile?: BuildUploadRelationshipsAssetSpiFile | null | undefined;
+  buildUploadFiles?: CiBuildRunRelationshipsActions | null | undefined;
 }
 export interface BuildUpload {
   type: BuildUploadType;
   id: string;
-  attributes?: BuildUploadAttributes | undefined;
-  relationships?: BuildUploadRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildUploadAttributes | null | undefined;
+  relationships?: BuildUploadRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type PrereleaseVersionType = "preReleaseVersions";
 export interface PrereleaseVersionAttributes {
-  version?: string | undefined;
-  platform?: Platform | undefined;
+  version?: string | null | undefined;
+  platform?: Platform | null | undefined;
 }
 export type PrereleaseVersionRelationshipsBuildsDataItemType = "builds";
 export interface PrereleaseVersionRelationshipsBuildsDataItem {
@@ -2475,9 +2492,9 @@ export interface PrereleaseVersionRelationshipsBuildsDataItem {
 export type PrereleaseVersionRelationshipsBuildsDataList =
   Array<PrereleaseVersionRelationshipsBuildsDataItem>;
 export interface PrereleaseVersionRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: PrereleaseVersionRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: PrereleaseVersionRelationshipsBuildsDataList | null | undefined;
 }
 export type PrereleaseVersionRelationshipsAppDataType = "apps";
 export interface PrereleaseVersionRelationshipsAppData {
@@ -2485,19 +2502,19 @@ export interface PrereleaseVersionRelationshipsAppData {
   id: string;
 }
 export interface PrereleaseVersionRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: PrereleaseVersionRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: PrereleaseVersionRelationshipsAppData | null | undefined;
 }
 export interface PrereleaseVersionRelationships {
-  builds?: PrereleaseVersionRelationshipsBuilds | undefined;
-  app?: PrereleaseVersionRelationshipsApp | undefined;
+  builds?: PrereleaseVersionRelationshipsBuilds | null | undefined;
+  app?: PrereleaseVersionRelationshipsApp | null | undefined;
 }
 export interface PrereleaseVersion {
   type: PrereleaseVersionType;
   id: string;
-  attributes?: PrereleaseVersionAttributes | undefined;
-  relationships?: PrereleaseVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: PrereleaseVersionAttributes | null | undefined;
+  relationships?: PrereleaseVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildsResponseIncludedItem =
   | AppEncryptionDeclaration
@@ -2515,9 +2532,9 @@ export type BuildsResponseIncludedItem =
 export type BuildsResponseIncludedList = Array<BuildsResponseIncludedItem>;
 export interface BuildsResponse {
   data: BuildsResponseDataList;
-  included?: BuildsResponseIncludedList | undefined;
+  included?: BuildsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type CreateCiBuildRunError = AppStoreConnectOpError;
 /** [POST /v1/ciBuildRuns](https://developer.apple.com/documentation/appstoreconnectapi/post-v1-cibuildruns) */
@@ -2527,7 +2544,7 @@ export const createCiBuildRun: API.OperationMethod<
   CreateCiBuildRunError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3, __c0, 3) as any as S.Schema<CreateCiBuildRunRequest>,
+  input: __S(4, __c0, 4) as any as S.Schema<CreateCiBuildRunRequest>,
   output: __S(18, __c1, 2) as any as S.Schema<CiBuildRunResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -2683,24 +2700,30 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          buildRun: S.optional(__S(64, __c4, 0)),
-          workflow: S.optional(__S(64, __c4, 0)),
-          sourceBranchOrTag: S.optional(__S(64, __c4, 0)),
-          pullRequest: S.optional(__S(64, __c4, 0)),
+          data: S.optional(__S(32, __c2, 0)),
+        }),
+      ).annotate({ identifier: "CreateCiBuildRunRequestDataRelationshipsBuildRun" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          buildRun: S.optional(__S(1, __c0, 1)),
+          workflow: S.optional(__S(1, __c0, 1)),
+          sourceBranchOrTag: S.optional(__S(1, __c0, 1)),
+          pullRequest: S.optional(__S(1, __c0, 1)),
         }),
       ).annotate({ identifier: "CreateCiBuildRunRequestDataRelationships" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           attributes: S.optional(__S(0, __c0, 0)),
-          relationships: S.optional(__S(1, __c0, 1)),
+          relationships: S.optional(__S(2, __c0, 2)),
         }),
       ).annotate({ identifier: "CreateCiBuildRunRequestData" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2, __c0, 2),
+          data: __S(3, __c0, 3),
         }).pipe(T.Http({ method: "POST", uri: "/v1/ciBuildRuns", code: 200 })),
       ).annotate({ identifier: "CreateCiBuildRunRequest" });
   }
@@ -2719,7 +2742,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(53, __c3, 5),
-          included: S.optional(__S(16, __c1, 0)),
+          included: S.optional(S.NullOr(__S(16, __c1, 0))),
           links: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "CiBuildRunResponse" });
@@ -2737,9 +2760,9 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -2757,56 +2780,56 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          avatarUrl: S.optional(S.String),
+          displayName: S.optional(S.NullOr(S.String)),
+          avatarUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiGitUser" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          commitSha: S.optional(S.String),
-          message: S.optional(S.String),
-          author: S.optional(__S(48, __c3, 0)),
-          committer: S.optional(__S(48, __c3, 0)),
-          webUrl: S.optional(S.String),
+          commitSha: S.optional(S.NullOr(S.String)),
+          message: S.optional(S.NullOr(S.String)),
+          author: S.optional(S.NullOr(__S(48, __c3, 0))),
+          committer: S.optional(S.NullOr(__S(48, __c3, 0))),
+          webUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiBuildRunAttributesSourceCommit" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          analyzerWarnings: S.optional(S.Number),
-          errors: S.optional(S.Number),
-          testFailures: S.optional(S.Number),
-          warnings: S.optional(S.Number),
+          analyzerWarnings: S.optional(S.NullOr(S.Number)),
+          errors: S.optional(S.NullOr(S.Number)),
+          testFailures: S.optional(S.NullOr(S.Number)),
+          warnings: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CiIssueCounts" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          number: S.optional(S.Number),
-          createdDate: S.optional(S.String),
-          startedDate: S.optional(S.String),
-          finishedDate: S.optional(S.String),
-          sourceCommit: S.optional(__S(49, __c3, 1)),
-          destinationCommit: S.optional(__S(49, __c3, 1)),
-          isPullRequestBuild: S.optional(S.Boolean),
-          issueCounts: S.optional(__S(50, __c3, 2)),
-          executionProgress: S.optional(S.String),
-          completionStatus: S.optional(S.String),
-          startReason: S.optional(S.String),
-          cancelReason: S.optional(S.String),
+          number: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          startedDate: S.optional(S.NullOr(S.String)),
+          finishedDate: S.optional(S.NullOr(S.String)),
+          sourceCommit: S.optional(S.NullOr(__S(49, __c3, 1))),
+          destinationCommit: S.optional(S.NullOr(__S(49, __c3, 1))),
+          isPullRequestBuild: S.optional(S.NullOr(S.Boolean)),
+          issueCounts: S.optional(S.NullOr(__S(50, __c3, 2))),
+          executionProgress: S.optional(S.NullOr(S.String)),
+          completionStatus: S.optional(S.NullOr(S.String)),
+          startReason: S.optional(S.NullOr(S.String)),
+          cancelReason: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiBuildRunAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          builds: S.optional(__S(66, __c4, 2)),
-          workflow: S.optional(__S(64, __c4, 0)),
-          product: S.optional(__S(64, __c4, 0)),
-          sourceBranchOrTag: S.optional(__S(64, __c4, 0)),
-          destinationBranch: S.optional(__S(64, __c4, 0)),
-          actions: S.optional(__S(67, __c4, 3)),
-          pullRequest: S.optional(__S(64, __c4, 0)),
+          builds: S.optional(S.NullOr(__S(65, __c4, 1))),
+          workflow: S.optional(S.NullOr(__S(66, __c4, 2))),
+          product: S.optional(S.NullOr(__S(66, __c4, 2))),
+          sourceBranchOrTag: S.optional(S.NullOr(__S(66, __c4, 2))),
+          destinationBranch: S.optional(S.NullOr(__S(66, __c4, 2))),
+          actions: S.optional(S.NullOr(__S(67, __c4, 3))),
+          pullRequest: S.optional(S.NullOr(__S(66, __c4, 2))),
         }),
       ).annotate({ identifier: "CiBuildRunRelationships" });
     case 5:
@@ -2814,9 +2837,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(51, __c3, 3)),
-          relationships: S.optional(__S(52, __c3, 4)),
-          links: S.optional(__S(68, __c4, 4)),
+          attributes: S.optional(S.NullOr(__S(51, __c3, 3))),
+          relationships: S.optional(S.NullOr(__S(52, __c3, 4))),
+          links: S.optional(S.NullOr(__S(68, __c4, 4))),
         }),
       ).annotate({ identifier: "CiBuildRun" });
   }
@@ -2826,34 +2849,34 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c2, 0)),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateCiBuildRunRequestDataRelationshipsBuildRun" });
+      ).annotate({ identifier: "RelationshipLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          links: S.optional(S.NullOr(__S(64, __c4, 0))),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
+          data: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
-      ).annotate({ identifier: "RelationshipLinks" });
+      ).annotate({ identifier: "CiBuildRunRelationshipsBuilds" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(65, __c4, 1)),
-          meta: S.optional(__S(34, __c2, 2)),
-          data: S.optional(__S(35, __c2, 3)),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
-      ).annotate({ identifier: "CiBuildRunRelationshipsBuilds" });
+      ).annotate({ identifier: "CiBuildRunRelationshipsWorkflow" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(65, __c4, 1)),
+          links: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "CiBuildRunRelationshipsActions" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -2906,8 +2929,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -2919,7 +2942,7 @@ function __c9(j: number): any {
         S.Struct({
           data: __S(35, __c2, 3),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(34, __c2, 2)),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "CiBuildRunActionsLinkagesResponse" });
   }
@@ -2942,23 +2965,23 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          actionType: S.optional(S.String),
-          startedDate: S.optional(S.String),
-          finishedDate: S.optional(S.String),
-          issueCounts: S.optional(__S(50, __c3, 2)),
-          executionProgress: S.optional(S.String),
-          completionStatus: S.optional(S.String),
-          isRequiredToPass: S.optional(S.Boolean),
+          name: S.optional(S.NullOr(S.String)),
+          actionType: S.optional(S.NullOr(S.String)),
+          startedDate: S.optional(S.NullOr(S.String)),
+          finishedDate: S.optional(S.NullOr(S.String)),
+          issueCounts: S.optional(S.NullOr(__S(50, __c3, 2))),
+          executionProgress: S.optional(S.NullOr(S.String)),
+          completionStatus: S.optional(S.NullOr(S.String)),
+          isRequiredToPass: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CiBuildActionAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          buildRun: S.optional(__S(176, __c11, 0)),
-          artifacts: S.optional(__S(67, __c4, 3)),
-          issues: S.optional(__S(67, __c4, 3)),
-          testResults: S.optional(__S(67, __c4, 3)),
+          buildRun: S.optional(S.NullOr(__S(176, __c11, 0))),
+          artifacts: S.optional(S.NullOr(__S(67, __c4, 3))),
+          issues: S.optional(S.NullOr(__S(67, __c4, 3))),
+          testResults: S.optional(S.NullOr(__S(67, __c4, 3))),
         }),
       ).annotate({ identifier: "CiBuildActionRelationships" });
     case 3:
@@ -2966,9 +2989,9 @@ function __c10(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(161, __c10, 1)),
-          relationships: S.optional(__S(162, __c10, 2)),
-          links: S.optional(__S(68, __c4, 4)),
+          attributes: S.optional(S.NullOr(__S(161, __c10, 1))),
+          relationships: S.optional(S.NullOr(__S(162, __c10, 2))),
+          links: S.optional(S.NullOr(__S(68, __c4, 4))),
         }),
       ).annotate({ identifier: "CiBuildAction" });
     case 4:
@@ -2979,9 +3002,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(164, __c10, 4),
-          included: S.optional(__S(165, __c10, 5)),
+          included: S.optional(S.NullOr(__S(165, __c10, 5))),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(34, __c2, 2)),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "CiBuildActionsResponse" });
   }
@@ -2991,8 +3014,8 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(65, __c4, 1)),
-          data: S.optional(__S(32, __c2, 0)),
+          links: S.optional(S.NullOr(__S(64, __c4, 0))),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "BuildRelationshipsPreReleaseVersion" });
   }
@@ -3016,52 +3039,52 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          uploadedDate: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          expired: S.optional(S.Boolean),
-          minOsVersion: S.optional(S.String),
-          lsMinimumSystemVersion: S.optional(S.String),
-          computedMinMacOsVersion: S.optional(S.String),
-          computedMinVisionOsVersion: S.optional(S.String),
-          iconAssetToken: S.optional(__S(208, __c13, 0)),
-          processingState: S.optional(S.String),
-          buildAudienceType: S.optional(S.String),
-          usesNonExemptEncryption: S.optional(S.Boolean),
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(208, __c13, 0))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BuildAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(34, __c2, 2)),
-          data: S.optional(__S(35, __c2, 3)),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
+          data: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
       ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          preReleaseVersion: S.optional(__S(176, __c11, 0)),
-          individualTesters: S.optional(__S(66, __c4, 2)),
-          betaGroups: S.optional(__S(66, __c4, 2)),
-          betaBuildLocalizations: S.optional(__S(66, __c4, 2)),
-          appEncryptionDeclaration: S.optional(__S(176, __c11, 0)),
-          betaAppReviewSubmission: S.optional(__S(176, __c11, 0)),
-          app: S.optional(__S(176, __c11, 0)),
-          buildBetaDetail: S.optional(__S(176, __c11, 0)),
-          appStoreVersion: S.optional(__S(176, __c11, 0)),
-          icons: S.optional(__S(66, __c4, 2)),
-          buildBundles: S.optional(__S(210, __c13, 2)),
-          buildUpload: S.optional(__S(64, __c4, 0)),
-          perfPowerMetrics: S.optional(__S(67, __c4, 3)),
-          diagnosticSignatures: S.optional(__S(67, __c4, 3)),
+          preReleaseVersion: S.optional(S.NullOr(__S(176, __c11, 0))),
+          individualTesters: S.optional(S.NullOr(__S(65, __c4, 1))),
+          betaGroups: S.optional(S.NullOr(__S(65, __c4, 1))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(65, __c4, 1))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(176, __c11, 0))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(176, __c11, 0))),
+          app: S.optional(S.NullOr(__S(176, __c11, 0))),
+          buildBetaDetail: S.optional(S.NullOr(__S(176, __c11, 0))),
+          appStoreVersion: S.optional(S.NullOr(__S(176, __c11, 0))),
+          icons: S.optional(S.NullOr(__S(65, __c4, 1))),
+          buildBundles: S.optional(S.NullOr(__S(210, __c13, 2))),
+          buildUpload: S.optional(S.NullOr(__S(66, __c4, 2))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(67, __c4, 3))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(67, __c4, 3))),
         }),
       ).annotate({ identifier: "BuildRelationships" });
     case 4:
@@ -3069,9 +3092,9 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(209, __c13, 1)),
-          relationships: S.optional(__S(211, __c13, 3)),
-          links: S.optional(__S(68, __c4, 4)),
+          attributes: S.optional(S.NullOr(__S(209, __c13, 1))),
+          relationships: S.optional(S.NullOr(__S(211, __c13, 3))),
+          links: S.optional(S.NullOr(__S(68, __c4, 4))),
         }),
       ).annotate({ identifier: "Build" });
     case 5:
@@ -3154,9 +3177,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(215, __c13, 7),
-          included: S.optional(__S(216, __c13, 8)),
+          included: S.optional(S.NullOr(__S(216, __c13, 8))),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(34, __c2, 2)),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "BuildsResponse" });
   }

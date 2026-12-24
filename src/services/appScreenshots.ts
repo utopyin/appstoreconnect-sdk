@@ -58,44 +58,44 @@ export interface CreateAppScreenshotRequest {
 }
 export type AppScreenshotType = "appScreenshots";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type AppScreenshotAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface AppScreenshotAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  assetToken?: string | undefined;
-  assetType?: string | undefined;
-  uploadOperations?: AppScreenshotAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  assetToken?: string | null | undefined;
+  assetType?: string | null | undefined;
+  uploadOperations?: AppScreenshotAttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export type AppScreenshotRelationshipsAppScreenshotSetDataType = "appScreenshotSets";
 export interface AppScreenshotRelationshipsAppScreenshotSetData {
@@ -103,20 +103,20 @@ export interface AppScreenshotRelationshipsAppScreenshotSetData {
   id: string;
 }
 export interface AppScreenshotRelationshipsAppScreenshotSet {
-  data?: AppScreenshotRelationshipsAppScreenshotSetData | undefined;
+  data?: AppScreenshotRelationshipsAppScreenshotSetData | null | undefined;
 }
 export interface AppScreenshotRelationships {
-  appScreenshotSet?: AppScreenshotRelationshipsAppScreenshotSet | undefined;
+  appScreenshotSet?: AppScreenshotRelationshipsAppScreenshotSet | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppScreenshot {
   type: AppScreenshotType;
   id: string;
-  attributes?: AppScreenshotAttributes | undefined;
-  relationships?: AppScreenshotRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppScreenshotAttributes | null | undefined;
+  relationships?: AppScreenshotRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppScreenshotSetType = "appScreenshotSets";
 export type ScreenshotDisplayType =
@@ -154,7 +154,7 @@ export type ScreenshotDisplayType =
   | "IMESSAGE_APP_IPAD_105"
   | "IMESSAGE_APP_IPAD_97";
 export interface AppScreenshotSetAttributes {
-  screenshotDisplayType?: ScreenshotDisplayType | undefined;
+  screenshotDisplayType?: ScreenshotDisplayType | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -163,7 +163,7 @@ export interface AppScreenshotSetRelationshipsAppStoreVersionLocalizationData {
   id: string;
 }
 export interface AppScreenshotSetRelationshipsAppStoreVersionLocalization {
-  data?: AppScreenshotSetRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?: AppScreenshotSetRelationshipsAppStoreVersionLocalizationData | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -172,7 +172,7 @@ export interface AppScreenshotSetRelationshipsAppCustomProductPageLocalizationDa
   id: string;
 }
 export interface AppScreenshotSetRelationshipsAppCustomProductPageLocalization {
-  data?: AppScreenshotSetRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?: AppScreenshotSetRelationshipsAppCustomProductPageLocalizationData | null | undefined;
 }
 export type AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -183,16 +183,17 @@ export interface AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatment
 export interface AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -205,28 +206,31 @@ export interface AppScreenshotSetRelationshipsAppScreenshotsDataItem {
 export type AppScreenshotSetRelationshipsAppScreenshotsDataList =
   Array<AppScreenshotSetRelationshipsAppScreenshotsDataItem>;
 export interface AppScreenshotSetRelationshipsAppScreenshots {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppScreenshotSetRelationshipsAppScreenshotsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppScreenshotSetRelationshipsAppScreenshotsDataList | null | undefined;
 }
 export interface AppScreenshotSetRelationships {
   appStoreVersionLocalization?:
     | AppScreenshotSetRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppScreenshotSetRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppScreenshotSetRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
-  appScreenshots?: AppScreenshotSetRelationshipsAppScreenshots | undefined;
+  appScreenshots?: AppScreenshotSetRelationshipsAppScreenshots | null | undefined;
 }
 export interface AppScreenshotSet {
   type: AppScreenshotSetType;
   id: string;
-  attributes?: AppScreenshotSetAttributes | undefined;
-  relationships?: AppScreenshotSetRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppScreenshotSetAttributes | null | undefined;
+  relationships?: AppScreenshotSetRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppScreenshotResponseIncludedList = Array<AppScreenshotSet>;
 export interface DocumentLinks {
@@ -234,7 +238,7 @@ export interface DocumentLinks {
 }
 export interface AppScreenshotResponse {
   data: AppScreenshot;
-  included?: AppScreenshotResponseIncludedList | undefined;
+  included?: AppScreenshotResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteAppScreenshotRequest {
@@ -415,16 +419,16 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 3:
@@ -432,11 +436,11 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(35, __c1, 3)),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 5:
@@ -444,8 +448,8 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 7:
@@ -453,40 +457,40 @@ function __c1(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(39, __c1, 7)),
-          warnings: S.optional(__S(39, __c1, 7)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(39, __c1, 7))),
+          warnings: S.optional(S.NullOr(__S(39, __c1, 7))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.Number),
-          fileName: S.optional(S.String),
-          sourceFileChecksum: S.optional(S.String),
-          imageAsset: S.optional(__S(33, __c1, 1)),
-          assetToken: S.optional(S.String),
-          assetType: S.optional(S.String),
-          uploadOperations: S.optional(__S(37, __c1, 5)),
-          assetDeliveryState: S.optional(__S(40, __c1, 8)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(33, __c1, 1))),
+          assetToken: S.optional(S.NullOr(S.String)),
+          assetType: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(37, __c1, 5))),
+          assetDeliveryState: S.optional(S.NullOr(__S(40, __c1, 8))),
         }),
       ).annotate({ identifier: "AppScreenshotAttributes" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c1, 0)),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "AppScreenshotRelationshipsAppScreenshotSet" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          appScreenshotSet: S.optional(__S(42, __c1, 10)),
+          appScreenshotSet: S.optional(S.NullOr(__S(42, __c1, 10))),
         }),
       ).annotate({ identifier: "AppScreenshotRelationships" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 13:
@@ -494,30 +498,30 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(41, __c1, 9)),
-          relationships: S.optional(__S(43, __c1, 11)),
-          links: S.optional(__S(44, __c1, 12)),
+          attributes: S.optional(S.NullOr(__S(41, __c1, 9))),
+          relationships: S.optional(S.NullOr(__S(43, __c1, 11))),
+          links: S.optional(S.NullOr(__S(44, __c1, 12))),
         }),
       ).annotate({ identifier: "AppScreenshot" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          screenshotDisplayType: S.optional(S.String),
+          screenshotDisplayType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppScreenshotSetAttributes" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 17:
@@ -531,18 +535,18 @@ function __c1(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(47, __c1, 15)),
-          meta: S.optional(__S(49, __c1, 17)),
-          data: S.optional(__S(50, __c1, 18)),
+          links: S.optional(S.NullOr(__S(47, __c1, 15))),
+          meta: S.optional(S.NullOr(__S(49, __c1, 17))),
+          data: S.optional(S.NullOr(__S(50, __c1, 18))),
         }),
       ).annotate({ identifier: "AppScreenshotSetRelationshipsAppScreenshots" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersionLocalization: S.optional(__S(42, __c1, 10)),
-          appCustomProductPageLocalization: S.optional(__S(42, __c1, 10)),
-          appStoreVersionExperimentTreatmentLocalization: S.optional(__S(42, __c1, 10)),
-          appScreenshots: S.optional(__S(51, __c1, 19)),
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(42, __c1, 10))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(42, __c1, 10))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(42, __c1, 10))),
+          appScreenshots: S.optional(S.NullOr(__S(51, __c1, 19))),
         }),
       ).annotate({ identifier: "AppScreenshotSetRelationships" });
     case 21:
@@ -550,9 +554,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(46, __c1, 14)),
-          relationships: S.optional(__S(52, __c1, 20)),
-          links: S.optional(__S(44, __c1, 12)),
+          attributes: S.optional(S.NullOr(__S(46, __c1, 14))),
+          relationships: S.optional(S.NullOr(__S(52, __c1, 20))),
+          links: S.optional(S.NullOr(__S(44, __c1, 12))),
         }),
       ).annotate({ identifier: "AppScreenshotSet" });
     case 22:
@@ -567,7 +571,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(45, __c1, 13),
-          included: S.optional(__S(54, __c1, 22)),
+          included: S.optional(S.NullOr(__S(54, __c1, 22))),
           links: __S(55, __c1, 23),
         }),
       ).annotate({ identifier: "AppScreenshotResponse" });

@@ -68,20 +68,20 @@ export interface CreateGameCenterMatchmakingRuleRequest {
 export type GameCenterMatchmakingRuleType = "gameCenterMatchmakingRules";
 export type GameCenterMatchmakingRuleAttributesType = "COMPATIBLE" | "DISTANCE" | "MATCH" | "TEAM";
 export interface GameCenterMatchmakingRuleAttributes {
-  referenceName?: string | undefined;
-  description?: string | undefined;
-  type?: GameCenterMatchmakingRuleAttributesType | undefined;
-  expression?: string | undefined;
-  weight?: number | undefined;
+  referenceName?: string | null | undefined;
+  description?: string | null | undefined;
+  type?: GameCenterMatchmakingRuleAttributesType | null | undefined;
+  expression?: string | null | undefined;
+  weight?: number | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface GameCenterMatchmakingRule {
   type: GameCenterMatchmakingRuleType;
   id: string;
-  attributes?: GameCenterMatchmakingRuleAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterMatchmakingRuleAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -138,42 +138,47 @@ export interface GetGameCenterMatchmakingRuleMatchmakingBooleanRuleResultsMetric
   cursor?: string | undefined;
 }
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDataPointsItemValues {
-  count?: number | undefined;
+  count?: number | null | undefined;
 }
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDataPointsItem {
-  start?: string | undefined;
-  end?: string | undefined;
+  start?: string | null | undefined;
+  end?: string | null | undefined;
   values?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDataPointsItemValues
+    | null
     | undefined;
 }
 export type GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDataPointsList =
   Array<GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDataPointsItem>;
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsResultLinks {
-  groupBy?: string | undefined;
+  groupBy?: string | null | undefined;
 }
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsResult {
   links?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsResultLinks
+    | null
     | undefined;
-  data?: string | undefined;
+  data?: string | null | undefined;
 }
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsGameCenterMatchmakingQueueLinks {
-  groupBy?: string | undefined;
-  related?: string | undefined;
+  groupBy?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsGameCenterMatchmakingQueue {
   links?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsGameCenterMatchmakingQueueLinks
+    | null
     | undefined;
-  data?: string | undefined;
+  data?: string | null | undefined;
 }
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensions {
   result?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsResult
+    | null
     | undefined;
   gameCenterMatchmakingQueue?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsGameCenterMatchmakingQueue
+    | null
     | undefined;
 }
 export type GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemGranularity =
@@ -183,25 +188,28 @@ export type GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemGranu
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItem {
   dataPoints?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDataPointsList
+    | null
     | undefined;
   dimensions?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensions
+    | null
     | undefined;
   granularity?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemGranularity
+    | null
     | undefined;
 }
 export type GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataList =
   Array<GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -209,7 +217,7 @@ export interface PagingInformation {
 export interface GameCenterMatchmakingBooleanRuleResultsV1MetricResponse {
   data: GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetGameCenterMatchmakingRuleMatchmakingNumberRuleResultsMetricsRequestGranularity =
   | "P1D"
@@ -255,16 +263,17 @@ export interface GetGameCenterMatchmakingRuleMatchmakingNumberRuleResultsMetrics
   cursor?: string | undefined;
 }
 export interface GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDataPointsItemValues {
-  count?: number | undefined;
-  averageResult?: number | undefined;
-  p50Result?: number | undefined;
-  p95Result?: number | undefined;
+  count?: number | null | undefined;
+  averageResult?: number | null | undefined;
+  p50Result?: number | null | undefined;
+  p95Result?: number | null | undefined;
 }
 export interface GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDataPointsItem {
-  start?: string | undefined;
-  end?: string | undefined;
+  start?: string | null | undefined;
+  end?: string | null | undefined;
   values?:
     | GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDataPointsItemValues
+    | null
     | undefined;
 }
 export type GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDataPointsList =
@@ -276,6 +285,7 @@ export type GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDimens
 export interface GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDimensions {
   gameCenterMatchmakingQueue?:
     | GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensionsGameCenterMatchmakingQueue
+    | null
     | undefined;
 }
 export type GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemGranularity =
@@ -285,10 +295,15 @@ export type GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemGranul
 export interface GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItem {
   dataPoints?:
     | GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDataPointsList
+    | null
     | undefined;
-  dimensions?: GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDimensions | undefined;
+  dimensions?:
+    | GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDimensions
+    | null
+    | undefined;
   granularity?:
     | GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemGranularity
+    | null
     | undefined;
 }
 export type GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataList =
@@ -296,7 +311,7 @@ export type GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataList =
 export interface GameCenterMatchmakingNumberRuleResultsV1MetricResponse {
   data: GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetGameCenterMatchmakingRuleMatchmakingRuleErrorsMetricsRequestGranularity =
   | "P1D"
@@ -348,16 +363,25 @@ export type GameCenterMatchmakingRuleErrorsV1MetricResponseDataItemGranularity =
   | "PT1H"
   | "PT15M";
 export interface GameCenterMatchmakingRuleErrorsV1MetricResponseDataItem {
-  dataPoints?: GameCenterMatchmakingRuleErrorsV1MetricResponseDataItemDataPointsList | undefined;
-  dimensions?: GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDimensions | undefined;
-  granularity?: GameCenterMatchmakingRuleErrorsV1MetricResponseDataItemGranularity | undefined;
+  dataPoints?:
+    | GameCenterMatchmakingRuleErrorsV1MetricResponseDataItemDataPointsList
+    | null
+    | undefined;
+  dimensions?:
+    | GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDimensions
+    | null
+    | undefined;
+  granularity?:
+    | GameCenterMatchmakingRuleErrorsV1MetricResponseDataItemGranularity
+    | null
+    | undefined;
 }
 export type GameCenterMatchmakingRuleErrorsV1MetricResponseDataList =
   Array<GameCenterMatchmakingRuleErrorsV1MetricResponseDataItem>;
 export interface GameCenterMatchmakingRuleErrorsV1MetricResponse {
   data: GameCenterMatchmakingRuleErrorsV1MetricResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateGameCenterMatchmakingRuleRequestDataType = "gameCenterMatchmakingRules";
 export interface UpdateGameCenterMatchmakingRuleRequestDataAttributes {
@@ -593,17 +617,17 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          description: S.optional(S.String),
-          type: S.optional(S.String),
-          expression: S.optional(S.String),
-          weight: S.optional(S.Number),
+          referenceName: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          expression: S.optional(S.NullOr(S.String)),
+          weight: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -611,8 +635,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          links: S.optional(__S(9, __c1, 1)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRule" });
     case 3:
@@ -672,7 +696,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          groupBy: S.optional(S.String),
+          groupBy: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier:
@@ -681,8 +705,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(25, __c3, 1)),
-          data: S.optional(S.String),
+          links: S.optional(S.NullOr(__S(25, __c3, 1))),
+          data: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier:
@@ -691,8 +715,8 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(26, __c3, 2)),
-          gameCenterMatchmakingQueue: S.optional(__S(34, __c4, 2)),
+          result: S.optional(S.NullOr(__S(26, __c3, 2))),
+          gameCenterMatchmakingQueue: S.optional(S.NullOr(__S(34, __c4, 2))),
         }),
       ).annotate({
         identifier: "GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDimensions",
@@ -700,9 +724,9 @@ function __c3(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dataPoints: S.optional(__S(42, __c5, 2)),
-          dimensions: S.optional(__S(27, __c3, 3)),
-          granularity: S.optional(S.String),
+          dataPoints: S.optional(S.NullOr(__S(42, __c5, 2))),
+          dimensions: S.optional(S.NullOr(__S(27, __c3, 3))),
+          granularity: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItem" });
     case 5:
@@ -712,7 +736,7 @@ function __c3(j: number): any {
         S.Struct({
           data: __S(29, __c3, 5),
           links: __S(35, __c4, 3),
-          meta: S.optional(__S(37, __c4, 5)),
+          meta: S.optional(S.NullOr(__S(37, __c4, 5))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingBooleanRuleResultsV1MetricResponse" });
   }
@@ -724,8 +748,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          groupBy: S.optional(S.String),
-          related: S.optional(S.String),
+          groupBy: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier:
@@ -734,8 +758,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c4, 1)),
-          data: S.optional(S.String),
+          links: S.optional(S.NullOr(__S(33, __c4, 1))),
+          data: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier:
@@ -745,16 +769,16 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 5:
@@ -770,7 +794,7 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.Number),
+          count: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({
         identifier:
@@ -779,9 +803,9 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(S.String),
-          end: S.optional(S.String),
-          values: S.optional(__S(40, __c5, 0)),
+          start: S.optional(S.NullOr(S.String)),
+          end: S.optional(S.NullOr(S.String)),
+          values: S.optional(S.NullOr(__S(40, __c5, 0))),
         }),
       ).annotate({
         identifier: "GameCenterMatchmakingBooleanRuleResultsV1MetricResponseDataItemDataPointsItem",
@@ -815,10 +839,10 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.Number),
-          averageResult: S.optional(S.Number),
-          p50Result: S.optional(S.Number),
-          p95Result: S.optional(S.Number),
+          count: S.optional(S.NullOr(S.Number)),
+          averageResult: S.optional(S.NullOr(S.Number)),
+          p50Result: S.optional(S.NullOr(S.Number)),
+          p95Result: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({
         identifier:
@@ -827,9 +851,9 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          start: S.optional(S.String),
-          end: S.optional(S.String),
-          values: S.optional(__S(49, __c6, 1)),
+          start: S.optional(S.NullOr(S.String)),
+          end: S.optional(S.NullOr(S.String)),
+          values: S.optional(S.NullOr(__S(49, __c6, 1))),
         }),
       ).annotate({
         identifier: "GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDataPointsItem",
@@ -839,9 +863,9 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          dataPoints: S.optional(__S(51, __c6, 3)),
-          dimensions: S.optional(__S(56, __c7, 0)),
-          granularity: S.optional(S.String),
+          dataPoints: S.optional(S.NullOr(__S(51, __c6, 3))),
+          dimensions: S.optional(S.NullOr(__S(56, __c7, 0))),
+          granularity: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItem" });
     case 5:
@@ -851,7 +875,7 @@ function __c6(j: number): any {
         S.Struct({
           data: __S(53, __c6, 5),
           links: __S(35, __c4, 3),
-          meta: S.optional(__S(37, __c4, 5)),
+          meta: S.optional(S.NullOr(__S(37, __c4, 5))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingNumberRuleResultsV1MetricResponse" });
   }
@@ -861,7 +885,7 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          gameCenterMatchmakingQueue: S.optional(__S(34, __c4, 2)),
+          gameCenterMatchmakingQueue: S.optional(S.NullOr(__S(34, __c4, 2))),
         }),
       ).annotate({
         identifier: "GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataItemDimensions",
@@ -891,9 +915,9 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dataPoints: S.optional(__S(42, __c5, 2)),
-          dimensions: S.optional(__S(56, __c7, 0)),
-          granularity: S.optional(S.String),
+          dataPoints: S.optional(S.NullOr(__S(42, __c5, 2))),
+          dimensions: S.optional(S.NullOr(__S(56, __c7, 0))),
+          granularity: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleErrorsV1MetricResponseDataItem" });
     case 2:
@@ -903,7 +927,7 @@ function __c8(j: number): any {
         S.Struct({
           data: __S(66, __c8, 2),
           links: __S(35, __c4, 3),
-          meta: S.optional(__S(37, __c4, 5)),
+          meta: S.optional(S.NullOr(__S(37, __c4, 5))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleErrorsV1MetricResponse" });
   }

@@ -70,10 +70,10 @@ export interface GetScmGitReferenceRequest {
 export type ScmGitReferenceType = "scmGitReferences";
 export type CiGitRefKind = "BRANCH" | "TAG";
 export interface ScmGitReferenceAttributes {
-  name?: string | undefined;
-  canonicalName?: string | undefined;
-  isDeleted?: boolean | undefined;
-  kind?: CiGitRefKind | undefined;
+  name?: string | null | undefined;
+  canonicalName?: string | null | undefined;
+  isDeleted?: boolean | null | undefined;
+  kind?: CiGitRefKind | null | undefined;
 }
 export type ScmGitReferenceRelationshipsRepositoryDataType = "scmRepositories";
 export interface ScmGitReferenceRelationshipsRepositoryData {
@@ -81,28 +81,28 @@ export interface ScmGitReferenceRelationshipsRepositoryData {
   id: string;
 }
 export interface ScmGitReferenceRelationshipsRepository {
-  data?: ScmGitReferenceRelationshipsRepositoryData | undefined;
+  data?: ScmGitReferenceRelationshipsRepositoryData | null | undefined;
 }
 export interface ScmGitReferenceRelationships {
-  repository?: ScmGitReferenceRelationshipsRepository | undefined;
+  repository?: ScmGitReferenceRelationshipsRepository | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface ScmGitReference {
   type: ScmGitReferenceType;
   id: string;
-  attributes?: ScmGitReferenceAttributes | undefined;
-  relationships?: ScmGitReferenceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ScmGitReferenceAttributes | null | undefined;
+  relationships?: ScmGitReferenceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ScmRepositoryType = "scmRepositories";
 export interface ScmRepositoryAttributes {
-  lastAccessedDate?: string | undefined;
-  httpCloneUrl?: string | undefined;
-  sshCloneUrl?: string | undefined;
-  ownerName?: string | undefined;
-  repositoryName?: string | undefined;
+  lastAccessedDate?: string | null | undefined;
+  httpCloneUrl?: string | null | undefined;
+  sshCloneUrl?: string | null | undefined;
+  ownerName?: string | null | undefined;
+  repositoryName?: string | null | undefined;
 }
 export type ScmRepositoryRelationshipsScmProviderDataType = "scmProviders";
 export interface ScmRepositoryRelationshipsScmProviderData {
@@ -110,7 +110,7 @@ export interface ScmRepositoryRelationshipsScmProviderData {
   id: string;
 }
 export interface ScmRepositoryRelationshipsScmProvider {
-  data?: ScmRepositoryRelationshipsScmProviderData | undefined;
+  data?: ScmRepositoryRelationshipsScmProviderData | null | undefined;
 }
 export type ScmRepositoryRelationshipsDefaultBranchDataType = "scmGitReferences";
 export interface ScmRepositoryRelationshipsDefaultBranchData {
@@ -118,28 +118,28 @@ export interface ScmRepositoryRelationshipsDefaultBranchData {
   id: string;
 }
 export interface ScmRepositoryRelationshipsDefaultBranch {
-  data?: ScmRepositoryRelationshipsDefaultBranchData | undefined;
+  data?: ScmRepositoryRelationshipsDefaultBranchData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface ScmRepositoryRelationshipsGitReferences {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type ScmRepositoryRelationshipsPullRequests = ScmRepositoryRelationshipsGitReferences;
 export interface ScmRepositoryRelationships {
-  scmProvider?: ScmRepositoryRelationshipsScmProvider | undefined;
-  defaultBranch?: ScmRepositoryRelationshipsDefaultBranch | undefined;
-  gitReferences?: ScmRepositoryRelationshipsGitReferences | undefined;
-  pullRequests?: ScmRepositoryRelationshipsGitReferences | undefined;
+  scmProvider?: ScmRepositoryRelationshipsScmProvider | null | undefined;
+  defaultBranch?: ScmRepositoryRelationshipsDefaultBranch | null | undefined;
+  gitReferences?: ScmRepositoryRelationshipsGitReferences | null | undefined;
+  pullRequests?: ScmRepositoryRelationshipsGitReferences | null | undefined;
 }
 export interface ScmRepository {
   type: ScmRepositoryType;
   id: string;
-  attributes?: ScmRepositoryAttributes | undefined;
-  relationships?: ScmRepositoryRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ScmRepositoryAttributes | null | undefined;
+  relationships?: ScmRepositoryRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ScmGitReferenceResponseIncludedList = Array<ScmRepository>;
 export interface DocumentLinks {
@@ -147,7 +147,7 @@ export interface DocumentLinks {
 }
 export interface ScmGitReferenceResponse {
   data: ScmGitReference;
-  included?: ScmGitReferenceResponseIncludedList | undefined;
+  included?: ScmGitReferenceResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetScmGitReferenceError = AppStoreConnectOpError;
@@ -189,10 +189,10 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          canonicalName: S.optional(S.String),
-          isDeleted: S.optional(S.Boolean),
-          kind: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          canonicalName: S.optional(S.NullOr(S.String)),
+          isDeleted: S.optional(S.NullOr(S.Boolean)),
+          kind: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ScmGitReferenceAttributes" });
     case 3:
@@ -205,19 +205,19 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(3, __c0, 3)),
+          data: S.optional(S.NullOr(__S(3, __c0, 3))),
         }),
       ).annotate({ identifier: "ScmGitReferenceRelationshipsRepository" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          repository: S.optional(__S(4, __c0, 4)),
+          repository: S.optional(S.NullOr(__S(4, __c0, 4))),
         }),
       ).annotate({ identifier: "ScmGitReferenceRelationships" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 7:
@@ -225,41 +225,41 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(2, __c0, 2)),
-          relationships: S.optional(__S(5, __c0, 5)),
-          links: S.optional(__S(6, __c0, 6)),
+          attributes: S.optional(S.NullOr(__S(2, __c0, 2))),
+          relationships: S.optional(S.NullOr(__S(5, __c0, 5))),
+          links: S.optional(S.NullOr(__S(6, __c0, 6))),
         }),
       ).annotate({ identifier: "ScmGitReference" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          lastAccessedDate: S.optional(S.String),
-          httpCloneUrl: S.optional(S.String),
-          sshCloneUrl: S.optional(S.String),
-          ownerName: S.optional(S.String),
-          repositoryName: S.optional(S.String),
+          lastAccessedDate: S.optional(S.NullOr(S.String)),
+          httpCloneUrl: S.optional(S.NullOr(S.String)),
+          sshCloneUrl: S.optional(S.NullOr(S.String)),
+          ownerName: S.optional(S.NullOr(S.String)),
+          repositoryName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ScmRepositoryAttributes" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(9, __c0, 9)),
+          links: S.optional(S.NullOr(__S(9, __c0, 9))),
         }),
       ).annotate({ identifier: "ScmRepositoryRelationshipsGitReferences" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          scmProvider: S.optional(__S(4, __c0, 4)),
-          defaultBranch: S.optional(__S(4, __c0, 4)),
-          gitReferences: S.optional(__S(10, __c0, 10)),
-          pullRequests: S.optional(__S(10, __c0, 10)),
+          scmProvider: S.optional(S.NullOr(__S(4, __c0, 4))),
+          defaultBranch: S.optional(S.NullOr(__S(4, __c0, 4))),
+          gitReferences: S.optional(S.NullOr(__S(10, __c0, 10))),
+          pullRequests: S.optional(S.NullOr(__S(10, __c0, 10))),
         }),
       ).annotate({ identifier: "ScmRepositoryRelationships" });
     case 12:
@@ -267,9 +267,9 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c0, 8)),
-          relationships: S.optional(__S(11, __c0, 11)),
-          links: S.optional(__S(6, __c0, 6)),
+          attributes: S.optional(S.NullOr(__S(8, __c0, 8))),
+          relationships: S.optional(S.NullOr(__S(11, __c0, 11))),
+          links: S.optional(S.NullOr(__S(6, __c0, 6))),
         }),
       ).annotate({ identifier: "ScmRepository" });
     case 13:
@@ -284,7 +284,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(7, __c0, 7),
-          included: S.optional(__S(13, __c0, 13)),
+          included: S.optional(S.NullOr(__S(13, __c0, 13))),
           links: __S(14, __c0, 14),
         }),
       ).annotate({ identifier: "ScmGitReferenceResponse" });

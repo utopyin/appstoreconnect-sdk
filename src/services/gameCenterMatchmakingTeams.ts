@@ -59,18 +59,18 @@ export interface CreateGameCenterMatchmakingTeamRequest {
 }
 export type GameCenterMatchmakingTeamType = "gameCenterMatchmakingTeams";
 export interface GameCenterMatchmakingTeamAttributes {
-  referenceName?: string | undefined;
-  minPlayers?: number | undefined;
-  maxPlayers?: number | undefined;
+  referenceName?: string | null | undefined;
+  minPlayers?: number | null | undefined;
+  maxPlayers?: number | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface GameCenterMatchmakingTeam {
   type: GameCenterMatchmakingTeamType;
   id: string;
-  attributes?: GameCenterMatchmakingTeamAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterMatchmakingTeamAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -206,15 +206,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          minPlayers: S.optional(S.Number),
-          maxPlayers: S.optional(S.Number),
+          referenceName: S.optional(S.NullOr(S.String)),
+          minPlayers: S.optional(S.NullOr(S.Number)),
+          maxPlayers: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingTeamAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -222,8 +222,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          links: S.optional(__S(9, __c1, 1)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingTeam" });
     case 3:

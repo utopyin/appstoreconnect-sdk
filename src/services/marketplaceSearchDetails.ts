@@ -56,16 +56,16 @@ export interface CreateMarketplaceSearchDetailRequest {
 }
 export type MarketplaceSearchDetailType = "marketplaceSearchDetails";
 export interface MarketplaceSearchDetailAttributes {
-  catalogUrl?: string | undefined;
+  catalogUrl?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface MarketplaceSearchDetail {
   type: MarketplaceSearchDetailType;
   id: string;
-  attributes?: MarketplaceSearchDetailAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: MarketplaceSearchDetailAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -80,13 +80,11 @@ export interface DeleteMarketplaceSearchDetailRequest {
 }
 export interface DeleteMarketplaceSearchDetailResponse {}
 export type UpdateMarketplaceSearchDetailRequestDataType = "marketplaceSearchDetails";
-export interface UpdateMarketplaceSearchDetailRequestDataAttributes {
-  catalogUrl?: string | null | undefined;
-}
+export type UpdateMarketplaceSearchDetailRequestDataAttributes = MarketplaceSearchDetailAttributes;
 export interface UpdateMarketplaceSearchDetailRequestData {
   type: UpdateMarketplaceSearchDetailRequestDataType | (string & {});
   id: string;
-  attributes?: UpdateMarketplaceSearchDetailRequestDataAttributes | undefined;
+  attributes?: MarketplaceSearchDetailAttributes | undefined;
 }
 export interface UpdateMarketplaceSearchDetailRequest {
   /** the id of the requested resource */
@@ -137,7 +135,7 @@ export const updateMarketplaceSearchDetail: API.OperationMethod<
   UpdateMarketplaceSearchDetailError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(26, __c3, 2) as any as S.Schema<UpdateMarketplaceSearchDetailRequest>,
+  input: __S(25, __c3, 1) as any as S.Schema<UpdateMarketplaceSearchDetailRequest>,
   output: __S(12, __c1, 4) as any as S.Schema<MarketplaceSearchDetailResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -196,13 +194,13 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          catalogUrl: S.optional(S.String),
+          catalogUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "MarketplaceSearchDetailAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -210,8 +208,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          links: S.optional(__S(9, __c1, 1)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "MarketplaceSearchDetail" });
     case 3:
@@ -248,22 +246,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          catalogUrl: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(__S(8, __c1, 0)),
         }),
-      ).annotate({ identifier: "UpdateMarketplaceSearchDetailRequestDataAttributes" });
+      ).annotate({ identifier: "UpdateMarketplaceSearchDetailRequestData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(__S(24, __c3, 0)),
-        }),
-      ).annotate({ identifier: "UpdateMarketplaceSearchDetailRequestData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(25, __c3, 1),
+          data: __S(24, __c3, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/marketplaceSearchDetails/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateMarketplaceSearchDetailRequest" });
   }

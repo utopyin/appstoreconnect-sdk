@@ -75,7 +75,7 @@ export interface ListSubscriptionPriceTiersRequest {
 }
 export type SubscriptionPriceTierType = "subscriptionPriceTiers";
 export interface SubscriptionPriceTierAttributes {
-  minQuantity?: number | undefined;
+  minQuantity?: number | null | undefined;
 }
 export type SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType =
   "subscriptionPricePoints";
@@ -84,27 +84,30 @@ export interface SubscriptionPriceTierRelationshipsSubscriptionPricePointData {
   id: string;
 }
 export interface SubscriptionPriceTierRelationshipsSubscriptionPricePoint {
-  data?: SubscriptionPriceTierRelationshipsSubscriptionPricePointData | undefined;
+  data?: SubscriptionPriceTierRelationshipsSubscriptionPricePointData | null | undefined;
 }
 export interface SubscriptionPriceTierRelationships {
-  subscriptionPricePoint?: SubscriptionPriceTierRelationshipsSubscriptionPricePoint | undefined;
+  subscriptionPricePoint?:
+    | SubscriptionPriceTierRelationshipsSubscriptionPricePoint
+    | null
+    | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface SubscriptionPriceTier {
   type: SubscriptionPriceTierType;
   id: string;
-  attributes?: SubscriptionPriceTierAttributes | undefined;
-  relationships?: SubscriptionPriceTierRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPriceTierAttributes | null | undefined;
+  relationships?: SubscriptionPriceTierRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPriceTiersResponseDataList = Array<SubscriptionPriceTier>;
 export type SubscriptionPricePointType = "subscriptionPricePoints";
 export interface SubscriptionPricePointAttributes {
-  customerPrice?: string | undefined;
-  proceeds?: string | undefined;
-  proceedsYear2?: string | undefined;
+  customerPrice?: string | null | undefined;
+  proceeds?: string | null | undefined;
+  proceedsYear2?: string | null | undefined;
 }
 export type SubscriptionPricePointRelationshipsTerritoryDataType = "territories";
 export interface SubscriptionPricePointRelationshipsTerritoryData {
@@ -112,48 +115,48 @@ export interface SubscriptionPricePointRelationshipsTerritoryData {
   id: string;
 }
 export interface SubscriptionPricePointRelationshipsTerritory {
-  data?: SubscriptionPricePointRelationshipsTerritoryData | undefined;
+  data?: SubscriptionPricePointRelationshipsTerritoryData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface SubscriptionPricePointRelationshipsEqualizations {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type SubscriptionPricePointRelationshipsAdjustedEqualizations =
   SubscriptionPricePointRelationshipsEqualizations;
 export interface SubscriptionPricePointRelationships {
-  territory?: SubscriptionPricePointRelationshipsTerritory | undefined;
-  equalizations?: SubscriptionPricePointRelationshipsEqualizations | undefined;
-  adjustedEqualizations?: SubscriptionPricePointRelationshipsEqualizations | undefined;
+  territory?: SubscriptionPricePointRelationshipsTerritory | null | undefined;
+  equalizations?: SubscriptionPricePointRelationshipsEqualizations | null | undefined;
+  adjustedEqualizations?: SubscriptionPricePointRelationshipsEqualizations | null | undefined;
 }
 export interface SubscriptionPricePoint {
   type: SubscriptionPricePointType;
   id: string;
-  attributes?: SubscriptionPricePointAttributes | undefined;
-  relationships?: SubscriptionPricePointRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPricePointAttributes | null | undefined;
+  relationships?: SubscriptionPricePointRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPriceTiersResponseIncludedList = Array<SubscriptionPricePoint>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
 }
 export interface SubscriptionPriceTiersResponse {
   data: SubscriptionPriceTiersResponseDataList;
-  included?: SubscriptionPriceTiersResponseIncludedList | undefined;
+  included?: SubscriptionPriceTiersResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionPriceTiersError = AppStoreConnectOpError;
 /** [GET /v1/subscriptionPriceTiers](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionpricetiers) */
@@ -210,7 +213,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          minQuantity: S.optional(S.Number),
+          minQuantity: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "SubscriptionPriceTierAttributes" });
     case 4:
@@ -223,19 +226,19 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4, __c0, 4)),
+          data: S.optional(S.NullOr(__S(4, __c0, 4))),
         }),
       ).annotate({ identifier: "SubscriptionPriceTierRelationshipsSubscriptionPricePoint" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          subscriptionPricePoint: S.optional(__S(5, __c0, 5)),
+          subscriptionPricePoint: S.optional(S.NullOr(__S(5, __c0, 5))),
         }),
       ).annotate({ identifier: "SubscriptionPriceTierRelationships" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 8:
@@ -243,9 +246,9 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(3, __c0, 3)),
-          relationships: S.optional(__S(6, __c0, 6)),
-          links: S.optional(__S(7, __c0, 7)),
+          attributes: S.optional(S.NullOr(__S(3, __c0, 3))),
+          relationships: S.optional(S.NullOr(__S(6, __c0, 6))),
+          links: S.optional(S.NullOr(__S(7, __c0, 7))),
         }),
       ).annotate({ identifier: "SubscriptionPriceTier" });
     case 9:
@@ -253,30 +256,30 @@ function __c0(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          customerPrice: S.optional(S.String),
-          proceeds: S.optional(S.String),
-          proceedsYear2: S.optional(S.String),
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
+          proceedsYear2: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionPricePointAttributes" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(11, __c0, 11)),
+          links: S.optional(S.NullOr(__S(11, __c0, 11))),
         }),
       ).annotate({ identifier: "SubscriptionPricePointRelationshipsEqualizations" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(__S(5, __c0, 5)),
-          equalizations: S.optional(__S(12, __c0, 12)),
-          adjustedEqualizations: S.optional(__S(12, __c0, 12)),
+          territory: S.optional(S.NullOr(__S(5, __c0, 5))),
+          equalizations: S.optional(S.NullOr(__S(12, __c0, 12))),
+          adjustedEqualizations: S.optional(S.NullOr(__S(12, __c0, 12))),
         }),
       ).annotate({ identifier: "SubscriptionPricePointRelationships" });
     case 14:
@@ -284,9 +287,9 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(10, __c0, 10)),
-          relationships: S.optional(__S(13, __c0, 13)),
-          links: S.optional(__S(7, __c0, 7)),
+          attributes: S.optional(S.NullOr(__S(10, __c0, 10))),
+          relationships: S.optional(S.NullOr(__S(13, __c0, 13))),
+          links: S.optional(S.NullOr(__S(7, __c0, 7))),
         }),
       ).annotate({ identifier: "SubscriptionPricePoint" });
     case 15:
@@ -295,16 +298,16 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 18:
@@ -317,9 +320,9 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(9, __c0, 9),
-          included: S.optional(__S(15, __c0, 15)),
+          included: S.optional(S.NullOr(__S(15, __c0, 15))),
           links: __S(16, __c0, 16),
-          meta: S.optional(__S(18, __c0, 18)),
+          meta: S.optional(S.NullOr(__S(18, __c0, 18))),
         }),
       ).annotate({ identifier: "SubscriptionPriceTiersResponse" });
   }

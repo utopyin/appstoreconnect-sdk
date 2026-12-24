@@ -53,9 +53,10 @@ export type DeviceFamily = "IPHONE" | "IPAD" | "APPLE_TV" | "APPLE_WATCH" | "MAC
 export type BetaRecruitmentCriterionOptionAttributesDeviceFamilyOsVersionsItemOsVersionsList =
   Array<string>;
 export interface BetaRecruitmentCriterionOptionAttributesDeviceFamilyOsVersionsItem {
-  deviceFamily?: DeviceFamily | undefined;
+  deviceFamily?: DeviceFamily | null | undefined;
   osVersions?:
     | BetaRecruitmentCriterionOptionAttributesDeviceFamilyOsVersionsItemOsVersionsList
+    | null
     | undefined;
 }
 export type BetaRecruitmentCriterionOptionAttributesDeviceFamilyOsVersionsList =
@@ -63,27 +64,28 @@ export type BetaRecruitmentCriterionOptionAttributesDeviceFamilyOsVersionsList =
 export interface BetaRecruitmentCriterionOptionAttributes {
   deviceFamilyOsVersions?:
     | BetaRecruitmentCriterionOptionAttributesDeviceFamilyOsVersionsList
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BetaRecruitmentCriterionOption {
   type: BetaRecruitmentCriterionOptionType;
   id: string;
-  attributes?: BetaRecruitmentCriterionOptionAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaRecruitmentCriterionOptionAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaRecruitmentCriterionOptionsResponseDataList = Array<BetaRecruitmentCriterionOption>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -91,7 +93,7 @@ export interface PagingInformation {
 export interface BetaRecruitmentCriterionOptionsResponse {
   data: BetaRecruitmentCriterionOptionsResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListBetaRecruitmentCriterionOptionsError = AppStoreConnectOpError;
 /** [GET /v1/betaRecruitmentCriterionOptions](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betarecruitmentcriterionoptions) */
@@ -142,8 +144,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deviceFamily: S.optional(S.String),
-          osVersions: S.optional(__S(2, __c0, 2)),
+          deviceFamily: S.optional(S.NullOr(S.String)),
+          osVersions: S.optional(S.NullOr(__S(2, __c0, 2))),
         }),
       ).annotate({
         identifier: "BetaRecruitmentCriterionOptionAttributesDeviceFamilyOsVersionsItem",
@@ -153,13 +155,13 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          deviceFamilyOsVersions: S.optional(__S(4, __c0, 4)),
+          deviceFamilyOsVersions: S.optional(S.NullOr(__S(4, __c0, 4))),
         }),
       ).annotate({ identifier: "BetaRecruitmentCriterionOptionAttributes" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 7:
@@ -167,8 +169,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(5, __c0, 5)),
-          links: S.optional(__S(6, __c0, 6)),
+          attributes: S.optional(S.NullOr(__S(5, __c0, 5))),
+          links: S.optional(S.NullOr(__S(6, __c0, 6))),
         }),
       ).annotate({ identifier: "BetaRecruitmentCriterionOption" });
     case 8:
@@ -177,16 +179,16 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 11:
@@ -200,7 +202,7 @@ function __c0(j: number): any {
         S.Struct({
           data: __S(8, __c0, 8),
           links: __S(9, __c0, 9),
-          meta: S.optional(__S(11, __c0, 11)),
+          meta: S.optional(S.NullOr(__S(11, __c0, 11))),
         }),
       ).annotate({ identifier: "BetaRecruitmentCriterionOptionsResponse" });
   }

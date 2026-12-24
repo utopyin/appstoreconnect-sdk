@@ -116,21 +116,25 @@ export type SubscriptionPriceTierEqualizationType = "subscriptionPriceTierEquali
 export type SubscriptionEqualizedPriceTiersForTerritoryAdditionalPriceTiersList =
   Array<ProposedSubscriptionPriceTier>;
 export interface SubscriptionEqualizedPriceTiersForTerritory {
-  territoryId?: string | undefined;
-  basePricePointId?: string | undefined;
+  territoryId?: string | null | undefined;
+  basePricePointId?: string | null | undefined;
   additionalPriceTiers?:
     | SubscriptionEqualizedPriceTiersForTerritoryAdditionalPriceTiersList
+    | null
     | undefined;
 }
 export type SubscriptionPriceTierEqualizationAttributesEqualizedPricesList =
   Array<SubscriptionEqualizedPriceTiersForTerritory>;
 export interface SubscriptionPriceTierEqualizationAttributes {
-  equalizedPrices?: SubscriptionPriceTierEqualizationAttributesEqualizedPricesList | undefined;
+  equalizedPrices?:
+    | SubscriptionPriceTierEqualizationAttributesEqualizedPricesList
+    | null
+    | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -144,29 +148,33 @@ export interface SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePoi
 export type SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataList =
   Array<SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataItem>;
 export interface SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePoints {
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?:
+    | SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePointsDataList
+    | null
+    | undefined;
 }
 export interface SubscriptionPriceTierEqualizationRelationships {
   priceTierPricePoints?:
     | SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePoints
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface SubscriptionPriceTierEqualization {
   type: SubscriptionPriceTierEqualizationType;
   id: string;
-  attributes?: SubscriptionPriceTierEqualizationAttributes | undefined;
-  relationships?: SubscriptionPriceTierEqualizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPriceTierEqualizationAttributes | null | undefined;
+  relationships?: SubscriptionPriceTierEqualizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPricePointType = "subscriptionPricePoints";
 export interface SubscriptionPricePointAttributes {
-  customerPrice?: string | undefined;
-  proceeds?: string | undefined;
-  proceedsYear2?: string | undefined;
+  customerPrice?: string | null | undefined;
+  proceeds?: string | null | undefined;
+  proceedsYear2?: string | null | undefined;
 }
 export type SubscriptionPricePointRelationshipsTerritoryDataType = "territories";
 export interface SubscriptionPricePointRelationshipsTerritoryData {
@@ -174,28 +182,28 @@ export interface SubscriptionPricePointRelationshipsTerritoryData {
   id: string;
 }
 export interface SubscriptionPricePointRelationshipsTerritory {
-  data?: SubscriptionPricePointRelationshipsTerritoryData | undefined;
+  data?: SubscriptionPricePointRelationshipsTerritoryData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface SubscriptionPricePointRelationshipsEqualizations {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type SubscriptionPricePointRelationshipsAdjustedEqualizations =
   SubscriptionPricePointRelationshipsEqualizations;
 export interface SubscriptionPricePointRelationships {
-  territory?: SubscriptionPricePointRelationshipsTerritory | undefined;
-  equalizations?: SubscriptionPricePointRelationshipsEqualizations | undefined;
-  adjustedEqualizations?: SubscriptionPricePointRelationshipsEqualizations | undefined;
+  territory?: SubscriptionPricePointRelationshipsTerritory | null | undefined;
+  equalizations?: SubscriptionPricePointRelationshipsEqualizations | null | undefined;
+  adjustedEqualizations?: SubscriptionPricePointRelationshipsEqualizations | null | undefined;
 }
 export interface SubscriptionPricePoint {
   type: SubscriptionPricePointType;
   id: string;
-  attributes?: SubscriptionPricePointAttributes | undefined;
-  relationships?: SubscriptionPricePointRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPricePointAttributes | null | undefined;
+  relationships?: SubscriptionPricePointRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPriceTierEqualizationResponseIncludedList = Array<SubscriptionPricePoint>;
 export interface DocumentLinks {
@@ -203,7 +211,7 @@ export interface DocumentLinks {
 }
 export interface SubscriptionPriceTierEqualizationResponse {
   data: SubscriptionPriceTierEqualization;
-  included?: SubscriptionPriceTierEqualizationResponseIncludedList | undefined;
+  included?: SubscriptionPriceTierEqualizationResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type CreateSubscriptionPriceTierEqualizationError = AppStoreConnectOpError;
@@ -296,9 +304,9 @@ function __c0(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          territoryId: S.optional(S.String),
-          basePricePointId: S.optional(S.String),
-          additionalPriceTiers: S.optional(__S(2, __c0, 2)),
+          territoryId: S.optional(S.NullOr(S.String)),
+          basePricePointId: S.optional(S.NullOr(S.String)),
+          additionalPriceTiers: S.optional(S.NullOr(__S(2, __c0, 2))),
         }),
       ).annotate({ identifier: "SubscriptionEqualizedPriceTiersForTerritory" });
     case 10:
@@ -306,15 +314,15 @@ function __c0(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          equalizedPrices: S.optional(__S(10, __c0, 10)),
+          equalizedPrices: S.optional(S.NullOr(__S(10, __c0, 10))),
         }),
       ).annotate({ identifier: "SubscriptionPriceTierEqualizationAttributes" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 13:
@@ -328,8 +336,8 @@ function __c0(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(13, __c0, 13)),
-          data: S.optional(__S(14, __c0, 14)),
+          meta: S.optional(S.NullOr(__S(13, __c0, 13))),
+          data: S.optional(S.NullOr(__S(14, __c0, 14))),
         }),
       ).annotate({
         identifier: "SubscriptionPriceTierEqualizationRelationshipsPriceTierPricePoints",
@@ -337,13 +345,13 @@ function __c0(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          priceTierPricePoints: S.optional(__S(15, __c0, 15)),
+          priceTierPricePoints: S.optional(S.NullOr(__S(15, __c0, 15))),
         }),
       ).annotate({ identifier: "SubscriptionPriceTierEqualizationRelationships" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 18:
@@ -351,44 +359,44 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(11, __c0, 11)),
-          relationships: S.optional(__S(16, __c0, 16)),
-          links: S.optional(__S(17, __c0, 17)),
+          attributes: S.optional(S.NullOr(__S(11, __c0, 11))),
+          relationships: S.optional(S.NullOr(__S(16, __c0, 16))),
+          links: S.optional(S.NullOr(__S(17, __c0, 17))),
         }),
       ).annotate({ identifier: "SubscriptionPriceTierEqualization" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          customerPrice: S.optional(S.String),
-          proceeds: S.optional(S.String),
-          proceedsYear2: S.optional(S.String),
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
+          proceedsYear2: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionPricePointAttributes" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(4, __c0, 4)),
+          data: S.optional(S.NullOr(__S(4, __c0, 4))),
         }),
       ).annotate({ identifier: "SubscriptionPricePointRelationshipsTerritory" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(21, __c0, 21)),
+          links: S.optional(S.NullOr(__S(21, __c0, 21))),
         }),
       ).annotate({ identifier: "SubscriptionPricePointRelationshipsEqualizations" });
     case 23:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(__S(20, __c0, 20)),
-          equalizations: S.optional(__S(22, __c0, 22)),
-          adjustedEqualizations: S.optional(__S(22, __c0, 22)),
+          territory: S.optional(S.NullOr(__S(20, __c0, 20))),
+          equalizations: S.optional(S.NullOr(__S(22, __c0, 22))),
+          adjustedEqualizations: S.optional(S.NullOr(__S(22, __c0, 22))),
         }),
       ).annotate({ identifier: "SubscriptionPricePointRelationships" });
     case 24:
@@ -396,9 +404,9 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(19, __c0, 19)),
-          relationships: S.optional(__S(23, __c0, 23)),
-          links: S.optional(__S(17, __c0, 17)),
+          attributes: S.optional(S.NullOr(__S(19, __c0, 19))),
+          relationships: S.optional(S.NullOr(__S(23, __c0, 23))),
+          links: S.optional(S.NullOr(__S(17, __c0, 17))),
         }),
       ).annotate({ identifier: "SubscriptionPricePoint" });
     case 25:
@@ -413,7 +421,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(18, __c0, 18),
-          included: S.optional(__S(25, __c0, 25)),
+          included: S.optional(S.NullOr(__S(25, __c0, 25))),
           links: __S(26, __c0, 26),
         }),
       ).annotate({ identifier: "SubscriptionPriceTierEqualizationResponse" });

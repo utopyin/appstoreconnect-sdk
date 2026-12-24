@@ -48,18 +48,18 @@ export interface GetAnalyticsReportSegmentRequest {
 }
 export type AnalyticsReportSegmentType = "analyticsReportSegments";
 export interface AnalyticsReportSegmentAttributes {
-  checksum?: string | undefined;
-  sizeInBytes?: number | undefined;
-  url?: string | undefined;
+  checksum?: string | null | undefined;
+  sizeInBytes?: number | null | undefined;
+  url?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AnalyticsReportSegment {
   type: AnalyticsReportSegmentType;
   id: string;
-  attributes?: AnalyticsReportSegmentAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AnalyticsReportSegmentAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -103,15 +103,15 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          checksum: S.optional(S.String),
-          sizeInBytes: S.optional(S.Number),
-          url: S.optional(S.String),
+          checksum: S.optional(S.NullOr(S.String)),
+          sizeInBytes: S.optional(S.NullOr(S.Number)),
+          url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AnalyticsReportSegmentAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 4:
@@ -119,8 +119,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(2, __c0, 2)),
-          links: S.optional(__S(3, __c0, 3)),
+          attributes: S.optional(S.NullOr(__S(2, __c0, 2))),
+          links: S.optional(S.NullOr(__S(3, __c0, 3))),
         }),
       ).annotate({ identifier: "AnalyticsReportSegment" });
     case 5:

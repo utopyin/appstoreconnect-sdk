@@ -57,22 +57,22 @@ export type DeviceAttributesDeviceClass =
   | "MAC";
 export type DeviceAttributesStatus = "ENABLED" | "DISABLED";
 export interface DeviceAttributes {
-  name?: string | undefined;
-  platform?: BundleIdPlatform | undefined;
-  udid?: string | undefined;
-  deviceClass?: DeviceAttributesDeviceClass | undefined;
-  status?: DeviceAttributesStatus | undefined;
-  model?: string | undefined;
-  addedDate?: string | undefined;
+  name?: string | null | undefined;
+  platform?: BundleIdPlatform | null | undefined;
+  udid?: string | null | undefined;
+  deviceClass?: DeviceAttributesDeviceClass | null | undefined;
+  status?: DeviceAttributesStatus | null | undefined;
+  model?: string | null | undefined;
+  addedDate?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface Device {
   type: DeviceType;
   id: string;
-  attributes?: DeviceAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: DeviceAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -155,13 +155,13 @@ export interface ListDevicesRequest {
 export type DevicesResponseDataList = Array<Device>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -169,7 +169,7 @@ export interface PagingInformation {
 export interface DevicesResponse {
   data: DevicesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateDeviceRequestDataType = "devices";
 export type UpdateDeviceRequestDataAttributesStatus = "ENABLED" | "DISABLED";
@@ -301,19 +301,19 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          platform: S.optional(S.String),
-          udid: S.optional(S.String),
-          deviceClass: S.optional(S.String),
-          status: S.optional(S.String),
-          model: S.optional(S.String),
-          addedDate: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          udid: S.optional(S.NullOr(S.String)),
+          deviceClass: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          addedDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DeviceAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -321,8 +321,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          links: S.optional(__S(9, __c1, 1)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "Device" });
   }
@@ -385,16 +385,16 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 5:
@@ -408,7 +408,7 @@ function __c5(j: number): any {
         S.Struct({
           data: __S(42, __c5, 2),
           links: __S(43, __c5, 3),
-          meta: S.optional(__S(45, __c5, 5)),
+          meta: S.optional(S.NullOr(__S(45, __c5, 5))),
         }),
       ).annotate({ identifier: "DevicesResponse" });
   }

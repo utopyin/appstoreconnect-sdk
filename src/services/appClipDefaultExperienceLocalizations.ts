@@ -61,8 +61,8 @@ export interface CreateAppClipDefaultExperienceLocalizationRequest {
 }
 export type AppClipDefaultExperienceLocalizationType = "appClipDefaultExperienceLocalizations";
 export interface AppClipDefaultExperienceLocalizationAttributes {
-  locale?: string | undefined;
-  subtitle?: string | undefined;
+  locale?: string | null | undefined;
+  subtitle?: string | null | undefined;
 }
 export type AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperienceDataType =
   "appClipDefaultExperiences";
@@ -71,11 +71,14 @@ export interface AppClipDefaultExperienceLocalizationRelationshipsAppClipDefault
   id: string;
 }
 export interface AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperience {
-  data?: AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperienceData | undefined;
+  data?:
+    | AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperienceData
+    | null
+    | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImageDataType =
   "appClipHeaderImages";
@@ -84,31 +87,33 @@ export interface AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderI
   id: string;
 }
 export interface AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImage {
-  links?: RelationshipLinks | undefined;
-  data?: AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImageData | null | undefined;
 }
 export interface AppClipDefaultExperienceLocalizationRelationships {
   appClipDefaultExperience?:
     | AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperience
+    | null
     | undefined;
   appClipHeaderImage?:
     | AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImage
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppClipDefaultExperienceLocalization {
   type: AppClipDefaultExperienceLocalizationType;
   id: string;
-  attributes?: AppClipDefaultExperienceLocalizationAttributes | undefined;
-  relationships?: AppClipDefaultExperienceLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipDefaultExperienceLocalizationAttributes | null | undefined;
+  relationships?: AppClipDefaultExperienceLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipDefaultExperienceType = "appClipDefaultExperiences";
 export type AppClipAction = "OPEN" | "VIEW" | "PLAY";
 export interface AppClipDefaultExperienceAttributes {
-  action?: AppClipAction | undefined;
+  action?: AppClipAction | null | undefined;
 }
 export type AppClipDefaultExperienceRelationshipsAppClipDataType = "appClips";
 export interface AppClipDefaultExperienceRelationshipsAppClipData {
@@ -116,7 +121,7 @@ export interface AppClipDefaultExperienceRelationshipsAppClipData {
   id: string;
 }
 export interface AppClipDefaultExperienceRelationshipsAppClip {
-  data?: AppClipDefaultExperienceRelationshipsAppClipData | undefined;
+  data?: AppClipDefaultExperienceRelationshipsAppClipData | null | undefined;
 }
 export type AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersionDataType =
   "appStoreVersions";
@@ -125,13 +130,13 @@ export interface AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersion
   id: string;
 }
 export interface AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersionData | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -145,10 +150,11 @@ export interface AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLo
 export type AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizationsDataList =
   Array<AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizationsDataItem>;
 export interface AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
   data?:
     | AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizationsDataList
+    | null
     | undefined;
 }
 export type AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetailDataType =
@@ -158,66 +164,69 @@ export interface AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetai
   id: string;
 }
 export interface AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetailData | null | undefined;
 }
 export interface AppClipDefaultExperienceRelationships {
-  appClip?: AppClipDefaultExperienceRelationshipsAppClip | undefined;
+  appClip?: AppClipDefaultExperienceRelationshipsAppClip | null | undefined;
   releaseWithAppStoreVersion?:
     | AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersion
+    | null
     | undefined;
   appClipDefaultExperienceLocalizations?:
     | AppClipDefaultExperienceRelationshipsAppClipDefaultExperienceLocalizations
+    | null
     | undefined;
   appClipAppStoreReviewDetail?:
     | AppClipDefaultExperienceRelationshipsAppClipAppStoreReviewDetail
+    | null
     | undefined;
 }
 export interface AppClipDefaultExperience {
   type: AppClipDefaultExperienceType;
   id: string;
-  attributes?: AppClipDefaultExperienceAttributes | undefined;
-  relationships?: AppClipDefaultExperienceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipDefaultExperienceAttributes | null | undefined;
+  relationships?: AppClipDefaultExperienceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipHeaderImageType = "appClipHeaderImages";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type AppClipHeaderImageAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface AppClipHeaderImageAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  uploadOperations?: AppClipHeaderImageAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  uploadOperations?: AppClipHeaderImageAttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export type AppClipHeaderImageRelationshipsAppClipDefaultExperienceLocalizationDataType =
   "appClipDefaultExperienceLocalizations";
@@ -226,19 +235,20 @@ export interface AppClipHeaderImageRelationshipsAppClipDefaultExperienceLocaliza
   id: string;
 }
 export interface AppClipHeaderImageRelationshipsAppClipDefaultExperienceLocalization {
-  data?: AppClipHeaderImageRelationshipsAppClipDefaultExperienceLocalizationData | undefined;
+  data?: AppClipHeaderImageRelationshipsAppClipDefaultExperienceLocalizationData | null | undefined;
 }
 export interface AppClipHeaderImageRelationships {
   appClipDefaultExperienceLocalization?:
     | AppClipHeaderImageRelationshipsAppClipDefaultExperienceLocalization
+    | null
     | undefined;
 }
 export interface AppClipHeaderImage {
   type: AppClipHeaderImageType;
   id: string;
-  attributes?: AppClipHeaderImageAttributes | undefined;
-  relationships?: AppClipHeaderImageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipHeaderImageAttributes | null | undefined;
+  relationships?: AppClipHeaderImageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipDefaultExperienceLocalizationResponseIncludedItem =
   | AppClipDefaultExperience
@@ -250,7 +260,7 @@ export interface DocumentLinks {
 }
 export interface AppClipDefaultExperienceLocalizationResponse {
   data: AppClipDefaultExperienceLocalization;
-  included?: AppClipDefaultExperienceLocalizationResponseIncludedList | undefined;
+  included?: AppClipDefaultExperienceLocalizationResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteAppClipDefaultExperienceLocalizationRequest {
@@ -356,24 +366,28 @@ export interface GetAppClipDefaultExperienceLocalizationAppClipHeaderImageReques
   /** comma-separated list of relationships to include */
   include?: GetAppClipDefaultExperienceLocalizationAppClipHeaderImageRequestIncludeList | undefined;
 }
-export type AppClipHeaderImageResponseIncludedList = Array<AppClipDefaultExperienceLocalization>;
-export interface AppClipHeaderImageResponse {
-  data: AppClipHeaderImage;
-  included?: AppClipHeaderImageResponseIncludedList | undefined;
+export type GetAppClipDefaultExperienceLocalizationAppClipHeaderImageResponseIncludedList =
+  Array<AppClipDefaultExperienceLocalization>;
+export interface GetAppClipDefaultExperienceLocalizationAppClipHeaderImageResponse {
+  data: AppClipHeaderImage | null;
+  included?:
+    | GetAppClipDefaultExperienceLocalizationAppClipHeaderImageResponseIncludedList
+    | null
+    | undefined;
   links: DocumentLinks;
 }
 export interface GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseDataType =
+export type GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseDataType =
   "appClipHeaderImages";
-export interface AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseData {
-  type: AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseDataType;
+export interface GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseData {
+  type: GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseDataType;
   id: string;
 }
-export interface AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse {
-  data: AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseData;
+export interface GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse {
+  data: GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type UpdateAppClipDefaultExperienceLocalizationRequestDataType =
@@ -449,7 +463,7 @@ export type GetAppClipDefaultExperienceLocalizationAppClipHeaderImageError = App
 /** [GET /v1/appClipDefaultExperienceLocalizations/{id}/appClipHeaderImage](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appclipdefaultexperiencelocalizations-_id_-appclipheaderimage) */
 export const getAppClipDefaultExperienceLocalizationAppClipHeaderImage: API.OperationMethod<
   GetAppClipDefaultExperienceLocalizationAppClipHeaderImageRequest,
-  AppClipHeaderImageResponse,
+  GetAppClipDefaultExperienceLocalizationAppClipHeaderImageResponse,
   GetAppClipDefaultExperienceLocalizationAppClipHeaderImageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -458,7 +472,11 @@ export const getAppClipDefaultExperienceLocalizationAppClipHeaderImage: API.Oper
     __c7,
     11,
   ) as any as S.Schema<GetAppClipDefaultExperienceLocalizationAppClipHeaderImageRequest>,
-  output: __S(125, __c7, 13) as any as S.Schema<AppClipHeaderImageResponse>,
+  output: __S(
+    125,
+    __c7,
+    13,
+  ) as any as S.Schema<GetAppClipDefaultExperienceLocalizationAppClipHeaderImageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -472,7 +490,7 @@ export type GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageErro
 /** [GET /v1/appClipDefaultExperienceLocalizations/{id}/relationships/appClipHeaderImage](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appclipdefaultexperiencelocalizations-_id_-relationships-appclipheaderimage) */
 export const getAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkage: API.OperationMethod<
   GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageRequest,
-  AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse,
+  GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse,
   GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
@@ -485,7 +503,7 @@ export const getAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkage: A
     129,
     __c8,
     1,
-  ) as any as S.Schema<AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse>,
+  ) as any as S.Schema<GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -582,14 +600,14 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(S.String),
-          subtitle: S.optional(S.String),
+          locale: S.optional(S.NullOr(S.String)),
+          subtitle: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceLocalizationAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({
         identifier: "AppClipDefaultExperienceLocalizationRelationshipsAppClipDefaultExperience",
@@ -597,15 +615,15 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(34, __c2, 2)),
-          data: S.optional(__S(16, __c1, 0)),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({
         identifier: "AppClipDefaultExperienceLocalizationRelationshipsAppClipHeaderImage",
@@ -613,14 +631,14 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          appClipDefaultExperience: S.optional(__S(33, __c2, 1)),
-          appClipHeaderImage: S.optional(__S(35, __c2, 3)),
+          appClipDefaultExperience: S.optional(S.NullOr(__S(33, __c2, 1))),
+          appClipHeaderImage: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceLocalizationRelationships" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 6:
@@ -628,9 +646,9 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(32, __c2, 0)),
-          relationships: S.optional(__S(36, __c2, 4)),
-          links: S.optional(__S(37, __c2, 5)),
+          attributes: S.optional(S.NullOr(__S(32, __c2, 0))),
+          relationships: S.optional(S.NullOr(__S(36, __c2, 4))),
+          links: S.optional(S.NullOr(__S(37, __c2, 5))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceLocalization" });
   }
@@ -643,7 +661,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(38, __c2, 6),
-          included: S.optional(__S(48, __c3, 0)),
+          included: S.optional(S.NullOr(__S(48, __c3, 0))),
           links: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceLocalizationResponse" });
@@ -706,16 +724,16 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 2:
@@ -723,11 +741,11 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(114, __c7, 2)),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(114, __c7, 2))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 4:
@@ -735,8 +753,8 @@ function __c7(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 6:
@@ -744,26 +762,26 @@ function __c7(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(118, __c7, 6)),
-          warnings: S.optional(__S(118, __c7, 6)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(118, __c7, 6))),
+          warnings: S.optional(S.NullOr(__S(118, __c7, 6))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.Number),
-          fileName: S.optional(S.String),
-          sourceFileChecksum: S.optional(S.String),
-          imageAsset: S.optional(__S(112, __c7, 0)),
-          uploadOperations: S.optional(__S(116, __c7, 4)),
-          assetDeliveryState: S.optional(__S(119, __c7, 7)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(112, __c7, 0))),
+          uploadOperations: S.optional(S.NullOr(__S(116, __c7, 4))),
+          assetDeliveryState: S.optional(S.NullOr(__S(119, __c7, 7))),
         }),
       ).annotate({ identifier: "AppClipHeaderImageAttributes" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          appClipDefaultExperienceLocalization: S.optional(__S(33, __c2, 1)),
+          appClipDefaultExperienceLocalization: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "AppClipHeaderImageRelationships" });
     case 10:
@@ -771,9 +789,9 @@ function __c7(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(120, __c7, 8)),
-          relationships: S.optional(__S(121, __c7, 9)),
-          links: S.optional(__S(37, __c2, 5)),
+          attributes: S.optional(S.NullOr(__S(120, __c7, 8))),
+          relationships: S.optional(S.NullOr(__S(121, __c7, 9))),
+          links: S.optional(S.NullOr(__S(37, __c2, 5))),
         }),
       ).annotate({ identifier: "AppClipHeaderImage" });
     case 11:
@@ -802,11 +820,13 @@ function __c7(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          data: __S(122, __c7, 10),
-          included: S.optional(__S(124, __c7, 12)),
+          data: S.NullOr(__S(122, __c7, 10)),
+          included: S.optional(S.NullOr(__S(124, __c7, 12))),
           links: __S(17, __c1, 1),
         }),
-      ).annotate({ identifier: "AppClipHeaderImageResponse" });
+      ).annotate({
+        identifier: "GetAppClipDefaultExperienceLocalizationAppClipHeaderImageResponse",
+      });
   }
 }
 function __c8(j: number): any {
@@ -828,11 +848,11 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c1, 0),
+          data: S.NullOr(__S(16, __c1, 0)),
           links: __S(17, __c1, 1),
         }),
       ).annotate({
-        identifier: "AppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse",
+        identifier: "GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse",
       });
   }
 }

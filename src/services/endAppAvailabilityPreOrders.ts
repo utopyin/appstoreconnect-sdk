@@ -56,12 +56,12 @@ export interface CreateEndAppAvailabilityPreOrderRequest {
 }
 export type EndAppAvailabilityPreOrderType = "endAppAvailabilityPreOrders";
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface EndAppAvailabilityPreOrder {
   type: EndAppAvailabilityPreOrderType;
   id: string;
-  links?: ResourceLinks | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -134,7 +134,7 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 7:
@@ -142,7 +142,7 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          links: S.optional(__S(6, __c0, 6)),
+          links: S.optional(S.NullOr(__S(6, __c0, 6))),
         }),
       ).annotate({ identifier: "EndAppAvailabilityPreOrder" });
     case 8:

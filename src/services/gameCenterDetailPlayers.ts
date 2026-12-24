@@ -48,18 +48,18 @@ export interface UpdateGameCenterDetailPlayerRequest {
 }
 export type GameCenterDetailPlayerType = "gameCenterDetailPlayers";
 export interface GameCenterDetailPlayerAttributes {
-  nickname?: string | undefined;
-  blocked?: boolean | undefined;
-  bundleId?: string | undefined;
+  nickname?: string | null | undefined;
+  blocked?: boolean | null | undefined;
+  bundleId?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface GameCenterDetailPlayer {
   type: GameCenterDetailPlayerType;
   id: string;
-  attributes?: GameCenterDetailPlayerAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterDetailPlayerAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -114,15 +114,15 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nickname: S.optional(S.String),
-          blocked: S.optional(S.Boolean),
-          bundleId: S.optional(S.String),
+          nickname: S.optional(S.NullOr(S.String)),
+          blocked: S.optional(S.NullOr(S.Boolean)),
+          bundleId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterDetailPlayerAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -130,8 +130,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(3, __c0, 3)),
-          links: S.optional(__S(4, __c0, 4)),
+          attributes: S.optional(S.NullOr(__S(3, __c0, 3))),
+          links: S.optional(S.NullOr(__S(4, __c0, 4))),
         }),
       ).annotate({ identifier: "GameCenterDetailPlayer" });
     case 6:

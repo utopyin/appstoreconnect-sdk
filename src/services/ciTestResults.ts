@@ -50,34 +50,34 @@ export interface GetCiTestResultRequest {
 export type CiTestResultType = "ciTestResults";
 export type CiTestStatus = "SUCCESS" | "FAILURE" | "MIXED" | "SKIPPED" | "EXPECTED_FAILURE";
 export interface FileLocation {
-  path?: string | undefined;
-  lineNumber?: number | undefined;
+  path?: string | null | undefined;
+  lineNumber?: number | null | undefined;
 }
 export interface CiTestResultAttributesDestinationTestResultsItem {
-  uuid?: string | undefined;
-  deviceName?: string | undefined;
-  osVersion?: string | undefined;
-  status?: CiTestStatus | undefined;
-  duration?: number | undefined;
+  uuid?: string | null | undefined;
+  deviceName?: string | null | undefined;
+  osVersion?: string | null | undefined;
+  status?: CiTestStatus | null | undefined;
+  duration?: number | null | undefined;
 }
 export type CiTestResultAttributesDestinationTestResultsList =
   Array<CiTestResultAttributesDestinationTestResultsItem>;
 export interface CiTestResultAttributes {
-  className?: string | undefined;
-  name?: string | undefined;
-  status?: CiTestStatus | undefined;
-  fileSource?: FileLocation | undefined;
-  message?: string | undefined;
-  destinationTestResults?: CiTestResultAttributesDestinationTestResultsList | undefined;
+  className?: string | null | undefined;
+  name?: string | null | undefined;
+  status?: CiTestStatus | null | undefined;
+  fileSource?: FileLocation | null | undefined;
+  message?: string | null | undefined;
+  destinationTestResults?: CiTestResultAttributesDestinationTestResultsList | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface CiTestResult {
   type: CiTestResultType;
   id: string;
-  attributes?: CiTestResultAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiTestResultAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -119,18 +119,18 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          lineNumber: S.optional(S.Number),
+          path: S.optional(S.NullOr(S.String)),
+          lineNumber: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "FileLocation" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          uuid: S.optional(S.String),
-          deviceName: S.optional(S.String),
-          osVersion: S.optional(S.String),
-          status: S.optional(S.String),
-          duration: S.optional(S.Number),
+          uuid: S.optional(S.NullOr(S.String)),
+          deviceName: S.optional(S.NullOr(S.String)),
+          osVersion: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          duration: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CiTestResultAttributesDestinationTestResultsItem" });
     case 4:
@@ -138,18 +138,18 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          className: S.optional(S.String),
-          name: S.optional(S.String),
-          status: S.optional(S.String),
-          fileSource: S.optional(__S(2, __c0, 2)),
-          message: S.optional(S.String),
-          destinationTestResults: S.optional(__S(4, __c0, 4)),
+          className: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          fileSource: S.optional(S.NullOr(__S(2, __c0, 2))),
+          message: S.optional(S.NullOr(S.String)),
+          destinationTestResults: S.optional(S.NullOr(__S(4, __c0, 4))),
         }),
       ).annotate({ identifier: "CiTestResultAttributes" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 7:
@@ -157,8 +157,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(5, __c0, 5)),
-          links: S.optional(__S(6, __c0, 6)),
+          attributes: S.optional(S.NullOr(__S(5, __c0, 5))),
+          links: S.optional(S.NullOr(__S(6, __c0, 6))),
         }),
       ).annotate({ identifier: "CiTestResult" });
     case 8:

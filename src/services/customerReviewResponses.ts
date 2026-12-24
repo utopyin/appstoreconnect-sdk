@@ -57,9 +57,9 @@ export interface CreateCustomerReviewResponseRequest {
 export type CustomerReviewResponseV1Type = "customerReviewResponses";
 export type CustomerReviewResponseV1AttributesState = "PUBLISHED" | "PENDING_PUBLISH";
 export interface CustomerReviewResponseV1Attributes {
-  responseBody?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  state?: CustomerReviewResponseV1AttributesState | undefined;
+  responseBody?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  state?: CustomerReviewResponseV1AttributesState | null | undefined;
 }
 export type CustomerReviewResponseV1RelationshipsReviewDataType = "customerReviews";
 export interface CustomerReviewResponseV1RelationshipsReviewData {
@@ -67,20 +67,20 @@ export interface CustomerReviewResponseV1RelationshipsReviewData {
   id: string;
 }
 export interface CustomerReviewResponseV1RelationshipsReview {
-  data?: CustomerReviewResponseV1RelationshipsReviewData | undefined;
+  data?: CustomerReviewResponseV1RelationshipsReviewData | null | undefined;
 }
 export interface CustomerReviewResponseV1Relationships {
-  review?: CustomerReviewResponseV1RelationshipsReview | undefined;
+  review?: CustomerReviewResponseV1RelationshipsReview | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface CustomerReviewResponseV1 {
   type: CustomerReviewResponseV1Type;
   id: string;
-  attributes?: CustomerReviewResponseV1Attributes | undefined;
-  relationships?: CustomerReviewResponseV1Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CustomerReviewResponseV1Attributes | null | undefined;
+  relationships?: CustomerReviewResponseV1Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CustomerReviewType = "customerReviews";
 export type TerritoryCode =
@@ -318,16 +318,16 @@ export type TerritoryCode =
   | "ZMB"
   | "ZWE";
 export interface CustomerReviewAttributes {
-  rating?: number | undefined;
-  title?: string | undefined;
-  body?: string | undefined;
-  reviewerNickname?: string | undefined;
-  createdDate?: string | undefined;
-  territory?: TerritoryCode | undefined;
+  rating?: number | null | undefined;
+  title?: string | null | undefined;
+  body?: string | null | undefined;
+  reviewerNickname?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  territory?: TerritoryCode | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type CustomerReviewRelationshipsResponseDataType = "customerReviewResponses";
 export interface CustomerReviewRelationshipsResponseData {
@@ -335,8 +335,8 @@ export interface CustomerReviewRelationshipsResponseData {
   id: string;
 }
 export interface CustomerReviewRelationshipsResponse {
-  links?: RelationshipLinks | undefined;
-  data?: CustomerReviewRelationshipsResponseData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CustomerReviewRelationshipsResponseData | null | undefined;
 }
 export type CustomerReviewRelationshipsReviewTerritoryDataType = "territories";
 export interface CustomerReviewRelationshipsReviewTerritoryData {
@@ -344,18 +344,18 @@ export interface CustomerReviewRelationshipsReviewTerritoryData {
   id: string;
 }
 export interface CustomerReviewRelationshipsReviewTerritory {
-  data?: CustomerReviewRelationshipsReviewTerritoryData | undefined;
+  data?: CustomerReviewRelationshipsReviewTerritoryData | null | undefined;
 }
 export interface CustomerReviewRelationships {
-  response?: CustomerReviewRelationshipsResponse | undefined;
-  reviewTerritory?: CustomerReviewRelationshipsReviewTerritory | undefined;
+  response?: CustomerReviewRelationshipsResponse | null | undefined;
+  reviewTerritory?: CustomerReviewRelationshipsReviewTerritory | null | undefined;
 }
 export interface CustomerReview {
   type: CustomerReviewType;
   id: string;
-  attributes?: CustomerReviewAttributes | undefined;
-  relationships?: CustomerReviewRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CustomerReviewAttributes | null | undefined;
+  relationships?: CustomerReviewRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CustomerReviewResponseV1ResponseIncludedList = Array<CustomerReview>;
 export interface DocumentLinks {
@@ -363,7 +363,7 @@ export interface DocumentLinks {
 }
 export interface CustomerReviewResponseV1Response {
   data: CustomerReviewResponseV1;
-  included?: CustomerReviewResponseV1ResponseIncludedList | undefined;
+  included?: CustomerReviewResponseV1ResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteCustomerReviewResponseRequest {
@@ -510,27 +510,27 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          responseBody: S.optional(S.String),
-          lastModifiedDate: S.optional(S.String),
-          state: S.optional(S.String),
+          responseBody: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1Attributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1RelationshipsReview" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          review: S.optional(__S(18, __c1, 2)),
+          review: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1Relationships" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -538,41 +538,41 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(17, __c1, 1)),
-          relationships: S.optional(__S(19, __c1, 3)),
-          links: S.optional(__S(20, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(19, __c1, 3))),
+          links: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rating: S.optional(S.Number),
-          title: S.optional(S.String),
-          body: S.optional(S.String),
-          reviewerNickname: S.optional(S.String),
-          createdDate: S.optional(S.String),
-          territory: S.optional(S.String),
+          rating: S.optional(S.NullOr(S.Number)),
+          title: S.optional(S.NullOr(S.String)),
+          body: S.optional(S.NullOr(S.String)),
+          reviewerNickname: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          territory: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CustomerReviewAttributes" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(23, __c1, 7)),
-          data: S.optional(__S(16, __c1, 0)),
+          links: S.optional(S.NullOr(__S(23, __c1, 7))),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationshipsResponse" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(24, __c1, 8)),
-          reviewTerritory: S.optional(__S(18, __c1, 2)),
+          response: S.optional(S.NullOr(__S(24, __c1, 8))),
+          reviewTerritory: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationships" });
     case 10:
@@ -580,9 +580,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(22, __c1, 6)),
-          relationships: S.optional(__S(25, __c1, 9)),
-          links: S.optional(__S(20, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(22, __c1, 6))),
+          relationships: S.optional(S.NullOr(__S(25, __c1, 9))),
+          links: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "CustomerReview" });
     case 11:
@@ -597,7 +597,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(21, __c1, 5),
-          included: S.optional(__S(27, __c1, 11)),
+          included: S.optional(S.NullOr(__S(27, __c1, 11))),
           links: __S(28, __c1, 12),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1Response" });

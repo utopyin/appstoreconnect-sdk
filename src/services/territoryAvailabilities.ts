@@ -100,11 +100,11 @@ export type TerritoryAvailabilityAttributesContentStatusesItem =
 export type TerritoryAvailabilityAttributesContentStatusesList =
   Array<TerritoryAvailabilityAttributesContentStatusesItem>;
 export interface TerritoryAvailabilityAttributes {
-  available?: boolean | undefined;
-  releaseDate?: string | undefined;
-  preOrderEnabled?: boolean | undefined;
-  preOrderPublishDate?: string | undefined;
-  contentStatuses?: TerritoryAvailabilityAttributesContentStatusesList | undefined;
+  available?: boolean | null | undefined;
+  releaseDate?: string | null | undefined;
+  preOrderEnabled?: boolean | null | undefined;
+  preOrderPublishDate?: string | null | undefined;
+  contentStatuses?: TerritoryAvailabilityAttributesContentStatusesList | null | undefined;
 }
 export type TerritoryAvailabilityRelationshipsTerritoryDataType = "territories";
 export interface TerritoryAvailabilityRelationshipsTerritoryData {
@@ -112,30 +112,30 @@ export interface TerritoryAvailabilityRelationshipsTerritoryData {
   id: string;
 }
 export interface TerritoryAvailabilityRelationshipsTerritory {
-  data?: TerritoryAvailabilityRelationshipsTerritoryData | undefined;
+  data?: TerritoryAvailabilityRelationshipsTerritoryData | null | undefined;
 }
 export interface TerritoryAvailabilityRelationships {
-  territory?: TerritoryAvailabilityRelationshipsTerritory | undefined;
+  territory?: TerritoryAvailabilityRelationshipsTerritory | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface TerritoryAvailability {
   type: TerritoryAvailabilityType;
   id: string;
-  attributes?: TerritoryAvailabilityAttributes | undefined;
-  relationships?: TerritoryAvailabilityRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAvailabilityAttributes | null | undefined;
+  relationships?: TerritoryAvailabilityRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryAvailabilityResponseIncludedList = Array<Territory>;
 export interface DocumentLinks {
@@ -143,7 +143,7 @@ export interface DocumentLinks {
 }
 export interface TerritoryAvailabilityResponse {
   data: TerritoryAvailability;
-  included?: TerritoryAvailabilityResponseIncludedList | undefined;
+  included?: TerritoryAvailabilityResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type UpdateTerritoryAvailabilityError = AppStoreConnectOpError;
@@ -195,11 +195,11 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          available: S.optional(S.Boolean),
-          releaseDate: S.optional(S.String),
-          preOrderEnabled: S.optional(S.Boolean),
-          preOrderPublishDate: S.optional(S.String),
-          contentStatuses: S.optional(__S(3, __c0, 3)),
+          available: S.optional(S.NullOr(S.Boolean)),
+          releaseDate: S.optional(S.NullOr(S.String)),
+          preOrderEnabled: S.optional(S.NullOr(S.Boolean)),
+          preOrderPublishDate: S.optional(S.NullOr(S.String)),
+          contentStatuses: S.optional(S.NullOr(__S(3, __c0, 3))),
         }),
       ).annotate({ identifier: "TerritoryAvailabilityAttributes" });
     case 5:
@@ -212,19 +212,19 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5, __c0, 5)),
+          data: S.optional(S.NullOr(__S(5, __c0, 5))),
         }),
       ).annotate({ identifier: "TerritoryAvailabilityRelationshipsTerritory" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(__S(6, __c0, 6)),
+          territory: S.optional(S.NullOr(__S(6, __c0, 6))),
         }),
       ).annotate({ identifier: "TerritoryAvailabilityRelationships" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 9:
@@ -232,15 +232,15 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(4, __c0, 4)),
-          relationships: S.optional(__S(7, __c0, 7)),
-          links: S.optional(__S(8, __c0, 8)),
+          attributes: S.optional(S.NullOr(__S(4, __c0, 4))),
+          relationships: S.optional(S.NullOr(__S(7, __c0, 7))),
+          links: S.optional(S.NullOr(__S(8, __c0, 8))),
         }),
       ).annotate({ identifier: "TerritoryAvailability" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.String),
+          currency: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TerritoryAttributes" });
     case 11:
@@ -248,8 +248,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(10, __c0, 10)),
-          links: S.optional(__S(8, __c0, 8)),
+          attributes: S.optional(S.NullOr(__S(10, __c0, 10))),
+          links: S.optional(S.NullOr(__S(8, __c0, 8))),
         }),
       ).annotate({ identifier: "Territory" });
     case 12:
@@ -264,7 +264,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(9, __c0, 9),
-          included: S.optional(__S(12, __c0, 12)),
+          included: S.optional(S.NullOr(__S(12, __c0, 12))),
           links: __S(13, __c0, 13),
         }),
       ).annotate({ identifier: "TerritoryAvailabilityResponse" });

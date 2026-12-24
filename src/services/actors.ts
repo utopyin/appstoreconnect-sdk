@@ -50,20 +50,20 @@ export interface GetActorRequest {
 export type ActorType = "actors";
 export type ActorAttributesActorType = "USER" | "API_KEY" | "XCODE_CLOUD" | "APPLE";
 export interface ActorAttributes {
-  actorType?: ActorAttributesActorType | undefined;
-  userFirstName?: string | undefined;
-  userLastName?: string | undefined;
-  userEmail?: string | undefined;
-  apiKeyId?: string | undefined;
+  actorType?: ActorAttributesActorType | null | undefined;
+  userFirstName?: string | null | undefined;
+  userLastName?: string | null | undefined;
+  userEmail?: string | null | undefined;
+  apiKeyId?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface Actor {
   type: ActorType;
   id: string;
-  attributes?: ActorAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ActorAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -95,13 +95,13 @@ export interface ListActorsRequest {
 export type ActorsResponseDataList = Array<Actor>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -109,7 +109,7 @@ export interface PagingInformation {
 export interface ActorsResponse {
   data: ActorsResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetActorError = AppStoreConnectOpError;
 /** [GET /v1/actors/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-actors-_id_) */
@@ -190,17 +190,17 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          actorType: S.optional(S.String),
-          userFirstName: S.optional(S.String),
-          userLastName: S.optional(S.String),
-          userEmail: S.optional(S.String),
-          apiKeyId: S.optional(S.String),
+          actorType: S.optional(S.NullOr(S.String)),
+          userFirstName: S.optional(S.NullOr(S.String)),
+          userLastName: S.optional(S.NullOr(S.String)),
+          userEmail: S.optional(S.NullOr(S.String)),
+          apiKeyId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ActorAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 3:
@@ -208,8 +208,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(9, __c1, 1)),
-          links: S.optional(__S(10, __c1, 2)),
+          attributes: S.optional(S.NullOr(__S(9, __c1, 1))),
+          links: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "Actor" });
   }
@@ -233,16 +233,16 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 5:
@@ -256,7 +256,7 @@ function __c2(j: number): any {
         S.Struct({
           data: __S(18, __c2, 2),
           links: __S(19, __c2, 3),
-          meta: S.optional(__S(21, __c2, 5)),
+          meta: S.optional(S.NullOr(__S(21, __c2, 5))),
         }),
       ).annotate({ identifier: "ActorsResponse" });
   }

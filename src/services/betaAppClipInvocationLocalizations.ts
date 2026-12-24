@@ -61,17 +61,17 @@ export interface CreateBetaAppClipInvocationLocalizationRequest {
 }
 export type BetaAppClipInvocationLocalizationType = "betaAppClipInvocationLocalizations";
 export interface BetaAppClipInvocationLocalizationAttributes {
-  title?: string | undefined;
-  locale?: string | undefined;
+  title?: string | null | undefined;
+  locale?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BetaAppClipInvocationLocalization {
   type: BetaAppClipInvocationLocalizationType;
   id: string;
-  attributes?: BetaAppClipInvocationLocalizationAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaAppClipInvocationLocalizationAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -212,14 +212,14 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          locale: S.optional(S.String),
+          title: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationLocalizationAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -227,8 +227,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          links: S.optional(__S(9, __c1, 1)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationLocalization" });
     case 3:

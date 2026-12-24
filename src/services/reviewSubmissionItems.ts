@@ -304,7 +304,7 @@ export type ReviewSubmissionItemAttributesState =
   | "REJECTED"
   | "REMOVED";
 export interface ReviewSubmissionItemAttributes {
-  state?: ReviewSubmissionItemAttributesState | undefined;
+  state?: ReviewSubmissionItemAttributesState | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface ReviewSubmissionItemRelationshipsAppStoreVersionData {
@@ -312,7 +312,7 @@ export interface ReviewSubmissionItemRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsAppStoreVersion {
-  data?: ReviewSubmissionItemRelationshipsAppStoreVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsAppStoreVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsAppCustomProductPageVersionDataType =
   "appCustomProductPageVersions";
@@ -321,7 +321,7 @@ export interface ReviewSubmissionItemRelationshipsAppCustomProductPageVersionDat
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsAppCustomProductPageVersion {
-  data?: ReviewSubmissionItemRelationshipsAppCustomProductPageVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsAppCustomProductPageVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsAppStoreVersionExperimentDataType =
   "appStoreVersionExperiments";
@@ -330,7 +330,7 @@ export interface ReviewSubmissionItemRelationshipsAppStoreVersionExperimentData 
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsAppStoreVersionExperiment {
-  data?: ReviewSubmissionItemRelationshipsAppStoreVersionExperimentData | undefined;
+  data?: ReviewSubmissionItemRelationshipsAppStoreVersionExperimentData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsAppStoreVersionExperimentV2DataType =
   "appStoreVersionExperiments";
@@ -339,7 +339,7 @@ export interface ReviewSubmissionItemRelationshipsAppStoreVersionExperimentV2Dat
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsAppStoreVersionExperimentV2 {
-  data?: ReviewSubmissionItemRelationshipsAppStoreVersionExperimentV2Data | undefined;
+  data?: ReviewSubmissionItemRelationshipsAppStoreVersionExperimentV2Data | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsAppEventDataType = "appEvents";
 export interface ReviewSubmissionItemRelationshipsAppEventData {
@@ -347,7 +347,7 @@ export interface ReviewSubmissionItemRelationshipsAppEventData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsAppEvent {
-  data?: ReviewSubmissionItemRelationshipsAppEventData | undefined;
+  data?: ReviewSubmissionItemRelationshipsAppEventData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsAppAssetLibraryImageDataType = "appAssetLibraryImages";
 export interface ReviewSubmissionItemRelationshipsAppAssetLibraryImageData {
@@ -355,7 +355,7 @@ export interface ReviewSubmissionItemRelationshipsAppAssetLibraryImageData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsAppAssetLibraryImage {
-  data?: ReviewSubmissionItemRelationshipsAppAssetLibraryImageData | undefined;
+  data?: ReviewSubmissionItemRelationshipsAppAssetLibraryImageData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsAppAssetLibraryVideoDataType = "appAssetLibraryVideos";
 export interface ReviewSubmissionItemRelationshipsAppAssetLibraryVideoData {
@@ -363,7 +363,7 @@ export interface ReviewSubmissionItemRelationshipsAppAssetLibraryVideoData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsAppAssetLibraryVideo {
-  data?: ReviewSubmissionItemRelationshipsAppAssetLibraryVideoData | undefined;
+  data?: ReviewSubmissionItemRelationshipsAppAssetLibraryVideoData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsBackgroundAssetVersionDataType =
   "backgroundAssetVersions";
@@ -372,7 +372,7 @@ export interface ReviewSubmissionItemRelationshipsBackgroundAssetVersionData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsBackgroundAssetVersion {
-  data?: ReviewSubmissionItemRelationshipsBackgroundAssetVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsBackgroundAssetVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsGameCenterAchievementVersionDataType =
   "gameCenterAchievementVersions";
@@ -381,7 +381,7 @@ export interface ReviewSubmissionItemRelationshipsGameCenterAchievementVersionDa
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsGameCenterAchievementVersion {
-  data?: ReviewSubmissionItemRelationshipsGameCenterAchievementVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsGameCenterAchievementVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsGameCenterActivityVersionDataType =
   "gameCenterActivityVersions";
@@ -390,7 +390,7 @@ export interface ReviewSubmissionItemRelationshipsGameCenterActivityVersionData 
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsGameCenterActivityVersion {
-  data?: ReviewSubmissionItemRelationshipsGameCenterActivityVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsGameCenterActivityVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsGameCenterChallengeVersionDataType =
   "gameCenterChallengeVersions";
@@ -399,7 +399,7 @@ export interface ReviewSubmissionItemRelationshipsGameCenterChallengeVersionData
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsGameCenterChallengeVersion {
-  data?: ReviewSubmissionItemRelationshipsGameCenterChallengeVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsGameCenterChallengeVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsGameCenterLeaderboardSetVersionDataType =
   "gameCenterLeaderboardSetVersions";
@@ -408,7 +408,7 @@ export interface ReviewSubmissionItemRelationshipsGameCenterLeaderboardSetVersio
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsGameCenterLeaderboardSetVersion {
-  data?: ReviewSubmissionItemRelationshipsGameCenterLeaderboardSetVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsGameCenterLeaderboardSetVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsGameCenterLeaderboardVersionDataType =
   "gameCenterLeaderboardVersions";
@@ -417,7 +417,7 @@ export interface ReviewSubmissionItemRelationshipsGameCenterLeaderboardVersionDa
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsGameCenterLeaderboardVersion {
-  data?: ReviewSubmissionItemRelationshipsGameCenterLeaderboardVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsGameCenterLeaderboardVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsInAppPurchaseVersionDataType = "inAppPurchaseVersions";
 export interface ReviewSubmissionItemRelationshipsInAppPurchaseVersionData {
@@ -425,7 +425,7 @@ export interface ReviewSubmissionItemRelationshipsInAppPurchaseVersionData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsInAppPurchaseVersion {
-  data?: ReviewSubmissionItemRelationshipsInAppPurchaseVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsInAppPurchaseVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsSubscriptionVersionDataType = "subscriptionVersions";
 export interface ReviewSubmissionItemRelationshipsSubscriptionVersionData {
@@ -433,7 +433,7 @@ export interface ReviewSubmissionItemRelationshipsSubscriptionVersionData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsSubscriptionVersion {
-  data?: ReviewSubmissionItemRelationshipsSubscriptionVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsSubscriptionVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsSubscriptionGroupVersionDataType =
   "subscriptionGroupVersions";
@@ -442,7 +442,7 @@ export interface ReviewSubmissionItemRelationshipsSubscriptionGroupVersionData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsSubscriptionGroupVersion {
-  data?: ReviewSubmissionItemRelationshipsSubscriptionGroupVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsSubscriptionGroupVersionData | null | undefined;
 }
 export type ReviewSubmissionItemRelationshipsRetentionMessageVersionDataType =
   "retentionMessageVersions";
@@ -451,59 +451,76 @@ export interface ReviewSubmissionItemRelationshipsRetentionMessageVersionData {
   id: string;
 }
 export interface ReviewSubmissionItemRelationshipsRetentionMessageVersion {
-  data?: ReviewSubmissionItemRelationshipsRetentionMessageVersionData | undefined;
+  data?: ReviewSubmissionItemRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export interface ReviewSubmissionItemRelationships {
-  appStoreVersion?: ReviewSubmissionItemRelationshipsAppStoreVersion | undefined;
+  appStoreVersion?: ReviewSubmissionItemRelationshipsAppStoreVersion | null | undefined;
   appCustomProductPageVersion?:
     | ReviewSubmissionItemRelationshipsAppCustomProductPageVersion
+    | null
     | undefined;
   appStoreVersionExperiment?:
     | ReviewSubmissionItemRelationshipsAppStoreVersionExperiment
+    | null
     | undefined;
   appStoreVersionExperimentV2?:
     | ReviewSubmissionItemRelationshipsAppStoreVersionExperimentV2
+    | null
     | undefined;
-  appEvent?: ReviewSubmissionItemRelationshipsAppEvent | undefined;
-  appAssetLibraryImage?: ReviewSubmissionItemRelationshipsAppAssetLibraryImage | undefined;
-  appAssetLibraryVideo?: ReviewSubmissionItemRelationshipsAppAssetLibraryVideo | undefined;
-  backgroundAssetVersion?: ReviewSubmissionItemRelationshipsBackgroundAssetVersion | undefined;
+  appEvent?: ReviewSubmissionItemRelationshipsAppEvent | null | undefined;
+  appAssetLibraryImage?: ReviewSubmissionItemRelationshipsAppAssetLibraryImage | null | undefined;
+  appAssetLibraryVideo?: ReviewSubmissionItemRelationshipsAppAssetLibraryVideo | null | undefined;
+  backgroundAssetVersion?:
+    | ReviewSubmissionItemRelationshipsBackgroundAssetVersion
+    | null
+    | undefined;
   gameCenterAchievementVersion?:
     | ReviewSubmissionItemRelationshipsGameCenterAchievementVersion
+    | null
     | undefined;
   gameCenterActivityVersion?:
     | ReviewSubmissionItemRelationshipsGameCenterActivityVersion
+    | null
     | undefined;
   gameCenterChallengeVersion?:
     | ReviewSubmissionItemRelationshipsGameCenterChallengeVersion
+    | null
     | undefined;
   gameCenterLeaderboardSetVersion?:
     | ReviewSubmissionItemRelationshipsGameCenterLeaderboardSetVersion
+    | null
     | undefined;
   gameCenterLeaderboardVersion?:
     | ReviewSubmissionItemRelationshipsGameCenterLeaderboardVersion
+    | null
     | undefined;
-  inAppPurchaseVersion?: ReviewSubmissionItemRelationshipsInAppPurchaseVersion | undefined;
-  subscriptionVersion?: ReviewSubmissionItemRelationshipsSubscriptionVersion | undefined;
-  subscriptionGroupVersion?: ReviewSubmissionItemRelationshipsSubscriptionGroupVersion | undefined;
-  retentionMessageVersion?: ReviewSubmissionItemRelationshipsRetentionMessageVersion | undefined;
+  inAppPurchaseVersion?: ReviewSubmissionItemRelationshipsInAppPurchaseVersion | null | undefined;
+  subscriptionVersion?: ReviewSubmissionItemRelationshipsSubscriptionVersion | null | undefined;
+  subscriptionGroupVersion?:
+    | ReviewSubmissionItemRelationshipsSubscriptionGroupVersion
+    | null
+    | undefined;
+  retentionMessageVersion?:
+    | ReviewSubmissionItemRelationshipsRetentionMessageVersion
+    | null
+    | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface ReviewSubmissionItem {
   type: ReviewSubmissionItemType;
   id: string;
-  attributes?: ReviewSubmissionItemAttributes | undefined;
-  relationships?: ReviewSubmissionItemRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ReviewSubmissionItemAttributes | null | undefined;
+  relationships?: ReviewSubmissionItemRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppAssetLibraryImageType = "appAssetLibraryImages";
 export type AppAssetLibraryAssetCategory = "CREATIVE_ASSETS" | "APP_SCREENSHOTS_AND_PREVIEWS";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type AppAssetLibraryAssetState =
   | "AWAITING_UPLOAD"
@@ -519,171 +536,177 @@ export type AppAssetLibraryAssetState =
   | "REJECTED"
   | "ARCHIVED";
 export interface StateDetail {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppAssetLibraryImageAwaitingUploadAttributesStateDetailsList = Array<StateDetail>;
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type AppAssetLibraryImageAwaitingUploadAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppAssetLibraryImageAwaitingUploadAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageAwaitingUploadAttributesStateDetailsList | undefined;
-  uploadOperations?: AppAssetLibraryImageAwaitingUploadAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryImageAwaitingUploadAttributesStateDetailsList | null | undefined;
+  uploadOperations?:
+    | AppAssetLibraryImageAwaitingUploadAttributesUploadOperationsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryImageUploadCompleteAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryImageUploadCompleteAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppAssetLibraryImageUploadCompleteAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageUploadCompleteAttributesStateDetailsList | undefined;
-  uploadOperations?: AppAssetLibraryImageUploadCompleteAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryImageUploadCompleteAttributesStateDetailsList | null | undefined;
+  uploadOperations?:
+    | AppAssetLibraryImageUploadCompleteAttributesUploadOperationsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryImageFailedAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryImageFailedAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppAssetLibraryImageFailedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageFailedAttributesStateDetailsList | undefined;
-  uploadOperations?: AppAssetLibraryImageFailedAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryImageFailedAttributesStateDetailsList | null | undefined;
+  uploadOperations?: AppAssetLibraryImageFailedAttributesUploadOperationsList | null | undefined;
 }
 export type AppAssetLibraryImageCommonAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageCommonAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageCommonAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageCommonAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageReadyForReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageReadyForReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageReadyForReviewAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageReadyForReviewAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageWaitingForReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageWaitingForReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageWaitingForReviewAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageWaitingForReviewAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageInReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageInReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageInReviewAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageInReviewAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageAcceptedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageAcceptedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageAcceptedAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageAcceptedAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageApprovedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageApprovedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageApprovedAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageApprovedAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageRejectedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageRejectedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageRejectedAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageRejectedAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageArchivedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryImageArchivedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  imageAsset?: ImageAsset | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryImageArchivedAttributesStateDetailsList | undefined;
+  stateDetails?: AppAssetLibraryImageArchivedAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryImageAttributes =
   | AppAssetLibraryImageAwaitingUploadAttributes
@@ -698,13 +721,13 @@ export type AppAssetLibraryImageAttributes =
   | AppAssetLibraryImageRejectedAttributes
   | AppAssetLibraryImageArchivedAttributes;
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -717,19 +740,19 @@ export interface AppAssetLibraryImageRelationshipsPlacementsDataItem {
 export type AppAssetLibraryImageRelationshipsPlacementsDataList =
   Array<AppAssetLibraryImageRelationshipsPlacementsDataItem>;
 export interface AppAssetLibraryImageRelationshipsPlacements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppAssetLibraryImageRelationshipsPlacementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppAssetLibraryImageRelationshipsPlacementsDataList | null | undefined;
 }
 export interface AppAssetLibraryImageRelationships {
-  placements?: AppAssetLibraryImageRelationshipsPlacements | undefined;
+  placements?: AppAssetLibraryImageRelationshipsPlacements | null | undefined;
 }
 export interface AppAssetLibraryImage {
   type: AppAssetLibraryImageType;
   id: string;
-  attributes?: AppAssetLibraryImageAttributes | undefined;
-  relationships?: AppAssetLibraryImageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryImageAttributes | null | undefined;
+  relationships?: AppAssetLibraryImageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppAssetLibraryVideoType = "appAssetLibraryVideos";
 export type AppMediaStateError = StateDetail;
@@ -737,186 +760,192 @@ export type AppMediaPreviewFrameImageStateErrorsList = Array<StateDetail>;
 export type AppMediaPreviewFrameImageStateWarningsList = Array<StateDetail>;
 export type AppMediaPreviewFrameImageStateState = "PROCESSING" | "COMPLETE" | "FAILED";
 export interface AppMediaPreviewFrameImageState {
-  errors?: AppMediaPreviewFrameImageStateErrorsList | undefined;
-  warnings?: AppMediaPreviewFrameImageStateWarningsList | undefined;
-  state?: AppMediaPreviewFrameImageStateState | undefined;
+  errors?: AppMediaPreviewFrameImageStateErrorsList | null | undefined;
+  warnings?: AppMediaPreviewFrameImageStateWarningsList | null | undefined;
+  state?: AppMediaPreviewFrameImageStateState | null | undefined;
 }
 export interface PreviewFrameImage {
-  image?: ImageAsset | undefined;
-  state?: AppMediaPreviewFrameImageState | undefined;
+  image?: ImageAsset | null | undefined;
+  state?: AppMediaPreviewFrameImageState | null | undefined;
 }
 export type AppAssetLibraryVideoAwaitingUploadAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryVideoAwaitingUploadAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppAssetLibraryVideoAwaitingUploadAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoAwaitingUploadAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
-  uploadOperations?: AppAssetLibraryVideoAwaitingUploadAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryVideoAwaitingUploadAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
+  uploadOperations?:
+    | AppAssetLibraryVideoAwaitingUploadAttributesUploadOperationsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryVideoUploadCompleteAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryVideoUploadCompleteAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppAssetLibraryVideoUploadCompleteAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoUploadCompleteAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
-  uploadOperations?: AppAssetLibraryVideoUploadCompleteAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryVideoUploadCompleteAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
+  uploadOperations?:
+    | AppAssetLibraryVideoUploadCompleteAttributesUploadOperationsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryVideoFailedAttributesStateDetailsList = Array<StateDetail>;
 export type AppAssetLibraryVideoFailedAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppAssetLibraryVideoFailedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoFailedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
-  uploadOperations?: AppAssetLibraryVideoFailedAttributesUploadOperationsList | undefined;
+  stateDetails?: AppAssetLibraryVideoFailedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
+  uploadOperations?: AppAssetLibraryVideoFailedAttributesUploadOperationsList | null | undefined;
 }
 export type AppAssetLibraryVideoCommonAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoCommonAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoCommonAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoCommonAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoReadyForReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoReadyForReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoReadyForReviewAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoReadyForReviewAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoWaitingForReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoWaitingForReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoWaitingForReviewAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoWaitingForReviewAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoInReviewAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoInReviewAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoInReviewAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoInReviewAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoAcceptedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoAcceptedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoAcceptedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoAcceptedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoApprovedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoApprovedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoApprovedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoApprovedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoRejectedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoRejectedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoRejectedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoRejectedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoArchivedAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryVideoArchivedAttributes {
-  category?: AppAssetLibraryAssetCategory | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewFrameTimeCode?: string | undefined;
-  referenceName?: string | undefined;
-  specId?: string | undefined;
+  category?: AppAssetLibraryAssetCategory | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  referenceName?: string | null | undefined;
+  specId?: string | null | undefined;
   state: AppAssetLibraryAssetState;
-  stateDetails?: AppAssetLibraryVideoArchivedAttributesStateDetailsList | undefined;
-  videoAsset?: string | undefined;
+  stateDetails?: AppAssetLibraryVideoArchivedAttributesStateDetailsList | null | undefined;
+  videoAsset?: string | null | undefined;
 }
 export type AppAssetLibraryVideoAttributes =
   | AppAssetLibraryVideoAwaitingUploadAttributes
@@ -938,19 +967,19 @@ export interface AppAssetLibraryVideoRelationshipsPlacementsDataItem {
 export type AppAssetLibraryVideoRelationshipsPlacementsDataList =
   Array<AppAssetLibraryVideoRelationshipsPlacementsDataItem>;
 export interface AppAssetLibraryVideoRelationshipsPlacements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppAssetLibraryVideoRelationshipsPlacementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppAssetLibraryVideoRelationshipsPlacementsDataList | null | undefined;
 }
 export interface AppAssetLibraryVideoRelationships {
-  placements?: AppAssetLibraryVideoRelationshipsPlacements | undefined;
+  placements?: AppAssetLibraryVideoRelationshipsPlacements | null | undefined;
 }
 export interface AppAssetLibraryVideo {
   type: AppAssetLibraryVideoType;
   id: string;
-  attributes?: AppAssetLibraryVideoAttributes | undefined;
-  relationships?: AppAssetLibraryVideoRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryVideoAttributes | null | undefined;
+  relationships?: AppAssetLibraryVideoRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppCustomProductPageVersionType = "appCustomProductPageVersions";
 export type AppCustomProductPageVersionAttributesState =
@@ -963,9 +992,9 @@ export type AppCustomProductPageVersionAttributesState =
   | "REPLACED_WITH_NEW_VERSION"
   | "REJECTED";
 export interface AppCustomProductPageVersionAttributes {
-  version?: string | undefined;
-  state?: AppCustomProductPageVersionAttributesState | undefined;
-  deepLink?: string | undefined;
+  version?: string | null | undefined;
+  state?: AppCustomProductPageVersionAttributesState | null | undefined;
+  deepLink?: string | null | undefined;
 }
 export type AppCustomProductPageVersionRelationshipsAppCustomProductPageDataType =
   "appCustomProductPages";
@@ -974,7 +1003,7 @@ export interface AppCustomProductPageVersionRelationshipsAppCustomProductPageDat
   id: string;
 }
 export interface AppCustomProductPageVersionRelationshipsAppCustomProductPage {
-  data?: AppCustomProductPageVersionRelationshipsAppCustomProductPageData | undefined;
+  data?: AppCustomProductPageVersionRelationshipsAppCustomProductPageData | null | undefined;
 }
 export type AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizationsDataItemType =
   "appCustomProductPageLocalizations";
@@ -985,24 +1014,29 @@ export interface AppCustomProductPageVersionRelationshipsAppCustomProductPageLoc
 export type AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizationsDataList =
   Array<AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizationsDataItem>;
 export interface AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
   data?:
     | AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizationsDataList
+    | null
     | undefined;
 }
 export interface AppCustomProductPageVersionRelationships {
-  appCustomProductPage?: AppCustomProductPageVersionRelationshipsAppCustomProductPage | undefined;
+  appCustomProductPage?:
+    | AppCustomProductPageVersionRelationshipsAppCustomProductPage
+    | null
+    | undefined;
   appCustomProductPageLocalizations?:
     | AppCustomProductPageVersionRelationshipsAppCustomProductPageLocalizations
+    | null
     | undefined;
 }
 export interface AppCustomProductPageVersion {
   type: AppCustomProductPageVersionType;
   id: string;
-  attributes?: AppCustomProductPageVersionAttributes | undefined;
-  relationships?: AppCustomProductPageVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppCustomProductPageVersionAttributes | null | undefined;
+  relationships?: AppCustomProductPageVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppEventType = "appEvents";
 export type AppEventAttributesBadge =
@@ -1032,33 +1066,33 @@ export type AppEventAttributesPurpose =
   | "BRING_BACK_LAPSED_USERS";
 export type AppEventAttributesTerritorySchedulesItemTerritoriesList = Array<string>;
 export interface AppEventAttributesTerritorySchedulesItem {
-  territories?: AppEventAttributesTerritorySchedulesItemTerritoriesList | undefined;
-  publishStart?: string | undefined;
-  eventStart?: string | undefined;
-  eventEnd?: string | undefined;
+  territories?: AppEventAttributesTerritorySchedulesItemTerritoriesList | null | undefined;
+  publishStart?: string | null | undefined;
+  eventStart?: string | null | undefined;
+  eventEnd?: string | null | undefined;
 }
 export type AppEventAttributesTerritorySchedulesList =
   Array<AppEventAttributesTerritorySchedulesItem>;
 export type AppEventAttributesArchivedTerritorySchedulesItemTerritoriesList = Array<string>;
 export interface AppEventAttributesArchivedTerritorySchedulesItem {
-  territories?: AppEventAttributesArchivedTerritorySchedulesItemTerritoriesList | undefined;
-  publishStart?: string | undefined;
-  eventStart?: string | undefined;
-  eventEnd?: string | undefined;
+  territories?: AppEventAttributesArchivedTerritorySchedulesItemTerritoriesList | null | undefined;
+  publishStart?: string | null | undefined;
+  eventStart?: string | null | undefined;
+  eventEnd?: string | null | undefined;
 }
 export type AppEventAttributesArchivedTerritorySchedulesList =
   Array<AppEventAttributesArchivedTerritorySchedulesItem>;
 export interface AppEventAttributes {
-  referenceName?: string | undefined;
-  badge?: AppEventAttributesBadge | undefined;
-  eventState?: AppEventAttributesEventState | undefined;
-  deepLink?: string | undefined;
-  purchaseRequirement?: string | undefined;
-  primaryLocale?: string | undefined;
-  priority?: AppEventAttributesPriority | undefined;
-  purpose?: AppEventAttributesPurpose | undefined;
-  territorySchedules?: AppEventAttributesTerritorySchedulesList | undefined;
-  archivedTerritorySchedules?: AppEventAttributesArchivedTerritorySchedulesList | undefined;
+  referenceName?: string | null | undefined;
+  badge?: AppEventAttributesBadge | null | undefined;
+  eventState?: AppEventAttributesEventState | null | undefined;
+  deepLink?: string | null | undefined;
+  purchaseRequirement?: string | null | undefined;
+  primaryLocale?: string | null | undefined;
+  priority?: AppEventAttributesPriority | null | undefined;
+  purpose?: AppEventAttributesPurpose | null | undefined;
+  territorySchedules?: AppEventAttributesTerritorySchedulesList | null | undefined;
+  archivedTerritorySchedules?: AppEventAttributesArchivedTerritorySchedulesList | null | undefined;
 }
 export type AppEventRelationshipsLocalizationsDataItemType = "appEventLocalizations";
 export interface AppEventRelationshipsLocalizationsDataItem {
@@ -1068,19 +1102,19 @@ export interface AppEventRelationshipsLocalizationsDataItem {
 export type AppEventRelationshipsLocalizationsDataList =
   Array<AppEventRelationshipsLocalizationsDataItem>;
 export interface AppEventRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppEventRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppEventRelationshipsLocalizationsDataList | null | undefined;
 }
 export interface AppEventRelationships {
-  localizations?: AppEventRelationshipsLocalizations | undefined;
+  localizations?: AppEventRelationshipsLocalizations | null | undefined;
 }
 export interface AppEvent {
   type: AppEventType;
   id: string;
-  attributes?: AppEventAttributes | undefined;
-  relationships?: AppEventRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppEventAttributes | null | undefined;
+  relationships?: AppEventRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionExperimentType = "appStoreVersionExperiments";
 export type AppStoreVersionExperimentAttributesState =
@@ -1094,12 +1128,12 @@ export type AppStoreVersionExperimentAttributesState =
   | "COMPLETED"
   | "STOPPED";
 export interface AppStoreVersionExperimentAttributes {
-  name?: string | undefined;
-  trafficProportion?: number | undefined;
-  state?: AppStoreVersionExperimentAttributesState | undefined;
-  reviewRequired?: boolean | undefined;
-  startDate?: string | undefined;
-  endDate?: string | undefined;
+  name?: string | null | undefined;
+  trafficProportion?: number | null | undefined;
+  state?: AppStoreVersionExperimentAttributesState | null | undefined;
+  reviewRequired?: boolean | null | undefined;
+  startDate?: string | null | undefined;
+  endDate?: string | null | undefined;
 }
 export type AppStoreVersionExperimentRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface AppStoreVersionExperimentRelationshipsAppStoreVersionData {
@@ -1107,7 +1141,7 @@ export interface AppStoreVersionExperimentRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface AppStoreVersionExperimentRelationshipsAppStoreVersion {
-  data?: AppStoreVersionExperimentRelationshipsAppStoreVersionData | undefined;
+  data?: AppStoreVersionExperimentRelationshipsAppStoreVersionData | null | undefined;
 }
 export type AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatmentsDataItemType =
   "appStoreVersionExperimentTreatments";
@@ -1118,24 +1152,26 @@ export interface AppStoreVersionExperimentRelationshipsAppStoreVersionExperiment
 export type AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatmentsDataList =
   Array<AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatmentsDataItem>;
 export interface AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatments {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
   data?:
     | AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatmentsDataList
+    | null
     | undefined;
 }
 export interface AppStoreVersionExperimentRelationships {
-  appStoreVersion?: AppStoreVersionExperimentRelationshipsAppStoreVersion | undefined;
+  appStoreVersion?: AppStoreVersionExperimentRelationshipsAppStoreVersion | null | undefined;
   appStoreVersionExperimentTreatments?:
     | AppStoreVersionExperimentRelationshipsAppStoreVersionExperimentTreatments
+    | null
     | undefined;
 }
 export interface AppStoreVersionExperiment {
   type: AppStoreVersionExperimentType;
   id: string;
-  attributes?: AppStoreVersionExperimentAttributes | undefined;
-  relationships?: AppStoreVersionExperimentRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionExperimentAttributes | null | undefined;
+  relationships?: AppStoreVersionExperimentRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppStoreVersionType = "appStoreVersions";
 export type Platform = "IOS" | "MAC_OS" | "TV_OS" | "VISION_OS";
@@ -1179,17 +1215,17 @@ export type AppVersionState =
 export type AppStoreVersionAttributesReviewType = "APP_STORE" | "NOTARIZATION";
 export type AppStoreVersionAttributesReleaseType = "MANUAL" | "AFTER_APPROVAL" | "SCHEDULED";
 export interface AppStoreVersionAttributes {
-  platform?: Platform | undefined;
-  versionString?: string | undefined;
-  appStoreState?: AppStoreVersionState | undefined;
-  appVersionState?: AppVersionState | undefined;
-  copyright?: string | undefined;
-  reviewType?: AppStoreVersionAttributesReviewType | undefined;
-  releaseType?: AppStoreVersionAttributesReleaseType | undefined;
-  earliestReleaseDate?: string | undefined;
-  usesIdfa?: boolean | undefined;
-  downloadable?: boolean | undefined;
-  createdDate?: string | undefined;
+  platform?: Platform | null | undefined;
+  versionString?: string | null | undefined;
+  appStoreState?: AppStoreVersionState | null | undefined;
+  appVersionState?: AppVersionState | null | undefined;
+  copyright?: string | null | undefined;
+  reviewType?: AppStoreVersionAttributesReviewType | null | undefined;
+  releaseType?: AppStoreVersionAttributesReleaseType | null | undefined;
+  earliestReleaseDate?: string | null | undefined;
+  usesIdfa?: boolean | null | undefined;
+  downloadable?: boolean | null | undefined;
+  createdDate?: string | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppDataType = "apps";
 export interface AppStoreVersionRelationshipsAppData {
@@ -1197,7 +1233,7 @@ export interface AppStoreVersionRelationshipsAppData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsApp {
-  data?: AppStoreVersionRelationshipsAppData | undefined;
+  data?: AppStoreVersionRelationshipsAppData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataItemType =
   "appStoreVersionLocalizations";
@@ -1208,9 +1244,9 @@ export interface AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataIte
 export type AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionLocalizationsDataList | null | undefined;
 }
 export type AppStoreVersionRelationshipsBuildDataType = "builds";
 export interface AppStoreVersionRelationshipsBuildData {
@@ -1218,8 +1254,8 @@ export interface AppStoreVersionRelationshipsBuildData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsBuild {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsBuildData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsBuildData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseDataType =
   "appStoreVersionPhasedReleases";
@@ -1228,8 +1264,8 @@ export interface AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreVersionPhasedRelease {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionPhasedReleaseData | null | undefined;
 }
 export type AppStoreVersionRelationshipsGameCenterAppVersionDataType = "gameCenterAppVersions";
 export interface AppStoreVersionRelationshipsGameCenterAppVersionData {
@@ -1237,8 +1273,8 @@ export interface AppStoreVersionRelationshipsGameCenterAppVersionData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsGameCenterAppVersion {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsGameCenterAppVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsGameCenterAppVersionData | null | undefined;
 }
 export type AppStoreVersionRelationshipsRoutingAppCoverageDataType = "routingAppCoverages";
 export interface AppStoreVersionRelationshipsRoutingAppCoverageData {
@@ -1246,8 +1282,8 @@ export interface AppStoreVersionRelationshipsRoutingAppCoverageData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsRoutingAppCoverage {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsRoutingAppCoverageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsRoutingAppCoverageData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreReviewDetailDataType = "appStoreReviewDetails";
 export interface AppStoreVersionRelationshipsAppStoreReviewDetailData {
@@ -1255,8 +1291,8 @@ export interface AppStoreVersionRelationshipsAppStoreReviewDetailData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreReviewDetailData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionSubmissionDataType =
   "appStoreVersionSubmissions";
@@ -1265,8 +1301,8 @@ export interface AppStoreVersionRelationshipsAppStoreVersionSubmissionData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppStoreVersionSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionSubmissionData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppClipDefaultExperienceDataType =
   "appClipDefaultExperiences";
@@ -1275,8 +1311,8 @@ export interface AppStoreVersionRelationshipsAppClipDefaultExperienceData {
   id: string;
 }
 export interface AppStoreVersionRelationshipsAppClipDefaultExperience {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAppClipDefaultExperienceData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAppClipDefaultExperienceData | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItemType =
   "appStoreVersionExperiments";
@@ -1287,9 +1323,9 @@ export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItem 
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionExperimentsDataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionExperiments {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsDataList | null | undefined;
 }
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataItemType =
   "appStoreVersionExperiments";
@@ -1300,12 +1336,12 @@ export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataIte
 export type AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppStoreVersionRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppStoreVersionRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export interface AppStoreVersionRelationshipsCustomerReviews {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type AppStoreVersionRelationshipsAlternativeDistributionPackageDataType =
   "alternativeDistributionPackages";
@@ -1314,38 +1350,51 @@ export interface AppStoreVersionRelationshipsAlternativeDistributionPackageData 
   id: string;
 }
 export interface AppStoreVersionRelationshipsAlternativeDistributionPackage {
-  links?: RelationshipLinks | undefined;
-  data?: AppStoreVersionRelationshipsAlternativeDistributionPackageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppStoreVersionRelationshipsAlternativeDistributionPackageData | null | undefined;
 }
 export interface AppStoreVersionRelationships {
-  app?: AppStoreVersionRelationshipsApp | undefined;
+  app?: AppStoreVersionRelationshipsApp | null | undefined;
   appStoreVersionLocalizations?:
     | AppStoreVersionRelationshipsAppStoreVersionLocalizations
+    | null
     | undefined;
-  build?: AppStoreVersionRelationshipsBuild | undefined;
+  build?: AppStoreVersionRelationshipsBuild | null | undefined;
   appStoreVersionPhasedRelease?:
     | AppStoreVersionRelationshipsAppStoreVersionPhasedRelease
+    | null
     | undefined;
-  gameCenterAppVersion?: AppStoreVersionRelationshipsGameCenterAppVersion | undefined;
-  routingAppCoverage?: AppStoreVersionRelationshipsRoutingAppCoverage | undefined;
-  appStoreReviewDetail?: AppStoreVersionRelationshipsAppStoreReviewDetail | undefined;
-  appStoreVersionSubmission?: AppStoreVersionRelationshipsAppStoreVersionSubmission | undefined;
-  appClipDefaultExperience?: AppStoreVersionRelationshipsAppClipDefaultExperience | undefined;
-  appStoreVersionExperiments?: AppStoreVersionRelationshipsAppStoreVersionExperiments | undefined;
+  gameCenterAppVersion?: AppStoreVersionRelationshipsGameCenterAppVersion | null | undefined;
+  routingAppCoverage?: AppStoreVersionRelationshipsRoutingAppCoverage | null | undefined;
+  appStoreReviewDetail?: AppStoreVersionRelationshipsAppStoreReviewDetail | null | undefined;
+  appStoreVersionSubmission?:
+    | AppStoreVersionRelationshipsAppStoreVersionSubmission
+    | null
+    | undefined;
+  appClipDefaultExperience?:
+    | AppStoreVersionRelationshipsAppClipDefaultExperience
+    | null
+    | undefined;
+  appStoreVersionExperiments?:
+    | AppStoreVersionRelationshipsAppStoreVersionExperiments
+    | null
+    | undefined;
   appStoreVersionExperimentsV2?:
     | AppStoreVersionRelationshipsAppStoreVersionExperimentsV2
+    | null
     | undefined;
-  customerReviews?: AppStoreVersionRelationshipsCustomerReviews | undefined;
+  customerReviews?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
   alternativeDistributionPackage?:
     | AppStoreVersionRelationshipsAlternativeDistributionPackage
+    | null
     | undefined;
 }
 export interface AppStoreVersion {
   type: AppStoreVersionType;
   id: string;
-  attributes?: AppStoreVersionAttributes | undefined;
-  relationships?: AppStoreVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionAttributes | null | undefined;
+  relationships?: AppStoreVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BackgroundAssetVersionType = "backgroundAssetVersions";
 export type BackgroundAssetVersionAttributesPlatformsList = Array<Platform>;
@@ -1354,17 +1403,17 @@ export type BackgroundAssetVersionAttributesStateDetailsErrorsList = Array<State
 export type BackgroundAssetVersionAttributesStateDetailsWarningsList = Array<StateDetail>;
 export type BackgroundAssetVersionAttributesStateDetailsInfosList = Array<StateDetail>;
 export interface BackgroundAssetVersionAttributesStateDetails {
-  errors?: BackgroundAssetVersionAttributesStateDetailsErrorsList | undefined;
-  warnings?: BackgroundAssetVersionAttributesStateDetailsWarningsList | undefined;
-  infos?: BackgroundAssetVersionAttributesStateDetailsInfosList | undefined;
+  errors?: BackgroundAssetVersionAttributesStateDetailsErrorsList | null | undefined;
+  warnings?: BackgroundAssetVersionAttributesStateDetailsWarningsList | null | undefined;
+  infos?: BackgroundAssetVersionAttributesStateDetailsInfosList | null | undefined;
 }
 export interface BackgroundAssetVersionAttributes {
-  createdDate?: string | undefined;
-  platforms?: BackgroundAssetVersionAttributesPlatformsList | undefined;
-  state?: BackgroundAssetVersionState | undefined;
-  stateDetails?: BackgroundAssetVersionAttributesStateDetails | undefined;
-  version?: string | undefined;
-  locale?: string | undefined;
+  createdDate?: string | null | undefined;
+  platforms?: BackgroundAssetVersionAttributesPlatformsList | null | undefined;
+  state?: BackgroundAssetVersionState | null | undefined;
+  stateDetails?: BackgroundAssetVersionAttributesStateDetails | null | undefined;
+  version?: string | null | undefined;
+  locale?: string | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsBackgroundAssetDataType = "backgroundAssets";
 export interface BackgroundAssetVersionRelationshipsBackgroundAssetData {
@@ -1372,7 +1421,7 @@ export interface BackgroundAssetVersionRelationshipsBackgroundAssetData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsBackgroundAsset {
-  data?: BackgroundAssetVersionRelationshipsBackgroundAssetData | undefined;
+  data?: BackgroundAssetVersionRelationshipsBackgroundAssetData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsInternalBetaReleaseDataType =
   "backgroundAssetVersionInternalBetaReleases";
@@ -1381,7 +1430,7 @@ export interface BackgroundAssetVersionRelationshipsInternalBetaReleaseData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsInternalBetaRelease {
-  data?: BackgroundAssetVersionRelationshipsInternalBetaReleaseData | undefined;
+  data?: BackgroundAssetVersionRelationshipsInternalBetaReleaseData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsExternalBetaReleaseDataType =
   "backgroundAssetVersionExternalBetaReleases";
@@ -1390,7 +1439,7 @@ export interface BackgroundAssetVersionRelationshipsExternalBetaReleaseData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsExternalBetaRelease {
-  data?: BackgroundAssetVersionRelationshipsExternalBetaReleaseData | undefined;
+  data?: BackgroundAssetVersionRelationshipsExternalBetaReleaseData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsAppStoreReleaseDataType =
   "backgroundAssetVersionAppStoreReleases";
@@ -1399,7 +1448,7 @@ export interface BackgroundAssetVersionRelationshipsAppStoreReleaseData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsAppStoreRelease {
-  data?: BackgroundAssetVersionRelationshipsAppStoreReleaseData | undefined;
+  data?: BackgroundAssetVersionRelationshipsAppStoreReleaseData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsAssetFileDataType = "backgroundAssetUploadFiles";
 export interface BackgroundAssetVersionRelationshipsAssetFileData {
@@ -1407,7 +1456,7 @@ export interface BackgroundAssetVersionRelationshipsAssetFileData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsAssetFile {
-  data?: BackgroundAssetVersionRelationshipsAssetFileData | undefined;
+  data?: BackgroundAssetVersionRelationshipsAssetFileData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsManifestFileDataType = "backgroundAssetUploadFiles";
 export interface BackgroundAssetVersionRelationshipsManifestFileData {
@@ -1415,25 +1464,25 @@ export interface BackgroundAssetVersionRelationshipsManifestFileData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsManifestFile {
-  data?: BackgroundAssetVersionRelationshipsManifestFileData | undefined;
+  data?: BackgroundAssetVersionRelationshipsManifestFileData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsBackgroundAssetUploadFiles =
   AppStoreVersionRelationshipsCustomerReviews;
 export interface BackgroundAssetVersionRelationships {
-  backgroundAsset?: BackgroundAssetVersionRelationshipsBackgroundAsset | undefined;
-  internalBetaRelease?: BackgroundAssetVersionRelationshipsInternalBetaRelease | undefined;
-  externalBetaRelease?: BackgroundAssetVersionRelationshipsExternalBetaRelease | undefined;
-  appStoreRelease?: BackgroundAssetVersionRelationshipsAppStoreRelease | undefined;
-  assetFile?: BackgroundAssetVersionRelationshipsAssetFile | undefined;
-  manifestFile?: BackgroundAssetVersionRelationshipsManifestFile | undefined;
-  backgroundAssetUploadFiles?: AppStoreVersionRelationshipsCustomerReviews | undefined;
+  backgroundAsset?: BackgroundAssetVersionRelationshipsBackgroundAsset | null | undefined;
+  internalBetaRelease?: BackgroundAssetVersionRelationshipsInternalBetaRelease | null | undefined;
+  externalBetaRelease?: BackgroundAssetVersionRelationshipsExternalBetaRelease | null | undefined;
+  appStoreRelease?: BackgroundAssetVersionRelationshipsAppStoreRelease | null | undefined;
+  assetFile?: BackgroundAssetVersionRelationshipsAssetFile | null | undefined;
+  manifestFile?: BackgroundAssetVersionRelationshipsManifestFile | null | undefined;
+  backgroundAssetUploadFiles?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
 }
 export interface BackgroundAssetVersion {
   type: BackgroundAssetVersionType;
   id: string;
-  attributes?: BackgroundAssetVersionAttributes | undefined;
-  relationships?: BackgroundAssetVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BackgroundAssetVersionAttributes | null | undefined;
+  relationships?: BackgroundAssetVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterAchievementVersionV2Type = "gameCenterAchievementVersions";
 export type GameCenterVersionState =
@@ -1448,8 +1497,8 @@ export type GameCenterVersionState =
   | "LIVE"
   | "REPLACED_WITH_NEW_VERSION";
 export interface GameCenterAchievementVersionV2Attributes {
-  version?: number | undefined;
-  state?: GameCenterVersionState | undefined;
+  version?: number | null | undefined;
+  state?: GameCenterVersionState | null | undefined;
 }
 export type GameCenterAchievementVersionV2RelationshipsAchievementDataType =
   "gameCenterAchievements";
@@ -1458,7 +1507,7 @@ export interface GameCenterAchievementVersionV2RelationshipsAchievementData {
   id: string;
 }
 export interface GameCenterAchievementVersionV2RelationshipsAchievement {
-  data?: GameCenterAchievementVersionV2RelationshipsAchievementData | undefined;
+  data?: GameCenterAchievementVersionV2RelationshipsAchievementData | null | undefined;
 }
 export type GameCenterAchievementVersionV2RelationshipsLocalizationsDataItemType =
   "gameCenterAchievementLocalizations";
@@ -1469,26 +1518,26 @@ export interface GameCenterAchievementVersionV2RelationshipsLocalizationsDataIte
 export type GameCenterAchievementVersionV2RelationshipsLocalizationsDataList =
   Array<GameCenterAchievementVersionV2RelationshipsLocalizationsDataItem>;
 export interface GameCenterAchievementVersionV2RelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterAchievementVersionV2RelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterAchievementVersionV2RelationshipsLocalizationsDataList | null | undefined;
 }
 export interface GameCenterAchievementVersionV2Relationships {
-  achievement?: GameCenterAchievementVersionV2RelationshipsAchievement | undefined;
-  localizations?: GameCenterAchievementVersionV2RelationshipsLocalizations | undefined;
+  achievement?: GameCenterAchievementVersionV2RelationshipsAchievement | null | undefined;
+  localizations?: GameCenterAchievementVersionV2RelationshipsLocalizations | null | undefined;
 }
 export interface GameCenterAchievementVersionV2 {
   type: GameCenterAchievementVersionV2Type;
   id: string;
-  attributes?: GameCenterAchievementVersionV2Attributes | undefined;
-  relationships?: GameCenterAchievementVersionV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAchievementVersionV2Attributes | null | undefined;
+  relationships?: GameCenterAchievementVersionV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterActivityVersionType = "gameCenterActivityVersions";
 export interface GameCenterActivityVersionAttributes {
-  version?: number | undefined;
-  state?: GameCenterVersionState | undefined;
-  fallbackUrl?: string | undefined;
+  version?: number | null | undefined;
+  state?: GameCenterVersionState | null | undefined;
+  fallbackUrl?: string | null | undefined;
 }
 export type GameCenterActivityVersionRelationshipsActivityDataType = "gameCenterActivities";
 export interface GameCenterActivityVersionRelationshipsActivityData {
@@ -1496,7 +1545,7 @@ export interface GameCenterActivityVersionRelationshipsActivityData {
   id: string;
 }
 export interface GameCenterActivityVersionRelationshipsActivity {
-  data?: GameCenterActivityVersionRelationshipsActivityData | undefined;
+  data?: GameCenterActivityVersionRelationshipsActivityData | null | undefined;
 }
 export type GameCenterActivityVersionRelationshipsLocalizationsDataItemType =
   "gameCenterActivityLocalizations";
@@ -1507,9 +1556,9 @@ export interface GameCenterActivityVersionRelationshipsLocalizationsDataItem {
 export type GameCenterActivityVersionRelationshipsLocalizationsDataList =
   Array<GameCenterActivityVersionRelationshipsLocalizationsDataItem>;
 export interface GameCenterActivityVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterActivityVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterActivityVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export type GameCenterActivityVersionRelationshipsDefaultImageDataType = "gameCenterActivityImages";
 export interface GameCenterActivityVersionRelationshipsDefaultImageData {
@@ -1517,8 +1566,8 @@ export interface GameCenterActivityVersionRelationshipsDefaultImageData {
   id: string;
 }
 export interface GameCenterActivityVersionRelationshipsDefaultImage {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterActivityVersionRelationshipsDefaultImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterActivityVersionRelationshipsDefaultImageData | null | undefined;
 }
 export type GameCenterActivityVersionRelationshipsReleasesDataItemType =
   "gameCenterActivityVersionReleases";
@@ -1529,21 +1578,21 @@ export interface GameCenterActivityVersionRelationshipsReleasesDataItem {
 export type GameCenterActivityVersionRelationshipsReleasesDataList =
   Array<GameCenterActivityVersionRelationshipsReleasesDataItem>;
 export interface GameCenterActivityVersionRelationshipsReleases {
-  meta?: PagingInformation | undefined;
-  data?: GameCenterActivityVersionRelationshipsReleasesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterActivityVersionRelationshipsReleasesDataList | null | undefined;
 }
 export interface GameCenterActivityVersionRelationships {
-  activity?: GameCenterActivityVersionRelationshipsActivity | undefined;
-  localizations?: GameCenterActivityVersionRelationshipsLocalizations | undefined;
-  defaultImage?: GameCenterActivityVersionRelationshipsDefaultImage | undefined;
-  releases?: GameCenterActivityVersionRelationshipsReleases | undefined;
+  activity?: GameCenterActivityVersionRelationshipsActivity | null | undefined;
+  localizations?: GameCenterActivityVersionRelationshipsLocalizations | null | undefined;
+  defaultImage?: GameCenterActivityVersionRelationshipsDefaultImage | null | undefined;
+  releases?: GameCenterActivityVersionRelationshipsReleases | null | undefined;
 }
 export interface GameCenterActivityVersion {
   type: GameCenterActivityVersionType;
   id: string;
-  attributes?: GameCenterActivityVersionAttributes | undefined;
-  relationships?: GameCenterActivityVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterActivityVersionAttributes | null | undefined;
+  relationships?: GameCenterActivityVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterChallengeVersionType = "gameCenterChallengeVersions";
 export type GameCenterChallengeVersionAttributes = GameCenterAchievementVersionV2Attributes;
@@ -1553,7 +1602,7 @@ export interface GameCenterChallengeVersionRelationshipsChallengeData {
   id: string;
 }
 export interface GameCenterChallengeVersionRelationshipsChallenge {
-  data?: GameCenterChallengeVersionRelationshipsChallengeData | undefined;
+  data?: GameCenterChallengeVersionRelationshipsChallengeData | null | undefined;
 }
 export type GameCenterChallengeVersionRelationshipsLocalizationsDataItemType =
   "gameCenterChallengeLocalizations";
@@ -1564,9 +1613,9 @@ export interface GameCenterChallengeVersionRelationshipsLocalizationsDataItem {
 export type GameCenterChallengeVersionRelationshipsLocalizationsDataList =
   Array<GameCenterChallengeVersionRelationshipsLocalizationsDataItem>;
 export interface GameCenterChallengeVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterChallengeVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterChallengeVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export type GameCenterChallengeVersionRelationshipsReleasesDataItemType =
   "gameCenterChallengeVersionReleases";
@@ -1577,8 +1626,8 @@ export interface GameCenterChallengeVersionRelationshipsReleasesDataItem {
 export type GameCenterChallengeVersionRelationshipsReleasesDataList =
   Array<GameCenterChallengeVersionRelationshipsReleasesDataItem>;
 export interface GameCenterChallengeVersionRelationshipsReleases {
-  meta?: PagingInformation | undefined;
-  data?: GameCenterChallengeVersionRelationshipsReleasesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterChallengeVersionRelationshipsReleasesDataList | null | undefined;
 }
 export type GameCenterChallengeVersionRelationshipsDefaultImageDataType =
   "gameCenterChallengeImages";
@@ -1587,21 +1636,21 @@ export interface GameCenterChallengeVersionRelationshipsDefaultImageData {
   id: string;
 }
 export interface GameCenterChallengeVersionRelationshipsDefaultImage {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterChallengeVersionRelationshipsDefaultImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterChallengeVersionRelationshipsDefaultImageData | null | undefined;
 }
 export interface GameCenterChallengeVersionRelationships {
-  challenge?: GameCenterChallengeVersionRelationshipsChallenge | undefined;
-  localizations?: GameCenterChallengeVersionRelationshipsLocalizations | undefined;
-  releases?: GameCenterChallengeVersionRelationshipsReleases | undefined;
-  defaultImage?: GameCenterChallengeVersionRelationshipsDefaultImage | undefined;
+  challenge?: GameCenterChallengeVersionRelationshipsChallenge | null | undefined;
+  localizations?: GameCenterChallengeVersionRelationshipsLocalizations | null | undefined;
+  releases?: GameCenterChallengeVersionRelationshipsReleases | null | undefined;
+  defaultImage?: GameCenterChallengeVersionRelationshipsDefaultImage | null | undefined;
 }
 export interface GameCenterChallengeVersion {
   type: GameCenterChallengeVersionType;
   id: string;
-  attributes?: GameCenterAchievementVersionV2Attributes | undefined;
-  relationships?: GameCenterChallengeVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAchievementVersionV2Attributes | null | undefined;
+  relationships?: GameCenterChallengeVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterLeaderboardSetVersionV2Type = "gameCenterLeaderboardSetVersions";
 export type GameCenterLeaderboardSetVersionV2Attributes = GameCenterAchievementVersionV2Attributes;
@@ -1612,7 +1661,7 @@ export interface GameCenterLeaderboardSetVersionV2RelationshipsLeaderboardSetDat
   id: string;
 }
 export interface GameCenterLeaderboardSetVersionV2RelationshipsLeaderboardSet {
-  data?: GameCenterLeaderboardSetVersionV2RelationshipsLeaderboardSetData | undefined;
+  data?: GameCenterLeaderboardSetVersionV2RelationshipsLeaderboardSetData | null | undefined;
 }
 export type GameCenterLeaderboardSetVersionV2RelationshipsLocalizationsDataItemType =
   "gameCenterLeaderboardSetLocalizations";
@@ -1623,20 +1672,20 @@ export interface GameCenterLeaderboardSetVersionV2RelationshipsLocalizationsData
 export type GameCenterLeaderboardSetVersionV2RelationshipsLocalizationsDataList =
   Array<GameCenterLeaderboardSetVersionV2RelationshipsLocalizationsDataItem>;
 export interface GameCenterLeaderboardSetVersionV2RelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterLeaderboardSetVersionV2RelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterLeaderboardSetVersionV2RelationshipsLocalizationsDataList | null | undefined;
 }
 export interface GameCenterLeaderboardSetVersionV2Relationships {
-  leaderboardSet?: GameCenterLeaderboardSetVersionV2RelationshipsLeaderboardSet | undefined;
-  localizations?: GameCenterLeaderboardSetVersionV2RelationshipsLocalizations | undefined;
+  leaderboardSet?: GameCenterLeaderboardSetVersionV2RelationshipsLeaderboardSet | null | undefined;
+  localizations?: GameCenterLeaderboardSetVersionV2RelationshipsLocalizations | null | undefined;
 }
 export interface GameCenterLeaderboardSetVersionV2 {
   type: GameCenterLeaderboardSetVersionV2Type;
   id: string;
-  attributes?: GameCenterAchievementVersionV2Attributes | undefined;
-  relationships?: GameCenterLeaderboardSetVersionV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAchievementVersionV2Attributes | null | undefined;
+  relationships?: GameCenterLeaderboardSetVersionV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterLeaderboardVersionV2Type = "gameCenterLeaderboardVersions";
 export type GameCenterLeaderboardVersionV2Attributes = GameCenterAchievementVersionV2Attributes;
@@ -1647,7 +1696,7 @@ export interface GameCenterLeaderboardVersionV2RelationshipsLeaderboardData {
   id: string;
 }
 export interface GameCenterLeaderboardVersionV2RelationshipsLeaderboard {
-  data?: GameCenterLeaderboardVersionV2RelationshipsLeaderboardData | undefined;
+  data?: GameCenterLeaderboardVersionV2RelationshipsLeaderboardData | null | undefined;
 }
 export type GameCenterLeaderboardVersionV2RelationshipsLocalizationsDataItemType =
   "gameCenterLeaderboardLocalizations";
@@ -1658,20 +1707,20 @@ export interface GameCenterLeaderboardVersionV2RelationshipsLocalizationsDataIte
 export type GameCenterLeaderboardVersionV2RelationshipsLocalizationsDataList =
   Array<GameCenterLeaderboardVersionV2RelationshipsLocalizationsDataItem>;
 export interface GameCenterLeaderboardVersionV2RelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterLeaderboardVersionV2RelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterLeaderboardVersionV2RelationshipsLocalizationsDataList | null | undefined;
 }
 export interface GameCenterLeaderboardVersionV2Relationships {
-  leaderboard?: GameCenterLeaderboardVersionV2RelationshipsLeaderboard | undefined;
-  localizations?: GameCenterLeaderboardVersionV2RelationshipsLocalizations | undefined;
+  leaderboard?: GameCenterLeaderboardVersionV2RelationshipsLeaderboard | null | undefined;
+  localizations?: GameCenterLeaderboardVersionV2RelationshipsLocalizations | null | undefined;
 }
 export interface GameCenterLeaderboardVersionV2 {
   type: GameCenterLeaderboardVersionV2Type;
   id: string;
-  attributes?: GameCenterAchievementVersionV2Attributes | undefined;
-  relationships?: GameCenterLeaderboardVersionV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAchievementVersionV2Attributes | null | undefined;
+  relationships?: GameCenterLeaderboardVersionV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchaseVersionType = "inAppPurchaseVersions";
 export type InAppPurchaseVersionAttributesState =
@@ -1685,8 +1734,8 @@ export type InAppPurchaseVersionAttributesState =
   | "REJECTED"
   | "DEVELOPER_REJECTED";
 export interface InAppPurchaseVersionAttributes {
-  version?: number | undefined;
-  state?: InAppPurchaseVersionAttributesState | undefined;
+  version?: number | null | undefined;
+  state?: InAppPurchaseVersionAttributesState | null | undefined;
 }
 export type InAppPurchaseVersionRelationshipsInAppPurchaseDataType = "inAppPurchases";
 export interface InAppPurchaseVersionRelationshipsInAppPurchaseData {
@@ -1694,7 +1743,7 @@ export interface InAppPurchaseVersionRelationshipsInAppPurchaseData {
   id: string;
 }
 export interface InAppPurchaseVersionRelationshipsInAppPurchase {
-  data?: InAppPurchaseVersionRelationshipsInAppPurchaseData | undefined;
+  data?: InAppPurchaseVersionRelationshipsInAppPurchaseData | null | undefined;
 }
 export type InAppPurchaseVersionRelationshipsImageDataType = "inAppPurchaseImages";
 export interface InAppPurchaseVersionRelationshipsImageData {
@@ -1702,8 +1751,8 @@ export interface InAppPurchaseVersionRelationshipsImageData {
   id: string;
 }
 export interface InAppPurchaseVersionRelationshipsImage {
-  links?: RelationshipLinks | undefined;
-  data?: InAppPurchaseVersionRelationshipsImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: InAppPurchaseVersionRelationshipsImageData | null | undefined;
 }
 export type InAppPurchaseVersionRelationshipsImagesDataItemType = "inAppPurchaseImages";
 export interface InAppPurchaseVersionRelationshipsImagesDataItem {
@@ -1713,9 +1762,9 @@ export interface InAppPurchaseVersionRelationshipsImagesDataItem {
 export type InAppPurchaseVersionRelationshipsImagesDataList =
   Array<InAppPurchaseVersionRelationshipsImagesDataItem>;
 export interface InAppPurchaseVersionRelationshipsImages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchaseVersionRelationshipsImagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchaseVersionRelationshipsImagesDataList | null | undefined;
 }
 export type InAppPurchaseVersionRelationshipsLocalizationsDataItemType =
   "inAppPurchaseLocalizations";
@@ -1726,22 +1775,22 @@ export interface InAppPurchaseVersionRelationshipsLocalizationsDataItem {
 export type InAppPurchaseVersionRelationshipsLocalizationsDataList =
   Array<InAppPurchaseVersionRelationshipsLocalizationsDataItem>;
 export interface InAppPurchaseVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchaseVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchaseVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export interface InAppPurchaseVersionRelationships {
-  inAppPurchase?: InAppPurchaseVersionRelationshipsInAppPurchase | undefined;
-  image?: InAppPurchaseVersionRelationshipsImage | undefined;
-  images?: InAppPurchaseVersionRelationshipsImages | undefined;
-  localizations?: InAppPurchaseVersionRelationshipsLocalizations | undefined;
+  inAppPurchase?: InAppPurchaseVersionRelationshipsInAppPurchase | null | undefined;
+  image?: InAppPurchaseVersionRelationshipsImage | null | undefined;
+  images?: InAppPurchaseVersionRelationshipsImages | null | undefined;
+  localizations?: InAppPurchaseVersionRelationshipsLocalizations | null | undefined;
 }
 export interface InAppPurchaseVersion {
   type: InAppPurchaseVersionType;
   id: string;
-  attributes?: InAppPurchaseVersionAttributes | undefined;
-  relationships?: InAppPurchaseVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchaseVersionAttributes | null | undefined;
+  relationships?: InAppPurchaseVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RetentionMessageVersionType = "retentionMessageVersions";
 export type RetentionMessageVersionAttributesState =
@@ -1754,7 +1803,7 @@ export type RetentionMessageVersionAttributesState =
   | "ACCEPTED"
   | "APPROVED";
 export interface RetentionMessageVersionAttributes {
-  state?: RetentionMessageVersionAttributesState | undefined;
+  state?: RetentionMessageVersionAttributesState | null | undefined;
 }
 export type RetentionMessageVersionRelationshipsRetentionMessageDataType = "retentionMessages";
 export interface RetentionMessageVersionRelationshipsRetentionMessageData {
@@ -1762,7 +1811,7 @@ export interface RetentionMessageVersionRelationshipsRetentionMessageData {
   id: string;
 }
 export interface RetentionMessageVersionRelationshipsRetentionMessage {
-  data?: RetentionMessageVersionRelationshipsRetentionMessageData | undefined;
+  data?: RetentionMessageVersionRelationshipsRetentionMessageData | null | undefined;
 }
 export type RetentionMessageVersionRelationshipsLocalizationsDataItemType =
   "retentionMessageLocalizations";
@@ -1773,9 +1822,9 @@ export interface RetentionMessageVersionRelationshipsLocalizationsDataItem {
 export type RetentionMessageVersionRelationshipsLocalizationsDataList =
   Array<RetentionMessageVersionRelationshipsLocalizationsDataItem>;
 export interface RetentionMessageVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: RetentionMessageVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: RetentionMessageVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export type RetentionMessageVersionRelationshipsPlacementDataType = "appAssetLibraryPlacements";
 export interface RetentionMessageVersionRelationshipsPlacementData {
@@ -1783,20 +1832,20 @@ export interface RetentionMessageVersionRelationshipsPlacementData {
   id: string;
 }
 export interface RetentionMessageVersionRelationshipsPlacement {
-  links?: RelationshipLinks | undefined;
-  data?: RetentionMessageVersionRelationshipsPlacementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: RetentionMessageVersionRelationshipsPlacementData | null | undefined;
 }
 export interface RetentionMessageVersionRelationships {
-  retentionMessage?: RetentionMessageVersionRelationshipsRetentionMessage | undefined;
-  localizations?: RetentionMessageVersionRelationshipsLocalizations | undefined;
-  placement?: RetentionMessageVersionRelationshipsPlacement | undefined;
+  retentionMessage?: RetentionMessageVersionRelationshipsRetentionMessage | null | undefined;
+  localizations?: RetentionMessageVersionRelationshipsLocalizations | null | undefined;
+  placement?: RetentionMessageVersionRelationshipsPlacement | null | undefined;
 }
 export interface RetentionMessageVersion {
   type: RetentionMessageVersionType;
   id: string;
-  attributes?: RetentionMessageVersionAttributes | undefined;
-  relationships?: RetentionMessageVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RetentionMessageVersionAttributes | null | undefined;
+  relationships?: RetentionMessageVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionGroupVersionType = "subscriptionGroupVersions";
 export type SubscriptionGroupVersionAttributesState =
@@ -1810,8 +1859,8 @@ export type SubscriptionGroupVersionAttributesState =
   | "REJECTED"
   | "DEVELOPER_REJECTED";
 export interface SubscriptionGroupVersionAttributes {
-  version?: number | undefined;
-  state?: SubscriptionGroupVersionAttributesState | undefined;
+  version?: number | null | undefined;
+  state?: SubscriptionGroupVersionAttributesState | null | undefined;
 }
 export type SubscriptionGroupVersionRelationshipsSubscriptionGroupDataType = "subscriptionGroups";
 export interface SubscriptionGroupVersionRelationshipsSubscriptionGroupData {
@@ -1819,7 +1868,7 @@ export interface SubscriptionGroupVersionRelationshipsSubscriptionGroupData {
   id: string;
 }
 export interface SubscriptionGroupVersionRelationshipsSubscriptionGroup {
-  data?: SubscriptionGroupVersionRelationshipsSubscriptionGroupData | undefined;
+  data?: SubscriptionGroupVersionRelationshipsSubscriptionGroupData | null | undefined;
 }
 export type SubscriptionGroupVersionRelationshipsLocalizationsDataItemType =
   "subscriptionGroupLocalizations";
@@ -1830,20 +1879,20 @@ export interface SubscriptionGroupVersionRelationshipsLocalizationsDataItem {
 export type SubscriptionGroupVersionRelationshipsLocalizationsDataList =
   Array<SubscriptionGroupVersionRelationshipsLocalizationsDataItem>;
 export interface SubscriptionGroupVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionGroupVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionGroupVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export interface SubscriptionGroupVersionRelationships {
-  subscriptionGroup?: SubscriptionGroupVersionRelationshipsSubscriptionGroup | undefined;
-  localizations?: SubscriptionGroupVersionRelationshipsLocalizations | undefined;
+  subscriptionGroup?: SubscriptionGroupVersionRelationshipsSubscriptionGroup | null | undefined;
+  localizations?: SubscriptionGroupVersionRelationshipsLocalizations | null | undefined;
 }
 export interface SubscriptionGroupVersion {
   type: SubscriptionGroupVersionType;
   id: string;
-  attributes?: SubscriptionGroupVersionAttributes | undefined;
-  relationships?: SubscriptionGroupVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionGroupVersionAttributes | null | undefined;
+  relationships?: SubscriptionGroupVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionVersionType = "subscriptionVersions";
 export type SubscriptionVersionAttributesState =
@@ -1857,8 +1906,8 @@ export type SubscriptionVersionAttributesState =
   | "REJECTED"
   | "DEVELOPER_REJECTED";
 export interface SubscriptionVersionAttributes {
-  version?: number | undefined;
-  state?: SubscriptionVersionAttributesState | undefined;
+  version?: number | null | undefined;
+  state?: SubscriptionVersionAttributesState | null | undefined;
 }
 export type SubscriptionVersionRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionVersionRelationshipsSubscriptionData {
@@ -1866,7 +1915,7 @@ export interface SubscriptionVersionRelationshipsSubscriptionData {
   id: string;
 }
 export interface SubscriptionVersionRelationshipsSubscription {
-  data?: SubscriptionVersionRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionVersionRelationshipsSubscriptionData | null | undefined;
 }
 export type SubscriptionVersionRelationshipsImageDataType = "subscriptionImages";
 export interface SubscriptionVersionRelationshipsImageData {
@@ -1874,8 +1923,8 @@ export interface SubscriptionVersionRelationshipsImageData {
   id: string;
 }
 export interface SubscriptionVersionRelationshipsImage {
-  links?: RelationshipLinks | undefined;
-  data?: SubscriptionVersionRelationshipsImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: SubscriptionVersionRelationshipsImageData | null | undefined;
 }
 export type SubscriptionVersionRelationshipsImagesDataItemType = "subscriptionImages";
 export interface SubscriptionVersionRelationshipsImagesDataItem {
@@ -1885,9 +1934,9 @@ export interface SubscriptionVersionRelationshipsImagesDataItem {
 export type SubscriptionVersionRelationshipsImagesDataList =
   Array<SubscriptionVersionRelationshipsImagesDataItem>;
 export interface SubscriptionVersionRelationshipsImages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionVersionRelationshipsImagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionVersionRelationshipsImagesDataList | null | undefined;
 }
 export type SubscriptionVersionRelationshipsLocalizationsDataItemType = "subscriptionLocalizations";
 export interface SubscriptionVersionRelationshipsLocalizationsDataItem {
@@ -1897,22 +1946,22 @@ export interface SubscriptionVersionRelationshipsLocalizationsDataItem {
 export type SubscriptionVersionRelationshipsLocalizationsDataList =
   Array<SubscriptionVersionRelationshipsLocalizationsDataItem>;
 export interface SubscriptionVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export interface SubscriptionVersionRelationships {
-  subscription?: SubscriptionVersionRelationshipsSubscription | undefined;
-  image?: SubscriptionVersionRelationshipsImage | undefined;
-  images?: SubscriptionVersionRelationshipsImages | undefined;
-  localizations?: SubscriptionVersionRelationshipsLocalizations | undefined;
+  subscription?: SubscriptionVersionRelationshipsSubscription | null | undefined;
+  image?: SubscriptionVersionRelationshipsImage | null | undefined;
+  images?: SubscriptionVersionRelationshipsImages | null | undefined;
+  localizations?: SubscriptionVersionRelationshipsLocalizations | null | undefined;
 }
 export interface SubscriptionVersion {
   type: SubscriptionVersionType;
   id: string;
-  attributes?: SubscriptionVersionAttributes | undefined;
-  relationships?: SubscriptionVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionVersionAttributes | null | undefined;
+  relationships?: SubscriptionVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ReviewSubmissionItemResponseIncludedItem =
   | AppAssetLibraryImage
@@ -1938,7 +1987,7 @@ export interface DocumentLinks {
 }
 export interface ReviewSubmissionItemResponse {
   data: ReviewSubmissionItem;
-  included?: ReviewSubmissionItemResponseIncludedList | undefined;
+  included?: ReviewSubmissionItemResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteReviewSubmissionItemRequest {
@@ -1969,7 +2018,7 @@ export const createReviewSubmissionItem: API.OperationMethod<
   CreateReviewSubmissionItemError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3, __c0, 3) as any as S.Schema<CreateReviewSubmissionItemRequest>,
+  input: __S(4, __c0, 4) as any as S.Schema<CreateReviewSubmissionItemRequest>,
   output: __S(24, __c1, 8) as any as S.Schema<ReviewSubmissionItemResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -2029,37 +2078,45 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          reviewSubmission: __S(0, __c0, 0),
-          appStoreVersion: S.optional(__S(17, __c1, 1)),
-          appCustomProductPageVersion: S.optional(__S(17, __c1, 1)),
-          appStoreVersionExperiment: S.optional(__S(17, __c1, 1)),
-          appStoreVersionExperimentV2: S.optional(__S(17, __c1, 1)),
-          appEvent: S.optional(__S(17, __c1, 1)),
-          appAssetLibraryImage: S.optional(__S(17, __c1, 1)),
-          appAssetLibraryVideo: S.optional(__S(17, __c1, 1)),
-          backgroundAssetVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterAchievementVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterActivityVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterChallengeVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterLeaderboardSetVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterLeaderboardVersion: S.optional(__S(17, __c1, 1)),
-          inAppPurchaseVersion: S.optional(__S(17, __c1, 1)),
-          subscriptionVersion: S.optional(__S(17, __c1, 1)),
-          subscriptionGroupVersion: S.optional(__S(17, __c1, 1)),
-          retentionMessageVersion: S.optional(__S(17, __c1, 1)),
+          data: S.optional(__S(16, __c1, 0)),
         }),
-      ).annotate({ identifier: "CreateReviewSubmissionItemRequestDataRelationships" });
+      ).annotate({
+        identifier: "CreateReviewSubmissionItemRequestDataRelationshipsAppStoreVersion",
+      });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          relationships: __S(1, __c0, 1),
+          reviewSubmission: __S(0, __c0, 0),
+          appStoreVersion: S.optional(__S(1, __c0, 1)),
+          appCustomProductPageVersion: S.optional(__S(1, __c0, 1)),
+          appStoreVersionExperiment: S.optional(__S(1, __c0, 1)),
+          appStoreVersionExperimentV2: S.optional(__S(1, __c0, 1)),
+          appEvent: S.optional(__S(1, __c0, 1)),
+          appAssetLibraryImage: S.optional(__S(1, __c0, 1)),
+          appAssetLibraryVideo: S.optional(__S(1, __c0, 1)),
+          backgroundAssetVersion: S.optional(__S(1, __c0, 1)),
+          gameCenterAchievementVersion: S.optional(__S(1, __c0, 1)),
+          gameCenterActivityVersion: S.optional(__S(1, __c0, 1)),
+          gameCenterChallengeVersion: S.optional(__S(1, __c0, 1)),
+          gameCenterLeaderboardSetVersion: S.optional(__S(1, __c0, 1)),
+          gameCenterLeaderboardVersion: S.optional(__S(1, __c0, 1)),
+          inAppPurchaseVersion: S.optional(__S(1, __c0, 1)),
+          subscriptionVersion: S.optional(__S(1, __c0, 1)),
+          subscriptionGroupVersion: S.optional(__S(1, __c0, 1)),
+          retentionMessageVersion: S.optional(__S(1, __c0, 1)),
         }),
-      ).annotate({ identifier: "CreateReviewSubmissionItemRequestData" });
+      ).annotate({ identifier: "CreateReviewSubmissionItemRequestDataRelationships" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2, __c0, 2),
+          type: S.String,
+          relationships: __S(2, __c0, 2),
+        }),
+      ).annotate({ identifier: "CreateReviewSubmissionItemRequestData" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(3, __c0, 3),
         }).pipe(T.Http({ method: "POST", uri: "/v1/reviewSubmissionItems", code: 200 })),
       ).annotate({ identifier: "CreateReviewSubmissionItemRequest" });
   }
@@ -2078,43 +2135,41 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          state: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({
-        identifier: "CreateReviewSubmissionItemRequestDataRelationshipsAppStoreVersion",
-      });
+      ).annotate({ identifier: "ReviewSubmissionItemAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
-      ).annotate({ identifier: "ReviewSubmissionItemAttributes" });
+      ).annotate({ identifier: "ReviewSubmissionItemRelationshipsAppStoreVersion" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersion: S.optional(__S(17, __c1, 1)),
-          appCustomProductPageVersion: S.optional(__S(17, __c1, 1)),
-          appStoreVersionExperiment: S.optional(__S(17, __c1, 1)),
-          appStoreVersionExperimentV2: S.optional(__S(17, __c1, 1)),
-          appEvent: S.optional(__S(17, __c1, 1)),
-          appAssetLibraryImage: S.optional(__S(17, __c1, 1)),
-          appAssetLibraryVideo: S.optional(__S(17, __c1, 1)),
-          backgroundAssetVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterAchievementVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterActivityVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterChallengeVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterLeaderboardSetVersion: S.optional(__S(17, __c1, 1)),
-          gameCenterLeaderboardVersion: S.optional(__S(17, __c1, 1)),
-          inAppPurchaseVersion: S.optional(__S(17, __c1, 1)),
-          subscriptionVersion: S.optional(__S(17, __c1, 1)),
-          subscriptionGroupVersion: S.optional(__S(17, __c1, 1)),
-          retentionMessageVersion: S.optional(__S(17, __c1, 1)),
+          appStoreVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          appCustomProductPageVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          appStoreVersionExperiment: S.optional(S.NullOr(__S(18, __c1, 2))),
+          appStoreVersionExperimentV2: S.optional(S.NullOr(__S(18, __c1, 2))),
+          appEvent: S.optional(S.NullOr(__S(18, __c1, 2))),
+          appAssetLibraryImage: S.optional(S.NullOr(__S(18, __c1, 2))),
+          appAssetLibraryVideo: S.optional(S.NullOr(__S(18, __c1, 2))),
+          backgroundAssetVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          gameCenterAchievementVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          gameCenterActivityVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          gameCenterChallengeVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          gameCenterLeaderboardSetVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          gameCenterLeaderboardVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          inAppPurchaseVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          subscriptionVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          subscriptionGroupVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
+          retentionMessageVersion: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "ReviewSubmissionItemRelationships" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -2122,9 +2177,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(18, __c1, 2)),
-          relationships: S.optional(__S(19, __c1, 3)),
-          links: S.optional(__S(20, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(19, __c1, 3))),
+          links: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "ReviewSubmissionItem" });
     case 6:
@@ -2139,7 +2194,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(21, __c1, 5),
-          included: S.optional(__S(22, __c1, 6)),
+          included: S.optional(S.NullOr(__S(22, __c1, 6))),
           links: __S(23, __c1, 7),
         }),
       ).annotate({ identifier: "ReviewSubmissionItemResponse" });

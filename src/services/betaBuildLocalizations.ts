@@ -58,12 +58,12 @@ export interface CreateBetaBuildLocalizationRequest {
 }
 export type BetaBuildLocalizationType = "betaBuildLocalizations";
 export interface BetaBuildLocalizationAttributes {
-  whatsNew?: string | undefined;
-  locale?: string | undefined;
+  whatsNew?: string | null | undefined;
+  locale?: string | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type BetaBuildLocalizationRelationshipsBuildDataType = "builds";
 export interface BetaBuildLocalizationRelationshipsBuildData {
@@ -71,43 +71,43 @@ export interface BetaBuildLocalizationRelationshipsBuildData {
   id: string;
 }
 export interface BetaBuildLocalizationRelationshipsBuild {
-  links?: RelationshipLinks | undefined;
-  data?: BetaBuildLocalizationRelationshipsBuildData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BetaBuildLocalizationRelationshipsBuildData | null | undefined;
 }
 export interface BetaBuildLocalizationRelationships {
-  build?: BetaBuildLocalizationRelationshipsBuild | undefined;
+  build?: BetaBuildLocalizationRelationshipsBuild | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BetaBuildLocalization {
   type: BetaBuildLocalizationType;
   id: string;
-  attributes?: BetaBuildLocalizationAttributes | undefined;
-  relationships?: BetaBuildLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaBuildLocalizationAttributes | null | undefined;
+  relationships?: BetaBuildLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildType = "builds";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type BuildAttributesProcessingState = "PROCESSING" | "FAILED" | "INVALID" | "VALID";
 export type BuildAudienceType = "INTERNAL_ONLY" | "APP_STORE_ELIGIBLE";
 export interface BuildAttributes {
-  version?: string | undefined;
-  uploadedDate?: string | undefined;
-  expirationDate?: string | undefined;
-  expired?: boolean | undefined;
-  minOsVersion?: string | undefined;
-  lsMinimumSystemVersion?: string | undefined;
-  computedMinMacOsVersion?: string | undefined;
-  computedMinVisionOsVersion?: string | undefined;
-  iconAssetToken?: ImageAsset | undefined;
-  processingState?: BuildAttributesProcessingState | undefined;
-  buildAudienceType?: BuildAudienceType | undefined;
-  usesNonExemptEncryption?: boolean | undefined;
+  version?: string | null | undefined;
+  uploadedDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  expired?: boolean | null | undefined;
+  minOsVersion?: string | null | undefined;
+  lsMinimumSystemVersion?: string | null | undefined;
+  computedMinMacOsVersion?: string | null | undefined;
+  computedMinVisionOsVersion?: string | null | undefined;
+  iconAssetToken?: ImageAsset | null | undefined;
+  processingState?: BuildAttributesProcessingState | null | undefined;
+  buildAudienceType?: BuildAudienceType | null | undefined;
+  usesNonExemptEncryption?: boolean | null | undefined;
 }
 export type BuildRelationshipsPreReleaseVersionDataType = "preReleaseVersions";
 export interface BuildRelationshipsPreReleaseVersionData {
@@ -115,13 +115,13 @@ export interface BuildRelationshipsPreReleaseVersionData {
   id: string;
 }
 export interface BuildRelationshipsPreReleaseVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsPreReleaseVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsPreReleaseVersionData | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -134,9 +134,9 @@ export interface BuildRelationshipsIndividualTestersDataItem {
 export type BuildRelationshipsIndividualTestersDataList =
   Array<BuildRelationshipsIndividualTestersDataItem>;
 export interface BuildRelationshipsIndividualTesters {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIndividualTestersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIndividualTestersDataList | null | undefined;
 }
 export type BuildRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BuildRelationshipsBetaGroupsDataItem {
@@ -145,9 +145,9 @@ export interface BuildRelationshipsBetaGroupsDataItem {
 }
 export type BuildRelationshipsBetaGroupsDataList = Array<BuildRelationshipsBetaGroupsDataItem>;
 export interface BuildRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BuildRelationshipsBetaBuildLocalizationsDataItemType = "betaBuildLocalizations";
 export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
@@ -157,9 +157,9 @@ export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
 export type BuildRelationshipsBetaBuildLocalizationsDataList =
   Array<BuildRelationshipsBetaBuildLocalizationsDataItem>;
 export interface BuildRelationshipsBetaBuildLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaBuildLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaBuildLocalizationsDataList | null | undefined;
 }
 export type BuildRelationshipsAppEncryptionDeclarationDataType = "appEncryptionDeclarations";
 export interface BuildRelationshipsAppEncryptionDeclarationData {
@@ -167,8 +167,8 @@ export interface BuildRelationshipsAppEncryptionDeclarationData {
   id: string;
 }
 export interface BuildRelationshipsAppEncryptionDeclaration {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppEncryptionDeclarationData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppEncryptionDeclarationData | null | undefined;
 }
 export type BuildRelationshipsBetaAppReviewSubmissionDataType = "betaAppReviewSubmissions";
 export interface BuildRelationshipsBetaAppReviewSubmissionData {
@@ -176,8 +176,8 @@ export interface BuildRelationshipsBetaAppReviewSubmissionData {
   id: string;
 }
 export interface BuildRelationshipsBetaAppReviewSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBetaAppReviewSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBetaAppReviewSubmissionData | null | undefined;
 }
 export type BuildRelationshipsAppDataType = "apps";
 export interface BuildRelationshipsAppData {
@@ -185,8 +185,8 @@ export interface BuildRelationshipsAppData {
   id: string;
 }
 export interface BuildRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppData | null | undefined;
 }
 export type BuildRelationshipsBuildBetaDetailDataType = "buildBetaDetails";
 export interface BuildRelationshipsBuildBetaDetailData {
@@ -194,8 +194,8 @@ export interface BuildRelationshipsBuildBetaDetailData {
   id: string;
 }
 export interface BuildRelationshipsBuildBetaDetail {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBuildBetaDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBuildBetaDetailData | null | undefined;
 }
 export type BuildRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface BuildRelationshipsAppStoreVersionData {
@@ -203,8 +203,8 @@ export interface BuildRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface BuildRelationshipsAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppStoreVersionData | null | undefined;
 }
 export type BuildRelationshipsIconsDataItemType = "buildIcons";
 export interface BuildRelationshipsIconsDataItem {
@@ -213,9 +213,9 @@ export interface BuildRelationshipsIconsDataItem {
 }
 export type BuildRelationshipsIconsDataList = Array<BuildRelationshipsIconsDataItem>;
 export interface BuildRelationshipsIcons {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIconsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIconsDataList | null | undefined;
 }
 export type BuildRelationshipsBuildBundlesDataItemType = "buildBundles";
 export interface BuildRelationshipsBuildBundlesDataItem {
@@ -224,8 +224,8 @@ export interface BuildRelationshipsBuildBundlesDataItem {
 }
 export type BuildRelationshipsBuildBundlesDataList = Array<BuildRelationshipsBuildBundlesDataItem>;
 export interface BuildRelationshipsBuildBundles {
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBuildBundlesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBuildBundlesDataList | null | undefined;
 }
 export type BuildRelationshipsBuildUploadDataType = "buildUploads";
 export interface BuildRelationshipsBuildUploadData {
@@ -233,34 +233,34 @@ export interface BuildRelationshipsBuildUploadData {
   id: string;
 }
 export interface BuildRelationshipsBuildUpload {
-  data?: BuildRelationshipsBuildUploadData | undefined;
+  data?: BuildRelationshipsBuildUploadData | null | undefined;
 }
 export interface BuildRelationshipsPerfPowerMetrics {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type BuildRelationshipsDiagnosticSignatures = BuildRelationshipsPerfPowerMetrics;
 export interface BuildRelationships {
-  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | undefined;
-  individualTesters?: BuildRelationshipsIndividualTesters | undefined;
-  betaGroups?: BuildRelationshipsBetaGroups | undefined;
-  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | undefined;
-  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | undefined;
-  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | undefined;
-  app?: BuildRelationshipsApp | undefined;
-  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | undefined;
-  appStoreVersion?: BuildRelationshipsAppStoreVersion | undefined;
-  icons?: BuildRelationshipsIcons | undefined;
-  buildBundles?: BuildRelationshipsBuildBundles | undefined;
-  buildUpload?: BuildRelationshipsBuildUpload | undefined;
-  perfPowerMetrics?: BuildRelationshipsPerfPowerMetrics | undefined;
-  diagnosticSignatures?: BuildRelationshipsPerfPowerMetrics | undefined;
+  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | null | undefined;
+  individualTesters?: BuildRelationshipsIndividualTesters | null | undefined;
+  betaGroups?: BuildRelationshipsBetaGroups | null | undefined;
+  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | null | undefined;
+  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | null | undefined;
+  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | null | undefined;
+  app?: BuildRelationshipsApp | null | undefined;
+  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | null | undefined;
+  appStoreVersion?: BuildRelationshipsAppStoreVersion | null | undefined;
+  icons?: BuildRelationshipsIcons | null | undefined;
+  buildBundles?: BuildRelationshipsBuildBundles | null | undefined;
+  buildUpload?: BuildRelationshipsBuildUpload | null | undefined;
+  perfPowerMetrics?: BuildRelationshipsPerfPowerMetrics | null | undefined;
+  diagnosticSignatures?: BuildRelationshipsPerfPowerMetrics | null | undefined;
 }
 export interface Build {
   type: BuildType;
   id: string;
-  attributes?: BuildAttributes | undefined;
-  relationships?: BuildRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildAttributes | null | undefined;
+  relationships?: BuildRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaBuildLocalizationResponseIncludedList = Array<Build>;
 export interface DocumentLinks {
@@ -268,7 +268,7 @@ export interface DocumentLinks {
 }
 export interface BetaBuildLocalizationResponse {
   data: BetaBuildLocalization;
-  included?: BetaBuildLocalizationResponseIncludedList | undefined;
+  included?: BetaBuildLocalizationResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteBetaBuildLocalizationRequest {
@@ -365,21 +365,21 @@ export interface GetBetaBuildLocalizationBuildRequest {
   /** the fields to include for returned resources of type builds */
   "fields[builds]"?: GetBetaBuildLocalizationBuildRequestFieldsBuildsList | undefined;
 }
-export interface BuildWithoutIncludesResponse {
-  data: Build;
+export interface GetBetaBuildLocalizationBuildResponse {
+  data: Build | null;
   links: DocumentLinks;
 }
 export interface GetBetaBuildLocalizationBuildLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type BetaBuildLocalizationBuildLinkageResponseDataType = "builds";
-export interface BetaBuildLocalizationBuildLinkageResponseData {
-  type: BetaBuildLocalizationBuildLinkageResponseDataType;
+export type GetBetaBuildLocalizationBuildLinkageResponseDataType = "builds";
+export interface GetBetaBuildLocalizationBuildLinkageResponseData {
+  type: GetBetaBuildLocalizationBuildLinkageResponseDataType;
   id: string;
 }
-export interface BetaBuildLocalizationBuildLinkageResponse {
-  data: BetaBuildLocalizationBuildLinkageResponseData;
+export interface GetBetaBuildLocalizationBuildLinkageResponse {
+  data: GetBetaBuildLocalizationBuildLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type ListBetaBuildLocalizationsRequestFilterLocaleList = Array<string>;
@@ -447,14 +447,14 @@ export type BetaBuildLocalizationsResponseDataList = Array<BetaBuildLocalization
 export type BetaBuildLocalizationsResponseIncludedList = Array<Build>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface BetaBuildLocalizationsResponse {
   data: BetaBuildLocalizationsResponseDataList;
-  included?: BetaBuildLocalizationsResponseIncludedList | undefined;
+  included?: BetaBuildLocalizationsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateBetaBuildLocalizationRequestDataType = "betaBuildLocalizations";
 export interface UpdateBetaBuildLocalizationRequestDataAttributes {
@@ -528,12 +528,12 @@ export type GetBetaBuildLocalizationBuildError = AppStoreConnectOpError;
 /** [GET /v1/betaBuildLocalizations/{id}/build](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betabuildlocalizations-_id_-build) */
 export const getBetaBuildLocalizationBuild: API.OperationMethod<
   GetBetaBuildLocalizationBuildRequest,
-  BuildWithoutIncludesResponse,
+  GetBetaBuildLocalizationBuildResponse,
   GetBetaBuildLocalizationBuildError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<GetBetaBuildLocalizationBuildRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<BuildWithoutIncludesResponse>,
+  output: __S(145, __c9, 1) as any as S.Schema<GetBetaBuildLocalizationBuildResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -546,12 +546,12 @@ export type GetBetaBuildLocalizationBuildLinkageError = AppStoreConnectOpError;
 /** [GET /v1/betaBuildLocalizations/{id}/relationships/build](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betabuildlocalizations-_id_-relationships-build) */
 export const getBetaBuildLocalizationBuildLinkage: API.OperationMethod<
   GetBetaBuildLocalizationBuildLinkageRequest,
-  BetaBuildLocalizationBuildLinkageResponse,
+  GetBetaBuildLocalizationBuildLinkageResponse,
   GetBetaBuildLocalizationBuildLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c10, 0) as any as S.Schema<GetBetaBuildLocalizationBuildLinkageRequest>,
-  output: __S(161, __c10, 1) as any as S.Schema<BetaBuildLocalizationBuildLinkageResponse>,
+  output: __S(161, __c10, 1) as any as S.Schema<GetBetaBuildLocalizationBuildLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -671,54 +671,54 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(48, __c3, 0)),
-          data: S.optional(__S(16, __c1, 0)),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "BetaBuildLocalizationRelationshipsBuild" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          uploadedDate: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          expired: S.optional(S.Boolean),
-          minOsVersion: S.optional(S.String),
-          lsMinimumSystemVersion: S.optional(S.String),
-          computedMinMacOsVersion: S.optional(S.String),
-          computedMinVisionOsVersion: S.optional(S.String),
-          iconAssetToken: S.optional(__S(51, __c3, 3)),
-          processingState: S.optional(S.String),
-          buildAudienceType: S.optional(S.String),
-          usesNonExemptEncryption: S.optional(S.Boolean),
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(51, __c3, 3))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BuildAttributes" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 6:
@@ -732,47 +732,47 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(48, __c3, 0)),
-          meta: S.optional(__S(54, __c3, 6)),
-          data: S.optional(__S(55, __c3, 7)),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          meta: S.optional(S.NullOr(__S(54, __c3, 6))),
+          data: S.optional(S.NullOr(__S(55, __c3, 7))),
         }),
       ).annotate({ identifier: "BuildRelationshipsIndividualTesters" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(54, __c3, 6)),
-          data: S.optional(__S(55, __c3, 7)),
+          meta: S.optional(S.NullOr(__S(54, __c3, 6))),
+          data: S.optional(S.NullOr(__S(55, __c3, 7))),
         }),
       ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "BuildRelationshipsBuildUpload" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(48, __c3, 0)),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "BuildRelationshipsPerfPowerMetrics" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          preReleaseVersion: S.optional(__S(49, __c3, 1)),
-          individualTesters: S.optional(__S(56, __c3, 8)),
-          betaGroups: S.optional(__S(56, __c3, 8)),
-          betaBuildLocalizations: S.optional(__S(56, __c3, 8)),
-          appEncryptionDeclaration: S.optional(__S(49, __c3, 1)),
-          betaAppReviewSubmission: S.optional(__S(49, __c3, 1)),
-          app: S.optional(__S(49, __c3, 1)),
-          buildBetaDetail: S.optional(__S(49, __c3, 1)),
-          appStoreVersion: S.optional(__S(49, __c3, 1)),
-          icons: S.optional(__S(56, __c3, 8)),
-          buildBundles: S.optional(__S(57, __c3, 9)),
-          buildUpload: S.optional(__S(58, __c3, 10)),
-          perfPowerMetrics: S.optional(__S(59, __c3, 11)),
-          diagnosticSignatures: S.optional(__S(59, __c3, 11)),
+          preReleaseVersion: S.optional(S.NullOr(__S(49, __c3, 1))),
+          individualTesters: S.optional(S.NullOr(__S(56, __c3, 8))),
+          betaGroups: S.optional(S.NullOr(__S(56, __c3, 8))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(56, __c3, 8))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(49, __c3, 1))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(49, __c3, 1))),
+          app: S.optional(S.NullOr(__S(49, __c3, 1))),
+          buildBetaDetail: S.optional(S.NullOr(__S(49, __c3, 1))),
+          appStoreVersion: S.optional(S.NullOr(__S(49, __c3, 1))),
+          icons: S.optional(S.NullOr(__S(56, __c3, 8))),
+          buildBundles: S.optional(S.NullOr(__S(57, __c3, 9))),
+          buildUpload: S.optional(S.NullOr(__S(58, __c3, 10))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(59, __c3, 11))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(59, __c3, 11))),
         }),
       ).annotate({ identifier: "BuildRelationships" });
     case 13:
@@ -780,9 +780,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(52, __c3, 4)),
-          relationships: S.optional(__S(60, __c3, 12)),
-          links: S.optional(__S(50, __c3, 2)),
+          attributes: S.optional(S.NullOr(__S(52, __c3, 4))),
+          relationships: S.optional(S.NullOr(__S(60, __c3, 12))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "Build" });
   }
@@ -792,14 +792,14 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          whatsNew: S.optional(S.String),
-          locale: S.optional(S.String),
+          whatsNew: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaBuildLocalizationAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          build: S.optional(__S(49, __c3, 1)),
+          build: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "BetaBuildLocalizationRelationships" });
     case 2:
@@ -807,9 +807,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(64, __c4, 0)),
-          relationships: S.optional(__S(65, __c4, 1)),
-          links: S.optional(__S(50, __c3, 2)),
+          attributes: S.optional(S.NullOr(__S(64, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(65, __c4, 1))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "BetaBuildLocalization" });
     case 3:
@@ -822,7 +822,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(66, __c4, 2),
-          included: S.optional(__S(67, __c4, 3)),
+          included: S.optional(S.NullOr(__S(67, __c4, 3))),
           links: __S(32, __c2, 0),
         }),
       ).annotate({ identifier: "BetaBuildLocalizationResponse" });
@@ -875,10 +875,10 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(61, __c3, 13),
+          data: S.NullOr(__S(61, __c3, 13)),
           links: __S(32, __c2, 0),
         }),
-      ).annotate({ identifier: "BuildWithoutIncludesResponse" });
+      ).annotate({ identifier: "GetBetaBuildLocalizationBuildResponse" });
   }
 }
 function __c10(j: number): any {
@@ -898,10 +898,10 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c1, 0),
+          data: S.NullOr(__S(16, __c1, 0)),
           links: __S(32, __c2, 0),
         }),
-      ).annotate({ identifier: "BetaBuildLocalizationBuildLinkageResponse" });
+      ).annotate({ identifier: "GetBetaBuildLocalizationBuildLinkageResponse" });
   }
 }
 function __c11(j: number): any {
@@ -928,17 +928,17 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           data: __S(178, __c11, 2),
-          included: S.optional(__S(67, __c4, 3)),
+          included: S.optional(S.NullOr(__S(67, __c4, 3))),
           links: __S(179, __c11, 3),
-          meta: S.optional(__S(54, __c3, 6)),
+          meta: S.optional(S.NullOr(__S(54, __c3, 6))),
         }),
       ).annotate({ identifier: "BetaBuildLocalizationsResponse" });
   }

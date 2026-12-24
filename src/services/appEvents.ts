@@ -116,42 +116,42 @@ export type AppEventAttributesPurpose =
   | "BRING_BACK_LAPSED_USERS";
 export type AppEventAttributesTerritorySchedulesItemTerritoriesList = Array<string>;
 export interface AppEventAttributesTerritorySchedulesItem {
-  territories?: AppEventAttributesTerritorySchedulesItemTerritoriesList | undefined;
-  publishStart?: string | undefined;
-  eventStart?: string | undefined;
-  eventEnd?: string | undefined;
+  territories?: AppEventAttributesTerritorySchedulesItemTerritoriesList | null | undefined;
+  publishStart?: string | null | undefined;
+  eventStart?: string | null | undefined;
+  eventEnd?: string | null | undefined;
 }
 export type AppEventAttributesTerritorySchedulesList =
   Array<AppEventAttributesTerritorySchedulesItem>;
 export type AppEventAttributesArchivedTerritorySchedulesItemTerritoriesList = Array<string>;
 export interface AppEventAttributesArchivedTerritorySchedulesItem {
-  territories?: AppEventAttributesArchivedTerritorySchedulesItemTerritoriesList | undefined;
-  publishStart?: string | undefined;
-  eventStart?: string | undefined;
-  eventEnd?: string | undefined;
+  territories?: AppEventAttributesArchivedTerritorySchedulesItemTerritoriesList | null | undefined;
+  publishStart?: string | null | undefined;
+  eventStart?: string | null | undefined;
+  eventEnd?: string | null | undefined;
 }
 export type AppEventAttributesArchivedTerritorySchedulesList =
   Array<AppEventAttributesArchivedTerritorySchedulesItem>;
 export interface AppEventAttributes {
-  referenceName?: string | undefined;
-  badge?: AppEventAttributesBadge | undefined;
-  eventState?: AppEventAttributesEventState | undefined;
-  deepLink?: string | undefined;
-  purchaseRequirement?: string | undefined;
-  primaryLocale?: string | undefined;
-  priority?: AppEventAttributesPriority | undefined;
-  purpose?: AppEventAttributesPurpose | undefined;
-  territorySchedules?: AppEventAttributesTerritorySchedulesList | undefined;
-  archivedTerritorySchedules?: AppEventAttributesArchivedTerritorySchedulesList | undefined;
+  referenceName?: string | null | undefined;
+  badge?: AppEventAttributesBadge | null | undefined;
+  eventState?: AppEventAttributesEventState | null | undefined;
+  deepLink?: string | null | undefined;
+  purchaseRequirement?: string | null | undefined;
+  primaryLocale?: string | null | undefined;
+  priority?: AppEventAttributesPriority | null | undefined;
+  purpose?: AppEventAttributesPurpose | null | undefined;
+  territorySchedules?: AppEventAttributesTerritorySchedulesList | null | undefined;
+  archivedTerritorySchedules?: AppEventAttributesArchivedTerritorySchedulesList | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -164,29 +164,29 @@ export interface AppEventRelationshipsLocalizationsDataItem {
 export type AppEventRelationshipsLocalizationsDataList =
   Array<AppEventRelationshipsLocalizationsDataItem>;
 export interface AppEventRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppEventRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppEventRelationshipsLocalizationsDataList | null | undefined;
 }
 export interface AppEventRelationships {
-  localizations?: AppEventRelationshipsLocalizations | undefined;
+  localizations?: AppEventRelationshipsLocalizations | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppEvent {
   type: AppEventType;
   id: string;
-  attributes?: AppEventAttributes | undefined;
-  relationships?: AppEventRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppEventAttributes | null | undefined;
+  relationships?: AppEventRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppEventLocalizationType = "appEventLocalizations";
 export interface AppEventLocalizationAttributes {
-  locale?: string | undefined;
-  name?: string | undefined;
-  shortDescription?: string | undefined;
-  longDescription?: string | undefined;
+  locale?: string | null | undefined;
+  name?: string | null | undefined;
+  shortDescription?: string | null | undefined;
+  longDescription?: string | null | undefined;
 }
 export type AppEventLocalizationRelationshipsAppEventDataType = "appEvents";
 export interface AppEventLocalizationRelationshipsAppEventData {
@@ -194,7 +194,7 @@ export interface AppEventLocalizationRelationshipsAppEventData {
   id: string;
 }
 export interface AppEventLocalizationRelationshipsAppEvent {
-  data?: AppEventLocalizationRelationshipsAppEventData | undefined;
+  data?: AppEventLocalizationRelationshipsAppEventData | null | undefined;
 }
 export type AppEventLocalizationRelationshipsAppEventScreenshotsDataItemType =
   "appEventScreenshots";
@@ -205,9 +205,9 @@ export interface AppEventLocalizationRelationshipsAppEventScreenshotsDataItem {
 export type AppEventLocalizationRelationshipsAppEventScreenshotsDataList =
   Array<AppEventLocalizationRelationshipsAppEventScreenshotsDataItem>;
 export interface AppEventLocalizationRelationshipsAppEventScreenshots {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppEventLocalizationRelationshipsAppEventScreenshotsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppEventLocalizationRelationshipsAppEventScreenshotsDataList | null | undefined;
 }
 export type AppEventLocalizationRelationshipsAppEventVideoClipsDataItemType = "appEventVideoClips";
 export interface AppEventLocalizationRelationshipsAppEventVideoClipsDataItem {
@@ -217,9 +217,9 @@ export interface AppEventLocalizationRelationshipsAppEventVideoClipsDataItem {
 export type AppEventLocalizationRelationshipsAppEventVideoClipsDataList =
   Array<AppEventLocalizationRelationshipsAppEventVideoClipsDataItem>;
 export interface AppEventLocalizationRelationshipsAppEventVideoClips {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppEventLocalizationRelationshipsAppEventVideoClipsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppEventLocalizationRelationshipsAppEventVideoClipsDataList | null | undefined;
 }
 export type AppEventLocalizationRelationshipsPlacementsDataItemType = "appAssetLibraryPlacements";
 export interface AppEventLocalizationRelationshipsPlacementsDataItem {
@@ -229,22 +229,22 @@ export interface AppEventLocalizationRelationshipsPlacementsDataItem {
 export type AppEventLocalizationRelationshipsPlacementsDataList =
   Array<AppEventLocalizationRelationshipsPlacementsDataItem>;
 export interface AppEventLocalizationRelationshipsPlacements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppEventLocalizationRelationshipsPlacementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppEventLocalizationRelationshipsPlacementsDataList | null | undefined;
 }
 export interface AppEventLocalizationRelationships {
-  appEvent?: AppEventLocalizationRelationshipsAppEvent | undefined;
-  appEventScreenshots?: AppEventLocalizationRelationshipsAppEventScreenshots | undefined;
-  appEventVideoClips?: AppEventLocalizationRelationshipsAppEventVideoClips | undefined;
-  placements?: AppEventLocalizationRelationshipsPlacements | undefined;
+  appEvent?: AppEventLocalizationRelationshipsAppEvent | null | undefined;
+  appEventScreenshots?: AppEventLocalizationRelationshipsAppEventScreenshots | null | undefined;
+  appEventVideoClips?: AppEventLocalizationRelationshipsAppEventVideoClips | null | undefined;
+  placements?: AppEventLocalizationRelationshipsPlacements | null | undefined;
 }
 export interface AppEventLocalization {
   type: AppEventLocalizationType;
   id: string;
-  attributes?: AppEventLocalizationAttributes | undefined;
-  relationships?: AppEventLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppEventLocalizationAttributes | null | undefined;
+  relationships?: AppEventLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppEventResponseIncludedList = Array<AppEventLocalization>;
 export interface DocumentLinks {
@@ -252,7 +252,7 @@ export interface DocumentLinks {
 }
 export interface AppEventResponse {
   data: AppEvent;
-  included?: AppEventResponseIncludedList | undefined;
+  included?: AppEventResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteAppEventRequest {
@@ -318,13 +318,13 @@ export type AppEventLocalizationsLinkagesResponseDataList =
   Array<AppEventLocalizationsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface AppEventLocalizationsLinkagesResponse {
   data: AppEventLocalizationsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppEventLocalizationsRequestFieldsAppEventLocalizationsItem =
   | "locale"
@@ -463,18 +463,18 @@ export type AppAssetLibraryPlacementState =
   | "PARENT_IN_REVIEW"
   | "PARENT_APPROVED";
 export interface StateDetail {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppAssetLibraryPlacementAttributesStateDetailsList = Array<StateDetail>;
 export interface AppAssetLibraryPlacementAttributes {
-  mediaType?: AppAssetLibraryMediaType | undefined;
-  placementType?: AppAssetLibraryPlacementType2 | undefined;
-  placementGroup?: string | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  state?: AppAssetLibraryPlacementState | undefined;
-  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | undefined;
+  mediaType?: AppAssetLibraryMediaType | null | undefined;
+  placementType?: AppAssetLibraryPlacementType2 | null | undefined;
+  placementGroup?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  state?: AppAssetLibraryPlacementState | null | undefined;
+  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -483,7 +483,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -492,7 +492,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -501,7 +504,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -512,6 +518,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionDataType =
@@ -521,7 +528,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsImageDataType = "appAssetLibraryImages";
 export interface AppAssetLibraryPlacementImageRelationshipsImageData {
@@ -529,23 +536,30 @@ export interface AppAssetLibraryPlacementImageRelationshipsImageData {
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsImage {
-  data?: AppAssetLibraryPlacementImageRelationshipsImageData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsImageData | null | undefined;
 }
 export interface AppAssetLibraryPlacementImageRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementImageRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  image?: AppAssetLibraryPlacementImageRelationshipsImage | undefined;
+  image?: AppAssetLibraryPlacementImageRelationshipsImage | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -554,7 +568,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -563,7 +577,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -572,7 +589,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -583,6 +603,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionDataType =
@@ -592,7 +613,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsVideoDataType = "appAssetLibraryVideos";
 export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
@@ -600,23 +621,30 @@ export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsVideo {
-  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | null | undefined;
 }
 export interface AppAssetLibraryPlacementVideoRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | undefined;
+  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | null | undefined;
 }
 export type AppAssetLibraryPlacementRelationships =
   | AppAssetLibraryPlacementImageRelationships
@@ -624,27 +652,27 @@ export type AppAssetLibraryPlacementRelationships =
 export interface AppAssetLibraryPlacement {
   type: AppAssetLibraryPlacementType;
   id: string;
-  attributes?: AppAssetLibraryPlacementAttributes | undefined;
-  relationships?: AppAssetLibraryPlacementRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryPlacementAttributes | null | undefined;
+  relationships?: AppAssetLibraryPlacementRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppEventScreenshotType = "appEventScreenshots";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type AppEventScreenshotAttributesUploadOperationsList = Array<UploadOperation>;
 export type AppMediaStateError = StateDetail;
@@ -652,19 +680,19 @@ export type AppMediaAssetStateErrorsList = Array<StateDetail>;
 export type AppMediaAssetStateWarningsList = Array<StateDetail>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export type AppEventAssetType = "EVENT_CARD" | "EVENT_DETAILS_PAGE";
 export interface AppEventScreenshotAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  assetToken?: string | undefined;
-  uploadOperations?: AppEventScreenshotAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
-  appEventAssetType?: AppEventAssetType | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  assetToken?: string | null | undefined;
+  uploadOperations?: AppEventScreenshotAttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
+  appEventAssetType?: AppEventAssetType | null | undefined;
 }
 export type AppEventScreenshotRelationshipsAppEventLocalizationDataType = "appEventLocalizations";
 export interface AppEventScreenshotRelationshipsAppEventLocalizationData {
@@ -672,30 +700,30 @@ export interface AppEventScreenshotRelationshipsAppEventLocalizationData {
   id: string;
 }
 export interface AppEventScreenshotRelationshipsAppEventLocalization {
-  data?: AppEventScreenshotRelationshipsAppEventLocalizationData | undefined;
+  data?: AppEventScreenshotRelationshipsAppEventLocalizationData | null | undefined;
 }
 export interface AppEventScreenshotRelationships {
-  appEventLocalization?: AppEventScreenshotRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?: AppEventScreenshotRelationshipsAppEventLocalization | null | undefined;
 }
 export interface AppEventScreenshot {
   type: AppEventScreenshotType;
   id: string;
-  attributes?: AppEventScreenshotAttributes | undefined;
-  relationships?: AppEventScreenshotRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppEventScreenshotAttributes | null | undefined;
+  relationships?: AppEventScreenshotRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppEventVideoClipType = "appEventVideoClips";
 export type AppMediaPreviewFrameImageStateErrorsList = Array<StateDetail>;
 export type AppMediaPreviewFrameImageStateWarningsList = Array<StateDetail>;
 export type AppMediaPreviewFrameImageStateState = "PROCESSING" | "COMPLETE" | "FAILED";
 export interface AppMediaPreviewFrameImageState {
-  errors?: AppMediaPreviewFrameImageStateErrorsList | undefined;
-  warnings?: AppMediaPreviewFrameImageStateWarningsList | undefined;
-  state?: AppMediaPreviewFrameImageStateState | undefined;
+  errors?: AppMediaPreviewFrameImageStateErrorsList | null | undefined;
+  warnings?: AppMediaPreviewFrameImageStateWarningsList | null | undefined;
+  state?: AppMediaPreviewFrameImageStateState | null | undefined;
 }
 export interface PreviewFrameImage {
-  image?: ImageAsset | undefined;
-  state?: AppMediaPreviewFrameImageState | undefined;
+  image?: ImageAsset | null | undefined;
+  state?: AppMediaPreviewFrameImageState | null | undefined;
 }
 export type AppEventVideoClipAttributesUploadOperationsList = Array<UploadOperation>;
 export type AppMediaVideoStateErrorsList = Array<StateDetail>;
@@ -707,21 +735,21 @@ export type AppMediaVideoStateState =
   | "COMPLETE"
   | "FAILED";
 export interface AppMediaVideoState {
-  errors?: AppMediaVideoStateErrorsList | undefined;
-  warnings?: AppMediaVideoStateWarningsList | undefined;
-  state?: AppMediaVideoStateState | undefined;
+  errors?: AppMediaVideoStateErrorsList | null | undefined;
+  warnings?: AppMediaVideoStateWarningsList | null | undefined;
+  state?: AppMediaVideoStateState | null | undefined;
 }
 export interface AppEventVideoClipAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  previewFrameTimeCode?: string | undefined;
-  videoUrl?: string | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewImage?: ImageAsset | undefined;
-  uploadOperations?: AppEventVideoClipAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
-  videoDeliveryState?: AppMediaVideoState | undefined;
-  appEventAssetType?: AppEventAssetType | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  videoUrl?: string | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewImage?: ImageAsset | null | undefined;
+  uploadOperations?: AppEventVideoClipAttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
+  videoDeliveryState?: AppMediaVideoState | null | undefined;
+  appEventAssetType?: AppEventAssetType | null | undefined;
 }
 export type AppEventVideoClipRelationshipsAppEventLocalizationDataType = "appEventLocalizations";
 export interface AppEventVideoClipRelationshipsAppEventLocalizationData {
@@ -729,17 +757,17 @@ export interface AppEventVideoClipRelationshipsAppEventLocalizationData {
   id: string;
 }
 export interface AppEventVideoClipRelationshipsAppEventLocalization {
-  data?: AppEventVideoClipRelationshipsAppEventLocalizationData | undefined;
+  data?: AppEventVideoClipRelationshipsAppEventLocalizationData | null | undefined;
 }
 export interface AppEventVideoClipRelationships {
-  appEventLocalization?: AppEventVideoClipRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?: AppEventVideoClipRelationshipsAppEventLocalization | null | undefined;
 }
 export interface AppEventVideoClip {
   type: AppEventVideoClipType;
   id: string;
-  attributes?: AppEventVideoClipAttributes | undefined;
-  relationships?: AppEventVideoClipRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppEventVideoClipAttributes | null | undefined;
+  relationships?: AppEventVideoClipRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppEventLocalizationsResponseIncludedItem =
   | AppAssetLibraryPlacement
@@ -750,9 +778,9 @@ export type AppEventLocalizationsResponseIncludedList =
   Array<AppEventLocalizationsResponseIncludedItem>;
 export interface AppEventLocalizationsResponse {
   data: AppEventLocalizationsResponseDataList;
-  included?: AppEventLocalizationsResponseIncludedList | undefined;
+  included?: AppEventLocalizationsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateAppEventRequestDataType = "appEvents";
 export type UpdateAppEventRequestDataAttributesBadge =
@@ -827,8 +855,8 @@ export const deleteAppEvent: API.OperationMethod<
   DeleteAppEventError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<DeleteAppEventRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<DeleteAppEventResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<DeleteAppEventRequest>,
+  output: __S(41, __c5, 1) as any as S.Schema<DeleteAppEventResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -845,7 +873,7 @@ export const getAppEvent: API.OperationMethod<
   GetAppEventError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<GetAppEventRequest>,
+  input: __S(48, __c6, 0) as any as S.Schema<GetAppEventRequest>,
   output: __S(31, __c3, 7) as any as S.Schema<AppEventResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -865,8 +893,8 @@ export const listAppEventLocalizationLinkages: API.PaginatedOperationMethod<
   AppEventLocalizationsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c7, 0) as any as S.Schema<ListAppEventLocalizationLinkagesRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<AppEventLocalizationsLinkagesResponse>,
+    input: __S(64, __c8, 0) as any as S.Schema<ListAppEventLocalizationLinkagesRequest>,
+    output: __S(65, __c8, 1) as any as S.Schema<AppEventLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -894,8 +922,8 @@ export const listAppEventLocalizations: API.PaginatedOperationMethod<
   AppEventLocalization
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListAppEventLocalizationsRequest>,
-    output: __S(74, __c9, 2) as any as S.Schema<AppEventLocalizationsResponse>,
+    input: __S(80, __c10, 0) as any as S.Schema<ListAppEventLocalizationsRequest>,
+    output: __S(82, __c10, 2) as any as S.Schema<AppEventLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -921,7 +949,7 @@ export const updateAppEvent: API.OperationMethod<
   UpdateAppEventError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(82, __c10, 2) as any as S.Schema<UpdateAppEventRequest>,
+  input: __S(90, __c11, 2) as any as S.Schema<UpdateAppEventRequest>,
   output: __S(31, __c3, 7) as any as S.Schema<AppEventResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -944,7 +972,7 @@ function __c0(j: number): any {
           primaryLocale: S.optional(S.NullOr(S.String)),
           priority: S.optional(S.NullOr(S.String)),
           purpose: S.optional(S.NullOr(S.String)),
-          territorySchedules: S.optional(S.NullOr(__S(26, __c3, 2))),
+          territorySchedules: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "CreateAppEventRequestDataAttributes" });
     case 1:
@@ -987,9 +1015,9 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -1007,46 +1035,46 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(16, __c2, 0)),
-          meta: S.optional(__S(10, __c1, 2)),
-          data: S.optional(__S(11, __c1, 3)),
+          links: S.optional(S.NullOr(__S(16, __c2, 0))),
+          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
+          data: S.optional(S.NullOr(__S(11, __c1, 3))),
         }),
       ).annotate({ identifier: "AppEventRelationshipsLocalizations" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(S.String),
-          name: S.optional(S.String),
-          shortDescription: S.optional(S.String),
-          longDescription: S.optional(S.String),
+          locale: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          shortDescription: S.optional(S.NullOr(S.String)),
+          longDescription: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppEventLocalizationAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8, __c1, 0)),
+          data: S.optional(S.NullOr(__S(8, __c1, 0))),
         }),
       ).annotate({ identifier: "AppEventLocalizationRelationshipsAppEvent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          appEvent: S.optional(__S(20, __c2, 4)),
-          appEventScreenshots: S.optional(__S(17, __c2, 1)),
-          appEventVideoClips: S.optional(__S(17, __c2, 1)),
-          placements: S.optional(__S(17, __c2, 1)),
+          appEvent: S.optional(S.NullOr(__S(20, __c2, 4))),
+          appEventScreenshots: S.optional(S.NullOr(__S(17, __c2, 1))),
+          appEventVideoClips: S.optional(S.NullOr(__S(17, __c2, 1))),
+          placements: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
       ).annotate({ identifier: "AppEventLocalizationRelationships" });
     case 6:
@@ -1054,9 +1082,9 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(19, __c2, 3)),
-          relationships: S.optional(__S(21, __c2, 5)),
-          links: S.optional(__S(18, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(19, __c2, 3))),
+          relationships: S.optional(S.NullOr(__S(21, __c2, 5))),
+          links: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
       ).annotate({ identifier: "AppEventLocalization" });
     case 7:
@@ -1070,33 +1098,33 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          territories: S.optional(__S(24, __c3, 0)),
-          publishStart: S.optional(S.String),
-          eventStart: S.optional(S.String),
-          eventEnd: S.optional(S.String),
+          territories: S.optional(S.NullOr(__S(24, __c3, 0))),
+          publishStart: S.optional(S.NullOr(S.String)),
+          eventStart: S.optional(S.NullOr(S.String)),
+          eventEnd: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateAppEventRequestDataAttributesTerritorySchedulesItem" });
+      ).annotate({ identifier: "AppEventAttributesTerritorySchedulesItem" });
     case 2:
       return S.Array(__S(25, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          badge: S.optional(S.String),
-          eventState: S.optional(S.String),
-          deepLink: S.optional(S.String),
-          purchaseRequirement: S.optional(S.String),
-          primaryLocale: S.optional(S.String),
-          priority: S.optional(S.String),
-          purpose: S.optional(S.String),
-          territorySchedules: S.optional(__S(26, __c3, 2)),
-          archivedTerritorySchedules: S.optional(__S(26, __c3, 2)),
+          referenceName: S.optional(S.NullOr(S.String)),
+          badge: S.optional(S.NullOr(S.String)),
+          eventState: S.optional(S.NullOr(S.String)),
+          deepLink: S.optional(S.NullOr(S.String)),
+          purchaseRequirement: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          priority: S.optional(S.NullOr(S.String)),
+          purpose: S.optional(S.NullOr(S.String)),
+          territorySchedules: S.optional(S.NullOr(__S(26, __c3, 2))),
+          archivedTerritorySchedules: S.optional(S.NullOr(__S(26, __c3, 2))),
         }),
       ).annotate({ identifier: "AppEventAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          localizations: S.optional(__S(17, __c2, 1)),
+          localizations: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
       ).annotate({ identifier: "AppEventRelationships" });
     case 5:
@@ -1104,9 +1132,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(27, __c3, 3)),
-          relationships: S.optional(__S(28, __c3, 4)),
-          links: S.optional(__S(18, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(27, __c3, 3))),
+          relationships: S.optional(S.NullOr(__S(28, __c3, 4))),
+          links: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
       ).annotate({ identifier: "AppEvent" });
     case 6:
@@ -1119,13 +1147,28 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(29, __c3, 5),
-          included: S.optional(__S(23, __c2, 7)),
+          included: S.optional(S.NullOr(__S(23, __c2, 7))),
           links: __S(30, __c3, 6),
         }),
       ).annotate({ identifier: "AppEventResponse" });
   }
 }
 function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          territories: S.optional(__S(24, __c3, 0)),
+          publishStart: S.optional(S.String),
+          eventStart: S.optional(S.String),
+          eventEnd: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAppEventRequestDataAttributesTerritorySchedulesItem" });
+    case 1:
+      return S.Array(__S(32, __c4, 0));
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1137,29 +1180,29 @@ function __c4(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteAppEventResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[appEvents]": S.optional(__S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appEvents]": S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEventLocalizations]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/appEvents/{id}", code: 200 })),
       ).annotate({ identifier: "GetAppEventRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1179,22 +1222,10 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(11, __c1, 3),
-          links: __S(64, __c8, 0),
-          meta: S.optional(__S(10, __c1, 2)),
+          links: __S(72, __c9, 0),
+          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AppEventLocalizationsLinkagesResponse" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c9(j: number): any {
@@ -1202,22 +1233,34 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appEventLocalizations]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appEvents]": S.optional(__S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appEvents]": S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEventScreenshots]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appEventVideoClips]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appAssetLibraryPlacements]": S.optional(
-            __S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(48, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appEventScreenshots]": S.optional(S.Number.pipe(T.Query())),
           "limit[appEventVideoClips]": S.optional(S.Number.pipe(T.Query())),
           "limit[placements]": S.optional(S.Number.pipe(T.Query())),
@@ -1230,14 +1273,14 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(23, __c2, 7),
-          included: S.optional(__S(73, __c9, 1)),
-          links: __S(64, __c8, 0),
-          meta: S.optional(__S(10, __c1, 2)),
+          included: S.optional(S.NullOr(__S(81, __c10, 1))),
+          links: __S(72, __c9, 0),
+          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AppEventLocalizationsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1249,7 +1292,7 @@ function __c10(j: number): any {
           primaryLocale: S.optional(S.NullOr(S.String)),
           priority: S.optional(S.NullOr(S.String)),
           purpose: S.optional(S.NullOr(S.String)),
-          territorySchedules: S.optional(S.NullOr(__S(26, __c3, 2))),
+          territorySchedules: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "UpdateAppEventRequestDataAttributes" });
     case 1:
@@ -1257,14 +1300,14 @@ function __c10(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(80, __c10, 0)),
+          attributes: S.optional(__S(88, __c11, 0)),
         }),
       ).annotate({ identifier: "UpdateAppEventRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(81, __c10, 1),
+          data: __S(89, __c11, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appEvents/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppEventRequest" });
   }

@@ -61,47 +61,50 @@ export interface CreateAppEncryptionDeclarationDocumentRequest {
 }
 export type AppEncryptionDeclarationDocumentType = "appEncryptionDeclarationDocuments";
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type AppEncryptionDeclarationDocumentAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface AppEncryptionDeclarationDocumentAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  assetToken?: string | undefined;
-  downloadUrl?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  uploadOperations?: AppEncryptionDeclarationDocumentAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  assetToken?: string | null | undefined;
+  downloadUrl?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  uploadOperations?:
+    | AppEncryptionDeclarationDocumentAttributesUploadOperationsList
+    | null
+    | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppEncryptionDeclarationDocument {
   type: AppEncryptionDeclarationDocumentType;
   id: string;
-  attributes?: AppEncryptionDeclarationDocumentAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppEncryptionDeclarationDocumentAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -259,8 +262,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 1:
@@ -268,11 +271,11 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(17, __c1, 1)),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 3:
@@ -280,8 +283,8 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 5:
@@ -289,27 +292,27 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(21, __c1, 5)),
-          warnings: S.optional(__S(21, __c1, 5)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(21, __c1, 5))),
+          warnings: S.optional(S.NullOr(__S(21, __c1, 5))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.Number),
-          fileName: S.optional(S.String),
-          assetToken: S.optional(S.String),
-          downloadUrl: S.optional(S.String),
-          sourceFileChecksum: S.optional(S.String),
-          uploadOperations: S.optional(__S(19, __c1, 3)),
-          assetDeliveryState: S.optional(__S(22, __c1, 6)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          assetToken: S.optional(S.NullOr(S.String)),
+          downloadUrl: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          uploadOperations: S.optional(S.NullOr(__S(19, __c1, 3))),
+          assetDeliveryState: S.optional(S.NullOr(__S(22, __c1, 6))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationDocumentAttributes" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 9:
@@ -317,8 +320,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(23, __c1, 7)),
-          links: S.optional(__S(24, __c1, 8)),
+          attributes: S.optional(S.NullOr(__S(23, __c1, 7))),
+          links: S.optional(S.NullOr(__S(24, __c1, 8))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationDocument" });
     case 10:

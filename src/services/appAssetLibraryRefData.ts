@@ -78,23 +78,26 @@ export type AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGr
 export interface AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGroupLimitsItem {
   groupIds?:
     | AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGroupLimitsItemGroupIdsList
+    | null
     | undefined;
-  maxCount?: number | undefined;
+  maxCount?: number | null | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGroupLimitsList =
   Array<AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGroupLimitsItem>;
 export interface AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItem {
-  placementType?: AppAssetLibraryPlacementType | undefined;
+  placementType?: AppAssetLibraryPlacementType | null | undefined;
   groupLimits?:
     | AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGroupLimitsList
+    | null
     | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesList =
   Array<AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItem>;
 export interface AppAssetLibraryRefDatumAttributesFeaturesItem {
-  featureId?: AppAssetLibraryFeature | undefined;
+  featureId?: AppAssetLibraryFeature | null | undefined;
   placementPolicies?:
     | AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesList
+    | null
     | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesFeaturesList =
@@ -130,35 +133,39 @@ export type AppAssetLibraryDisplayClass =
   | "IPAD_105_DISPLAY"
   | "IPAD_97_DISPLAY";
 export interface AppAssetLibraryRefDatumAttributesPlacementProfileGroupsItem {
-  placementProfileGroupId?: string | undefined;
-  platform?: AppAssetLibraryPlacementPlatform | undefined;
-  displayClassId?: AppAssetLibraryDisplayClass | undefined;
+  placementProfileGroupId?: string | null | undefined;
+  platform?: AppAssetLibraryPlacementPlatform | null | undefined;
+  displayClassId?: AppAssetLibraryDisplayClass | null | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesPlacementProfileGroupsList =
   Array<AppAssetLibraryRefDatumAttributesPlacementProfileGroupsItem>;
 export interface AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions {
-  minWidth?: number | undefined;
-  maxWidth?: number | undefined;
-  minHeight?: number | undefined;
-  maxHeight?: number | undefined;
+  minWidth?: number | null | undefined;
+  maxWidth?: number | null | undefined;
+  minHeight?: number | null | undefined;
+  maxHeight?: number | null | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesImageSpecsItemCompatiblePlacementTypesList =
   Array<AppAssetLibraryPlacementType>;
 export type AppAssetLibraryRefDatumAttributesImageSpecsItemFileExtensionsList = Array<string>;
 export type AppAssetLibraryRefDatumAttributesImageSpecsItemMimeTypesList = Array<string>;
 export interface AppAssetLibraryRefDatumAttributesImageSpecsItem {
-  specId?: string | undefined;
-  shortName?: string | undefined;
-  dimensions?: AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions | undefined;
-  aspectRatio?: string | undefined;
+  specId?: string | null | undefined;
+  shortName?: string | null | undefined;
+  dimensions?: AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions | null | undefined;
+  aspectRatio?: string | null | undefined;
   compatiblePlacementTypes?:
     | AppAssetLibraryRefDatumAttributesImageSpecsItemCompatiblePlacementTypesList
+    | null
     | undefined;
-  alphaAllowed?: boolean | undefined;
-  fileExtensions?: AppAssetLibraryRefDatumAttributesImageSpecsItemFileExtensionsList | undefined;
-  maxFileSize?: number | undefined;
-  mimeTypes?: AppAssetLibraryRefDatumAttributesImageSpecsItemMimeTypesList | undefined;
-  universalAsset?: boolean | undefined;
+  alphaAllowed?: boolean | null | undefined;
+  fileExtensions?:
+    | AppAssetLibraryRefDatumAttributesImageSpecsItemFileExtensionsList
+    | null
+    | undefined;
+  maxFileSize?: number | null | undefined;
+  mimeTypes?: AppAssetLibraryRefDatumAttributesImageSpecsItemMimeTypesList | null | undefined;
+  universalAsset?: boolean | null | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesImageSpecsList =
   Array<AppAssetLibraryRefDatumAttributesImageSpecsItem>;
@@ -167,32 +174,36 @@ export type AppAssetLibraryRefDatumAttributesVideoSpecsItemDimensions =
 export type AppAssetLibraryRefDatumAttributesVideoSpecsItemCompatiblePlacementTypesList =
   Array<AppAssetLibraryPlacementType>;
 export interface AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesItem {
-  minFps?: number | undefined;
-  maxFps?: number | undefined;
+  minFps?: number | null | undefined;
+  maxFps?: number | null | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesList =
   Array<AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesItem>;
 export interface AppAssetLibraryRefDatumAttributesVideoSpecsItemDuration {
-  min?: string | undefined;
-  max?: string | undefined;
+  min?: string | null | undefined;
+  max?: string | null | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesVideoSpecsItemFileExtensionsList = Array<string>;
 export type AppAssetLibraryRefDatumAttributesVideoSpecsItemMimeTypesList = Array<string>;
 export interface AppAssetLibraryRefDatumAttributesVideoSpecsItem {
-  specId?: string | undefined;
-  shortName?: string | undefined;
-  dimensions?: AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions | undefined;
-  aspectRatio?: string | undefined;
+  specId?: string | null | undefined;
+  shortName?: string | null | undefined;
+  dimensions?: AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions | null | undefined;
+  aspectRatio?: string | null | undefined;
   compatiblePlacementTypes?:
     | AppAssetLibraryRefDatumAttributesVideoSpecsItemCompatiblePlacementTypesList
+    | null
     | undefined;
-  frameRates?: AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesList | undefined;
-  duration?: AppAssetLibraryRefDatumAttributesVideoSpecsItemDuration | undefined;
-  audioRequired?: boolean | undefined;
-  fileExtensions?: AppAssetLibraryRefDatumAttributesVideoSpecsItemFileExtensionsList | undefined;
-  maxFileSize?: number | undefined;
-  mimeTypes?: AppAssetLibraryRefDatumAttributesVideoSpecsItemMimeTypesList | undefined;
-  universalAsset?: boolean | undefined;
+  frameRates?: AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesList | null | undefined;
+  duration?: AppAssetLibraryRefDatumAttributesVideoSpecsItemDuration | null | undefined;
+  audioRequired?: boolean | null | undefined;
+  fileExtensions?:
+    | AppAssetLibraryRefDatumAttributesVideoSpecsItemFileExtensionsList
+    | null
+    | undefined;
+  maxFileSize?: number | null | undefined;
+  mimeTypes?: AppAssetLibraryRefDatumAttributesVideoSpecsItemMimeTypesList | null | undefined;
+  universalAsset?: boolean | null | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesVideoSpecsList =
   Array<AppAssetLibraryRefDatumAttributesVideoSpecsItem>;
@@ -202,47 +213,58 @@ export type AppAssetLibraryRefDatumAttributesPlacementTypesItemAcceptsAssetCateg
 export type AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItemSpecsList =
   Array<string>;
 export interface AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItem {
-  placementGroupId?: string | undefined;
-  specs?: AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItemSpecsList | undefined;
+  placementGroupId?: string | null | undefined;
+  specs?:
+    | AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItemSpecsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsList =
   Array<AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItem>;
 export interface AppAssetLibraryRefDatumAttributesPlacementTypesItem {
-  placementTypeId?: AppAssetLibraryPlacementType | undefined;
+  placementTypeId?: AppAssetLibraryPlacementType | null | undefined;
   acceptsAssetCategories?:
     | AppAssetLibraryRefDatumAttributesPlacementTypesItemAcceptsAssetCategoriesList
+    | null
     | undefined;
-  specMappings?: AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsList | undefined;
+  specMappings?:
+    | AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsList
+    | null
+    | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesPlacementTypesList =
   Array<AppAssetLibraryRefDatumAttributesPlacementTypesItem>;
 export type DeviceFamily = "IPHONE" | "IPAD" | "APPLE_TV" | "APPLE_WATCH" | "MAC" | "VISION";
 export type AppAssetLibraryRefDatumAttributesDisplayClassesItemScreenDimensionsList = Array<string>;
 export interface AppAssetLibraryRefDatumAttributesDisplayClassesItem {
-  displayClassId?: AppAssetLibraryDisplayClass | undefined;
-  deviceFamily?: DeviceFamily | undefined;
+  displayClassId?: AppAssetLibraryDisplayClass | null | undefined;
+  deviceFamily?: DeviceFamily | null | undefined;
   screenDimensions?:
     | AppAssetLibraryRefDatumAttributesDisplayClassesItemScreenDimensionsList
+    | null
     | undefined;
 }
 export type AppAssetLibraryRefDatumAttributesDisplayClassesList =
   Array<AppAssetLibraryRefDatumAttributesDisplayClassesItem>;
 export interface AppAssetLibraryRefDatumAttributes {
-  features?: AppAssetLibraryRefDatumAttributesFeaturesList | undefined;
-  placementProfileGroups?: AppAssetLibraryRefDatumAttributesPlacementProfileGroupsList | undefined;
-  imageSpecs?: AppAssetLibraryRefDatumAttributesImageSpecsList | undefined;
-  videoSpecs?: AppAssetLibraryRefDatumAttributesVideoSpecsList | undefined;
-  placementTypes?: AppAssetLibraryRefDatumAttributesPlacementTypesList | undefined;
-  displayClasses?: AppAssetLibraryRefDatumAttributesDisplayClassesList | undefined;
+  features?: AppAssetLibraryRefDatumAttributesFeaturesList | null | undefined;
+  placementProfileGroups?:
+    | AppAssetLibraryRefDatumAttributesPlacementProfileGroupsList
+    | null
+    | undefined;
+  imageSpecs?: AppAssetLibraryRefDatumAttributesImageSpecsList | null | undefined;
+  videoSpecs?: AppAssetLibraryRefDatumAttributesVideoSpecsList | null | undefined;
+  placementTypes?: AppAssetLibraryRefDatumAttributesPlacementTypesList | null | undefined;
+  displayClasses?: AppAssetLibraryRefDatumAttributesDisplayClassesList | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppAssetLibraryRefDatum {
   type: AppAssetLibraryRefDatumType;
   id: string;
-  attributes?: AppAssetLibraryRefDatumAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryRefDatumAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -286,13 +308,13 @@ export interface ListAppAssetLibraryRefDataRequest {
 export type AppAssetLibraryRefDataResponseDataList = Array<AppAssetLibraryRefDatum>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -300,7 +322,7 @@ export interface PagingInformation {
 export interface AppAssetLibraryRefDataResponse {
   data: AppAssetLibraryRefDataResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetAppAssetLibraryRefDataError = AppStoreConnectOpError;
 /** [GET /v1/appAssetLibraryRefData/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appassetlibraryrefdata-_id_) */
@@ -384,8 +406,8 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          groupIds: S.optional(__S(33, __c1, 1)),
-          maxCount: S.optional(S.Number),
+          groupIds: S.optional(S.NullOr(__S(33, __c1, 1))),
+          maxCount: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({
         identifier:
@@ -396,8 +418,8 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          placementType: S.optional(S.String),
-          groupLimits: S.optional(__S(35, __c1, 3)),
+          placementType: S.optional(S.NullOr(S.String)),
+          groupLimits: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({
         identifier: "AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItem",
@@ -407,8 +429,8 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          featureId: S.optional(S.String),
-          placementPolicies: S.optional(__S(37, __c1, 5)),
+          featureId: S.optional(S.NullOr(S.String)),
+          placementPolicies: S.optional(S.NullOr(__S(37, __c1, 5))),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesFeaturesItem" });
     case 7:
@@ -416,9 +438,9 @@ function __c1(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          placementProfileGroupId: S.optional(S.String),
-          platform: S.optional(S.String),
-          displayClassId: S.optional(S.String),
+          placementProfileGroupId: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          displayClassId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesPlacementProfileGroupsItem" });
     case 9:
@@ -426,25 +448,25 @@ function __c1(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          minWidth: S.optional(S.Number),
-          maxWidth: S.optional(S.Number),
-          minHeight: S.optional(S.Number),
-          maxHeight: S.optional(S.Number),
+          minWidth: S.optional(S.NullOr(S.Number)),
+          maxWidth: S.optional(S.NullOr(S.Number)),
+          minHeight: S.optional(S.NullOr(S.Number)),
+          maxHeight: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          specId: S.optional(S.String),
-          shortName: S.optional(S.String),
-          dimensions: S.optional(__S(42, __c1, 10)),
-          aspectRatio: S.optional(S.String),
-          compatiblePlacementTypes: S.optional(__S(32, __c1, 0)),
-          alphaAllowed: S.optional(S.Boolean),
-          fileExtensions: S.optional(__S(33, __c1, 1)),
-          maxFileSize: S.optional(S.Number),
-          mimeTypes: S.optional(__S(33, __c1, 1)),
-          universalAsset: S.optional(S.Boolean),
+          specId: S.optional(S.NullOr(S.String)),
+          shortName: S.optional(S.NullOr(S.String)),
+          dimensions: S.optional(S.NullOr(__S(42, __c1, 10))),
+          aspectRatio: S.optional(S.NullOr(S.String)),
+          compatiblePlacementTypes: S.optional(S.NullOr(__S(32, __c1, 0))),
+          alphaAllowed: S.optional(S.NullOr(S.Boolean)),
+          fileExtensions: S.optional(S.NullOr(__S(33, __c1, 1))),
+          maxFileSize: S.optional(S.NullOr(S.Number)),
+          mimeTypes: S.optional(S.NullOr(__S(33, __c1, 1))),
+          universalAsset: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesImageSpecsItem" });
     case 12:
@@ -452,8 +474,8 @@ function __c1(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          minFps: S.optional(S.Number),
-          maxFps: S.optional(S.Number),
+          minFps: S.optional(S.NullOr(S.Number)),
+          maxFps: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesItem" });
     case 14:
@@ -461,25 +483,25 @@ function __c1(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          min: S.optional(S.String),
-          max: S.optional(S.String),
+          min: S.optional(S.NullOr(S.String)),
+          max: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesVideoSpecsItemDuration" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          specId: S.optional(S.String),
-          shortName: S.optional(S.String),
-          dimensions: S.optional(__S(42, __c1, 10)),
-          aspectRatio: S.optional(S.String),
-          compatiblePlacementTypes: S.optional(__S(32, __c1, 0)),
-          frameRates: S.optional(__S(46, __c1, 14)),
-          duration: S.optional(__S(47, __c1, 15)),
-          audioRequired: S.optional(S.Boolean),
-          fileExtensions: S.optional(__S(33, __c1, 1)),
-          maxFileSize: S.optional(S.Number),
-          mimeTypes: S.optional(__S(33, __c1, 1)),
-          universalAsset: S.optional(S.Boolean),
+          specId: S.optional(S.NullOr(S.String)),
+          shortName: S.optional(S.NullOr(S.String)),
+          dimensions: S.optional(S.NullOr(__S(42, __c1, 10))),
+          aspectRatio: S.optional(S.NullOr(S.String)),
+          compatiblePlacementTypes: S.optional(S.NullOr(__S(32, __c1, 0))),
+          frameRates: S.optional(S.NullOr(__S(46, __c1, 14))),
+          duration: S.optional(S.NullOr(__S(47, __c1, 15))),
+          audioRequired: S.optional(S.NullOr(S.Boolean)),
+          fileExtensions: S.optional(S.NullOr(__S(33, __c1, 1))),
+          maxFileSize: S.optional(S.NullOr(S.Number)),
+          mimeTypes: S.optional(S.NullOr(__S(33, __c1, 1))),
+          universalAsset: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesVideoSpecsItem" });
     case 17:
@@ -487,8 +509,8 @@ function __c1(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          placementGroupId: S.optional(S.String),
-          specs: S.optional(__S(33, __c1, 1)),
+          placementGroupId: S.optional(S.NullOr(S.String)),
+          specs: S.optional(S.NullOr(__S(33, __c1, 1))),
         }),
       ).annotate({
         identifier: "AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItem",
@@ -498,9 +520,9 @@ function __c1(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          placementTypeId: S.optional(S.String),
-          acceptsAssetCategories: S.optional(__S(32, __c1, 0)),
-          specMappings: S.optional(__S(51, __c1, 19)),
+          placementTypeId: S.optional(S.NullOr(S.String)),
+          acceptsAssetCategories: S.optional(S.NullOr(__S(32, __c1, 0))),
+          specMappings: S.optional(S.NullOr(__S(51, __c1, 19))),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesPlacementTypesItem" });
     case 21:
@@ -508,9 +530,9 @@ function __c1(j: number): any {
     case 22:
       return S.suspend(() =>
         S.Struct({
-          displayClassId: S.optional(S.String),
-          deviceFamily: S.optional(S.String),
-          screenDimensions: S.optional(__S(33, __c1, 1)),
+          displayClassId: S.optional(S.NullOr(S.String)),
+          deviceFamily: S.optional(S.NullOr(S.String)),
+          screenDimensions: S.optional(S.NullOr(__S(33, __c1, 1))),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributesDisplayClassesItem" });
     case 23:
@@ -518,18 +540,18 @@ function __c1(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          features: S.optional(__S(39, __c1, 7)),
-          placementProfileGroups: S.optional(__S(41, __c1, 9)),
-          imageSpecs: S.optional(__S(44, __c1, 12)),
-          videoSpecs: S.optional(__S(49, __c1, 17)),
-          placementTypes: S.optional(__S(53, __c1, 21)),
-          displayClasses: S.optional(__S(55, __c1, 23)),
+          features: S.optional(S.NullOr(__S(39, __c1, 7))),
+          placementProfileGroups: S.optional(S.NullOr(__S(41, __c1, 9))),
+          imageSpecs: S.optional(S.NullOr(__S(44, __c1, 12))),
+          videoSpecs: S.optional(S.NullOr(__S(49, __c1, 17))),
+          placementTypes: S.optional(S.NullOr(__S(53, __c1, 21))),
+          displayClasses: S.optional(S.NullOr(__S(55, __c1, 23))),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatumAttributes" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 26:
@@ -537,8 +559,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(56, __c1, 24)),
-          links: S.optional(__S(57, __c1, 25)),
+          attributes: S.optional(S.NullOr(__S(56, __c1, 24))),
+          links: S.optional(S.NullOr(__S(57, __c1, 25))),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDatum" });
   }
@@ -568,16 +590,16 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 4:
@@ -591,7 +613,7 @@ function __c2(j: number): any {
         S.Struct({
           data: __S(65, __c2, 1),
           links: __S(66, __c2, 2),
-          meta: S.optional(__S(68, __c2, 4)),
+          meta: S.optional(S.NullOr(__S(68, __c2, 4))),
         }),
       ).annotate({ identifier: "AppAssetLibraryRefDataResponse" });
   }

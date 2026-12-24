@@ -126,11 +126,11 @@ export interface CreateGameCenterChallengeRequest {
 export type GameCenterChallengeType = "gameCenterChallenges";
 export type GameCenterChallengeAttributesChallengeType = "LEADERBOARD";
 export interface GameCenterChallengeAttributes {
-  referenceName?: string | undefined;
-  vendorIdentifier?: string | undefined;
-  archived?: boolean | undefined;
-  challengeType?: GameCenterChallengeAttributesChallengeType | undefined;
-  repeatable?: boolean | undefined;
+  referenceName?: string | null | undefined;
+  vendorIdentifier?: string | null | undefined;
+  archived?: boolean | null | undefined;
+  challengeType?: GameCenterChallengeAttributesChallengeType | null | undefined;
+  repeatable?: boolean | null | undefined;
 }
 export type GameCenterChallengeRelationshipsGameCenterDetailDataType = "gameCenterDetails";
 export interface GameCenterChallengeRelationshipsGameCenterDetailData {
@@ -138,7 +138,7 @@ export interface GameCenterChallengeRelationshipsGameCenterDetailData {
   id: string;
 }
 export interface GameCenterChallengeRelationshipsGameCenterDetail {
-  data?: GameCenterChallengeRelationshipsGameCenterDetailData | undefined;
+  data?: GameCenterChallengeRelationshipsGameCenterDetailData | null | undefined;
 }
 export type GameCenterChallengeRelationshipsGameCenterGroupDataType = "gameCenterGroups";
 export interface GameCenterChallengeRelationshipsGameCenterGroupData {
@@ -146,16 +146,16 @@ export interface GameCenterChallengeRelationshipsGameCenterGroupData {
   id: string;
 }
 export interface GameCenterChallengeRelationshipsGameCenterGroup {
-  data?: GameCenterChallengeRelationshipsGameCenterGroupData | undefined;
+  data?: GameCenterChallengeRelationshipsGameCenterGroupData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -168,9 +168,9 @@ export interface GameCenterChallengeRelationshipsVersionsDataItem {
 export type GameCenterChallengeRelationshipsVersionsDataList =
   Array<GameCenterChallengeRelationshipsVersionsDataItem>;
 export interface GameCenterChallengeRelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterChallengeRelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterChallengeRelationshipsVersionsDataList | null | undefined;
 }
 export type GameCenterChallengeRelationshipsLeaderboardDataType = "gameCenterLeaderboards";
 export interface GameCenterChallengeRelationshipsLeaderboardData {
@@ -178,8 +178,8 @@ export interface GameCenterChallengeRelationshipsLeaderboardData {
   id: string;
 }
 export interface GameCenterChallengeRelationshipsLeaderboard {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterChallengeRelationshipsLeaderboardData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterChallengeRelationshipsLeaderboardData | null | undefined;
 }
 export type GameCenterChallengeRelationshipsLeaderboardV2DataType = "gameCenterLeaderboards";
 export interface GameCenterChallengeRelationshipsLeaderboardV2Data {
@@ -187,25 +187,25 @@ export interface GameCenterChallengeRelationshipsLeaderboardV2Data {
   id: string;
 }
 export interface GameCenterChallengeRelationshipsLeaderboardV2 {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterChallengeRelationshipsLeaderboardV2Data | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterChallengeRelationshipsLeaderboardV2Data | null | undefined;
 }
 export interface GameCenterChallengeRelationships {
-  gameCenterDetail?: GameCenterChallengeRelationshipsGameCenterDetail | undefined;
-  gameCenterGroup?: GameCenterChallengeRelationshipsGameCenterGroup | undefined;
-  versions?: GameCenterChallengeRelationshipsVersions | undefined;
-  leaderboard?: GameCenterChallengeRelationshipsLeaderboard | undefined;
-  leaderboardV2?: GameCenterChallengeRelationshipsLeaderboardV2 | undefined;
+  gameCenterDetail?: GameCenterChallengeRelationshipsGameCenterDetail | null | undefined;
+  gameCenterGroup?: GameCenterChallengeRelationshipsGameCenterGroup | null | undefined;
+  versions?: GameCenterChallengeRelationshipsVersions | null | undefined;
+  leaderboard?: GameCenterChallengeRelationshipsLeaderboard | null | undefined;
+  leaderboardV2?: GameCenterChallengeRelationshipsLeaderboardV2 | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface GameCenterChallenge {
   type: GameCenterChallengeType;
   id: string;
-  attributes?: GameCenterChallengeAttributes | undefined;
-  relationships?: GameCenterChallengeRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterChallengeAttributes | null | undefined;
+  relationships?: GameCenterChallengeRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterChallengeVersionType = "gameCenterChallengeVersions";
 export type GameCenterVersionState =
@@ -220,8 +220,8 @@ export type GameCenterVersionState =
   | "LIVE"
   | "REPLACED_WITH_NEW_VERSION";
 export interface GameCenterChallengeVersionAttributes {
-  version?: number | undefined;
-  state?: GameCenterVersionState | undefined;
+  version?: number | null | undefined;
+  state?: GameCenterVersionState | null | undefined;
 }
 export type GameCenterChallengeVersionRelationshipsChallengeDataType = "gameCenterChallenges";
 export interface GameCenterChallengeVersionRelationshipsChallengeData {
@@ -229,7 +229,7 @@ export interface GameCenterChallengeVersionRelationshipsChallengeData {
   id: string;
 }
 export interface GameCenterChallengeVersionRelationshipsChallenge {
-  data?: GameCenterChallengeVersionRelationshipsChallengeData | undefined;
+  data?: GameCenterChallengeVersionRelationshipsChallengeData | null | undefined;
 }
 export type GameCenterChallengeVersionRelationshipsLocalizationsDataItemType =
   "gameCenterChallengeLocalizations";
@@ -240,9 +240,9 @@ export interface GameCenterChallengeVersionRelationshipsLocalizationsDataItem {
 export type GameCenterChallengeVersionRelationshipsLocalizationsDataList =
   Array<GameCenterChallengeVersionRelationshipsLocalizationsDataItem>;
 export interface GameCenterChallengeVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterChallengeVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterChallengeVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export type GameCenterChallengeVersionRelationshipsReleasesDataItemType =
   "gameCenterChallengeVersionReleases";
@@ -253,8 +253,8 @@ export interface GameCenterChallengeVersionRelationshipsReleasesDataItem {
 export type GameCenterChallengeVersionRelationshipsReleasesDataList =
   Array<GameCenterChallengeVersionRelationshipsReleasesDataItem>;
 export interface GameCenterChallengeVersionRelationshipsReleases {
-  meta?: PagingInformation | undefined;
-  data?: GameCenterChallengeVersionRelationshipsReleasesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterChallengeVersionRelationshipsReleasesDataList | null | undefined;
 }
 export type GameCenterChallengeVersionRelationshipsDefaultImageDataType =
   "gameCenterChallengeImages";
@@ -263,26 +263,26 @@ export interface GameCenterChallengeVersionRelationshipsDefaultImageData {
   id: string;
 }
 export interface GameCenterChallengeVersionRelationshipsDefaultImage {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterChallengeVersionRelationshipsDefaultImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterChallengeVersionRelationshipsDefaultImageData | null | undefined;
 }
 export interface GameCenterChallengeVersionRelationships {
-  challenge?: GameCenterChallengeVersionRelationshipsChallenge | undefined;
-  localizations?: GameCenterChallengeVersionRelationshipsLocalizations | undefined;
-  releases?: GameCenterChallengeVersionRelationshipsReleases | undefined;
-  defaultImage?: GameCenterChallengeVersionRelationshipsDefaultImage | undefined;
+  challenge?: GameCenterChallengeVersionRelationshipsChallenge | null | undefined;
+  localizations?: GameCenterChallengeVersionRelationshipsLocalizations | null | undefined;
+  releases?: GameCenterChallengeVersionRelationshipsReleases | null | undefined;
+  defaultImage?: GameCenterChallengeVersionRelationshipsDefaultImage | null | undefined;
 }
 export interface GameCenterChallengeVersion {
   type: GameCenterChallengeVersionType;
   id: string;
-  attributes?: GameCenterChallengeVersionAttributes | undefined;
-  relationships?: GameCenterChallengeVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterChallengeVersionAttributes | null | undefined;
+  relationships?: GameCenterChallengeVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterDetailType = "gameCenterDetails";
 export interface GameCenterDetailAttributes {
-  arcadeEnabled?: boolean | undefined;
-  challengeEnabled?: boolean | undefined;
+  arcadeEnabled?: boolean | null | undefined;
+  challengeEnabled?: boolean | null | undefined;
 }
 export type GameCenterDetailRelationshipsAppDataType = "apps";
 export interface GameCenterDetailRelationshipsAppData {
@@ -290,7 +290,7 @@ export interface GameCenterDetailRelationshipsAppData {
   id: string;
 }
 export interface GameCenterDetailRelationshipsApp {
-  data?: GameCenterDetailRelationshipsAppData | undefined;
+  data?: GameCenterDetailRelationshipsAppData | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterAppVersionsDataItemType =
   "gameCenterAppVersions";
@@ -301,9 +301,9 @@ export interface GameCenterDetailRelationshipsGameCenterAppVersionsDataItem {
 export type GameCenterDetailRelationshipsGameCenterAppVersionsDataList =
   Array<GameCenterDetailRelationshipsGameCenterAppVersionsDataItem>;
 export interface GameCenterDetailRelationshipsGameCenterAppVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterAppVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterAppVersionsDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterGroupDataType = "gameCenterGroups";
 export interface GameCenterDetailRelationshipsGameCenterGroupData {
@@ -311,8 +311,8 @@ export interface GameCenterDetailRelationshipsGameCenterGroupData {
   id: string;
 }
 export interface GameCenterDetailRelationshipsGameCenterGroup {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterGroupData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterGroupData | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterLeaderboardsDataItemType =
   "gameCenterLeaderboards";
@@ -323,9 +323,9 @@ export interface GameCenterDetailRelationshipsGameCenterLeaderboardsDataItem {
 export type GameCenterDetailRelationshipsGameCenterLeaderboardsDataList =
   Array<GameCenterDetailRelationshipsGameCenterLeaderboardsDataItem>;
 export interface GameCenterDetailRelationshipsGameCenterLeaderboards {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterLeaderboardsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterLeaderboardsDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterLeaderboardsV2DataItemType =
   "gameCenterLeaderboards";
@@ -336,9 +336,9 @@ export interface GameCenterDetailRelationshipsGameCenterLeaderboardsV2DataItem {
 export type GameCenterDetailRelationshipsGameCenterLeaderboardsV2DataList =
   Array<GameCenterDetailRelationshipsGameCenterLeaderboardsV2DataItem>;
 export interface GameCenterDetailRelationshipsGameCenterLeaderboardsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterLeaderboardsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterLeaderboardsV2DataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterLeaderboardSetsDataItemType =
   "gameCenterLeaderboardSets";
@@ -349,9 +349,9 @@ export interface GameCenterDetailRelationshipsGameCenterLeaderboardSetsDataItem 
 export type GameCenterDetailRelationshipsGameCenterLeaderboardSetsDataList =
   Array<GameCenterDetailRelationshipsGameCenterLeaderboardSetsDataItem>;
 export interface GameCenterDetailRelationshipsGameCenterLeaderboardSets {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterLeaderboardSetsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterLeaderboardSetsDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterLeaderboardSetsV2DataItemType =
   "gameCenterLeaderboardSets";
@@ -362,9 +362,9 @@ export interface GameCenterDetailRelationshipsGameCenterLeaderboardSetsV2DataIte
 export type GameCenterDetailRelationshipsGameCenterLeaderboardSetsV2DataList =
   Array<GameCenterDetailRelationshipsGameCenterLeaderboardSetsV2DataItem>;
 export interface GameCenterDetailRelationshipsGameCenterLeaderboardSetsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterLeaderboardSetsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterLeaderboardSetsV2DataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterAchievementsDataItemType =
   "gameCenterAchievements";
@@ -375,9 +375,9 @@ export interface GameCenterDetailRelationshipsGameCenterAchievementsDataItem {
 export type GameCenterDetailRelationshipsGameCenterAchievementsDataList =
   Array<GameCenterDetailRelationshipsGameCenterAchievementsDataItem>;
 export interface GameCenterDetailRelationshipsGameCenterAchievements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterAchievementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterAchievementsDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterAchievementsV2DataItemType =
   "gameCenterAchievements";
@@ -388,9 +388,9 @@ export interface GameCenterDetailRelationshipsGameCenterAchievementsV2DataItem {
 export type GameCenterDetailRelationshipsGameCenterAchievementsV2DataList =
   Array<GameCenterDetailRelationshipsGameCenterAchievementsV2DataItem>;
 export interface GameCenterDetailRelationshipsGameCenterAchievementsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterAchievementsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterAchievementsV2DataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterActivitiesDataItemType = "gameCenterActivities";
 export interface GameCenterDetailRelationshipsGameCenterActivitiesDataItem {
@@ -400,9 +400,9 @@ export interface GameCenterDetailRelationshipsGameCenterActivitiesDataItem {
 export type GameCenterDetailRelationshipsGameCenterActivitiesDataList =
   Array<GameCenterDetailRelationshipsGameCenterActivitiesDataItem>;
 export interface GameCenterDetailRelationshipsGameCenterActivities {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterActivitiesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterActivitiesDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsGameCenterChallengesDataItemType = "gameCenterChallenges";
 export interface GameCenterDetailRelationshipsGameCenterChallengesDataItem {
@@ -412,9 +412,9 @@ export interface GameCenterDetailRelationshipsGameCenterChallengesDataItem {
 export type GameCenterDetailRelationshipsGameCenterChallengesDataList =
   Array<GameCenterDetailRelationshipsGameCenterChallengesDataItem>;
 export interface GameCenterDetailRelationshipsGameCenterChallenges {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsGameCenterChallengesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsGameCenterChallengesDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsDefaultLeaderboardDataType = "gameCenterLeaderboards";
 export interface GameCenterDetailRelationshipsDefaultLeaderboardData {
@@ -422,7 +422,7 @@ export interface GameCenterDetailRelationshipsDefaultLeaderboardData {
   id: string;
 }
 export interface GameCenterDetailRelationshipsDefaultLeaderboard {
-  data?: GameCenterDetailRelationshipsDefaultLeaderboardData | undefined;
+  data?: GameCenterDetailRelationshipsDefaultLeaderboardData | null | undefined;
 }
 export type GameCenterDetailRelationshipsDefaultLeaderboardV2DataType = "gameCenterLeaderboards";
 export interface GameCenterDetailRelationshipsDefaultLeaderboardV2Data {
@@ -430,7 +430,7 @@ export interface GameCenterDetailRelationshipsDefaultLeaderboardV2Data {
   id: string;
 }
 export interface GameCenterDetailRelationshipsDefaultLeaderboardV2 {
-  data?: GameCenterDetailRelationshipsDefaultLeaderboardV2Data | undefined;
+  data?: GameCenterDetailRelationshipsDefaultLeaderboardV2Data | null | undefined;
 }
 export type GameCenterDetailRelationshipsDefaultGroupLeaderboardDataType = "gameCenterLeaderboards";
 export interface GameCenterDetailRelationshipsDefaultGroupLeaderboardData {
@@ -438,7 +438,7 @@ export interface GameCenterDetailRelationshipsDefaultGroupLeaderboardData {
   id: string;
 }
 export interface GameCenterDetailRelationshipsDefaultGroupLeaderboard {
-  data?: GameCenterDetailRelationshipsDefaultGroupLeaderboardData | undefined;
+  data?: GameCenterDetailRelationshipsDefaultGroupLeaderboardData | null | undefined;
 }
 export type GameCenterDetailRelationshipsDefaultGroupLeaderboardV2DataType =
   "gameCenterLeaderboards";
@@ -447,7 +447,7 @@ export interface GameCenterDetailRelationshipsDefaultGroupLeaderboardV2Data {
   id: string;
 }
 export interface GameCenterDetailRelationshipsDefaultGroupLeaderboardV2 {
-  data?: GameCenterDetailRelationshipsDefaultGroupLeaderboardV2Data | undefined;
+  data?: GameCenterDetailRelationshipsDefaultGroupLeaderboardV2Data | null | undefined;
 }
 export type GameCenterDetailRelationshipsAchievementReleasesDataItemType =
   "gameCenterAchievementReleases";
@@ -458,9 +458,9 @@ export interface GameCenterDetailRelationshipsAchievementReleasesDataItem {
 export type GameCenterDetailRelationshipsAchievementReleasesDataList =
   Array<GameCenterDetailRelationshipsAchievementReleasesDataItem>;
 export interface GameCenterDetailRelationshipsAchievementReleases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsAchievementReleasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsAchievementReleasesDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsActivityReleasesDataItemType =
   "gameCenterActivityVersionReleases";
@@ -471,9 +471,9 @@ export interface GameCenterDetailRelationshipsActivityReleasesDataItem {
 export type GameCenterDetailRelationshipsActivityReleasesDataList =
   Array<GameCenterDetailRelationshipsActivityReleasesDataItem>;
 export interface GameCenterDetailRelationshipsActivityReleases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsActivityReleasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsActivityReleasesDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsChallengeReleasesDataItemType =
   "gameCenterChallengeVersionReleases";
@@ -484,9 +484,9 @@ export interface GameCenterDetailRelationshipsChallengeReleasesDataItem {
 export type GameCenterDetailRelationshipsChallengeReleasesDataList =
   Array<GameCenterDetailRelationshipsChallengeReleasesDataItem>;
 export interface GameCenterDetailRelationshipsChallengeReleases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsChallengeReleasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsChallengeReleasesDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsLeaderboardReleasesDataItemType =
   "gameCenterLeaderboardReleases";
@@ -497,9 +497,9 @@ export interface GameCenterDetailRelationshipsLeaderboardReleasesDataItem {
 export type GameCenterDetailRelationshipsLeaderboardReleasesDataList =
   Array<GameCenterDetailRelationshipsLeaderboardReleasesDataItem>;
 export interface GameCenterDetailRelationshipsLeaderboardReleases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsLeaderboardReleasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsLeaderboardReleasesDataList | null | undefined;
 }
 export type GameCenterDetailRelationshipsLeaderboardSetReleasesDataItemType =
   "gameCenterLeaderboardSetReleases";
@@ -510,12 +510,12 @@ export interface GameCenterDetailRelationshipsLeaderboardSetReleasesDataItem {
 export type GameCenterDetailRelationshipsLeaderboardSetReleasesDataList =
   Array<GameCenterDetailRelationshipsLeaderboardSetReleasesDataItem>;
 export interface GameCenterDetailRelationshipsLeaderboardSetReleases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsLeaderboardSetReleasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsLeaderboardSetReleasesDataList | null | undefined;
 }
 export interface GameCenterDetailRelationshipsBlockedPlayers {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type GameCenterDetailRelationshipsChallengesMinimumPlatformVersionsDataItemType =
   "appStoreVersions";
@@ -526,48 +526,62 @@ export interface GameCenterDetailRelationshipsChallengesMinimumPlatformVersionsD
 export type GameCenterDetailRelationshipsChallengesMinimumPlatformVersionsDataList =
   Array<GameCenterDetailRelationshipsChallengesMinimumPlatformVersionsDataItem>;
 export interface GameCenterDetailRelationshipsChallengesMinimumPlatformVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterDetailRelationshipsChallengesMinimumPlatformVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterDetailRelationshipsChallengesMinimumPlatformVersionsDataList | null | undefined;
 }
 export interface GameCenterDetailRelationships {
-  app?: GameCenterDetailRelationshipsApp | undefined;
-  gameCenterAppVersions?: GameCenterDetailRelationshipsGameCenterAppVersions | undefined;
-  gameCenterGroup?: GameCenterDetailRelationshipsGameCenterGroup | undefined;
-  gameCenterLeaderboards?: GameCenterDetailRelationshipsGameCenterLeaderboards | undefined;
-  gameCenterLeaderboardsV2?: GameCenterDetailRelationshipsGameCenterLeaderboardsV2 | undefined;
-  gameCenterLeaderboardSets?: GameCenterDetailRelationshipsGameCenterLeaderboardSets | undefined;
+  app?: GameCenterDetailRelationshipsApp | null | undefined;
+  gameCenterAppVersions?: GameCenterDetailRelationshipsGameCenterAppVersions | null | undefined;
+  gameCenterGroup?: GameCenterDetailRelationshipsGameCenterGroup | null | undefined;
+  gameCenterLeaderboards?: GameCenterDetailRelationshipsGameCenterLeaderboards | null | undefined;
+  gameCenterLeaderboardsV2?:
+    | GameCenterDetailRelationshipsGameCenterLeaderboardsV2
+    | null
+    | undefined;
+  gameCenterLeaderboardSets?:
+    | GameCenterDetailRelationshipsGameCenterLeaderboardSets
+    | null
+    | undefined;
   gameCenterLeaderboardSetsV2?:
     | GameCenterDetailRelationshipsGameCenterLeaderboardSetsV2
+    | null
     | undefined;
-  gameCenterAchievements?: GameCenterDetailRelationshipsGameCenterAchievements | undefined;
-  gameCenterAchievementsV2?: GameCenterDetailRelationshipsGameCenterAchievementsV2 | undefined;
-  gameCenterActivities?: GameCenterDetailRelationshipsGameCenterActivities | undefined;
-  gameCenterChallenges?: GameCenterDetailRelationshipsGameCenterChallenges | undefined;
-  defaultLeaderboard?: GameCenterDetailRelationshipsDefaultLeaderboard | undefined;
-  defaultLeaderboardV2?: GameCenterDetailRelationshipsDefaultLeaderboardV2 | undefined;
-  defaultGroupLeaderboard?: GameCenterDetailRelationshipsDefaultGroupLeaderboard | undefined;
-  defaultGroupLeaderboardV2?: GameCenterDetailRelationshipsDefaultGroupLeaderboardV2 | undefined;
-  achievementReleases?: GameCenterDetailRelationshipsAchievementReleases | undefined;
-  activityReleases?: GameCenterDetailRelationshipsActivityReleases | undefined;
-  challengeReleases?: GameCenterDetailRelationshipsChallengeReleases | undefined;
-  leaderboardReleases?: GameCenterDetailRelationshipsLeaderboardReleases | undefined;
-  leaderboardSetReleases?: GameCenterDetailRelationshipsLeaderboardSetReleases | undefined;
-  blockedPlayers?: GameCenterDetailRelationshipsBlockedPlayers | undefined;
+  gameCenterAchievements?: GameCenterDetailRelationshipsGameCenterAchievements | null | undefined;
+  gameCenterAchievementsV2?:
+    | GameCenterDetailRelationshipsGameCenterAchievementsV2
+    | null
+    | undefined;
+  gameCenterActivities?: GameCenterDetailRelationshipsGameCenterActivities | null | undefined;
+  gameCenterChallenges?: GameCenterDetailRelationshipsGameCenterChallenges | null | undefined;
+  defaultLeaderboard?: GameCenterDetailRelationshipsDefaultLeaderboard | null | undefined;
+  defaultLeaderboardV2?: GameCenterDetailRelationshipsDefaultLeaderboardV2 | null | undefined;
+  defaultGroupLeaderboard?: GameCenterDetailRelationshipsDefaultGroupLeaderboard | null | undefined;
+  defaultGroupLeaderboardV2?:
+    | GameCenterDetailRelationshipsDefaultGroupLeaderboardV2
+    | null
+    | undefined;
+  achievementReleases?: GameCenterDetailRelationshipsAchievementReleases | null | undefined;
+  activityReleases?: GameCenterDetailRelationshipsActivityReleases | null | undefined;
+  challengeReleases?: GameCenterDetailRelationshipsChallengeReleases | null | undefined;
+  leaderboardReleases?: GameCenterDetailRelationshipsLeaderboardReleases | null | undefined;
+  leaderboardSetReleases?: GameCenterDetailRelationshipsLeaderboardSetReleases | null | undefined;
+  blockedPlayers?: GameCenterDetailRelationshipsBlockedPlayers | null | undefined;
   challengesMinimumPlatformVersions?:
     | GameCenterDetailRelationshipsChallengesMinimumPlatformVersions
+    | null
     | undefined;
 }
 export interface GameCenterDetail {
   type: GameCenterDetailType;
   id: string;
-  attributes?: GameCenterDetailAttributes | undefined;
-  relationships?: GameCenterDetailRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterDetailAttributes | null | undefined;
+  relationships?: GameCenterDetailRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterGroupType = "gameCenterGroups";
 export interface GameCenterGroupAttributes {
-  referenceName?: string | undefined;
+  referenceName?: string | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterDetailsDataItemType = "gameCenterDetails";
 export interface GameCenterGroupRelationshipsGameCenterDetailsDataItem {
@@ -577,9 +591,9 @@ export interface GameCenterGroupRelationshipsGameCenterDetailsDataItem {
 export type GameCenterGroupRelationshipsGameCenterDetailsDataList =
   Array<GameCenterGroupRelationshipsGameCenterDetailsDataItem>;
 export interface GameCenterGroupRelationshipsGameCenterDetails {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterDetailsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterDetailsDataList | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterLeaderboardsDataItemType =
   "gameCenterLeaderboards";
@@ -590,9 +604,9 @@ export interface GameCenterGroupRelationshipsGameCenterLeaderboardsDataItem {
 export type GameCenterGroupRelationshipsGameCenterLeaderboardsDataList =
   Array<GameCenterGroupRelationshipsGameCenterLeaderboardsDataItem>;
 export interface GameCenterGroupRelationshipsGameCenterLeaderboards {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterLeaderboardsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterLeaderboardsDataList | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterLeaderboardsV2DataItemType =
   "gameCenterLeaderboards";
@@ -603,9 +617,9 @@ export interface GameCenterGroupRelationshipsGameCenterLeaderboardsV2DataItem {
 export type GameCenterGroupRelationshipsGameCenterLeaderboardsV2DataList =
   Array<GameCenterGroupRelationshipsGameCenterLeaderboardsV2DataItem>;
 export interface GameCenterGroupRelationshipsGameCenterLeaderboardsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterLeaderboardsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterLeaderboardsV2DataList | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterLeaderboardSetsDataItemType =
   "gameCenterLeaderboardSets";
@@ -616,9 +630,9 @@ export interface GameCenterGroupRelationshipsGameCenterLeaderboardSetsDataItem {
 export type GameCenterGroupRelationshipsGameCenterLeaderboardSetsDataList =
   Array<GameCenterGroupRelationshipsGameCenterLeaderboardSetsDataItem>;
 export interface GameCenterGroupRelationshipsGameCenterLeaderboardSets {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterLeaderboardSetsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterLeaderboardSetsDataList | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2DataItemType =
   "gameCenterLeaderboardSets";
@@ -629,9 +643,9 @@ export interface GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2DataItem
 export type GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2DataList =
   Array<GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2DataItem>;
 export interface GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2DataList | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterAchievementsDataItemType =
   "gameCenterAchievements";
@@ -642,9 +656,9 @@ export interface GameCenterGroupRelationshipsGameCenterAchievementsDataItem {
 export type GameCenterGroupRelationshipsGameCenterAchievementsDataList =
   Array<GameCenterGroupRelationshipsGameCenterAchievementsDataItem>;
 export interface GameCenterGroupRelationshipsGameCenterAchievements {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterAchievementsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterAchievementsDataList | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterAchievementsV2DataItemType =
   "gameCenterAchievements";
@@ -655,9 +669,9 @@ export interface GameCenterGroupRelationshipsGameCenterAchievementsV2DataItem {
 export type GameCenterGroupRelationshipsGameCenterAchievementsV2DataList =
   Array<GameCenterGroupRelationshipsGameCenterAchievementsV2DataItem>;
 export interface GameCenterGroupRelationshipsGameCenterAchievementsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterAchievementsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterAchievementsV2DataList | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterActivitiesDataItemType = "gameCenterActivities";
 export interface GameCenterGroupRelationshipsGameCenterActivitiesDataItem {
@@ -667,9 +681,9 @@ export interface GameCenterGroupRelationshipsGameCenterActivitiesDataItem {
 export type GameCenterGroupRelationshipsGameCenterActivitiesDataList =
   Array<GameCenterGroupRelationshipsGameCenterActivitiesDataItem>;
 export interface GameCenterGroupRelationshipsGameCenterActivities {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterActivitiesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterActivitiesDataList | null | undefined;
 }
 export type GameCenterGroupRelationshipsGameCenterChallengesDataItemType = "gameCenterChallenges";
 export interface GameCenterGroupRelationshipsGameCenterChallengesDataItem {
@@ -679,27 +693,39 @@ export interface GameCenterGroupRelationshipsGameCenterChallengesDataItem {
 export type GameCenterGroupRelationshipsGameCenterChallengesDataList =
   Array<GameCenterGroupRelationshipsGameCenterChallengesDataItem>;
 export interface GameCenterGroupRelationshipsGameCenterChallenges {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterGroupRelationshipsGameCenterChallengesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterGroupRelationshipsGameCenterChallengesDataList | null | undefined;
 }
 export interface GameCenterGroupRelationships {
-  gameCenterDetails?: GameCenterGroupRelationshipsGameCenterDetails | undefined;
-  gameCenterLeaderboards?: GameCenterGroupRelationshipsGameCenterLeaderboards | undefined;
-  gameCenterLeaderboardsV2?: GameCenterGroupRelationshipsGameCenterLeaderboardsV2 | undefined;
-  gameCenterLeaderboardSets?: GameCenterGroupRelationshipsGameCenterLeaderboardSets | undefined;
-  gameCenterLeaderboardSetsV2?: GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2 | undefined;
-  gameCenterAchievements?: GameCenterGroupRelationshipsGameCenterAchievements | undefined;
-  gameCenterAchievementsV2?: GameCenterGroupRelationshipsGameCenterAchievementsV2 | undefined;
-  gameCenterActivities?: GameCenterGroupRelationshipsGameCenterActivities | undefined;
-  gameCenterChallenges?: GameCenterGroupRelationshipsGameCenterChallenges | undefined;
+  gameCenterDetails?: GameCenterGroupRelationshipsGameCenterDetails | null | undefined;
+  gameCenterLeaderboards?: GameCenterGroupRelationshipsGameCenterLeaderboards | null | undefined;
+  gameCenterLeaderboardsV2?:
+    | GameCenterGroupRelationshipsGameCenterLeaderboardsV2
+    | null
+    | undefined;
+  gameCenterLeaderboardSets?:
+    | GameCenterGroupRelationshipsGameCenterLeaderboardSets
+    | null
+    | undefined;
+  gameCenterLeaderboardSetsV2?:
+    | GameCenterGroupRelationshipsGameCenterLeaderboardSetsV2
+    | null
+    | undefined;
+  gameCenterAchievements?: GameCenterGroupRelationshipsGameCenterAchievements | null | undefined;
+  gameCenterAchievementsV2?:
+    | GameCenterGroupRelationshipsGameCenterAchievementsV2
+    | null
+    | undefined;
+  gameCenterActivities?: GameCenterGroupRelationshipsGameCenterActivities | null | undefined;
+  gameCenterChallenges?: GameCenterGroupRelationshipsGameCenterChallenges | null | undefined;
 }
 export interface GameCenterGroup {
   type: GameCenterGroupType;
   id: string;
-  attributes?: GameCenterGroupAttributes | undefined;
-  relationships?: GameCenterGroupRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterGroupAttributes | null | undefined;
+  relationships?: GameCenterGroupRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterLeaderboardType = "gameCenterLeaderboards";
 export type GameCenterLeaderboardFormatter =
@@ -726,19 +752,19 @@ export type GameCenterLeaderboardAttributesScoreSortType = "ASC" | "DESC";
 export type StringToStringMap = { [key: string]: string | undefined };
 export type GameCenterLeaderboardAttributesVisibility = "SHOW_FOR_ALL" | "HIDE_FOR_ALL";
 export interface GameCenterLeaderboardAttributes {
-  defaultFormatter?: GameCenterLeaderboardFormatter | undefined;
-  referenceName?: string | undefined;
-  vendorIdentifier?: string | undefined;
-  submissionType?: GameCenterLeaderboardAttributesSubmissionType | undefined;
-  scoreSortType?: GameCenterLeaderboardAttributesScoreSortType | undefined;
-  scoreRangeStart?: string | undefined;
-  scoreRangeEnd?: string | undefined;
-  recurrenceStartDate?: string | undefined;
-  recurrenceDuration?: string | undefined;
-  recurrenceRule?: string | undefined;
-  archived?: boolean | undefined;
-  activityProperties?: StringToStringMap | undefined;
-  visibility?: GameCenterLeaderboardAttributesVisibility | undefined;
+  defaultFormatter?: GameCenterLeaderboardFormatter | null | undefined;
+  referenceName?: string | null | undefined;
+  vendorIdentifier?: string | null | undefined;
+  submissionType?: GameCenterLeaderboardAttributesSubmissionType | null | undefined;
+  scoreSortType?: GameCenterLeaderboardAttributesScoreSortType | null | undefined;
+  scoreRangeStart?: string | null | undefined;
+  scoreRangeEnd?: string | null | undefined;
+  recurrenceStartDate?: string | null | undefined;
+  recurrenceDuration?: string | null | undefined;
+  recurrenceRule?: string | null | undefined;
+  archived?: boolean | null | undefined;
+  activityProperties?: StringToStringMap | null | undefined;
+  visibility?: GameCenterLeaderboardAttributesVisibility | null | undefined;
 }
 export type GameCenterLeaderboardRelationshipsGameCenterDetailDataType = "gameCenterDetails";
 export interface GameCenterLeaderboardRelationshipsGameCenterDetailData {
@@ -746,7 +772,7 @@ export interface GameCenterLeaderboardRelationshipsGameCenterDetailData {
   id: string;
 }
 export interface GameCenterLeaderboardRelationshipsGameCenterDetail {
-  data?: GameCenterLeaderboardRelationshipsGameCenterDetailData | undefined;
+  data?: GameCenterLeaderboardRelationshipsGameCenterDetailData | null | undefined;
 }
 export type GameCenterLeaderboardRelationshipsGameCenterGroupDataType = "gameCenterGroups";
 export interface GameCenterLeaderboardRelationshipsGameCenterGroupData {
@@ -754,7 +780,7 @@ export interface GameCenterLeaderboardRelationshipsGameCenterGroupData {
   id: string;
 }
 export interface GameCenterLeaderboardRelationshipsGameCenterGroup {
-  data?: GameCenterLeaderboardRelationshipsGameCenterGroupData | undefined;
+  data?: GameCenterLeaderboardRelationshipsGameCenterGroupData | null | undefined;
 }
 export type GameCenterLeaderboardRelationshipsGroupLeaderboardDataType = "gameCenterLeaderboards";
 export interface GameCenterLeaderboardRelationshipsGroupLeaderboardData {
@@ -762,8 +788,8 @@ export interface GameCenterLeaderboardRelationshipsGroupLeaderboardData {
   id: string;
 }
 export interface GameCenterLeaderboardRelationshipsGroupLeaderboard {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterLeaderboardRelationshipsGroupLeaderboardData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterLeaderboardRelationshipsGroupLeaderboardData | null | undefined;
 }
 export type GameCenterLeaderboardRelationshipsGameCenterLeaderboardSetsDataItemType =
   "gameCenterLeaderboardSets";
@@ -774,8 +800,8 @@ export interface GameCenterLeaderboardRelationshipsGameCenterLeaderboardSetsData
 export type GameCenterLeaderboardRelationshipsGameCenterLeaderboardSetsDataList =
   Array<GameCenterLeaderboardRelationshipsGameCenterLeaderboardSetsDataItem>;
 export interface GameCenterLeaderboardRelationshipsGameCenterLeaderboardSets {
-  meta?: PagingInformation | undefined;
-  data?: GameCenterLeaderboardRelationshipsGameCenterLeaderboardSetsDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterLeaderboardRelationshipsGameCenterLeaderboardSetsDataList | null | undefined;
 }
 export type GameCenterLeaderboardRelationshipsLocalizationsDataItemType =
   "gameCenterLeaderboardLocalizations";
@@ -786,9 +812,9 @@ export interface GameCenterLeaderboardRelationshipsLocalizationsDataItem {
 export type GameCenterLeaderboardRelationshipsLocalizationsDataList =
   Array<GameCenterLeaderboardRelationshipsLocalizationsDataItem>;
 export interface GameCenterLeaderboardRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterLeaderboardRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterLeaderboardRelationshipsLocalizationsDataList | null | undefined;
 }
 export type GameCenterLeaderboardRelationshipsReleasesDataItemType =
   "gameCenterLeaderboardReleases";
@@ -799,9 +825,9 @@ export interface GameCenterLeaderboardRelationshipsReleasesDataItem {
 export type GameCenterLeaderboardRelationshipsReleasesDataList =
   Array<GameCenterLeaderboardRelationshipsReleasesDataItem>;
 export interface GameCenterLeaderboardRelationshipsReleases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterLeaderboardRelationshipsReleasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterLeaderboardRelationshipsReleasesDataList | null | undefined;
 }
 export type GameCenterLeaderboardRelationshipsActivityDataType = "gameCenterActivities";
 export interface GameCenterLeaderboardRelationshipsActivityData {
@@ -809,8 +835,8 @@ export interface GameCenterLeaderboardRelationshipsActivityData {
   id: string;
 }
 export interface GameCenterLeaderboardRelationshipsActivity {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterLeaderboardRelationshipsActivityData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterLeaderboardRelationshipsActivityData | null | undefined;
 }
 export type GameCenterLeaderboardRelationshipsChallengeDataType = "gameCenterChallenges";
 export interface GameCenterLeaderboardRelationshipsChallengeData {
@@ -818,27 +844,28 @@ export interface GameCenterLeaderboardRelationshipsChallengeData {
   id: string;
 }
 export interface GameCenterLeaderboardRelationshipsChallenge {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterLeaderboardRelationshipsChallengeData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterLeaderboardRelationshipsChallengeData | null | undefined;
 }
 export interface GameCenterLeaderboardRelationships {
-  gameCenterDetail?: GameCenterLeaderboardRelationshipsGameCenterDetail | undefined;
-  gameCenterGroup?: GameCenterLeaderboardRelationshipsGameCenterGroup | undefined;
-  groupLeaderboard?: GameCenterLeaderboardRelationshipsGroupLeaderboard | undefined;
+  gameCenterDetail?: GameCenterLeaderboardRelationshipsGameCenterDetail | null | undefined;
+  gameCenterGroup?: GameCenterLeaderboardRelationshipsGameCenterGroup | null | undefined;
+  groupLeaderboard?: GameCenterLeaderboardRelationshipsGroupLeaderboard | null | undefined;
   gameCenterLeaderboardSets?:
     | GameCenterLeaderboardRelationshipsGameCenterLeaderboardSets
+    | null
     | undefined;
-  localizations?: GameCenterLeaderboardRelationshipsLocalizations | undefined;
-  releases?: GameCenterLeaderboardRelationshipsReleases | undefined;
-  activity?: GameCenterLeaderboardRelationshipsActivity | undefined;
-  challenge?: GameCenterLeaderboardRelationshipsChallenge | undefined;
+  localizations?: GameCenterLeaderboardRelationshipsLocalizations | null | undefined;
+  releases?: GameCenterLeaderboardRelationshipsReleases | null | undefined;
+  activity?: GameCenterLeaderboardRelationshipsActivity | null | undefined;
+  challenge?: GameCenterLeaderboardRelationshipsChallenge | null | undefined;
 }
 export interface GameCenterLeaderboard {
   type: GameCenterLeaderboardType;
   id: string;
-  attributes?: GameCenterLeaderboardAttributes | undefined;
-  relationships?: GameCenterLeaderboardRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterLeaderboardAttributes | null | undefined;
+  relationships?: GameCenterLeaderboardRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterChallengeResponseIncludedItem =
   | GameCenterChallengeVersion
@@ -852,7 +879,7 @@ export interface DocumentLinks {
 }
 export interface GameCenterChallengeResponse {
   data: GameCenterChallenge;
-  included?: GameCenterChallengeResponseIncludedList | undefined;
+  included?: GameCenterChallengeResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteGameCenterChallengeRequest {
@@ -1005,13 +1032,13 @@ export type GameCenterChallengeVersionsLinkagesResponseDataList =
   Array<GameCenterChallengeVersionsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface GameCenterChallengeVersionsLinkagesResponse {
   data: GameCenterChallengeVersionsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterChallengeVersionsRequestFieldsGameCenterChallengeVersionsItem =
   | "version"
@@ -1108,53 +1135,53 @@ export interface ListGameCenterChallengeVersionsRequest {
 export type GameCenterChallengeVersionsResponseDataList = Array<GameCenterChallengeVersion>;
 export type GameCenterChallengeImageType = "gameCenterChallengeImages";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type GameCenterChallengeImageAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface GameCenterChallengeImageAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  uploadOperations?: GameCenterChallengeImageAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  uploadOperations?: GameCenterChallengeImageAttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export interface GameCenterChallengeImage {
   type: GameCenterChallengeImageType;
   id: string;
-  attributes?: GameCenterChallengeImageAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterChallengeImageAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterChallengeLocalizationType = "gameCenterChallengeLocalizations";
 export interface GameCenterChallengeLocalizationAttributes {
-  locale?: string | undefined;
-  name?: string | undefined;
-  description?: string | undefined;
+  locale?: string | null | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type GameCenterChallengeLocalizationRelationshipsVersionDataType =
   "gameCenterChallengeVersions";
@@ -1163,7 +1190,7 @@ export interface GameCenterChallengeLocalizationRelationshipsVersionData {
   id: string;
 }
 export interface GameCenterChallengeLocalizationRelationshipsVersion {
-  data?: GameCenterChallengeLocalizationRelationshipsVersionData | undefined;
+  data?: GameCenterChallengeLocalizationRelationshipsVersionData | null | undefined;
 }
 export type GameCenterChallengeLocalizationRelationshipsImageDataType = "gameCenterChallengeImages";
 export interface GameCenterChallengeLocalizationRelationshipsImageData {
@@ -1171,19 +1198,19 @@ export interface GameCenterChallengeLocalizationRelationshipsImageData {
   id: string;
 }
 export interface GameCenterChallengeLocalizationRelationshipsImage {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterChallengeLocalizationRelationshipsImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterChallengeLocalizationRelationshipsImageData | null | undefined;
 }
 export interface GameCenterChallengeLocalizationRelationships {
-  version?: GameCenterChallengeLocalizationRelationshipsVersion | undefined;
-  image?: GameCenterChallengeLocalizationRelationshipsImage | undefined;
+  version?: GameCenterChallengeLocalizationRelationshipsVersion | null | undefined;
+  image?: GameCenterChallengeLocalizationRelationshipsImage | null | undefined;
 }
 export interface GameCenterChallengeLocalization {
   type: GameCenterChallengeLocalizationType;
   id: string;
-  attributes?: GameCenterChallengeLocalizationAttributes | undefined;
-  relationships?: GameCenterChallengeLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterChallengeLocalizationAttributes | null | undefined;
+  relationships?: GameCenterChallengeLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterChallengeVersionReleaseType = "gameCenterChallengeVersionReleases";
 export type GameCenterChallengeVersionReleaseRelationshipsVersionDataType =
@@ -1193,16 +1220,16 @@ export interface GameCenterChallengeVersionReleaseRelationshipsVersionData {
   id: string;
 }
 export interface GameCenterChallengeVersionReleaseRelationshipsVersion {
-  data?: GameCenterChallengeVersionReleaseRelationshipsVersionData | undefined;
+  data?: GameCenterChallengeVersionReleaseRelationshipsVersionData | null | undefined;
 }
 export interface GameCenterChallengeVersionReleaseRelationships {
-  version?: GameCenterChallengeVersionReleaseRelationshipsVersion | undefined;
+  version?: GameCenterChallengeVersionReleaseRelationshipsVersion | null | undefined;
 }
 export interface GameCenterChallengeVersionRelease {
   type: GameCenterChallengeVersionReleaseType;
   id: string;
-  relationships?: GameCenterChallengeVersionReleaseRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  relationships?: GameCenterChallengeVersionReleaseRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterChallengeVersionsResponseIncludedItem =
   | GameCenterChallengeImage
@@ -1213,9 +1240,9 @@ export type GameCenterChallengeVersionsResponseIncludedList =
   Array<GameCenterChallengeVersionsResponseIncludedItem>;
 export interface GameCenterChallengeVersionsResponse {
   data: GameCenterChallengeVersionsResponseDataList;
-  included?: GameCenterChallengeVersionsResponseIncludedList | undefined;
+  included?: GameCenterChallengeVersionsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type SetGameCenterChallengeLeaderboardV2RequestDataType = "gameCenterLeaderboards";
 export interface SetGameCenterChallengeLeaderboardV2RequestData {
@@ -1293,8 +1320,8 @@ export const deleteGameCenterChallenge: API.OperationMethod<
   DeleteGameCenterChallengeError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<DeleteGameCenterChallengeRequest>,
-  output: __S(48, __c6, 0) as any as S.Schema<DeleteGameCenterChallengeResponse>,
+  input: __S(48, __c6, 0) as any as S.Schema<DeleteGameCenterChallengeRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteGameCenterChallengeResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1311,7 +1338,7 @@ export const getGameCenterChallenge: API.OperationMethod<
   GetGameCenterChallengeError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<GetGameCenterChallengeRequest>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetGameCenterChallengeRequest>,
   output: __S(37, __c4, 5) as any as S.Schema<GameCenterChallengeResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1331,8 +1358,8 @@ export const listGameCenterChallengeVersionLinkages: API.PaginatedOperationMetho
   GameCenterChallengeVersionsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(72, __c9, 0) as any as S.Schema<ListGameCenterChallengeVersionLinkagesRequest>,
-    output: __S(73, __c9, 1) as any as S.Schema<GameCenterChallengeVersionsLinkagesResponse>,
+    input: __S(80, __c10, 0) as any as S.Schema<ListGameCenterChallengeVersionLinkagesRequest>,
+    output: __S(81, __c10, 1) as any as S.Schema<GameCenterChallengeVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1360,8 +1387,8 @@ export const listGameCenterChallengeVersions: API.PaginatedOperationMethod<
   GameCenterChallengeVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(92, __c11, 4) as any as S.Schema<ListGameCenterChallengeVersionsRequest>,
-    output: __S(95, __c11, 7) as any as S.Schema<GameCenterChallengeVersionsResponse>,
+    input: __S(100, __c12, 4) as any as S.Schema<ListGameCenterChallengeVersionsRequest>,
+    output: __S(103, __c12, 7) as any as S.Schema<GameCenterChallengeVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1387,8 +1414,8 @@ export const setGameCenterChallengeLeaderboardV2: API.OperationMethod<
   SetGameCenterChallengeLeaderboardV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<SetGameCenterChallengeLeaderboardV2Request>,
-  output: __S(48, __c6, 0) as any as S.Schema<SetGameCenterChallengeLeaderboardV2Response>,
+  input: __S(104, __c13, 0) as any as S.Schema<SetGameCenterChallengeLeaderboardV2Request>,
+  output: __S(56, __c7, 0) as any as S.Schema<SetGameCenterChallengeLeaderboardV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1405,7 +1432,7 @@ export const updateGameCenterChallenge: API.OperationMethod<
   UpdateGameCenterChallengeError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(107, __c13, 3) as any as S.Schema<UpdateGameCenterChallengeRequest>,
+  input: __S(115, __c14, 3) as any as S.Schema<UpdateGameCenterChallengeRequest>,
   output: __S(37, __c4, 5) as any as S.Schema<GameCenterChallengeResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1436,11 +1463,11 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gameCenterDetail: S.optional(__S(24, __c3, 0)),
-          gameCenterGroup: S.optional(__S(24, __c3, 0)),
+          gameCenterDetail: S.optional(__S(40, __c5, 0)),
+          gameCenterGroup: S.optional(__S(40, __c5, 0)),
           versions: S.optional(__S(1, __c0, 1)),
-          leaderboard: S.optional(__S(24, __c3, 0)),
-          leaderboardV2: S.optional(__S(24, __c3, 0)),
+          leaderboard: S.optional(__S(40, __c5, 0)),
+          leaderboardV2: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "CreateGameCenterChallengeRequestDataRelationships" });
     case 3:
@@ -1454,7 +1481,7 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          challenge: S.optional(__S(24, __c3, 0)),
+          challenge: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionInlineCreateRelationships" });
     case 5:
@@ -1496,9 +1523,9 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -1514,37 +1541,35 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8, __c1, 0)),
+          data: S.optional(S.NullOr(__S(8, __c1, 0))),
         }),
-      ).annotate({
-        identifier: "CreateGameCenterChallengeRequestDataRelationshipsGameCenterDetail",
-      });
+      ).annotate({ identifier: "GameCenterChallengeRelationshipsGameCenterDetail" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(25, __c3, 1)),
-          meta: S.optional(__S(18, __c2, 2)),
-          data: S.optional(__S(16, __c2, 0)),
+          links: S.optional(S.NullOr(__S(25, __c3, 1))),
+          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterChallengeRelationshipsVersions" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(25, __c3, 1)),
-          data: S.optional(__S(8, __c1, 0)),
+          links: S.optional(S.NullOr(__S(25, __c3, 1))),
+          data: S.optional(S.NullOr(__S(8, __c1, 0))),
         }),
       ).annotate({ identifier: "GameCenterChallengeRelationshipsLeaderboard" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -1554,21 +1579,21 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          vendorIdentifier: S.optional(S.String),
-          archived: S.optional(S.Boolean),
-          challengeType: S.optional(S.String),
-          repeatable: S.optional(S.Boolean),
+          referenceName: S.optional(S.NullOr(S.String)),
+          vendorIdentifier: S.optional(S.NullOr(S.String)),
+          archived: S.optional(S.NullOr(S.Boolean)),
+          challengeType: S.optional(S.NullOr(S.String)),
+          repeatable: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "GameCenterChallengeAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          gameCenterDetail: S.optional(__S(24, __c3, 0)),
-          gameCenterGroup: S.optional(__S(24, __c3, 0)),
-          versions: S.optional(__S(26, __c3, 2)),
-          leaderboard: S.optional(__S(27, __c3, 3)),
-          leaderboardV2: S.optional(__S(27, __c3, 3)),
+          gameCenterDetail: S.optional(S.NullOr(__S(24, __c3, 0))),
+          gameCenterGroup: S.optional(S.NullOr(__S(24, __c3, 0))),
+          versions: S.optional(S.NullOr(__S(26, __c3, 2))),
+          leaderboard: S.optional(S.NullOr(__S(27, __c3, 3))),
+          leaderboardV2: S.optional(S.NullOr(__S(27, __c3, 3))),
         }),
       ).annotate({ identifier: "GameCenterChallengeRelationships" });
     case 2:
@@ -1576,9 +1601,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(32, __c4, 0)),
-          relationships: S.optional(__S(33, __c4, 1)),
-          links: S.optional(__S(28, __c3, 4)),
+          attributes: S.optional(S.NullOr(__S(32, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(33, __c4, 1))),
+          links: S.optional(S.NullOr(__S(28, __c3, 4))),
         }),
       ).annotate({ identifier: "GameCenterChallenge" });
     case 3:
@@ -1593,7 +1618,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(34, __c4, 2),
-          included: S.optional(__S(35, __c4, 3)),
+          included: S.optional(S.NullOr(__S(35, __c4, 3))),
           links: __S(36, __c4, 4),
         }),
       ).annotate({ identifier: "GameCenterChallengeResponse" });
@@ -1604,12 +1629,24 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          data: S.optional(__S(8, __c1, 0)),
+        }),
+      ).annotate({
+        identifier: "CreateGameCenterChallengeRequestDataRelationshipsGameCenterDetail",
+      });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/gameCenterChallenges/{id}", code: 200 })),
       ).annotate({ identifier: "DeleteGameCenterChallengeRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1617,40 +1654,40 @@ function __c6(j: number): any {
       });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterChallenges]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterDetails]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterGroups]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterChallengeVersions]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterLeaderboards]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[versions]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/gameCenterChallenges/{id}", code: 200 })),
       ).annotate({ identifier: "GetGameCenterChallengeRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1670,22 +1707,10 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(16, __c2, 0),
-          links: __S(80, __c10, 0),
-          meta: S.optional(__S(18, __c2, 2)),
+          links: __S(88, __c11, 0),
+          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionsLinkagesResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c11(j: number): any {
@@ -1693,24 +1718,36 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
-          state: S.optional(S.String),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          version: S.optional(S.NullOr(S.Number)),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(18, __c2, 2)),
-          data: S.optional(__S(16, __c2, 0)),
+          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionRelationshipsReleases" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          challenge: S.optional(__S(24, __c3, 0)),
-          localizations: S.optional(__S(26, __c3, 2)),
-          releases: S.optional(__S(89, __c11, 1)),
-          defaultImage: S.optional(__S(27, __c3, 3)),
+          challenge: S.optional(S.NullOr(__S(24, __c3, 0))),
+          localizations: S.optional(S.NullOr(__S(26, __c3, 2))),
+          releases: S.optional(S.NullOr(__S(97, __c12, 1))),
+          defaultImage: S.optional(S.NullOr(__S(27, __c3, 3))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionRelationships" });
     case 3:
@@ -1718,9 +1755,9 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(88, __c11, 0)),
-          relationships: S.optional(__S(90, __c11, 2)),
-          links: S.optional(__S(28, __c3, 4)),
+          attributes: S.optional(S.NullOr(__S(96, __c12, 0))),
+          relationships: S.optional(S.NullOr(__S(98, __c12, 2))),
+          links: S.optional(S.NullOr(__S(28, __c3, 4))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersion" });
     case 4:
@@ -1728,22 +1765,22 @@ function __c11(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterChallengeVersions]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterChallenges]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterChallengeLocalizations]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterChallengeVersionReleases]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterChallengeImages]": S.optional(
-            __S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
           "limit[releases]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -1752,21 +1789,21 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListGameCenterChallengeVersionsRequest" });
     case 5:
-      return S.Array(__S(91, __c11, 3));
+      return S.Array(__S(99, __c12, 3));
     case 6:
       return S.Array(S.Unknown);
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(93, __c11, 5),
-          included: S.optional(__S(94, __c11, 6)),
-          links: __S(80, __c10, 0),
-          meta: S.optional(__S(18, __c2, 2)),
+          data: __S(101, __c12, 5),
+          included: S.optional(S.NullOr(__S(102, __c12, 6))),
+          links: __S(88, __c11, 0),
+          meta: S.optional(S.NullOr(__S(18, __c2, 2))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1783,7 +1820,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "SetGameCenterChallengeLeaderboardV2Request" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1796,8 +1833,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          leaderboard: S.optional(__S(24, __c3, 0)),
-          leaderboardV2: S.optional(__S(24, __c3, 0)),
+          leaderboard: S.optional(__S(40, __c5, 0)),
+          leaderboardV2: S.optional(__S(40, __c5, 0)),
         }),
       ).annotate({ identifier: "UpdateGameCenterChallengeRequestDataRelationships" });
     case 2:
@@ -1805,15 +1842,15 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(104, __c13, 0)),
-          relationships: S.optional(__S(105, __c13, 1)),
+          attributes: S.optional(__S(112, __c14, 0)),
+          relationships: S.optional(__S(113, __c14, 1)),
         }),
       ).annotate({ identifier: "UpdateGameCenterChallengeRequestData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(106, __c13, 2),
+          data: __S(114, __c14, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/gameCenterChallenges/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateGameCenterChallengeRequest" });
   }

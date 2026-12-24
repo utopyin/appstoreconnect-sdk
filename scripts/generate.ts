@@ -15,6 +15,9 @@ import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const spec: SdkSpec = {
   nullableTrait: "com.distilled.openapi#nullable",
+  // Apple sends an attribute without a value as an explicit null, and the
+  // document only says `nullable` in requests.
+  optionalsNullable: true,
   errorMatchersTrait: "com.distilled.openapi#errorMatchers",
 
   extraBindings: [

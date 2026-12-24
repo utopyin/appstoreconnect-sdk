@@ -50,28 +50,28 @@ export type AnalyticsReportAttributesCategory =
   | "FRAMEWORK_USAGE"
   | "PERFORMANCE";
 export interface AnalyticsReportAttributes {
-  name?: string | undefined;
-  category?: AnalyticsReportAttributesCategory | undefined;
+  name?: string | null | undefined;
+  category?: AnalyticsReportAttributesCategory | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AnalyticsReportRelationshipsInstances {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface AnalyticsReportRelationships {
-  instances?: AnalyticsReportRelationshipsInstances | undefined;
+  instances?: AnalyticsReportRelationshipsInstances | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AnalyticsReport {
   type: AnalyticsReportType;
   id: string;
-  attributes?: AnalyticsReportAttributes | undefined;
-  relationships?: AnalyticsReportRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AnalyticsReportAttributes | null | undefined;
+  relationships?: AnalyticsReportRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -97,13 +97,13 @@ export type AnalyticsReportInstancesLinkagesResponseDataList =
   Array<AnalyticsReportInstancesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -111,7 +111,7 @@ export interface PagingInformation {
 export interface AnalyticsReportInstancesLinkagesResponse {
   data: AnalyticsReportInstancesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAnalyticsReportInstancesRequestFilterGranularityItem =
   | "DAILY"
@@ -149,25 +149,25 @@ export interface ListAnalyticsReportInstancesRequest {
 export type AnalyticsReportInstanceType = "analyticsReportInstances";
 export type AnalyticsReportInstanceAttributesGranularity = "DAILY" | "WEEKLY" | "MONTHLY";
 export interface AnalyticsReportInstanceAttributes {
-  granularity?: AnalyticsReportInstanceAttributesGranularity | undefined;
-  processingDate?: string | undefined;
+  granularity?: AnalyticsReportInstanceAttributesGranularity | null | undefined;
+  processingDate?: string | null | undefined;
 }
 export type AnalyticsReportInstanceRelationshipsSegments = AnalyticsReportRelationshipsInstances;
 export interface AnalyticsReportInstanceRelationships {
-  segments?: AnalyticsReportRelationshipsInstances | undefined;
+  segments?: AnalyticsReportRelationshipsInstances | null | undefined;
 }
 export interface AnalyticsReportInstance {
   type: AnalyticsReportInstanceType;
   id: string;
-  attributes?: AnalyticsReportInstanceAttributes | undefined;
-  relationships?: AnalyticsReportInstanceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AnalyticsReportInstanceAttributes | null | undefined;
+  relationships?: AnalyticsReportInstanceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AnalyticsReportInstancesResponseDataList = Array<AnalyticsReportInstance>;
 export interface AnalyticsReportInstancesResponse {
   data: AnalyticsReportInstancesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetAnalyticsReportError = AppStoreConnectOpError;
 /** [GET /v1/analyticsReports/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-analyticsreports-_id_) */
@@ -260,14 +260,14 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          category: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          category: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AnalyticsReportAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          instances: S.optional(__S(10, __c1, 2)),
+          instances: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AnalyticsReportRelationships" });
     case 3:
@@ -275,9 +275,9 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(1, __c0, 1)),
-          relationships: S.optional(__S(2, __c0, 2)),
-          links: S.optional(__S(11, __c1, 3)),
+          attributes: S.optional(S.NullOr(__S(1, __c0, 1))),
+          relationships: S.optional(S.NullOr(__S(2, __c0, 2))),
+          links: S.optional(S.NullOr(__S(11, __c1, 3))),
         }),
       ).annotate({ identifier: "AnalyticsReport" });
     case 4:
@@ -302,20 +302,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(9, __c1, 1)),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "AnalyticsReportRelationshipsInstances" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -350,7 +350,7 @@ function __c2(j: number): any {
         S.Struct({
           data: __S(18, __c2, 2),
           links: __S(24, __c3, 0),
-          meta: S.optional(__S(26, __c3, 2)),
+          meta: S.optional(S.NullOr(__S(26, __c3, 2))),
         }),
       ).annotate({ identifier: "AnalyticsReportInstancesLinkagesResponse" });
   }
@@ -361,16 +361,16 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -403,14 +403,14 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          granularity: S.optional(S.String),
-          processingDate: S.optional(S.String),
+          granularity: S.optional(S.NullOr(S.String)),
+          processingDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AnalyticsReportInstanceAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          segments: S.optional(__S(10, __c1, 2)),
+          segments: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AnalyticsReportInstanceRelationships" });
     case 4:
@@ -418,9 +418,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(34, __c4, 2)),
-          relationships: S.optional(__S(35, __c4, 3)),
-          links: S.optional(__S(11, __c1, 3)),
+          attributes: S.optional(S.NullOr(__S(34, __c4, 2))),
+          relationships: S.optional(S.NullOr(__S(35, __c4, 3))),
+          links: S.optional(S.NullOr(__S(11, __c1, 3))),
         }),
       ).annotate({ identifier: "AnalyticsReportInstance" });
     case 5:
@@ -430,7 +430,7 @@ function __c4(j: number): any {
         S.Struct({
           data: __S(37, __c4, 5),
           links: __S(24, __c3, 0),
-          meta: S.optional(__S(26, __c3, 2)),
+          meta: S.optional(S.NullOr(__S(26, __c3, 2))),
         }),
       ).annotate({ identifier: "AnalyticsReportInstancesResponse" });
   }

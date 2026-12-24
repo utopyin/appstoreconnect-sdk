@@ -51,12 +51,12 @@ export interface CreateWebhookPingRequest {
 }
 export type WebhookPingType = "webhookPings";
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface WebhookPing {
   type: WebhookPingType;
   id: string;
-  links?: ResourceLinks | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -121,7 +121,7 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 6:
@@ -129,7 +129,7 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          links: S.optional(__S(5, __c0, 5)),
+          links: S.optional(S.NullOr(__S(5, __c0, 5))),
         }),
       ).annotate({ identifier: "WebhookPing" });
     case 7:

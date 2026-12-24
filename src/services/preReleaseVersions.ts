@@ -156,17 +156,17 @@ export interface GetPreReleaseVersionRequest {
 export type PrereleaseVersionType = "preReleaseVersions";
 export type Platform = "IOS" | "MAC_OS" | "TV_OS" | "VISION_OS";
 export interface PrereleaseVersionAttributes {
-  version?: string | undefined;
-  platform?: Platform | undefined;
+  version?: string | null | undefined;
+  platform?: Platform | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -179,9 +179,9 @@ export interface PrereleaseVersionRelationshipsBuildsDataItem {
 export type PrereleaseVersionRelationshipsBuildsDataList =
   Array<PrereleaseVersionRelationshipsBuildsDataItem>;
 export interface PrereleaseVersionRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: PrereleaseVersionRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: PrereleaseVersionRelationshipsBuildsDataList | null | undefined;
 }
 export type PrereleaseVersionRelationshipsAppDataType = "apps";
 export interface PrereleaseVersionRelationshipsAppData {
@@ -189,22 +189,22 @@ export interface PrereleaseVersionRelationshipsAppData {
   id: string;
 }
 export interface PrereleaseVersionRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: PrereleaseVersionRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: PrereleaseVersionRelationshipsAppData | null | undefined;
 }
 export interface PrereleaseVersionRelationships {
-  builds?: PrereleaseVersionRelationshipsBuilds | undefined;
-  app?: PrereleaseVersionRelationshipsApp | undefined;
+  builds?: PrereleaseVersionRelationshipsBuilds | null | undefined;
+  app?: PrereleaseVersionRelationshipsApp | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface PrereleaseVersion {
   type: PrereleaseVersionType;
   id: string;
-  attributes?: PrereleaseVersionAttributes | undefined;
-  relationships?: PrereleaseVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: PrereleaseVersionAttributes | null | undefined;
+  relationships?: PrereleaseVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppType = "apps";
 export type SubscriptionStatusUrlVersion = "V1" | "V2";
@@ -213,22 +213,22 @@ export type AppAttributesContentRightsDeclaration =
   | "USES_THIRD_PARTY_CONTENT";
 export type AppAttributesGroupPurchaseInvitationMode = "APPLE_HOSTED" | "DEVELOPER_HOSTED";
 export interface AppAttributes {
-  accessibilityUrl?: string | undefined;
-  name?: string | undefined;
-  bundleId?: string | undefined;
-  sku?: string | undefined;
-  primaryLocale?: string | undefined;
-  isOrEverWasMadeForKids?: boolean | undefined;
-  subscriptionStatusUrl?: string | undefined;
-  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | undefined;
-  subscriptionStatusUrlForSandbox?: string | undefined;
-  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | undefined;
-  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | undefined;
-  streamlinedPurchasingEnabled?: boolean | undefined;
-  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | undefined;
+  accessibilityUrl?: string | null | undefined;
+  name?: string | null | undefined;
+  bundleId?: string | null | undefined;
+  sku?: string | null | undefined;
+  primaryLocale?: string | null | undefined;
+  isOrEverWasMadeForKids?: boolean | null | undefined;
+  subscriptionStatusUrl?: string | null | undefined;
+  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | null | undefined;
+  subscriptionStatusUrlForSandbox?: string | null | undefined;
+  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | null | undefined;
+  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | null | undefined;
+  streamlinedPurchasingEnabled?: boolean | null | undefined;
+  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | null | undefined;
 }
 export interface AppRelationshipsAccessibilityDeclarations {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type AppRelationshipsAppEncryptionDeclarationsDataItemType = "appEncryptionDeclarations";
 export interface AppRelationshipsAppEncryptionDeclarationsDataItem {
@@ -238,9 +238,9 @@ export interface AppRelationshipsAppEncryptionDeclarationsDataItem {
 export type AppRelationshipsAppEncryptionDeclarationsDataList =
   Array<AppRelationshipsAppEncryptionDeclarationsDataItem>;
 export interface AppRelationshipsAppEncryptionDeclarations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEncryptionDeclarationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEncryptionDeclarationsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreIconDataType = "buildIcons";
 export interface AppRelationshipsAppStoreIconData {
@@ -248,7 +248,7 @@ export interface AppRelationshipsAppStoreIconData {
   id: string;
 }
 export interface AppRelationshipsAppStoreIcon {
-  data?: AppRelationshipsAppStoreIconData | undefined;
+  data?: AppRelationshipsAppStoreIconData | null | undefined;
 }
 export type AppRelationshipsCiProductDataType = "ciProducts";
 export interface AppRelationshipsCiProductData {
@@ -256,8 +256,8 @@ export interface AppRelationshipsCiProductData {
   id: string;
 }
 export interface AppRelationshipsCiProduct {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsCiProductData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsCiProductData | null | undefined;
 }
 export type AppRelationshipsBetaTesters = AppRelationshipsAccessibilityDeclarations;
 export type AppRelationshipsBetaGroupsDataItemType = "betaGroups";
@@ -267,9 +267,9 @@ export interface AppRelationshipsBetaGroupsDataItem {
 }
 export type AppRelationshipsBetaGroupsDataList = Array<AppRelationshipsBetaGroupsDataItem>;
 export interface AppRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionsDataItemType = "appStoreVersions";
 export interface AppRelationshipsAppStoreVersionsDataItem {
@@ -279,9 +279,9 @@ export interface AppRelationshipsAppStoreVersionsDataItem {
 export type AppRelationshipsAppStoreVersionsDataList =
   Array<AppRelationshipsAppStoreVersionsDataItem>;
 export interface AppRelationshipsAppStoreVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionsDataList | null | undefined;
 }
 export type AppRelationshipsAppTags = AppRelationshipsAccessibilityDeclarations;
 export type AppRelationshipsPreReleaseVersionsDataItemType = "preReleaseVersions";
@@ -292,9 +292,9 @@ export interface AppRelationshipsPreReleaseVersionsDataItem {
 export type AppRelationshipsPreReleaseVersionsDataList =
   Array<AppRelationshipsPreReleaseVersionsDataItem>;
 export interface AppRelationshipsPreReleaseVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPreReleaseVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPreReleaseVersionsDataList | null | undefined;
 }
 export type AppRelationshipsBetaAppLocalizationsDataItemType = "betaAppLocalizations";
 export interface AppRelationshipsBetaAppLocalizationsDataItem {
@@ -304,9 +304,9 @@ export interface AppRelationshipsBetaAppLocalizationsDataItem {
 export type AppRelationshipsBetaAppLocalizationsDataList =
   Array<AppRelationshipsBetaAppLocalizationsDataItem>;
 export interface AppRelationshipsBetaAppLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaAppLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaAppLocalizationsDataList | null | undefined;
 }
 export type AppRelationshipsBuildsDataItemType = "builds";
 export interface AppRelationshipsBuildsDataItem {
@@ -315,9 +315,9 @@ export interface AppRelationshipsBuildsDataItem {
 }
 export type AppRelationshipsBuildsDataList = Array<AppRelationshipsBuildsDataItem>;
 export interface AppRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBuildsDataList | null | undefined;
 }
 export type AppRelationshipsBetaLicenseAgreementDataType = "betaLicenseAgreements";
 export interface AppRelationshipsBetaLicenseAgreementData {
@@ -325,8 +325,8 @@ export interface AppRelationshipsBetaLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsBetaLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsBetaAppReviewDetailDataType = "betaAppReviewDetails";
 export interface AppRelationshipsBetaAppReviewDetailData {
@@ -334,8 +334,8 @@ export interface AppRelationshipsBetaAppReviewDetailData {
   id: string;
 }
 export interface AppRelationshipsBetaAppReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaAppReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaAppReviewDetailData | null | undefined;
 }
 export type AppRelationshipsAppInfosDataItemType = "appInfos";
 export interface AppRelationshipsAppInfosDataItem {
@@ -344,9 +344,9 @@ export interface AppRelationshipsAppInfosDataItem {
 }
 export type AppRelationshipsAppInfosDataList = Array<AppRelationshipsAppInfosDataItem>;
 export interface AppRelationshipsAppInfos {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppInfosDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppInfosDataList | null | undefined;
 }
 export type AppRelationshipsAppClipsDataItemType = "appClips";
 export interface AppRelationshipsAppClipsDataItem {
@@ -355,9 +355,9 @@ export interface AppRelationshipsAppClipsDataItem {
 }
 export type AppRelationshipsAppClipsDataList = Array<AppRelationshipsAppClipsDataItem>;
 export interface AppRelationshipsAppClips {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppClipsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppClipsDataList | null | undefined;
 }
 export type AppRelationshipsAppPricePoints = AppRelationshipsAccessibilityDeclarations;
 export type AppRelationshipsEndUserLicenseAgreementDataType = "endUserLicenseAgreements";
@@ -366,8 +366,8 @@ export interface AppRelationshipsEndUserLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsEndUserLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsEndUserLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsEndUserLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsAppPriceSchedule = AppRelationshipsAccessibilityDeclarations;
 export type AppRelationshipsAppAvailabilityV2 = AppRelationshipsAccessibilityDeclarations;
@@ -378,9 +378,9 @@ export interface AppRelationshipsInAppPurchasesDataItem {
 }
 export type AppRelationshipsInAppPurchasesDataList = Array<AppRelationshipsInAppPurchasesDataItem>;
 export interface AppRelationshipsInAppPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGroupsDataItemType = "subscriptionGroups";
 export interface AppRelationshipsSubscriptionGroupsDataItem {
@@ -390,9 +390,9 @@ export interface AppRelationshipsSubscriptionGroupsDataItem {
 export type AppRelationshipsSubscriptionGroupsDataList =
   Array<AppRelationshipsSubscriptionGroupsDataItem>;
 export interface AppRelationshipsSubscriptionGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsSubscriptionGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsSubscriptionGroupsDataList | null | undefined;
 }
 export type AppRelationshipsRetentionMessagesDataItemType = "retentionMessages";
 export interface AppRelationshipsRetentionMessagesDataItem {
@@ -402,9 +402,9 @@ export interface AppRelationshipsRetentionMessagesDataItem {
 export type AppRelationshipsRetentionMessagesDataList =
   Array<AppRelationshipsRetentionMessagesDataItem>;
 export interface AppRelationshipsRetentionMessages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsRetentionMessagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsRetentionMessagesDataList | null | undefined;
 }
 export type AppRelationshipsGameCenterEnabledVersionsDataItemType = "gameCenterEnabledVersions";
 export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
@@ -414,9 +414,9 @@ export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
 export type AppRelationshipsGameCenterEnabledVersionsDataList =
   Array<AppRelationshipsGameCenterEnabledVersionsDataItem>;
 export interface AppRelationshipsGameCenterEnabledVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsGameCenterEnabledVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsGameCenterEnabledVersionsDataList | null | undefined;
 }
 export type AppRelationshipsPerformanceOverviews = AppRelationshipsAccessibilityDeclarations;
 export type AppRelationshipsPerfPowerMetrics = AppRelationshipsAccessibilityDeclarations;
@@ -428,9 +428,9 @@ export interface AppRelationshipsAppCustomProductPagesDataItem {
 export type AppRelationshipsAppCustomProductPagesDataList =
   Array<AppRelationshipsAppCustomProductPagesDataItem>;
 export interface AppRelationshipsAppCustomProductPages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppCustomProductPagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppCustomProductPagesDataList | null | undefined;
 }
 export type AppRelationshipsInAppPurchasesV2DataItemType = "inAppPurchases";
 export interface AppRelationshipsInAppPurchasesV2DataItem {
@@ -440,9 +440,9 @@ export interface AppRelationshipsInAppPurchasesV2DataItem {
 export type AppRelationshipsInAppPurchasesV2DataList =
   Array<AppRelationshipsInAppPurchasesV2DataItem>;
 export interface AppRelationshipsInAppPurchasesV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesV2DataList | null | undefined;
 }
 export type AppRelationshipsPromotedPurchasesDataItemType = "promotedPurchases";
 export interface AppRelationshipsPromotedPurchasesDataItem {
@@ -452,9 +452,9 @@ export interface AppRelationshipsPromotedPurchasesDataItem {
 export type AppRelationshipsPromotedPurchasesDataList =
   Array<AppRelationshipsPromotedPurchasesDataItem>;
 export interface AppRelationshipsPromotedPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPromotedPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPromotedPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsAppEventsDataItemType = "appEvents";
 export interface AppRelationshipsAppEventsDataItem {
@@ -463,9 +463,9 @@ export interface AppRelationshipsAppEventsDataItem {
 }
 export type AppRelationshipsAppEventsDataList = Array<AppRelationshipsAppEventsDataItem>;
 export interface AppRelationshipsAppEvents {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEventsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEventsDataList | null | undefined;
 }
 export type AppRelationshipsReviewSubmissionsDataItemType = "reviewSubmissions";
 export interface AppRelationshipsReviewSubmissionsDataItem {
@@ -475,9 +475,9 @@ export interface AppRelationshipsReviewSubmissionsDataItem {
 export type AppRelationshipsReviewSubmissionsDataList =
   Array<AppRelationshipsReviewSubmissionsDataItem>;
 export interface AppRelationshipsReviewSubmissions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsReviewSubmissionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsReviewSubmissionsDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGracePeriodDataType = "subscriptionGracePeriods";
 export interface AppRelationshipsSubscriptionGracePeriodData {
@@ -485,8 +485,8 @@ export interface AppRelationshipsSubscriptionGracePeriodData {
   id: string;
 }
 export interface AppRelationshipsSubscriptionGracePeriod {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsSubscriptionGracePeriodData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsSubscriptionGracePeriodData | null | undefined;
 }
 export type AppRelationshipsCustomerReviews = AppRelationshipsAccessibilityDeclarations;
 export type AppRelationshipsCustomerReviewSummarizations =
@@ -497,8 +497,8 @@ export interface AppRelationshipsGameCenterDetailData {
   id: string;
 }
 export interface AppRelationshipsGameCenterDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsGameCenterDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsGameCenterDetailData | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionExperimentsV2DataItemType = "appStoreVersionExperiments";
 export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
@@ -508,9 +508,9 @@ export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
 export type AppRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export type AppRelationshipsAlternativeDistributionKey = AppRelationshipsAccessibilityDeclarations;
 export type AppRelationshipsAnalyticsReportRequests = AppRelationshipsAccessibilityDeclarations;
@@ -533,86 +533,86 @@ export interface AppRelationshipsAndroidToIosAppMappingDetailsDataItem {
 export type AppRelationshipsAndroidToIosAppMappingDetailsDataList =
   Array<AppRelationshipsAndroidToIosAppMappingDetailsDataItem>;
 export interface AppRelationshipsAndroidToIosAppMappingDetails {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
 export interface AppRelationships {
-  accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | undefined;
-  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | undefined;
-  appStoreIcon?: AppRelationshipsAppStoreIcon | undefined;
-  ciProduct?: AppRelationshipsCiProduct | undefined;
-  betaTesters?: AppRelationshipsAccessibilityDeclarations | undefined;
-  betaGroups?: AppRelationshipsBetaGroups | undefined;
-  appStoreVersions?: AppRelationshipsAppStoreVersions | undefined;
-  appTags?: AppRelationshipsAccessibilityDeclarations | undefined;
-  preReleaseVersions?: AppRelationshipsPreReleaseVersions | undefined;
-  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | undefined;
-  builds?: AppRelationshipsBuilds | undefined;
-  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | undefined;
-  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | undefined;
-  appInfos?: AppRelationshipsAppInfos | undefined;
-  appClips?: AppRelationshipsAppClips | undefined;
-  appPricePoints?: AppRelationshipsAccessibilityDeclarations | undefined;
-  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | undefined;
-  appPriceSchedule?: AppRelationshipsAccessibilityDeclarations | undefined;
-  appAvailabilityV2?: AppRelationshipsAccessibilityDeclarations | undefined;
-  inAppPurchases?: AppRelationshipsInAppPurchases | undefined;
-  subscriptionGroups?: AppRelationshipsSubscriptionGroups | undefined;
-  retentionMessages?: AppRelationshipsRetentionMessages | undefined;
-  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | undefined;
-  performanceOverviews?: AppRelationshipsAccessibilityDeclarations | undefined;
-  perfPowerMetrics?: AppRelationshipsAccessibilityDeclarations | undefined;
-  appCustomProductPages?: AppRelationshipsAppCustomProductPages | undefined;
-  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | undefined;
-  promotedPurchases?: AppRelationshipsPromotedPurchases | undefined;
-  appEvents?: AppRelationshipsAppEvents | undefined;
-  reviewSubmissions?: AppRelationshipsReviewSubmissions | undefined;
-  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | undefined;
-  customerReviews?: AppRelationshipsAccessibilityDeclarations | undefined;
-  customerReviewSummarizations?: AppRelationshipsAccessibilityDeclarations | undefined;
-  gameCenterDetail?: AppRelationshipsGameCenterDetail | undefined;
-  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | undefined;
-  alternativeDistributionKey?: AppRelationshipsAccessibilityDeclarations | undefined;
-  analyticsReportRequests?: AppRelationshipsAccessibilityDeclarations | undefined;
-  marketplaceSearchDetail?: AppRelationshipsAccessibilityDeclarations | undefined;
-  buildUploads?: AppRelationshipsAccessibilityDeclarations | undefined;
-  backgroundAssets?: AppRelationshipsAccessibilityDeclarations | undefined;
-  assetLibrary?: AppRelationshipsAccessibilityDeclarations | undefined;
-  betaFeedbackScreenshotSubmissions?: AppRelationshipsAccessibilityDeclarations | undefined;
-  betaFeedbackCrashSubmissions?: AppRelationshipsAccessibilityDeclarations | undefined;
-  searchKeywords?: AppRelationshipsAccessibilityDeclarations | undefined;
-  webhooks?: AppRelationshipsAccessibilityDeclarations | undefined;
-  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | undefined;
+  accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
+  appStoreIcon?: AppRelationshipsAppStoreIcon | null | undefined;
+  ciProduct?: AppRelationshipsCiProduct | null | undefined;
+  betaTesters?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  betaGroups?: AppRelationshipsBetaGroups | null | undefined;
+  appStoreVersions?: AppRelationshipsAppStoreVersions | null | undefined;
+  appTags?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  preReleaseVersions?: AppRelationshipsPreReleaseVersions | null | undefined;
+  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | null | undefined;
+  builds?: AppRelationshipsBuilds | null | undefined;
+  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | null | undefined;
+  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | null | undefined;
+  appInfos?: AppRelationshipsAppInfos | null | undefined;
+  appClips?: AppRelationshipsAppClips | null | undefined;
+  appPricePoints?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | null | undefined;
+  appPriceSchedule?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  appAvailabilityV2?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  inAppPurchases?: AppRelationshipsInAppPurchases | null | undefined;
+  subscriptionGroups?: AppRelationshipsSubscriptionGroups | null | undefined;
+  retentionMessages?: AppRelationshipsRetentionMessages | null | undefined;
+  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | null | undefined;
+  performanceOverviews?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  perfPowerMetrics?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  appCustomProductPages?: AppRelationshipsAppCustomProductPages | null | undefined;
+  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | null | undefined;
+  promotedPurchases?: AppRelationshipsPromotedPurchases | null | undefined;
+  appEvents?: AppRelationshipsAppEvents | null | undefined;
+  reviewSubmissions?: AppRelationshipsReviewSubmissions | null | undefined;
+  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | null | undefined;
+  customerReviews?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  customerReviewSummarizations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  gameCenterDetail?: AppRelationshipsGameCenterDetail | null | undefined;
+  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | null | undefined;
+  alternativeDistributionKey?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  analyticsReportRequests?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  marketplaceSearchDetail?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  buildUploads?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  backgroundAssets?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  assetLibrary?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  betaFeedbackScreenshotSubmissions?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  betaFeedbackCrashSubmissions?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
 }
 export interface App {
   type: AppType;
   id: string;
-  attributes?: AppAttributes | undefined;
-  relationships?: AppRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAttributes | null | undefined;
+  relationships?: AppRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildType = "builds";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type BuildAttributesProcessingState = "PROCESSING" | "FAILED" | "INVALID" | "VALID";
 export type BuildAudienceType = "INTERNAL_ONLY" | "APP_STORE_ELIGIBLE";
 export interface BuildAttributes {
-  version?: string | undefined;
-  uploadedDate?: string | undefined;
-  expirationDate?: string | undefined;
-  expired?: boolean | undefined;
-  minOsVersion?: string | undefined;
-  lsMinimumSystemVersion?: string | undefined;
-  computedMinMacOsVersion?: string | undefined;
-  computedMinVisionOsVersion?: string | undefined;
-  iconAssetToken?: ImageAsset | undefined;
-  processingState?: BuildAttributesProcessingState | undefined;
-  buildAudienceType?: BuildAudienceType | undefined;
-  usesNonExemptEncryption?: boolean | undefined;
+  version?: string | null | undefined;
+  uploadedDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  expired?: boolean | null | undefined;
+  minOsVersion?: string | null | undefined;
+  lsMinimumSystemVersion?: string | null | undefined;
+  computedMinMacOsVersion?: string | null | undefined;
+  computedMinVisionOsVersion?: string | null | undefined;
+  iconAssetToken?: ImageAsset | null | undefined;
+  processingState?: BuildAttributesProcessingState | null | undefined;
+  buildAudienceType?: BuildAudienceType | null | undefined;
+  usesNonExemptEncryption?: boolean | null | undefined;
 }
 export type BuildRelationshipsPreReleaseVersionDataType = "preReleaseVersions";
 export interface BuildRelationshipsPreReleaseVersionData {
@@ -620,8 +620,8 @@ export interface BuildRelationshipsPreReleaseVersionData {
   id: string;
 }
 export interface BuildRelationshipsPreReleaseVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsPreReleaseVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsPreReleaseVersionData | null | undefined;
 }
 export type BuildRelationshipsIndividualTestersDataItemType = "betaTesters";
 export interface BuildRelationshipsIndividualTestersDataItem {
@@ -631,9 +631,9 @@ export interface BuildRelationshipsIndividualTestersDataItem {
 export type BuildRelationshipsIndividualTestersDataList =
   Array<BuildRelationshipsIndividualTestersDataItem>;
 export interface BuildRelationshipsIndividualTesters {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIndividualTestersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIndividualTestersDataList | null | undefined;
 }
 export type BuildRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BuildRelationshipsBetaGroupsDataItem {
@@ -642,9 +642,9 @@ export interface BuildRelationshipsBetaGroupsDataItem {
 }
 export type BuildRelationshipsBetaGroupsDataList = Array<BuildRelationshipsBetaGroupsDataItem>;
 export interface BuildRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BuildRelationshipsBetaBuildLocalizationsDataItemType = "betaBuildLocalizations";
 export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
@@ -654,9 +654,9 @@ export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
 export type BuildRelationshipsBetaBuildLocalizationsDataList =
   Array<BuildRelationshipsBetaBuildLocalizationsDataItem>;
 export interface BuildRelationshipsBetaBuildLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaBuildLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaBuildLocalizationsDataList | null | undefined;
 }
 export type BuildRelationshipsAppEncryptionDeclarationDataType = "appEncryptionDeclarations";
 export interface BuildRelationshipsAppEncryptionDeclarationData {
@@ -664,8 +664,8 @@ export interface BuildRelationshipsAppEncryptionDeclarationData {
   id: string;
 }
 export interface BuildRelationshipsAppEncryptionDeclaration {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppEncryptionDeclarationData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppEncryptionDeclarationData | null | undefined;
 }
 export type BuildRelationshipsBetaAppReviewSubmissionDataType = "betaAppReviewSubmissions";
 export interface BuildRelationshipsBetaAppReviewSubmissionData {
@@ -673,8 +673,8 @@ export interface BuildRelationshipsBetaAppReviewSubmissionData {
   id: string;
 }
 export interface BuildRelationshipsBetaAppReviewSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBetaAppReviewSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBetaAppReviewSubmissionData | null | undefined;
 }
 export type BuildRelationshipsAppDataType = "apps";
 export interface BuildRelationshipsAppData {
@@ -682,8 +682,8 @@ export interface BuildRelationshipsAppData {
   id: string;
 }
 export interface BuildRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppData | null | undefined;
 }
 export type BuildRelationshipsBuildBetaDetailDataType = "buildBetaDetails";
 export interface BuildRelationshipsBuildBetaDetailData {
@@ -691,8 +691,8 @@ export interface BuildRelationshipsBuildBetaDetailData {
   id: string;
 }
 export interface BuildRelationshipsBuildBetaDetail {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBuildBetaDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBuildBetaDetailData | null | undefined;
 }
 export type BuildRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface BuildRelationshipsAppStoreVersionData {
@@ -700,8 +700,8 @@ export interface BuildRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface BuildRelationshipsAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppStoreVersionData | null | undefined;
 }
 export type BuildRelationshipsIconsDataItemType = "buildIcons";
 export interface BuildRelationshipsIconsDataItem {
@@ -710,9 +710,9 @@ export interface BuildRelationshipsIconsDataItem {
 }
 export type BuildRelationshipsIconsDataList = Array<BuildRelationshipsIconsDataItem>;
 export interface BuildRelationshipsIcons {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIconsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIconsDataList | null | undefined;
 }
 export type BuildRelationshipsBuildBundlesDataItemType = "buildBundles";
 export interface BuildRelationshipsBuildBundlesDataItem {
@@ -721,8 +721,8 @@ export interface BuildRelationshipsBuildBundlesDataItem {
 }
 export type BuildRelationshipsBuildBundlesDataList = Array<BuildRelationshipsBuildBundlesDataItem>;
 export interface BuildRelationshipsBuildBundles {
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBuildBundlesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBuildBundlesDataList | null | undefined;
 }
 export type BuildRelationshipsBuildUploadDataType = "buildUploads";
 export interface BuildRelationshipsBuildUploadData {
@@ -730,32 +730,32 @@ export interface BuildRelationshipsBuildUploadData {
   id: string;
 }
 export interface BuildRelationshipsBuildUpload {
-  data?: BuildRelationshipsBuildUploadData | undefined;
+  data?: BuildRelationshipsBuildUploadData | null | undefined;
 }
 export type BuildRelationshipsPerfPowerMetrics = AppRelationshipsAccessibilityDeclarations;
 export type BuildRelationshipsDiagnosticSignatures = AppRelationshipsAccessibilityDeclarations;
 export interface BuildRelationships {
-  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | undefined;
-  individualTesters?: BuildRelationshipsIndividualTesters | undefined;
-  betaGroups?: BuildRelationshipsBetaGroups | undefined;
-  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | undefined;
-  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | undefined;
-  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | undefined;
-  app?: BuildRelationshipsApp | undefined;
-  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | undefined;
-  appStoreVersion?: BuildRelationshipsAppStoreVersion | undefined;
-  icons?: BuildRelationshipsIcons | undefined;
-  buildBundles?: BuildRelationshipsBuildBundles | undefined;
-  buildUpload?: BuildRelationshipsBuildUpload | undefined;
-  perfPowerMetrics?: AppRelationshipsAccessibilityDeclarations | undefined;
-  diagnosticSignatures?: AppRelationshipsAccessibilityDeclarations | undefined;
+  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | null | undefined;
+  individualTesters?: BuildRelationshipsIndividualTesters | null | undefined;
+  betaGroups?: BuildRelationshipsBetaGroups | null | undefined;
+  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | null | undefined;
+  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | null | undefined;
+  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | null | undefined;
+  app?: BuildRelationshipsApp | null | undefined;
+  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | null | undefined;
+  appStoreVersion?: BuildRelationshipsAppStoreVersion | null | undefined;
+  icons?: BuildRelationshipsIcons | null | undefined;
+  buildBundles?: BuildRelationshipsBuildBundles | null | undefined;
+  buildUpload?: BuildRelationshipsBuildUpload | null | undefined;
+  perfPowerMetrics?: AppRelationshipsAccessibilityDeclarations | null | undefined;
+  diagnosticSignatures?: AppRelationshipsAccessibilityDeclarations | null | undefined;
 }
 export interface Build {
   type: BuildType;
   id: string;
-  attributes?: BuildAttributes | undefined;
-  relationships?: BuildRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildAttributes | null | undefined;
+  relationships?: BuildRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type PrereleaseVersionResponseIncludedItem = App | Build;
 export type PrereleaseVersionResponseIncludedList = Array<PrereleaseVersionResponseIncludedItem>;
@@ -764,7 +764,7 @@ export interface DocumentLinks {
 }
 export interface PrereleaseVersionResponse {
   data: PrereleaseVersion;
-  included?: PrereleaseVersionResponseIncludedList | undefined;
+  included?: PrereleaseVersionResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetPreReleaseVersionAppRequestFieldsAppsItem =
@@ -836,21 +836,21 @@ export interface GetPreReleaseVersionAppRequest {
   /** the fields to include for returned resources of type apps */
   "fields[apps]"?: GetPreReleaseVersionAppRequestFieldsAppsList | undefined;
 }
-export interface AppWithoutIncludesResponse {
-  data: App;
+export interface GetPreReleaseVersionAppResponse {
+  data: App | null;
   links: DocumentLinks;
 }
 export interface GetPreReleaseVersionAppLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type PrereleaseVersionAppLinkageResponseDataType = "apps";
-export interface PrereleaseVersionAppLinkageResponseData {
-  type: PrereleaseVersionAppLinkageResponseDataType;
+export type GetPreReleaseVersionAppLinkageResponseDataType = "apps";
+export interface GetPreReleaseVersionAppLinkageResponseData {
+  type: GetPreReleaseVersionAppLinkageResponseDataType;
   id: string;
 }
-export interface PrereleaseVersionAppLinkageResponse {
-  data: PrereleaseVersionAppLinkageResponseData;
+export interface GetPreReleaseVersionAppLinkageResponse {
+  data: GetPreReleaseVersionAppLinkageResponseData | null;
   links: DocumentLinks;
 }
 export interface ListPreReleaseVersionBuildLinkagesRequest {
@@ -870,13 +870,13 @@ export type PrereleaseVersionBuildsLinkagesResponseDataList =
   Array<PrereleaseVersionBuildsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PrereleaseVersionBuildsLinkagesResponse {
   data: PrereleaseVersionBuildsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListPreReleaseVersionBuildsRequestFieldsBuildsItem =
   | "version"
@@ -922,7 +922,7 @@ export type BuildsWithoutIncludesResponseDataList = Array<Build>;
 export interface BuildsWithoutIncludesResponse {
   data: BuildsWithoutIncludesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListPreReleaseVersionsRequestFilterBuildsBuildAudienceTypeItem =
   | "INTERNAL_ONLY"
@@ -1105,9 +1105,9 @@ export type PreReleaseVersionsResponseIncludedItem = App | Build;
 export type PreReleaseVersionsResponseIncludedList = Array<PreReleaseVersionsResponseIncludedItem>;
 export interface PreReleaseVersionsResponse {
   data: PreReleaseVersionsResponseDataList;
-  included?: PreReleaseVersionsResponseIncludedList | undefined;
+  included?: PreReleaseVersionsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetPreReleaseVersionError = AppStoreConnectOpError;
 /** [GET /v1/preReleaseVersions/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-prereleaseversions-_id_) */
@@ -1131,12 +1131,12 @@ export type GetPreReleaseVersionAppError = AppStoreConnectOpError;
 /** [GET /v1/preReleaseVersions/{id}/app](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-prereleaseversions-_id_-app) */
 export const getPreReleaseVersionApp: API.OperationMethod<
   GetPreReleaseVersionAppRequest,
-  AppWithoutIncludesResponse,
+  GetPreReleaseVersionAppResponse,
   GetPreReleaseVersionAppError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(51, __c6, 3) as any as S.Schema<GetPreReleaseVersionAppRequest>,
-  output: __S(52, __c6, 4) as any as S.Schema<AppWithoutIncludesResponse>,
+  output: __S(52, __c6, 4) as any as S.Schema<GetPreReleaseVersionAppResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1149,12 +1149,12 @@ export type GetPreReleaseVersionAppLinkageError = AppStoreConnectOpError;
 /** [GET /v1/preReleaseVersions/{id}/relationships/app](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-prereleaseversions-_id_-relationships-app) */
 export const getPreReleaseVersionAppLinkage: API.OperationMethod<
   GetPreReleaseVersionAppLinkageRequest,
-  PrereleaseVersionAppLinkageResponse,
+  GetPreReleaseVersionAppLinkageResponse,
   GetPreReleaseVersionAppLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<GetPreReleaseVersionAppLinkageRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<PrereleaseVersionAppLinkageResponse>,
+  output: __S(65, __c8, 1) as any as S.Schema<GetPreReleaseVersionAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1272,7 +1272,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(42, __c5, 2),
-          included: S.optional(__S(1, __c0, 1)),
+          included: S.optional(S.NullOr(__S(1, __c0, 1))),
           links: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "PrereleaseVersionResponse" });
@@ -1304,9 +1304,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -1326,29 +1326,29 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c4, 1)),
-          meta: S.optional(__S(25, __c3, 1)),
-          data: S.optional(__S(26, __c3, 2)),
+          links: S.optional(S.NullOr(__S(33, __c4, 1))),
+          meta: S.optional(S.NullOr(__S(25, __c3, 1))),
+          data: S.optional(S.NullOr(__S(26, __c3, 2))),
         }),
       ).annotate({ identifier: "PrereleaseVersionRelationshipsBuilds" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c4, 1)),
-          data: S.optional(__S(16, __c2, 0)),
+          links: S.optional(S.NullOr(__S(33, __c4, 1))),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "PrereleaseVersionRelationshipsApp" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -1358,15 +1358,15 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          platform: S.optional(S.String),
+          version: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PrereleaseVersionAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          builds: S.optional(__S(34, __c4, 2)),
-          app: S.optional(__S(35, __c4, 3)),
+          builds: S.optional(S.NullOr(__S(34, __c4, 2))),
+          app: S.optional(S.NullOr(__S(35, __c4, 3))),
         }),
       ).annotate({ identifier: "PrereleaseVersionRelationships" });
     case 2:
@@ -1374,9 +1374,9 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(40, __c5, 0)),
-          relationships: S.optional(__S(41, __c5, 1)),
-          links: S.optional(__S(36, __c4, 4)),
+          attributes: S.optional(S.NullOr(__S(40, __c5, 0))),
+          relationships: S.optional(S.NullOr(__S(41, __c5, 1))),
+          links: S.optional(S.NullOr(__S(36, __c4, 4))),
         }),
       ).annotate({ identifier: "PrereleaseVersion" });
   }
@@ -1386,70 +1386,70 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          accessibilityUrl: S.optional(S.String),
-          name: S.optional(S.String),
-          bundleId: S.optional(S.String),
-          sku: S.optional(S.String),
-          primaryLocale: S.optional(S.String),
-          isOrEverWasMadeForKids: S.optional(S.Boolean),
-          subscriptionStatusUrl: S.optional(S.String),
-          subscriptionStatusUrlVersion: S.optional(S.String),
-          subscriptionStatusUrlForSandbox: S.optional(S.String),
-          subscriptionStatusUrlVersionForSandbox: S.optional(S.String),
-          contentRightsDeclaration: S.optional(S.String),
-          streamlinedPurchasingEnabled: S.optional(S.Boolean),
-          groupPurchaseInvitationMode: S.optional(S.String),
+          accessibilityUrl: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          bundleId: S.optional(S.NullOr(S.String)),
+          sku: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          isOrEverWasMadeForKids: S.optional(S.NullOr(S.Boolean)),
+          subscriptionStatusUrl: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersion: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlForSandbox: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersionForSandbox: S.optional(S.NullOr(S.String)),
+          contentRightsDeclaration: S.optional(S.NullOr(S.String)),
+          streamlinedPurchasingEnabled: S.optional(S.NullOr(S.Boolean)),
+          groupPurchaseInvitationMode: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessibilityDeclarations: S.optional(__S(56, __c7, 0)),
-          appEncryptionDeclarations: S.optional(__S(34, __c4, 2)),
-          appStoreIcon: S.optional(__S(57, __c7, 1)),
-          ciProduct: S.optional(__S(35, __c4, 3)),
-          betaTesters: S.optional(__S(56, __c7, 0)),
-          betaGroups: S.optional(__S(34, __c4, 2)),
-          appStoreVersions: S.optional(__S(34, __c4, 2)),
-          appTags: S.optional(__S(56, __c7, 0)),
-          preReleaseVersions: S.optional(__S(34, __c4, 2)),
-          betaAppLocalizations: S.optional(__S(34, __c4, 2)),
-          builds: S.optional(__S(34, __c4, 2)),
-          betaLicenseAgreement: S.optional(__S(35, __c4, 3)),
-          betaAppReviewDetail: S.optional(__S(35, __c4, 3)),
-          appInfos: S.optional(__S(34, __c4, 2)),
-          appClips: S.optional(__S(34, __c4, 2)),
-          appPricePoints: S.optional(__S(56, __c7, 0)),
-          endUserLicenseAgreement: S.optional(__S(35, __c4, 3)),
-          appPriceSchedule: S.optional(__S(56, __c7, 0)),
-          appAvailabilityV2: S.optional(__S(56, __c7, 0)),
-          inAppPurchases: S.optional(__S(34, __c4, 2)),
-          subscriptionGroups: S.optional(__S(34, __c4, 2)),
-          retentionMessages: S.optional(__S(34, __c4, 2)),
-          gameCenterEnabledVersions: S.optional(__S(34, __c4, 2)),
-          performanceOverviews: S.optional(__S(56, __c7, 0)),
-          perfPowerMetrics: S.optional(__S(56, __c7, 0)),
-          appCustomProductPages: S.optional(__S(34, __c4, 2)),
-          inAppPurchasesV2: S.optional(__S(34, __c4, 2)),
-          promotedPurchases: S.optional(__S(34, __c4, 2)),
-          appEvents: S.optional(__S(34, __c4, 2)),
-          reviewSubmissions: S.optional(__S(34, __c4, 2)),
-          subscriptionGracePeriod: S.optional(__S(35, __c4, 3)),
-          customerReviews: S.optional(__S(56, __c7, 0)),
-          customerReviewSummarizations: S.optional(__S(56, __c7, 0)),
-          gameCenterDetail: S.optional(__S(35, __c4, 3)),
-          appStoreVersionExperimentsV2: S.optional(__S(34, __c4, 2)),
-          alternativeDistributionKey: S.optional(__S(56, __c7, 0)),
-          analyticsReportRequests: S.optional(__S(56, __c7, 0)),
-          marketplaceSearchDetail: S.optional(__S(56, __c7, 0)),
-          buildUploads: S.optional(__S(56, __c7, 0)),
-          backgroundAssets: S.optional(__S(56, __c7, 0)),
-          assetLibrary: S.optional(__S(56, __c7, 0)),
-          betaFeedbackScreenshotSubmissions: S.optional(__S(56, __c7, 0)),
-          betaFeedbackCrashSubmissions: S.optional(__S(56, __c7, 0)),
-          searchKeywords: S.optional(__S(56, __c7, 0)),
-          webhooks: S.optional(__S(56, __c7, 0)),
-          androidToIosAppMappingDetails: S.optional(__S(34, __c4, 2)),
+          accessibilityDeclarations: S.optional(S.NullOr(__S(56, __c7, 0))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(34, __c4, 2))),
+          appStoreIcon: S.optional(S.NullOr(__S(57, __c7, 1))),
+          ciProduct: S.optional(S.NullOr(__S(35, __c4, 3))),
+          betaTesters: S.optional(S.NullOr(__S(56, __c7, 0))),
+          betaGroups: S.optional(S.NullOr(__S(34, __c4, 2))),
+          appStoreVersions: S.optional(S.NullOr(__S(34, __c4, 2))),
+          appTags: S.optional(S.NullOr(__S(56, __c7, 0))),
+          preReleaseVersions: S.optional(S.NullOr(__S(34, __c4, 2))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(34, __c4, 2))),
+          builds: S.optional(S.NullOr(__S(34, __c4, 2))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(35, __c4, 3))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(35, __c4, 3))),
+          appInfos: S.optional(S.NullOr(__S(34, __c4, 2))),
+          appClips: S.optional(S.NullOr(__S(34, __c4, 2))),
+          appPricePoints: S.optional(S.NullOr(__S(56, __c7, 0))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(35, __c4, 3))),
+          appPriceSchedule: S.optional(S.NullOr(__S(56, __c7, 0))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(56, __c7, 0))),
+          inAppPurchases: S.optional(S.NullOr(__S(34, __c4, 2))),
+          subscriptionGroups: S.optional(S.NullOr(__S(34, __c4, 2))),
+          retentionMessages: S.optional(S.NullOr(__S(34, __c4, 2))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(34, __c4, 2))),
+          performanceOverviews: S.optional(S.NullOr(__S(56, __c7, 0))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(56, __c7, 0))),
+          appCustomProductPages: S.optional(S.NullOr(__S(34, __c4, 2))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(34, __c4, 2))),
+          promotedPurchases: S.optional(S.NullOr(__S(34, __c4, 2))),
+          appEvents: S.optional(S.NullOr(__S(34, __c4, 2))),
+          reviewSubmissions: S.optional(S.NullOr(__S(34, __c4, 2))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(35, __c4, 3))),
+          customerReviews: S.optional(S.NullOr(__S(56, __c7, 0))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(56, __c7, 0))),
+          gameCenterDetail: S.optional(S.NullOr(__S(35, __c4, 3))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(34, __c4, 2))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(56, __c7, 0))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(56, __c7, 0))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(56, __c7, 0))),
+          buildUploads: S.optional(S.NullOr(__S(56, __c7, 0))),
+          backgroundAssets: S.optional(S.NullOr(__S(56, __c7, 0))),
+          assetLibrary: S.optional(S.NullOr(__S(56, __c7, 0))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(56, __c7, 0))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(56, __c7, 0))),
+          searchKeywords: S.optional(S.NullOr(__S(56, __c7, 0))),
+          webhooks: S.optional(S.NullOr(__S(56, __c7, 0))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(34, __c4, 2))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 2:
@@ -1457,9 +1457,9 @@ function __c6(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(48, __c6, 0)),
-          relationships: S.optional(__S(49, __c6, 1)),
-          links: S.optional(__S(36, __c4, 4)),
+          attributes: S.optional(S.NullOr(__S(48, __c6, 0))),
+          relationships: S.optional(S.NullOr(__S(49, __c6, 1))),
+          links: S.optional(S.NullOr(__S(36, __c4, 4))),
         }),
       ).annotate({ identifier: "App" });
     case 3:
@@ -1472,10 +1472,10 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(50, __c6, 2),
+          data: S.NullOr(__S(50, __c6, 2)),
           links: __S(8, __c1, 0),
         }),
-      ).annotate({ identifier: "AppWithoutIncludesResponse" });
+      ).annotate({ identifier: "GetPreReleaseVersionAppResponse" });
   }
 }
 function __c7(j: number): any {
@@ -1483,13 +1483,13 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c4, 1)),
+          links: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "AppRelationshipsAccessibilityDeclarations" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c2, 0)),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "AppRelationshipsAppStoreIcon" });
   }
@@ -1511,10 +1511,10 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
+          data: S.NullOr(__S(16, __c2, 0)),
           links: __S(8, __c1, 0),
         }),
-      ).annotate({ identifier: "PrereleaseVersionAppLinkageResponse" });
+      ).annotate({ identifier: "GetPreReleaseVersionAppLinkageResponse" });
   }
 }
 function __c9(j: number): any {
@@ -1538,7 +1538,7 @@ function __c9(j: number): any {
         S.Struct({
           data: __S(26, __c3, 2),
           links: __S(80, __c10, 0),
-          meta: S.optional(__S(25, __c3, 1)),
+          meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "PrereleaseVersionBuildsLinkagesResponse" });
   }
@@ -1549,8 +1549,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -1560,52 +1560,52 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          uploadedDate: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          expired: S.optional(S.Boolean),
-          minOsVersion: S.optional(S.String),
-          lsMinimumSystemVersion: S.optional(S.String),
-          computedMinMacOsVersion: S.optional(S.String),
-          computedMinVisionOsVersion: S.optional(S.String),
-          iconAssetToken: S.optional(__S(88, __c11, 0)),
-          processingState: S.optional(S.String),
-          buildAudienceType: S.optional(S.String),
-          usesNonExemptEncryption: S.optional(S.Boolean),
+          version: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          expired: S.optional(S.NullOr(S.Boolean)),
+          minOsVersion: S.optional(S.NullOr(S.String)),
+          lsMinimumSystemVersion: S.optional(S.NullOr(S.String)),
+          computedMinMacOsVersion: S.optional(S.NullOr(S.String)),
+          computedMinVisionOsVersion: S.optional(S.NullOr(S.String)),
+          iconAssetToken: S.optional(S.NullOr(__S(88, __c11, 0))),
+          processingState: S.optional(S.NullOr(S.String)),
+          buildAudienceType: S.optional(S.NullOr(S.String)),
+          usesNonExemptEncryption: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "BuildAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(25, __c3, 1)),
-          data: S.optional(__S(26, __c3, 2)),
+          meta: S.optional(S.NullOr(__S(25, __c3, 1))),
+          data: S.optional(S.NullOr(__S(26, __c3, 2))),
         }),
       ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          preReleaseVersion: S.optional(__S(35, __c4, 3)),
-          individualTesters: S.optional(__S(34, __c4, 2)),
-          betaGroups: S.optional(__S(34, __c4, 2)),
-          betaBuildLocalizations: S.optional(__S(34, __c4, 2)),
-          appEncryptionDeclaration: S.optional(__S(35, __c4, 3)),
-          betaAppReviewSubmission: S.optional(__S(35, __c4, 3)),
-          app: S.optional(__S(35, __c4, 3)),
-          buildBetaDetail: S.optional(__S(35, __c4, 3)),
-          appStoreVersion: S.optional(__S(35, __c4, 3)),
-          icons: S.optional(__S(34, __c4, 2)),
-          buildBundles: S.optional(__S(90, __c11, 2)),
-          buildUpload: S.optional(__S(57, __c7, 1)),
-          perfPowerMetrics: S.optional(__S(56, __c7, 0)),
-          diagnosticSignatures: S.optional(__S(56, __c7, 0)),
+          preReleaseVersion: S.optional(S.NullOr(__S(35, __c4, 3))),
+          individualTesters: S.optional(S.NullOr(__S(34, __c4, 2))),
+          betaGroups: S.optional(S.NullOr(__S(34, __c4, 2))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(34, __c4, 2))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(35, __c4, 3))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(35, __c4, 3))),
+          app: S.optional(S.NullOr(__S(35, __c4, 3))),
+          buildBetaDetail: S.optional(S.NullOr(__S(35, __c4, 3))),
+          appStoreVersion: S.optional(S.NullOr(__S(35, __c4, 3))),
+          icons: S.optional(S.NullOr(__S(34, __c4, 2))),
+          buildBundles: S.optional(S.NullOr(__S(90, __c11, 2))),
+          buildUpload: S.optional(S.NullOr(__S(57, __c7, 1))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(56, __c7, 0))),
+          diagnosticSignatures: S.optional(S.NullOr(__S(56, __c7, 0))),
         }),
       ).annotate({ identifier: "BuildRelationships" });
     case 4:
@@ -1613,9 +1613,9 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(89, __c11, 1)),
-          relationships: S.optional(__S(91, __c11, 3)),
-          links: S.optional(__S(36, __c4, 4)),
+          attributes: S.optional(S.NullOr(__S(89, __c11, 1))),
+          relationships: S.optional(S.NullOr(__S(91, __c11, 3))),
+          links: S.optional(S.NullOr(__S(36, __c4, 4))),
         }),
       ).annotate({ identifier: "Build" });
     case 5:
@@ -1634,7 +1634,7 @@ function __c11(j: number): any {
         S.Struct({
           data: __S(94, __c11, 6),
           links: __S(80, __c10, 0),
-          meta: S.optional(__S(25, __c3, 1)),
+          meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "BuildsWithoutIncludesResponse" });
   }
@@ -1682,9 +1682,9 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(98, __c12, 2),
-          included: S.optional(__S(99, __c12, 3)),
+          included: S.optional(S.NullOr(__S(99, __c12, 3))),
           links: __S(80, __c10, 0),
-          meta: S.optional(__S(25, __c3, 1)),
+          meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "PreReleaseVersionsResponse" });
   }

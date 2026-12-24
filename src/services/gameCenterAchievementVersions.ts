@@ -67,8 +67,8 @@ export type GameCenterVersionState =
   | "LIVE"
   | "REPLACED_WITH_NEW_VERSION";
 export interface GameCenterAchievementVersionV2Attributes {
-  version?: number | undefined;
-  state?: GameCenterVersionState | undefined;
+  version?: number | null | undefined;
+  state?: GameCenterVersionState | null | undefined;
 }
 export type GameCenterAchievementVersionV2RelationshipsAchievementDataType =
   "gameCenterAchievements";
@@ -77,16 +77,16 @@ export interface GameCenterAchievementVersionV2RelationshipsAchievementData {
   id: string;
 }
 export interface GameCenterAchievementVersionV2RelationshipsAchievement {
-  data?: GameCenterAchievementVersionV2RelationshipsAchievementData | undefined;
+  data?: GameCenterAchievementVersionV2RelationshipsAchievementData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -100,30 +100,30 @@ export interface GameCenterAchievementVersionV2RelationshipsLocalizationsDataIte
 export type GameCenterAchievementVersionV2RelationshipsLocalizationsDataList =
   Array<GameCenterAchievementVersionV2RelationshipsLocalizationsDataItem>;
 export interface GameCenterAchievementVersionV2RelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterAchievementVersionV2RelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterAchievementVersionV2RelationshipsLocalizationsDataList | null | undefined;
 }
 export interface GameCenterAchievementVersionV2Relationships {
-  achievement?: GameCenterAchievementVersionV2RelationshipsAchievement | undefined;
-  localizations?: GameCenterAchievementVersionV2RelationshipsLocalizations | undefined;
+  achievement?: GameCenterAchievementVersionV2RelationshipsAchievement | null | undefined;
+  localizations?: GameCenterAchievementVersionV2RelationshipsLocalizations | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface GameCenterAchievementVersionV2 {
   type: GameCenterAchievementVersionV2Type;
   id: string;
-  attributes?: GameCenterAchievementVersionV2Attributes | undefined;
-  relationships?: GameCenterAchievementVersionV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAchievementVersionV2Attributes | null | undefined;
+  relationships?: GameCenterAchievementVersionV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterAchievementLocalizationV2Type = "gameCenterAchievementLocalizations";
 export interface GameCenterAchievementLocalizationV2Attributes {
-  locale?: string | undefined;
-  name?: string | undefined;
-  beforeEarnedDescription?: string | undefined;
-  afterEarnedDescription?: string | undefined;
+  locale?: string | null | undefined;
+  name?: string | null | undefined;
+  beforeEarnedDescription?: string | null | undefined;
+  afterEarnedDescription?: string | null | undefined;
 }
 export type GameCenterAchievementLocalizationV2RelationshipsVersionDataType =
   "gameCenterAchievementVersions";
@@ -132,7 +132,7 @@ export interface GameCenterAchievementLocalizationV2RelationshipsVersionData {
   id: string;
 }
 export interface GameCenterAchievementLocalizationV2RelationshipsVersion {
-  data?: GameCenterAchievementLocalizationV2RelationshipsVersionData | undefined;
+  data?: GameCenterAchievementLocalizationV2RelationshipsVersionData | null | undefined;
 }
 export type GameCenterAchievementLocalizationV2RelationshipsImageDataType =
   "gameCenterAchievementImages";
@@ -141,30 +141,30 @@ export interface GameCenterAchievementLocalizationV2RelationshipsImageData {
   id: string;
 }
 export interface GameCenterAchievementLocalizationV2RelationshipsImage {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterAchievementLocalizationV2RelationshipsImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterAchievementLocalizationV2RelationshipsImageData | null | undefined;
 }
 export interface GameCenterAchievementLocalizationV2Relationships {
-  version?: GameCenterAchievementLocalizationV2RelationshipsVersion | undefined;
-  image?: GameCenterAchievementLocalizationV2RelationshipsImage | undefined;
+  version?: GameCenterAchievementLocalizationV2RelationshipsVersion | null | undefined;
+  image?: GameCenterAchievementLocalizationV2RelationshipsImage | null | undefined;
 }
 export interface GameCenterAchievementLocalizationV2 {
   type: GameCenterAchievementLocalizationV2Type;
   id: string;
-  attributes?: GameCenterAchievementLocalizationV2Attributes | undefined;
-  relationships?: GameCenterAchievementLocalizationV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAchievementLocalizationV2Attributes | null | undefined;
+  relationships?: GameCenterAchievementLocalizationV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterAchievementV2Type = "gameCenterAchievements";
 export type StringToStringMap = { [key: string]: string | undefined };
 export interface GameCenterAchievementV2Attributes {
-  referenceName?: string | undefined;
-  vendorIdentifier?: string | undefined;
-  points?: number | undefined;
-  showBeforeEarned?: boolean | undefined;
-  repeatable?: boolean | undefined;
-  archived?: boolean | undefined;
-  activityProperties?: StringToStringMap | undefined;
+  referenceName?: string | null | undefined;
+  vendorIdentifier?: string | null | undefined;
+  points?: number | null | undefined;
+  showBeforeEarned?: boolean | null | undefined;
+  repeatable?: boolean | null | undefined;
+  archived?: boolean | null | undefined;
+  activityProperties?: StringToStringMap | null | undefined;
 }
 export type GameCenterAchievementV2RelationshipsGameCenterDetailDataType = "gameCenterDetails";
 export interface GameCenterAchievementV2RelationshipsGameCenterDetailData {
@@ -172,7 +172,7 @@ export interface GameCenterAchievementV2RelationshipsGameCenterDetailData {
   id: string;
 }
 export interface GameCenterAchievementV2RelationshipsGameCenterDetail {
-  data?: GameCenterAchievementV2RelationshipsGameCenterDetailData | undefined;
+  data?: GameCenterAchievementV2RelationshipsGameCenterDetailData | null | undefined;
 }
 export type GameCenterAchievementV2RelationshipsGameCenterGroupDataType = "gameCenterGroups";
 export interface GameCenterAchievementV2RelationshipsGameCenterGroupData {
@@ -180,7 +180,7 @@ export interface GameCenterAchievementV2RelationshipsGameCenterGroupData {
   id: string;
 }
 export interface GameCenterAchievementV2RelationshipsGameCenterGroup {
-  data?: GameCenterAchievementV2RelationshipsGameCenterGroupData | undefined;
+  data?: GameCenterAchievementV2RelationshipsGameCenterGroupData | null | undefined;
 }
 export type GameCenterAchievementV2RelationshipsActivityDataType = "gameCenterActivities";
 export interface GameCenterAchievementV2RelationshipsActivityData {
@@ -188,8 +188,8 @@ export interface GameCenterAchievementV2RelationshipsActivityData {
   id: string;
 }
 export interface GameCenterAchievementV2RelationshipsActivity {
-  links?: RelationshipLinks | undefined;
-  data?: GameCenterAchievementV2RelationshipsActivityData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: GameCenterAchievementV2RelationshipsActivityData | null | undefined;
 }
 export type GameCenterAchievementV2RelationshipsVersionsDataItemType =
   "gameCenterAchievementVersions";
@@ -200,22 +200,22 @@ export interface GameCenterAchievementV2RelationshipsVersionsDataItem {
 export type GameCenterAchievementV2RelationshipsVersionsDataList =
   Array<GameCenterAchievementV2RelationshipsVersionsDataItem>;
 export interface GameCenterAchievementV2RelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterAchievementV2RelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterAchievementV2RelationshipsVersionsDataList | null | undefined;
 }
 export interface GameCenterAchievementV2Relationships {
-  gameCenterDetail?: GameCenterAchievementV2RelationshipsGameCenterDetail | undefined;
-  gameCenterGroup?: GameCenterAchievementV2RelationshipsGameCenterGroup | undefined;
-  activity?: GameCenterAchievementV2RelationshipsActivity | undefined;
-  versions?: GameCenterAchievementV2RelationshipsVersions | undefined;
+  gameCenterDetail?: GameCenterAchievementV2RelationshipsGameCenterDetail | null | undefined;
+  gameCenterGroup?: GameCenterAchievementV2RelationshipsGameCenterGroup | null | undefined;
+  activity?: GameCenterAchievementV2RelationshipsActivity | null | undefined;
+  versions?: GameCenterAchievementV2RelationshipsVersions | null | undefined;
 }
 export interface GameCenterAchievementV2 {
   type: GameCenterAchievementV2Type;
   id: string;
-  attributes?: GameCenterAchievementV2Attributes | undefined;
-  relationships?: GameCenterAchievementV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAchievementV2Attributes | null | undefined;
+  relationships?: GameCenterAchievementV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterAchievementVersionV2ResponseIncludedItem =
   | GameCenterAchievementLocalizationV2
@@ -227,7 +227,7 @@ export interface DocumentLinks {
 }
 export interface GameCenterAchievementVersionV2Response {
   data: GameCenterAchievementVersionV2;
-  included?: GameCenterAchievementVersionV2ResponseIncludedList | undefined;
+  included?: GameCenterAchievementVersionV2ResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetGameCenterAchievementVersionV2RequestFieldsGameCenterAchievementVersionsItem =
@@ -307,13 +307,13 @@ export type GameCenterAchievementVersionV2LocalizationsLinkagesResponseDataList 
   Array<GameCenterAchievementVersionV2LocalizationsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface GameCenterAchievementVersionV2LocalizationsLinkagesResponse {
   data: GameCenterAchievementVersionV2LocalizationsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterAchievementVersionV2LocalizationsRequestFieldsGameCenterAchievementLocalizationsItem =
   | "locale"
@@ -379,41 +379,41 @@ export type GameCenterAchievementLocalizationsV2ResponseDataList =
   Array<GameCenterAchievementLocalizationV2>;
 export type GameCenterAchievementImageV2Type = "gameCenterAchievementImages";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type GameCenterAchievementImageV2AttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface GameCenterAchievementImageV2Attributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  uploadOperations?: GameCenterAchievementImageV2AttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  uploadOperations?: GameCenterAchievementImageV2AttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export type GameCenterAchievementImageV2RelationshipsLocalizationDataType =
   "gameCenterAchievementLocalizations";
@@ -422,17 +422,17 @@ export interface GameCenterAchievementImageV2RelationshipsLocalizationData {
   id: string;
 }
 export interface GameCenterAchievementImageV2RelationshipsLocalization {
-  data?: GameCenterAchievementImageV2RelationshipsLocalizationData | undefined;
+  data?: GameCenterAchievementImageV2RelationshipsLocalizationData | null | undefined;
 }
 export interface GameCenterAchievementImageV2Relationships {
-  localization?: GameCenterAchievementImageV2RelationshipsLocalization | undefined;
+  localization?: GameCenterAchievementImageV2RelationshipsLocalization | null | undefined;
 }
 export interface GameCenterAchievementImageV2 {
   type: GameCenterAchievementImageV2Type;
   id: string;
-  attributes?: GameCenterAchievementImageV2Attributes | undefined;
-  relationships?: GameCenterAchievementImageV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterAchievementImageV2Attributes | null | undefined;
+  relationships?: GameCenterAchievementImageV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterAchievementLocalizationsV2ResponseIncludedItem =
   | GameCenterAchievementImageV2
@@ -441,9 +441,9 @@ export type GameCenterAchievementLocalizationsV2ResponseIncludedList =
   Array<GameCenterAchievementLocalizationsV2ResponseIncludedItem>;
 export interface GameCenterAchievementLocalizationsV2Response {
   data: GameCenterAchievementLocalizationsV2ResponseDataList;
-  included?: GameCenterAchievementLocalizationsV2ResponseIncludedList | undefined;
+  included?: GameCenterAchievementLocalizationsV2ResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type CreateGameCenterAchievementVersionV2Error = AppStoreConnectOpError;
 /** [POST /v2/gameCenterAchievementVersions](https://developer.apple.com/documentation/appstoreconnectapi/post-v2-gamecenterachievementversions) */
@@ -588,23 +588,23 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.Number),
-          state: S.optional(S.String),
+          version: S.optional(S.NullOr(S.Number)),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2Attributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c4, 1)),
-          meta: S.optional(__S(26, __c3, 2)),
-          data: S.optional(__S(16, __c2, 0)),
+          links: S.optional(S.NullOr(__S(33, __c4, 1))),
+          meta: S.optional(S.NullOr(__S(26, __c3, 2))),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2RelationshipsLocalizations" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          achievement: S.optional(__S(32, __c4, 0)),
-          localizations: S.optional(__S(9, __c1, 1)),
+          achievement: S.optional(S.NullOr(__S(32, __c4, 0))),
+          localizations: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2Relationships" });
     case 3:
@@ -612,9 +612,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          relationships: S.optional(__S(10, __c1, 2)),
-          links: S.optional(__S(34, __c4, 2)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          relationships: S.optional(S.NullOr(__S(10, __c1, 2))),
+          links: S.optional(S.NullOr(__S(34, __c4, 2))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2" });
     case 4:
@@ -629,7 +629,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(11, __c1, 3),
-          included: S.optional(__S(12, __c1, 4)),
+          included: S.optional(S.NullOr(__S(12, __c1, 4))),
           links: __S(13, __c1, 5),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2Response" });
@@ -655,9 +655,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -673,20 +673,20 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(24, __c3, 0)),
+          data: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2RelationshipsAchievement" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -741,7 +741,7 @@ function __c7(j: number): any {
         S.Struct({
           data: __S(16, __c2, 0),
           links: __S(64, __c8, 0),
-          meta: S.optional(__S(26, __c3, 2)),
+          meta: S.optional(S.NullOr(__S(26, __c3, 2))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2LocalizationsLinkagesResponse" });
   }
@@ -752,8 +752,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -763,24 +763,24 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(S.String),
-          name: S.optional(S.String),
-          beforeEarnedDescription: S.optional(S.String),
-          afterEarnedDescription: S.optional(S.String),
+          locale: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          beforeEarnedDescription: S.optional(S.NullOr(S.String)),
+          afterEarnedDescription: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationV2Attributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c4, 1)),
-          data: S.optional(__S(24, __c3, 0)),
+          links: S.optional(S.NullOr(__S(33, __c4, 1))),
+          data: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationV2RelationshipsImage" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(__S(32, __c4, 0)),
-          image: S.optional(__S(73, __c9, 1)),
+          version: S.optional(S.NullOr(__S(32, __c4, 0))),
+          image: S.optional(S.NullOr(__S(73, __c9, 1))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationV2Relationships" });
     case 3:
@@ -788,9 +788,9 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(72, __c9, 0)),
-          relationships: S.optional(__S(74, __c9, 2)),
-          links: S.optional(__S(34, __c4, 2)),
+          attributes: S.optional(S.NullOr(__S(72, __c9, 0))),
+          relationships: S.optional(S.NullOr(__S(74, __c9, 2))),
+          links: S.optional(S.NullOr(__S(34, __c4, 2))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationV2" });
     case 4:
@@ -825,9 +825,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(77, __c9, 5),
-          included: S.optional(__S(78, __c9, 6)),
+          included: S.optional(S.NullOr(__S(78, __c9, 6))),
           links: __S(64, __c8, 0),
-          meta: S.optional(__S(26, __c3, 2)),
+          meta: S.optional(S.NullOr(__S(26, __c3, 2))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationsV2Response" });
   }

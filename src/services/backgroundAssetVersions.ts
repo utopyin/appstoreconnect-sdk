@@ -57,24 +57,24 @@ export type Platform = "IOS" | "MAC_OS" | "TV_OS" | "VISION_OS";
 export type BackgroundAssetVersionAttributesPlatformsList = Array<Platform>;
 export type BackgroundAssetVersionState = "AWAITING_UPLOAD" | "PROCESSING" | "FAILED" | "COMPLETE";
 export interface StateDetail {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type BackgroundAssetVersionAttributesStateDetailsErrorsList = Array<StateDetail>;
 export type BackgroundAssetVersionAttributesStateDetailsWarningsList = Array<StateDetail>;
 export type BackgroundAssetVersionAttributesStateDetailsInfosList = Array<StateDetail>;
 export interface BackgroundAssetVersionAttributesStateDetails {
-  errors?: BackgroundAssetVersionAttributesStateDetailsErrorsList | undefined;
-  warnings?: BackgroundAssetVersionAttributesStateDetailsWarningsList | undefined;
-  infos?: BackgroundAssetVersionAttributesStateDetailsInfosList | undefined;
+  errors?: BackgroundAssetVersionAttributesStateDetailsErrorsList | null | undefined;
+  warnings?: BackgroundAssetVersionAttributesStateDetailsWarningsList | null | undefined;
+  infos?: BackgroundAssetVersionAttributesStateDetailsInfosList | null | undefined;
 }
 export interface BackgroundAssetVersionAttributes {
-  createdDate?: string | undefined;
-  platforms?: BackgroundAssetVersionAttributesPlatformsList | undefined;
-  state?: BackgroundAssetVersionState | undefined;
-  stateDetails?: BackgroundAssetVersionAttributesStateDetails | undefined;
-  version?: string | undefined;
-  locale?: string | undefined;
+  createdDate?: string | null | undefined;
+  platforms?: BackgroundAssetVersionAttributesPlatformsList | null | undefined;
+  state?: BackgroundAssetVersionState | null | undefined;
+  stateDetails?: BackgroundAssetVersionAttributesStateDetails | null | undefined;
+  version?: string | null | undefined;
+  locale?: string | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsBackgroundAssetDataType = "backgroundAssets";
 export interface BackgroundAssetVersionRelationshipsBackgroundAssetData {
@@ -82,7 +82,7 @@ export interface BackgroundAssetVersionRelationshipsBackgroundAssetData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsBackgroundAsset {
-  data?: BackgroundAssetVersionRelationshipsBackgroundAssetData | undefined;
+  data?: BackgroundAssetVersionRelationshipsBackgroundAssetData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsInternalBetaReleaseDataType =
   "backgroundAssetVersionInternalBetaReleases";
@@ -91,7 +91,7 @@ export interface BackgroundAssetVersionRelationshipsInternalBetaReleaseData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsInternalBetaRelease {
-  data?: BackgroundAssetVersionRelationshipsInternalBetaReleaseData | undefined;
+  data?: BackgroundAssetVersionRelationshipsInternalBetaReleaseData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsExternalBetaReleaseDataType =
   "backgroundAssetVersionExternalBetaReleases";
@@ -100,7 +100,7 @@ export interface BackgroundAssetVersionRelationshipsExternalBetaReleaseData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsExternalBetaRelease {
-  data?: BackgroundAssetVersionRelationshipsExternalBetaReleaseData | undefined;
+  data?: BackgroundAssetVersionRelationshipsExternalBetaReleaseData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsAppStoreReleaseDataType =
   "backgroundAssetVersionAppStoreReleases";
@@ -109,7 +109,7 @@ export interface BackgroundAssetVersionRelationshipsAppStoreReleaseData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsAppStoreRelease {
-  data?: BackgroundAssetVersionRelationshipsAppStoreReleaseData | undefined;
+  data?: BackgroundAssetVersionRelationshipsAppStoreReleaseData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsAssetFileDataType = "backgroundAssetUploadFiles";
 export interface BackgroundAssetVersionRelationshipsAssetFileData {
@@ -117,7 +117,7 @@ export interface BackgroundAssetVersionRelationshipsAssetFileData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsAssetFile {
-  data?: BackgroundAssetVersionRelationshipsAssetFileData | undefined;
+  data?: BackgroundAssetVersionRelationshipsAssetFileData | null | undefined;
 }
 export type BackgroundAssetVersionRelationshipsManifestFileDataType = "backgroundAssetUploadFiles";
 export interface BackgroundAssetVersionRelationshipsManifestFileData {
@@ -125,35 +125,36 @@ export interface BackgroundAssetVersionRelationshipsManifestFileData {
   id: string;
 }
 export interface BackgroundAssetVersionRelationshipsManifestFile {
-  data?: BackgroundAssetVersionRelationshipsManifestFileData | undefined;
+  data?: BackgroundAssetVersionRelationshipsManifestFileData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface BackgroundAssetVersionRelationshipsBackgroundAssetUploadFiles {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface BackgroundAssetVersionRelationships {
-  backgroundAsset?: BackgroundAssetVersionRelationshipsBackgroundAsset | undefined;
-  internalBetaRelease?: BackgroundAssetVersionRelationshipsInternalBetaRelease | undefined;
-  externalBetaRelease?: BackgroundAssetVersionRelationshipsExternalBetaRelease | undefined;
-  appStoreRelease?: BackgroundAssetVersionRelationshipsAppStoreRelease | undefined;
-  assetFile?: BackgroundAssetVersionRelationshipsAssetFile | undefined;
-  manifestFile?: BackgroundAssetVersionRelationshipsManifestFile | undefined;
+  backgroundAsset?: BackgroundAssetVersionRelationshipsBackgroundAsset | null | undefined;
+  internalBetaRelease?: BackgroundAssetVersionRelationshipsInternalBetaRelease | null | undefined;
+  externalBetaRelease?: BackgroundAssetVersionRelationshipsExternalBetaRelease | null | undefined;
+  appStoreRelease?: BackgroundAssetVersionRelationshipsAppStoreRelease | null | undefined;
+  assetFile?: BackgroundAssetVersionRelationshipsAssetFile | null | undefined;
+  manifestFile?: BackgroundAssetVersionRelationshipsManifestFile | null | undefined;
   backgroundAssetUploadFiles?:
     | BackgroundAssetVersionRelationshipsBackgroundAssetUploadFiles
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BackgroundAssetVersion {
   type: BackgroundAssetVersionType;
   id: string;
-  attributes?: BackgroundAssetVersionAttributes | undefined;
-  relationships?: BackgroundAssetVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BackgroundAssetVersionAttributes | null | undefined;
+  relationships?: BackgroundAssetVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BackgroundAssetUploadFileType = "backgroundAssetUploadFiles";
 export type AppMediaStateError = StateDetail;
@@ -161,57 +162,57 @@ export type AppMediaAssetStateErrorsList = Array<StateDetail>;
 export type AppMediaAssetStateWarningsList = Array<StateDetail>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export type BackgroundAssetUploadFileAttributesAssetType = "ASSET" | "MANIFEST";
 export type ChecksumAlgorithm = "MD5" | "SHA_256";
 export interface ChecksumsFile {
-  hash?: string | undefined;
-  algorithm?: ChecksumAlgorithm | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumAlgorithm | null | undefined;
 }
 export type ChecksumsCompositeAlgorithm = "MD5";
 export interface ChecksumsComposite {
-  hash?: string | undefined;
-  algorithm?: ChecksumsCompositeAlgorithm | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumsCompositeAlgorithm | null | undefined;
 }
 export interface Checksums {
-  file?: ChecksumsFile | undefined;
-  composite?: ChecksumsComposite | undefined;
+  file?: ChecksumsFile | null | undefined;
+  composite?: ChecksumsComposite | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type DeliveryFileUploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface DeliveryFileUploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: DeliveryFileUploadOperationRequestHeadersList | undefined;
-  expiration?: string | undefined;
-  partNumber?: number | undefined;
-  entityTag?: string | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: DeliveryFileUploadOperationRequestHeadersList | null | undefined;
+  expiration?: string | null | undefined;
+  partNumber?: number | null | undefined;
+  entityTag?: string | null | undefined;
 }
 export type BackgroundAssetUploadFileAttributesUploadOperationsList =
   Array<DeliveryFileUploadOperation>;
 export interface BackgroundAssetUploadFileAttributes {
-  assetDeliveryState?: AppMediaAssetState | undefined;
-  assetToken?: string | undefined;
-  assetType?: BackgroundAssetUploadFileAttributesAssetType | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  sourceFileChecksum?: string | undefined;
-  sourceFileChecksums?: Checksums | undefined;
-  uploadOperations?: BackgroundAssetUploadFileAttributesUploadOperationsList | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
+  assetToken?: string | null | undefined;
+  assetType?: BackgroundAssetUploadFileAttributesAssetType | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  sourceFileChecksums?: Checksums | null | undefined;
+  uploadOperations?: BackgroundAssetUploadFileAttributesUploadOperationsList | null | undefined;
 }
 export interface BackgroundAssetUploadFile {
   type: BackgroundAssetUploadFileType;
   id: string;
-  attributes?: BackgroundAssetUploadFileAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BackgroundAssetUploadFileAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BackgroundAssetVersionAppStoreReleaseType = "backgroundAssetVersionAppStoreReleases";
 export type BackgroundAssetVersionAppStoreReleaseState =
@@ -225,7 +226,7 @@ export type BackgroundAssetVersionAppStoreReleaseState =
   | "READY_FOR_DISTRIBUTION"
   | "SUPERSEDED";
 export interface BackgroundAssetVersionAppStoreReleaseAttributes {
-  state?: BackgroundAssetVersionAppStoreReleaseState | undefined;
+  state?: BackgroundAssetVersionAppStoreReleaseState | null | undefined;
 }
 export type BackgroundAssetVersionAppStoreReleaseRelationshipsBackgroundAssetVersionDataType =
   "backgroundAssetVersions";
@@ -234,19 +235,23 @@ export interface BackgroundAssetVersionAppStoreReleaseRelationshipsBackgroundAss
   id: string;
 }
 export interface BackgroundAssetVersionAppStoreReleaseRelationshipsBackgroundAssetVersion {
-  data?: BackgroundAssetVersionAppStoreReleaseRelationshipsBackgroundAssetVersionData | undefined;
+  data?:
+    | BackgroundAssetVersionAppStoreReleaseRelationshipsBackgroundAssetVersionData
+    | null
+    | undefined;
 }
 export interface BackgroundAssetVersionAppStoreReleaseRelationships {
   backgroundAssetVersion?:
     | BackgroundAssetVersionAppStoreReleaseRelationshipsBackgroundAssetVersion
+    | null
     | undefined;
 }
 export interface BackgroundAssetVersionAppStoreRelease {
   type: BackgroundAssetVersionAppStoreReleaseType;
   id: string;
-  attributes?: BackgroundAssetVersionAppStoreReleaseAttributes | undefined;
-  relationships?: BackgroundAssetVersionAppStoreReleaseRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BackgroundAssetVersionAppStoreReleaseAttributes | null | undefined;
+  relationships?: BackgroundAssetVersionAppStoreReleaseRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BackgroundAssetVersionExternalBetaReleaseType =
   "backgroundAssetVersionExternalBetaReleases";
@@ -259,7 +264,7 @@ export type BackgroundAssetVersionExternalBetaReleaseState =
   | "READY_FOR_TESTING"
   | "SUPERSEDED";
 export interface BackgroundAssetVersionExternalBetaReleaseAttributes {
-  state?: BackgroundAssetVersionExternalBetaReleaseState | undefined;
+  state?: BackgroundAssetVersionExternalBetaReleaseState | null | undefined;
 }
 export type BackgroundAssetVersionExternalBetaReleaseRelationshipsBackgroundAssetVersionDataType =
   "backgroundAssetVersions";
@@ -270,19 +275,21 @@ export interface BackgroundAssetVersionExternalBetaReleaseRelationshipsBackgroun
 export interface BackgroundAssetVersionExternalBetaReleaseRelationshipsBackgroundAssetVersion {
   data?:
     | BackgroundAssetVersionExternalBetaReleaseRelationshipsBackgroundAssetVersionData
+    | null
     | undefined;
 }
 export interface BackgroundAssetVersionExternalBetaReleaseRelationships {
   backgroundAssetVersion?:
     | BackgroundAssetVersionExternalBetaReleaseRelationshipsBackgroundAssetVersion
+    | null
     | undefined;
 }
 export interface BackgroundAssetVersionExternalBetaRelease {
   type: BackgroundAssetVersionExternalBetaReleaseType;
   id: string;
-  attributes?: BackgroundAssetVersionExternalBetaReleaseAttributes | undefined;
-  relationships?: BackgroundAssetVersionExternalBetaReleaseRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BackgroundAssetVersionExternalBetaReleaseAttributes | null | undefined;
+  relationships?: BackgroundAssetVersionExternalBetaReleaseRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BackgroundAssetVersionInternalBetaReleaseType =
   "backgroundAssetVersionInternalBetaReleases";
@@ -290,7 +297,7 @@ export type BackgroundAssetVersionInternalBetaReleaseAttributesState =
   | "READY_FOR_TESTING"
   | "SUPERSEDED";
 export interface BackgroundAssetVersionInternalBetaReleaseAttributes {
-  state?: BackgroundAssetVersionInternalBetaReleaseAttributesState | undefined;
+  state?: BackgroundAssetVersionInternalBetaReleaseAttributesState | null | undefined;
 }
 export type BackgroundAssetVersionInternalBetaReleaseRelationshipsBackgroundAssetVersionDataType =
   "backgroundAssetVersions";
@@ -301,26 +308,28 @@ export interface BackgroundAssetVersionInternalBetaReleaseRelationshipsBackgroun
 export interface BackgroundAssetVersionInternalBetaReleaseRelationshipsBackgroundAssetVersion {
   data?:
     | BackgroundAssetVersionInternalBetaReleaseRelationshipsBackgroundAssetVersionData
+    | null
     | undefined;
 }
 export interface BackgroundAssetVersionInternalBetaReleaseRelationships {
   backgroundAssetVersion?:
     | BackgroundAssetVersionInternalBetaReleaseRelationshipsBackgroundAssetVersion
+    | null
     | undefined;
 }
 export interface BackgroundAssetVersionInternalBetaRelease {
   type: BackgroundAssetVersionInternalBetaReleaseType;
   id: string;
-  attributes?: BackgroundAssetVersionInternalBetaReleaseAttributes | undefined;
-  relationships?: BackgroundAssetVersionInternalBetaReleaseRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BackgroundAssetVersionInternalBetaReleaseAttributes | null | undefined;
+  relationships?: BackgroundAssetVersionInternalBetaReleaseRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BackgroundAssetType = "backgroundAssets";
 export interface BackgroundAssetAttributes {
-  archived?: boolean | undefined;
-  assetPackIdentifier?: string | undefined;
-  createdDate?: string | undefined;
-  usedBytes?: number | undefined;
+  archived?: boolean | null | undefined;
+  assetPackIdentifier?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  usedBytes?: number | null | undefined;
 }
 export type BackgroundAssetRelationshipsAppDataType = "apps";
 export interface BackgroundAssetRelationshipsAppData {
@@ -328,7 +337,7 @@ export interface BackgroundAssetRelationshipsAppData {
   id: string;
 }
 export interface BackgroundAssetRelationshipsApp {
-  data?: BackgroundAssetRelationshipsAppData | undefined;
+  data?: BackgroundAssetRelationshipsAppData | null | undefined;
 }
 export type BackgroundAssetRelationshipsVersions =
   BackgroundAssetVersionRelationshipsBackgroundAssetUploadFiles;
@@ -338,7 +347,7 @@ export interface BackgroundAssetRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface BackgroundAssetRelationshipsAppStoreVersion {
-  data?: BackgroundAssetRelationshipsAppStoreVersionData | undefined;
+  data?: BackgroundAssetRelationshipsAppStoreVersionData | null | undefined;
 }
 export type BackgroundAssetRelationshipsInternalBetaVersionDataType = "backgroundAssetVersions";
 export interface BackgroundAssetRelationshipsInternalBetaVersionData {
@@ -346,7 +355,7 @@ export interface BackgroundAssetRelationshipsInternalBetaVersionData {
   id: string;
 }
 export interface BackgroundAssetRelationshipsInternalBetaVersion {
-  data?: BackgroundAssetRelationshipsInternalBetaVersionData | undefined;
+  data?: BackgroundAssetRelationshipsInternalBetaVersionData | null | undefined;
 }
 export type BackgroundAssetRelationshipsExternalBetaVersionDataType = "backgroundAssetVersions";
 export interface BackgroundAssetRelationshipsExternalBetaVersionData {
@@ -354,21 +363,21 @@ export interface BackgroundAssetRelationshipsExternalBetaVersionData {
   id: string;
 }
 export interface BackgroundAssetRelationshipsExternalBetaVersion {
-  data?: BackgroundAssetRelationshipsExternalBetaVersionData | undefined;
+  data?: BackgroundAssetRelationshipsExternalBetaVersionData | null | undefined;
 }
 export interface BackgroundAssetRelationships {
-  app?: BackgroundAssetRelationshipsApp | undefined;
-  versions?: BackgroundAssetVersionRelationshipsBackgroundAssetUploadFiles | undefined;
-  appStoreVersion?: BackgroundAssetRelationshipsAppStoreVersion | undefined;
-  internalBetaVersion?: BackgroundAssetRelationshipsInternalBetaVersion | undefined;
-  externalBetaVersion?: BackgroundAssetRelationshipsExternalBetaVersion | undefined;
+  app?: BackgroundAssetRelationshipsApp | null | undefined;
+  versions?: BackgroundAssetVersionRelationshipsBackgroundAssetUploadFiles | null | undefined;
+  appStoreVersion?: BackgroundAssetRelationshipsAppStoreVersion | null | undefined;
+  internalBetaVersion?: BackgroundAssetRelationshipsInternalBetaVersion | null | undefined;
+  externalBetaVersion?: BackgroundAssetRelationshipsExternalBetaVersion | null | undefined;
 }
 export interface BackgroundAsset {
   type: BackgroundAssetType;
   id: string;
-  attributes?: BackgroundAssetAttributes | undefined;
-  relationships?: BackgroundAssetRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BackgroundAssetAttributes | null | undefined;
+  relationships?: BackgroundAssetRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BackgroundAssetVersionResponseIncludedItem =
   | BackgroundAssetUploadFile
@@ -383,7 +392,7 @@ export interface DocumentLinks {
 }
 export interface BackgroundAssetVersionResponse {
   data: BackgroundAssetVersion;
-  included?: BackgroundAssetVersionResponseIncludedList | undefined;
+  included?: BackgroundAssetVersionResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetBackgroundAssetVersionRequestFieldsBackgroundAssetVersionsItem =
@@ -509,13 +518,13 @@ export type BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponseData
   Array<BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -523,7 +532,7 @@ export interface PagingInformation {
 export interface BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponse {
   data: BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListBackgroundAssetVersionBackgroundAssetUploadFilesRequestFieldsBackgroundAssetUploadFilesItem =
   | "assetDeliveryState"
@@ -555,7 +564,7 @@ export type BackgroundAssetUploadFilesResponseDataList = Array<BackgroundAssetUp
 export interface BackgroundAssetUploadFilesResponse {
   data: BackgroundAssetUploadFilesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type CreateBackgroundAssetVersionError = AppStoreConnectOpError;
 /** [POST /v1/backgroundAssetVersions](https://developer.apple.com/documentation/appstoreconnectapi/post-v1-backgroundassetversions) */
@@ -701,51 +710,51 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(50, __c3, 2)),
-          warnings: S.optional(__S(50, __c3, 2)),
-          infos: S.optional(__S(50, __c3, 2)),
+          errors: S.optional(S.NullOr(__S(50, __c3, 2))),
+          warnings: S.optional(S.NullOr(__S(50, __c3, 2))),
+          infos: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionAttributesStateDetails" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          createdDate: S.optional(S.String),
-          platforms: S.optional(__S(48, __c3, 0)),
-          state: S.optional(S.String),
-          stateDetails: S.optional(__S(16, __c1, 0)),
-          version: S.optional(S.String),
-          locale: S.optional(S.String),
+          createdDate: S.optional(S.NullOr(S.String)),
+          platforms: S.optional(S.NullOr(__S(48, __c3, 0))),
+          state: S.optional(S.NullOr(S.String)),
+          stateDetails: S.optional(S.NullOr(__S(16, __c1, 0))),
+          version: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c2, 0)),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionRelationshipsBackgroundAsset" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19, __c1, 3)),
+          links: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionRelationshipsBackgroundAssetUploadFiles" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          backgroundAsset: S.optional(__S(18, __c1, 2)),
-          internalBetaRelease: S.optional(__S(18, __c1, 2)),
-          externalBetaRelease: S.optional(__S(18, __c1, 2)),
-          appStoreRelease: S.optional(__S(18, __c1, 2)),
-          assetFile: S.optional(__S(18, __c1, 2)),
-          manifestFile: S.optional(__S(18, __c1, 2)),
-          backgroundAssetUploadFiles: S.optional(__S(20, __c1, 4)),
+          backgroundAsset: S.optional(S.NullOr(__S(18, __c1, 2))),
+          internalBetaRelease: S.optional(S.NullOr(__S(18, __c1, 2))),
+          externalBetaRelease: S.optional(S.NullOr(__S(18, __c1, 2))),
+          appStoreRelease: S.optional(S.NullOr(__S(18, __c1, 2))),
+          assetFile: S.optional(S.NullOr(__S(18, __c1, 2))),
+          manifestFile: S.optional(S.NullOr(__S(18, __c1, 2))),
+          backgroundAssetUploadFiles: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionRelationships" });
     case 6:
@@ -753,9 +762,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(17, __c1, 1)),
-          relationships: S.optional(__S(21, __c1, 5)),
-          links: S.optional(__S(51, __c3, 3)),
+          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
+          links: S.optional(S.NullOr(__S(51, __c3, 3))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersion" });
     case 7:
@@ -770,7 +779,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(22, __c1, 6),
-          included: S.optional(__S(23, __c1, 7)),
+          included: S.optional(S.NullOr(__S(23, __c1, 7))),
           links: __S(24, __c1, 8),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionResponse" });
@@ -796,8 +805,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "StateDetail" });
     case 2:
@@ -805,7 +814,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -864,7 +873,7 @@ function __c5(j: number): any {
         S.Struct({
           data: __S(81, __c5, 1),
           links: __S(96, __c6, 0),
-          meta: S.optional(__S(98, __c6, 2)),
+          meta: S.optional(S.NullOr(__S(98, __c6, 2))),
         }),
       ).annotate({
         identifier: "BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponse",
@@ -877,16 +886,16 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -902,30 +911,30 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(50, __c3, 2)),
-          warnings: S.optional(__S(50, __c3, 2)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(50, __c3, 2))),
+          warnings: S.optional(S.NullOr(__S(50, __c3, 2))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          hash: S.optional(S.String),
-          algorithm: S.optional(S.String),
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ChecksumsFile" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          file: S.optional(__S(113, __c7, 1)),
-          composite: S.optional(__S(113, __c7, 1)),
+          file: S.optional(S.NullOr(__S(113, __c7, 1))),
+          composite: S.optional(S.NullOr(__S(113, __c7, 1))),
         }),
       ).annotate({ identifier: "Checksums" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 4:
@@ -933,14 +942,14 @@ function __c7(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(116, __c7, 4)),
-          expiration: S.optional(S.String),
-          partNumber: S.optional(S.Number),
-          entityTag: S.optional(S.String),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(116, __c7, 4))),
+          expiration: S.optional(S.NullOr(S.String)),
+          partNumber: S.optional(S.NullOr(S.Number)),
+          entityTag: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DeliveryFileUploadOperation" });
     case 6:
@@ -948,14 +957,14 @@ function __c7(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          assetDeliveryState: S.optional(__S(112, __c7, 0)),
-          assetToken: S.optional(S.String),
-          assetType: S.optional(S.String),
-          fileName: S.optional(S.String),
-          fileSize: S.optional(S.Number),
-          sourceFileChecksum: S.optional(S.String),
-          sourceFileChecksums: S.optional(__S(114, __c7, 2)),
-          uploadOperations: S.optional(__S(118, __c7, 6)),
+          assetDeliveryState: S.optional(S.NullOr(__S(112, __c7, 0))),
+          assetToken: S.optional(S.NullOr(S.String)),
+          assetType: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          sourceFileChecksums: S.optional(S.NullOr(__S(114, __c7, 2))),
+          uploadOperations: S.optional(S.NullOr(__S(118, __c7, 6))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFileAttributes" });
     case 8:
@@ -963,8 +972,8 @@ function __c7(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(119, __c7, 7)),
-          links: S.optional(__S(51, __c3, 3)),
+          attributes: S.optional(S.NullOr(__S(119, __c7, 7))),
+          links: S.optional(S.NullOr(__S(51, __c3, 3))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFile" });
     case 9:
@@ -991,7 +1000,7 @@ function __c7(j: number): any {
         S.Struct({
           data: __S(122, __c7, 10),
           links: __S(96, __c6, 0),
-          meta: S.optional(__S(98, __c6, 2)),
+          meta: S.optional(S.NullOr(__S(98, __c6, 2))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFilesResponse" });
   }

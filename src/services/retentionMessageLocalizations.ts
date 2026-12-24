@@ -61,9 +61,9 @@ export interface CreateRetentionMessageLocalizationRequest {
 }
 export type RetentionMessageLocalizationType = "retentionMessageLocalizations";
 export interface RetentionMessageLocalizationAttributes {
-  locale?: string | undefined;
-  header?: string | undefined;
-  body?: string | undefined;
+  locale?: string | null | undefined;
+  header?: string | null | undefined;
+  body?: string | null | undefined;
 }
 export type RetentionMessageLocalizationRelationshipsRetentionMessageVersionDataType =
   "retentionMessageVersions";
@@ -72,22 +72,23 @@ export interface RetentionMessageLocalizationRelationshipsRetentionMessageVersio
   id: string;
 }
 export interface RetentionMessageLocalizationRelationshipsRetentionMessageVersion {
-  data?: RetentionMessageLocalizationRelationshipsRetentionMessageVersionData | undefined;
+  data?: RetentionMessageLocalizationRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export interface RetentionMessageLocalizationRelationships {
   retentionMessageVersion?:
     | RetentionMessageLocalizationRelationshipsRetentionMessageVersion
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface RetentionMessageLocalization {
   type: RetentionMessageLocalizationType;
   id: string;
-  attributes?: RetentionMessageLocalizationAttributes | undefined;
-  relationships?: RetentionMessageLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RetentionMessageLocalizationAttributes | null | undefined;
+  relationships?: RetentionMessageLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RetentionMessageVersionType = "retentionMessageVersions";
 export type RetentionMessageVersionAttributesState =
@@ -100,7 +101,7 @@ export type RetentionMessageVersionAttributesState =
   | "ACCEPTED"
   | "APPROVED";
 export interface RetentionMessageVersionAttributes {
-  state?: RetentionMessageVersionAttributesState | undefined;
+  state?: RetentionMessageVersionAttributesState | null | undefined;
 }
 export type RetentionMessageVersionRelationshipsRetentionMessageDataType = "retentionMessages";
 export interface RetentionMessageVersionRelationshipsRetentionMessageData {
@@ -108,16 +109,16 @@ export interface RetentionMessageVersionRelationshipsRetentionMessageData {
   id: string;
 }
 export interface RetentionMessageVersionRelationshipsRetentionMessage {
-  data?: RetentionMessageVersionRelationshipsRetentionMessageData | undefined;
+  data?: RetentionMessageVersionRelationshipsRetentionMessageData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -131,9 +132,9 @@ export interface RetentionMessageVersionRelationshipsLocalizationsDataItem {
 export type RetentionMessageVersionRelationshipsLocalizationsDataList =
   Array<RetentionMessageVersionRelationshipsLocalizationsDataItem>;
 export interface RetentionMessageVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: RetentionMessageVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: RetentionMessageVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export type RetentionMessageVersionRelationshipsPlacementDataType = "appAssetLibraryPlacements";
 export interface RetentionMessageVersionRelationshipsPlacementData {
@@ -141,20 +142,20 @@ export interface RetentionMessageVersionRelationshipsPlacementData {
   id: string;
 }
 export interface RetentionMessageVersionRelationshipsPlacement {
-  links?: RelationshipLinks | undefined;
-  data?: RetentionMessageVersionRelationshipsPlacementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: RetentionMessageVersionRelationshipsPlacementData | null | undefined;
 }
 export interface RetentionMessageVersionRelationships {
-  retentionMessage?: RetentionMessageVersionRelationshipsRetentionMessage | undefined;
-  localizations?: RetentionMessageVersionRelationshipsLocalizations | undefined;
-  placement?: RetentionMessageVersionRelationshipsPlacement | undefined;
+  retentionMessage?: RetentionMessageVersionRelationshipsRetentionMessage | null | undefined;
+  localizations?: RetentionMessageVersionRelationshipsLocalizations | null | undefined;
+  placement?: RetentionMessageVersionRelationshipsPlacement | null | undefined;
 }
 export interface RetentionMessageVersion {
   type: RetentionMessageVersionType;
   id: string;
-  attributes?: RetentionMessageVersionAttributes | undefined;
-  relationships?: RetentionMessageVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RetentionMessageVersionAttributes | null | undefined;
+  relationships?: RetentionMessageVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RetentionMessageLocalizationResponseIncludedList = Array<RetentionMessageVersion>;
 export interface DocumentLinks {
@@ -162,7 +163,7 @@ export interface DocumentLinks {
 }
 export interface RetentionMessageLocalizationResponse {
   data: RetentionMessageLocalization;
-  included?: RetentionMessageLocalizationResponseIncludedList | undefined;
+  included?: RetentionMessageLocalizationResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteRetentionMessageLocalizationRequest {
@@ -348,15 +349,15 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(S.String),
-          header: S.optional(S.String),
-          body: S.optional(S.String),
+          locale: S.optional(S.NullOr(S.String)),
+          header: S.optional(S.NullOr(S.String)),
+          body: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RetentionMessageLocalizationAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c1, 0)),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({
         identifier: "RetentionMessageLocalizationRelationshipsRetentionMessageVersion",
@@ -364,13 +365,13 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          retentionMessageVersion: S.optional(__S(34, __c1, 2)),
+          retentionMessageVersion: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "RetentionMessageLocalizationRelationships" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -378,30 +379,30 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(33, __c1, 1)),
-          relationships: S.optional(__S(35, __c1, 3)),
-          links: S.optional(__S(36, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(33, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(35, __c1, 3))),
+          links: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "RetentionMessageLocalization" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RetentionMessageVersionAttributes" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 9:
@@ -415,24 +416,24 @@ function __c1(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(39, __c1, 7)),
-          meta: S.optional(__S(41, __c1, 9)),
-          data: S.optional(__S(42, __c1, 10)),
+          links: S.optional(S.NullOr(__S(39, __c1, 7))),
+          meta: S.optional(S.NullOr(__S(41, __c1, 9))),
+          data: S.optional(S.NullOr(__S(42, __c1, 10))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationshipsLocalizations" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(39, __c1, 7)),
-          data: S.optional(__S(32, __c1, 0)),
+          links: S.optional(S.NullOr(__S(39, __c1, 7))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationshipsPlacement" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          retentionMessage: S.optional(__S(34, __c1, 2)),
-          localizations: S.optional(__S(43, __c1, 11)),
-          placement: S.optional(__S(44, __c1, 12)),
+          retentionMessage: S.optional(S.NullOr(__S(34, __c1, 2))),
+          localizations: S.optional(S.NullOr(__S(43, __c1, 11))),
+          placement: S.optional(S.NullOr(__S(44, __c1, 12))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationships" });
     case 14:
@@ -440,9 +441,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(38, __c1, 6)),
-          relationships: S.optional(__S(45, __c1, 13)),
-          links: S.optional(__S(36, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(38, __c1, 6))),
+          relationships: S.optional(S.NullOr(__S(45, __c1, 13))),
+          links: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "RetentionMessageVersion" });
     case 15:
@@ -457,7 +458,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(37, __c1, 5),
-          included: S.optional(__S(47, __c1, 15)),
+          included: S.optional(S.NullOr(__S(47, __c1, 15))),
           links: __S(48, __c1, 16),
         }),
       ).annotate({ identifier: "RetentionMessageLocalizationResponse" });

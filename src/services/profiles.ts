@@ -112,18 +112,18 @@ export type ProfileAttributesProfileType =
   | "MAC_CATALYST_APP_DIRECT";
 export type ProfileAttributesProfileState = "ACTIVE" | "INVALID";
 export interface ProfileAttributes {
-  name?: string | undefined;
-  platform?: BundleIdPlatform | undefined;
-  profileType?: ProfileAttributesProfileType | undefined;
-  profileState?: ProfileAttributesProfileState | undefined;
-  profileContent?: string | undefined;
-  uuid?: string | undefined;
-  createdDate?: string | undefined;
-  expirationDate?: string | undefined;
+  name?: string | null | undefined;
+  platform?: BundleIdPlatform | null | undefined;
+  profileType?: ProfileAttributesProfileType | null | undefined;
+  profileState?: ProfileAttributesProfileState | null | undefined;
+  profileContent?: string | null | undefined;
+  uuid?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type ProfileRelationshipsBundleIdDataType = "bundleIds";
 export interface ProfileRelationshipsBundleIdData {
@@ -131,13 +131,13 @@ export interface ProfileRelationshipsBundleIdData {
   id: string;
 }
 export interface ProfileRelationshipsBundleId {
-  links?: RelationshipLinks | undefined;
-  data?: ProfileRelationshipsBundleIdData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: ProfileRelationshipsBundleIdData | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -149,9 +149,9 @@ export interface ProfileRelationshipsDevicesDataItem {
 }
 export type ProfileRelationshipsDevicesDataList = Array<ProfileRelationshipsDevicesDataItem>;
 export interface ProfileRelationshipsDevices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: ProfileRelationshipsDevicesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: ProfileRelationshipsDevicesDataList | null | undefined;
 }
 export type ProfileRelationshipsCertificatesDataItemType = "certificates";
 export interface ProfileRelationshipsCertificatesDataItem {
@@ -161,31 +161,31 @@ export interface ProfileRelationshipsCertificatesDataItem {
 export type ProfileRelationshipsCertificatesDataList =
   Array<ProfileRelationshipsCertificatesDataItem>;
 export interface ProfileRelationshipsCertificates {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: ProfileRelationshipsCertificatesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: ProfileRelationshipsCertificatesDataList | null | undefined;
 }
 export interface ProfileRelationships {
-  bundleId?: ProfileRelationshipsBundleId | undefined;
-  devices?: ProfileRelationshipsDevices | undefined;
-  certificates?: ProfileRelationshipsCertificates | undefined;
+  bundleId?: ProfileRelationshipsBundleId | null | undefined;
+  devices?: ProfileRelationshipsDevices | null | undefined;
+  certificates?: ProfileRelationshipsCertificates | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface Profile {
   type: ProfileType;
   id: string;
-  attributes?: ProfileAttributes | undefined;
-  relationships?: ProfileRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ProfileAttributes | null | undefined;
+  relationships?: ProfileRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BundleIdType = "bundleIds";
 export interface BundleIdAttributes {
-  name?: string | undefined;
-  platform?: BundleIdPlatform | undefined;
-  identifier?: string | undefined;
-  seedId?: string | undefined;
+  name?: string | null | undefined;
+  platform?: BundleIdPlatform | null | undefined;
+  identifier?: string | null | undefined;
+  seedId?: string | null | undefined;
 }
 export type BundleIdRelationshipsProfilesDataItemType = "profiles";
 export interface BundleIdRelationshipsProfilesDataItem {
@@ -194,9 +194,9 @@ export interface BundleIdRelationshipsProfilesDataItem {
 }
 export type BundleIdRelationshipsProfilesDataList = Array<BundleIdRelationshipsProfilesDataItem>;
 export interface BundleIdRelationshipsProfiles {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BundleIdRelationshipsProfilesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BundleIdRelationshipsProfilesDataList | null | undefined;
 }
 export type BundleIdRelationshipsBundleIdCapabilitiesDataItemType = "bundleIdCapabilities";
 export interface BundleIdRelationshipsBundleIdCapabilitiesDataItem {
@@ -206,9 +206,9 @@ export interface BundleIdRelationshipsBundleIdCapabilitiesDataItem {
 export type BundleIdRelationshipsBundleIdCapabilitiesDataList =
   Array<BundleIdRelationshipsBundleIdCapabilitiesDataItem>;
 export interface BundleIdRelationshipsBundleIdCapabilities {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BundleIdRelationshipsBundleIdCapabilitiesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BundleIdRelationshipsBundleIdCapabilitiesDataList | null | undefined;
 }
 export type BundleIdRelationshipsAppDataType = "apps";
 export interface BundleIdRelationshipsAppData {
@@ -216,20 +216,20 @@ export interface BundleIdRelationshipsAppData {
   id: string;
 }
 export interface BundleIdRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BundleIdRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BundleIdRelationshipsAppData | null | undefined;
 }
 export interface BundleIdRelationships {
-  profiles?: BundleIdRelationshipsProfiles | undefined;
-  bundleIdCapabilities?: BundleIdRelationshipsBundleIdCapabilities | undefined;
-  app?: BundleIdRelationshipsApp | undefined;
+  profiles?: BundleIdRelationshipsProfiles | null | undefined;
+  bundleIdCapabilities?: BundleIdRelationshipsBundleIdCapabilities | null | undefined;
+  app?: BundleIdRelationshipsApp | null | undefined;
 }
 export interface BundleId {
   type: BundleIdType;
   id: string;
-  attributes?: BundleIdAttributes | undefined;
-  relationships?: BundleIdRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BundleIdAttributes | null | undefined;
+  relationships?: BundleIdRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CertificateType = "certificates";
 export type CertificateType2 =
@@ -252,14 +252,14 @@ export type CertificateType2 =
   | "PASS_TYPE_ID"
   | "PASS_TYPE_ID_WITH_NFC";
 export interface CertificateAttributes {
-  name?: string | undefined;
-  certificateType?: CertificateType2 | undefined;
-  displayName?: string | undefined;
-  serialNumber?: string | undefined;
-  platform?: BundleIdPlatform | undefined;
-  expirationDate?: string | undefined;
-  certificateContent?: string | undefined;
-  activated?: boolean | undefined;
+  name?: string | null | undefined;
+  certificateType?: CertificateType2 | null | undefined;
+  displayName?: string | null | undefined;
+  serialNumber?: string | null | undefined;
+  platform?: BundleIdPlatform | null | undefined;
+  expirationDate?: string | null | undefined;
+  certificateContent?: string | null | undefined;
+  activated?: boolean | null | undefined;
 }
 export type CertificateRelationshipsPassTypeIdDataType = "passTypeIds";
 export interface CertificateRelationshipsPassTypeIdData {
@@ -267,18 +267,18 @@ export interface CertificateRelationshipsPassTypeIdData {
   id: string;
 }
 export interface CertificateRelationshipsPassTypeId {
-  links?: RelationshipLinks | undefined;
-  data?: CertificateRelationshipsPassTypeIdData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CertificateRelationshipsPassTypeIdData | null | undefined;
 }
 export interface CertificateRelationships {
-  passTypeId?: CertificateRelationshipsPassTypeId | undefined;
+  passTypeId?: CertificateRelationshipsPassTypeId | null | undefined;
 }
 export interface Certificate {
   type: CertificateType;
   id: string;
-  attributes?: CertificateAttributes | undefined;
-  relationships?: CertificateRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CertificateAttributes | null | undefined;
+  relationships?: CertificateRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type DeviceType = "devices";
 export type DeviceAttributesDeviceClass =
@@ -291,19 +291,19 @@ export type DeviceAttributesDeviceClass =
   | "MAC";
 export type DeviceAttributesStatus = "ENABLED" | "DISABLED";
 export interface DeviceAttributes {
-  name?: string | undefined;
-  platform?: BundleIdPlatform | undefined;
-  udid?: string | undefined;
-  deviceClass?: DeviceAttributesDeviceClass | undefined;
-  status?: DeviceAttributesStatus | undefined;
-  model?: string | undefined;
-  addedDate?: string | undefined;
+  name?: string | null | undefined;
+  platform?: BundleIdPlatform | null | undefined;
+  udid?: string | null | undefined;
+  deviceClass?: DeviceAttributesDeviceClass | null | undefined;
+  status?: DeviceAttributesStatus | null | undefined;
+  model?: string | null | undefined;
+  addedDate?: string | null | undefined;
 }
 export interface Device {
   type: DeviceType;
   id: string;
-  attributes?: DeviceAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: DeviceAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ProfileResponseIncludedItem = BundleId | Certificate | Device;
 export type ProfileResponseIncludedList = Array<ProfileResponseIncludedItem>;
@@ -312,7 +312,7 @@ export interface DocumentLinks {
 }
 export interface ProfileResponse {
   data: Profile;
-  included?: ProfileResponseIncludedList | undefined;
+  included?: ProfileResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteProfileRequest {
@@ -407,21 +407,21 @@ export interface GetProfileBundleIdRequest {
   /** the fields to include for returned resources of type bundleIds */
   "fields[bundleIds]"?: GetProfileBundleIdRequestFieldsBundleIdsList | undefined;
 }
-export interface BundleIdWithoutIncludesResponse {
-  data: BundleId;
+export interface GetProfileBundleIdResponse {
+  data: BundleId | null;
   links: DocumentLinks;
 }
 export interface GetProfileBundleIdLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type ProfileBundleIdLinkageResponseDataType = "bundleIds";
-export interface ProfileBundleIdLinkageResponseData {
-  type: ProfileBundleIdLinkageResponseDataType;
+export type GetProfileBundleIdLinkageResponseDataType = "bundleIds";
+export interface GetProfileBundleIdLinkageResponseData {
+  type: GetProfileBundleIdLinkageResponseDataType;
   id: string;
 }
-export interface ProfileBundleIdLinkageResponse {
-  data: ProfileBundleIdLinkageResponseData;
+export interface GetProfileBundleIdLinkageResponse {
+  data: GetProfileBundleIdLinkageResponseData | null;
   links: DocumentLinks;
 }
 export interface ListProfileCertificateLinkagesRequest {
@@ -441,13 +441,13 @@ export type ProfileCertificatesLinkagesResponseDataList =
   Array<ProfileCertificatesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface ProfileCertificatesLinkagesResponse {
   data: ProfileCertificatesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListProfileCertificatesRequestFieldsCertificatesItem =
   | "name"
@@ -476,7 +476,7 @@ export type CertificatesWithoutIncludesResponseDataList = Array<Certificate>;
 export interface CertificatesWithoutIncludesResponse {
   data: CertificatesWithoutIncludesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListProfileDeviceLinkagesRequest {
   /** the id of the requested resource */
@@ -495,7 +495,7 @@ export type ProfileDevicesLinkagesResponseDataList = Array<ProfileDevicesLinkage
 export interface ProfileDevicesLinkagesResponse {
   data: ProfileDevicesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListProfileDevicesRequestFieldsDevicesItem =
   | "name"
@@ -522,7 +522,7 @@ export type DevicesWithoutIncludesResponseDataList = Array<Device>;
 export interface DevicesWithoutIncludesResponse {
   data: DevicesWithoutIncludesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListProfilesRequestFilterNameList = Array<string>;
 export type ListProfilesRequestFilterProfileTypeItem =
@@ -645,9 +645,9 @@ export type ProfilesResponseIncludedItem = BundleId | Certificate | Device;
 export type ProfilesResponseIncludedList = Array<ProfilesResponseIncludedItem>;
 export interface ProfilesResponse {
   data: ProfilesResponseDataList;
-  included?: ProfilesResponseIncludedList | undefined;
+  included?: ProfilesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type CreateProfileError = AppStoreConnectOpError;
 /** [POST /v1/profiles](https://developer.apple.com/documentation/appstoreconnectapi/post-v1-profiles) */
@@ -707,12 +707,12 @@ export type GetProfileBundleIdError = AppStoreConnectOpError;
 /** [GET /v1/profiles/{id}/bundleId](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-profiles-_id_-bundleid) */
 export const getProfileBundleId: API.OperationMethod<
   GetProfileBundleIdRequest,
-  BundleIdWithoutIncludesResponse,
+  GetProfileBundleIdResponse,
   GetProfileBundleIdError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(107, __c13, 3) as any as S.Schema<GetProfileBundleIdRequest>,
-  output: __S(108, __c13, 4) as any as S.Schema<BundleIdWithoutIncludesResponse>,
+  output: __S(108, __c13, 4) as any as S.Schema<GetProfileBundleIdResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -725,12 +725,12 @@ export type GetProfileBundleIdLinkageError = AppStoreConnectOpError;
 /** [GET /v1/profiles/{id}/relationships/bundleId](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-profiles-_id_-relationships-bundleid) */
 export const getProfileBundleIdLinkage: API.OperationMethod<
   GetProfileBundleIdLinkageRequest,
-  ProfileBundleIdLinkageResponse,
+  GetProfileBundleIdLinkageResponse,
   GetProfileBundleIdLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c14, 0) as any as S.Schema<GetProfileBundleIdLinkageRequest>,
-  output: __S(113, __c14, 1) as any as S.Schema<ProfileBundleIdLinkageResponse>,
+  output: __S(113, __c14, 1) as any as S.Schema<GetProfileBundleIdLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -944,7 +944,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(74, __c9, 2),
-          included: S.optional(__S(8, __c1, 0)),
+          included: S.optional(S.NullOr(__S(8, __c1, 0))),
           links: __S(16, __c2, 0),
         }),
       ).annotate({ identifier: "ProfileResponse" });
@@ -976,9 +976,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -1000,7 +1000,7 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -1010,15 +1010,15 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(56, __c7, 0)),
-          data: S.optional(__S(24, __c3, 0)),
+          links: S.optional(S.NullOr(__S(56, __c7, 0))),
+          data: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "ProfileRelationshipsBundleId" });
   }
@@ -1028,9 +1028,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(56, __c7, 0)),
-          meta: S.optional(__S(33, __c4, 1)),
-          data: S.optional(__S(40, __c5, 0)),
+          links: S.optional(S.NullOr(__S(56, __c7, 0))),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
+          data: S.optional(S.NullOr(__S(40, __c5, 0))),
         }),
       ).annotate({ identifier: "ProfileRelationshipsDevices" });
   }
@@ -1040,22 +1040,22 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          platform: S.optional(S.String),
-          profileType: S.optional(S.String),
-          profileState: S.optional(S.String),
-          profileContent: S.optional(S.String),
-          uuid: S.optional(S.String),
-          createdDate: S.optional(S.String),
-          expirationDate: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          profileType: S.optional(S.NullOr(S.String)),
+          profileState: S.optional(S.NullOr(S.String)),
+          profileContent: S.optional(S.NullOr(S.String)),
+          uuid: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ProfileAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          bundleId: S.optional(__S(57, __c7, 1)),
-          devices: S.optional(__S(64, __c8, 0)),
-          certificates: S.optional(__S(64, __c8, 0)),
+          bundleId: S.optional(S.NullOr(__S(57, __c7, 1))),
+          devices: S.optional(S.NullOr(__S(64, __c8, 0))),
+          certificates: S.optional(S.NullOr(__S(64, __c8, 0))),
         }),
       ).annotate({ identifier: "ProfileRelationships" });
     case 2:
@@ -1063,9 +1063,9 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(72, __c9, 0)),
-          relationships: S.optional(__S(73, __c9, 1)),
-          links: S.optional(__S(48, __c6, 0)),
+          attributes: S.optional(S.NullOr(__S(72, __c9, 0))),
+          relationships: S.optional(S.NullOr(__S(73, __c9, 1))),
+          links: S.optional(S.NullOr(__S(48, __c6, 0))),
         }),
       ).annotate({ identifier: "Profile" });
   }
@@ -1110,18 +1110,18 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          platform: S.optional(S.String),
-          identifier: S.optional(S.String),
-          seedId: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          identifier: S.optional(S.NullOr(S.String)),
+          seedId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BundleIdAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          profiles: S.optional(__S(64, __c8, 0)),
-          bundleIdCapabilities: S.optional(__S(64, __c8, 0)),
-          app: S.optional(__S(57, __c7, 1)),
+          profiles: S.optional(S.NullOr(__S(64, __c8, 0))),
+          bundleIdCapabilities: S.optional(S.NullOr(__S(64, __c8, 0))),
+          app: S.optional(S.NullOr(__S(57, __c7, 1))),
         }),
       ).annotate({ identifier: "BundleIdRelationships" });
     case 2:
@@ -1129,9 +1129,9 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(104, __c13, 0)),
-          relationships: S.optional(__S(105, __c13, 1)),
-          links: S.optional(__S(48, __c6, 0)),
+          attributes: S.optional(S.NullOr(__S(104, __c13, 0))),
+          relationships: S.optional(S.NullOr(__S(105, __c13, 1))),
+          links: S.optional(S.NullOr(__S(48, __c6, 0))),
         }),
       ).annotate({ identifier: "BundleId" });
     case 3:
@@ -1144,10 +1144,10 @@ function __c13(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(106, __c13, 2),
+          data: S.NullOr(__S(106, __c13, 2)),
           links: __S(16, __c2, 0),
         }),
-      ).annotate({ identifier: "BundleIdWithoutIncludesResponse" });
+      ).annotate({ identifier: "GetProfileBundleIdResponse" });
   }
 }
 function __c14(j: number): any {
@@ -1163,10 +1163,10 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(24, __c3, 0),
+          data: S.NullOr(__S(24, __c3, 0)),
           links: __S(16, __c2, 0),
         }),
-      ).annotate({ identifier: "ProfileBundleIdLinkageResponse" });
+      ).annotate({ identifier: "GetProfileBundleIdLinkageResponse" });
   }
 }
 function __c15(j: number): any {
@@ -1189,8 +1189,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -1202,7 +1202,7 @@ function __c17(j: number): any {
         S.Struct({
           data: __S(40, __c5, 0),
           links: __S(128, __c16, 0),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "ProfileCertificatesLinkagesResponse" });
   }
@@ -1212,20 +1212,20 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          certificateType: S.optional(S.String),
-          displayName: S.optional(S.String),
-          serialNumber: S.optional(S.String),
-          platform: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          certificateContent: S.optional(S.String),
-          activated: S.optional(S.Boolean),
+          name: S.optional(S.NullOr(S.String)),
+          certificateType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          serialNumber: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          certificateContent: S.optional(S.NullOr(S.String)),
+          activated: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CertificateAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          passTypeId: S.optional(__S(57, __c7, 1)),
+          passTypeId: S.optional(S.NullOr(__S(57, __c7, 1))),
         }),
       ).annotate({ identifier: "CertificateRelationships" });
     case 2:
@@ -1233,9 +1233,9 @@ function __c18(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(144, __c18, 0)),
-          relationships: S.optional(__S(145, __c18, 1)),
-          links: S.optional(__S(48, __c6, 0)),
+          attributes: S.optional(S.NullOr(__S(144, __c18, 0))),
+          relationships: S.optional(S.NullOr(__S(145, __c18, 1))),
+          links: S.optional(S.NullOr(__S(48, __c6, 0))),
         }),
       ).annotate({ identifier: "Certificate" });
     case 3:
@@ -1254,7 +1254,7 @@ function __c18(j: number): any {
         S.Struct({
           data: __S(148, __c18, 4),
           links: __S(128, __c16, 0),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "CertificatesWithoutIncludesResponse" });
   }
@@ -1278,13 +1278,13 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          platform: S.optional(S.String),
-          udid: S.optional(S.String),
-          deviceClass: S.optional(S.String),
-          status: S.optional(S.String),
-          model: S.optional(S.String),
-          addedDate: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          udid: S.optional(S.NullOr(S.String)),
+          deviceClass: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.NullOr(S.String)),
+          model: S.optional(S.NullOr(S.String)),
+          addedDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DeviceAttributes" });
     case 1:
@@ -1292,8 +1292,8 @@ function __c20(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(160, __c20, 0)),
-          links: S.optional(__S(48, __c6, 0)),
+          attributes: S.optional(S.NullOr(__S(160, __c20, 0))),
+          links: S.optional(S.NullOr(__S(48, __c6, 0))),
         }),
       ).annotate({ identifier: "Device" });
     case 2:
@@ -1312,7 +1312,7 @@ function __c20(j: number): any {
         S.Struct({
           data: __S(163, __c20, 3),
           links: __S(128, __c16, 0),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "DevicesWithoutIncludesResponse" });
   }
@@ -1348,9 +1348,9 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(170, __c21, 2),
-          included: S.optional(__S(171, __c21, 3)),
+          included: S.optional(S.NullOr(__S(171, __c21, 3))),
           links: __S(128, __c16, 0),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "ProfilesResponse" });
   }

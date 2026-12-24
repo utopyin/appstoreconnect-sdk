@@ -50,13 +50,13 @@ export type InAppPurchasePricePointEqualizationsLinkagesResponseDataList =
   Array<InAppPurchasePricePointEqualizationsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -64,7 +64,7 @@ export interface PagingInformation {
 export interface InAppPurchasePricePointEqualizationsLinkagesResponse {
   data: InAppPurchasePricePointEqualizationsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchasePricePointEqualizationsRequestFilterTerritoryList = Array<string>;
 export type ListInAppPurchasePricePointEqualizationsRequestFilterInAppPurchaseV2List =
@@ -115,8 +115,8 @@ export interface ListInAppPurchasePricePointEqualizationsRequest {
 }
 export type InAppPurchasePricePointType = "inAppPurchasePricePoints";
 export interface InAppPurchasePricePointAttributes {
-  customerPrice?: string | undefined;
-  proceeds?: string | undefined;
+  customerPrice?: string | null | undefined;
+  proceeds?: string | null | undefined;
 }
 export type InAppPurchasePricePointRelationshipsTerritoryDataType = "territories";
 export interface InAppPurchasePricePointRelationshipsTerritoryData {
@@ -124,46 +124,46 @@ export interface InAppPurchasePricePointRelationshipsTerritoryData {
   id: string;
 }
 export interface InAppPurchasePricePointRelationshipsTerritory {
-  data?: InAppPurchasePricePointRelationshipsTerritoryData | undefined;
+  data?: InAppPurchasePricePointRelationshipsTerritoryData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface InAppPurchasePricePointRelationshipsEqualizations {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface InAppPurchasePricePointRelationships {
-  territory?: InAppPurchasePricePointRelationshipsTerritory | undefined;
-  equalizations?: InAppPurchasePricePointRelationshipsEqualizations | undefined;
+  territory?: InAppPurchasePricePointRelationshipsTerritory | null | undefined;
+  equalizations?: InAppPurchasePricePointRelationshipsEqualizations | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface InAppPurchasePricePoint {
   type: InAppPurchasePricePointType;
   id: string;
-  attributes?: InAppPurchasePricePointAttributes | undefined;
-  relationships?: InAppPurchasePricePointRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchasePricePointAttributes | null | undefined;
+  relationships?: InAppPurchasePricePointRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchasePricePointsResponseDataList = Array<InAppPurchasePricePoint>;
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchasePricePointsResponseIncludedList = Array<Territory>;
 export interface InAppPurchasePricePointsResponse {
   data: InAppPurchasePricePointsResponseDataList;
-  included?: InAppPurchasePricePointsResponseIncludedList | undefined;
+  included?: InAppPurchasePricePointsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchasePricePointEqualizationLinkagesError = AppStoreConnectOpError;
 /** [GET /v1/inAppPurchasePricePoints/{id}/relationships/equalizations](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-inapppurchasepricepoints-_id_-relationships-equalizations) */
@@ -255,7 +255,7 @@ function __c0(j: number): any {
         S.Struct({
           data: __S(1, __c0, 1),
           links: __S(17, __c1, 1),
-          meta: S.optional(__S(19, __c1, 3)),
+          meta: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointEqualizationsLinkagesResponse" });
   }
@@ -273,16 +273,16 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 3:
@@ -325,40 +325,40 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          customerPrice: S.optional(S.String),
-          proceeds: S.optional(S.String),
+          customerPrice: S.optional(S.NullOr(S.String)),
+          proceeds: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointRelationshipsTerritory" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(37, __c2, 5)),
+          links: S.optional(S.NullOr(__S(37, __c2, 5))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointRelationshipsEqualizations" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(__S(36, __c2, 4)),
-          equalizations: S.optional(__S(38, __c2, 6)),
+          territory: S.optional(S.NullOr(__S(36, __c2, 4))),
+          equalizations: S.optional(S.NullOr(__S(38, __c2, 6))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointRelationships" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 9:
@@ -366,9 +366,9 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(35, __c2, 3)),
-          relationships: S.optional(__S(39, __c2, 7)),
-          links: S.optional(__S(40, __c2, 8)),
+          attributes: S.optional(S.NullOr(__S(35, __c2, 3))),
+          relationships: S.optional(S.NullOr(__S(39, __c2, 7))),
+          links: S.optional(S.NullOr(__S(40, __c2, 8))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePoint" });
     case 10:
@@ -376,7 +376,7 @@ function __c2(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.String),
+          currency: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TerritoryAttributes" });
     case 12:
@@ -384,8 +384,8 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(43, __c2, 11)),
-          links: S.optional(__S(40, __c2, 8)),
+          attributes: S.optional(S.NullOr(__S(43, __c2, 11))),
+          links: S.optional(S.NullOr(__S(40, __c2, 8))),
         }),
       ).annotate({ identifier: "Territory" });
     case 13:
@@ -394,9 +394,9 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(42, __c2, 10),
-          included: S.optional(__S(45, __c2, 13)),
+          included: S.optional(S.NullOr(__S(45, __c2, 13))),
           links: __S(17, __c1, 1),
-          meta: S.optional(__S(19, __c1, 3)),
+          meta: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointsResponse" });
   }

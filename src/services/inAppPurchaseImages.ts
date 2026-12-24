@@ -58,21 +58,21 @@ export interface CreateInAppPurchaseImageRequest {
 }
 export type InAppPurchaseImageType = "inAppPurchaseImages";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type InAppPurchaseImageAttributesUploadOperationsList = Array<UploadOperation>;
 export type InAppPurchaseImageAttributesState =
@@ -84,13 +84,13 @@ export type InAppPurchaseImageAttributesState =
   | "APPROVED"
   | "REJECTED";
 export interface InAppPurchaseImageAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  assetToken?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  uploadOperations?: InAppPurchaseImageAttributesUploadOperationsList | undefined;
-  state?: InAppPurchaseImageAttributesState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  assetToken?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  uploadOperations?: InAppPurchaseImageAttributesUploadOperationsList | null | undefined;
+  state?: InAppPurchaseImageAttributesState | null | undefined;
 }
 export type InAppPurchaseImageRelationshipsInAppPurchaseDataType = "inAppPurchases";
 export interface InAppPurchaseImageRelationshipsInAppPurchaseData {
@@ -98,20 +98,20 @@ export interface InAppPurchaseImageRelationshipsInAppPurchaseData {
   id: string;
 }
 export interface InAppPurchaseImageRelationshipsInAppPurchase {
-  data?: InAppPurchaseImageRelationshipsInAppPurchaseData | undefined;
+  data?: InAppPurchaseImageRelationshipsInAppPurchaseData | null | undefined;
 }
 export interface InAppPurchaseImageRelationships {
-  inAppPurchase?: InAppPurchaseImageRelationshipsInAppPurchase | undefined;
+  inAppPurchase?: InAppPurchaseImageRelationshipsInAppPurchase | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface InAppPurchaseImage {
   type: InAppPurchaseImageType;
   id: string;
-  attributes?: InAppPurchaseImageAttributes | undefined;
-  relationships?: InAppPurchaseImageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchaseImageAttributes | null | undefined;
+  relationships?: InAppPurchaseImageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchaseV2Type = "inAppPurchases";
 export type InAppPurchaseType = "CONSUMABLE" | "NON_CONSUMABLE" | "NON_RENEWING_SUBSCRIPTION";
@@ -129,22 +129,22 @@ export type InAppPurchaseState =
   | "REMOVED_FROM_SALE"
   | "REJECTED";
 export interface InAppPurchaseV2Attributes {
-  name?: string | undefined;
-  productId?: string | undefined;
-  inAppPurchaseType?: InAppPurchaseType | undefined;
-  state?: InAppPurchaseState | undefined;
-  reviewNote?: string | undefined;
-  familySharable?: boolean | undefined;
-  contentHosting?: boolean | undefined;
+  name?: string | null | undefined;
+  productId?: string | null | undefined;
+  inAppPurchaseType?: InAppPurchaseType | null | undefined;
+  state?: InAppPurchaseState | null | undefined;
+  reviewNote?: string | null | undefined;
+  familySharable?: boolean | null | undefined;
+  contentHosting?: boolean | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -158,9 +158,9 @@ export interface InAppPurchaseV2RelationshipsInAppPurchaseLocalizationsDataItem 
 export type InAppPurchaseV2RelationshipsInAppPurchaseLocalizationsDataList =
   Array<InAppPurchaseV2RelationshipsInAppPurchaseLocalizationsDataItem>;
 export interface InAppPurchaseV2RelationshipsInAppPurchaseLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchaseV2RelationshipsInAppPurchaseLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchaseV2RelationshipsInAppPurchaseLocalizationsDataList | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsPricePointsDataItemType = "inAppPurchasePricePoints";
 export interface InAppPurchaseV2RelationshipsPricePointsDataItem {
@@ -170,9 +170,9 @@ export interface InAppPurchaseV2RelationshipsPricePointsDataItem {
 export type InAppPurchaseV2RelationshipsPricePointsDataList =
   Array<InAppPurchaseV2RelationshipsPricePointsDataItem>;
 export interface InAppPurchaseV2RelationshipsPricePoints {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchaseV2RelationshipsPricePointsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchaseV2RelationshipsPricePointsDataList | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsContentDataType = "inAppPurchaseContents";
 export interface InAppPurchaseV2RelationshipsContentData {
@@ -180,8 +180,8 @@ export interface InAppPurchaseV2RelationshipsContentData {
   id: string;
 }
 export interface InAppPurchaseV2RelationshipsContent {
-  links?: RelationshipLinks | undefined;
-  data?: InAppPurchaseV2RelationshipsContentData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: InAppPurchaseV2RelationshipsContentData | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsAppStoreReviewScreenshotDataType =
   "inAppPurchaseAppStoreReviewScreenshots";
@@ -190,8 +190,8 @@ export interface InAppPurchaseV2RelationshipsAppStoreReviewScreenshotData {
   id: string;
 }
 export interface InAppPurchaseV2RelationshipsAppStoreReviewScreenshot {
-  links?: RelationshipLinks | undefined;
-  data?: InAppPurchaseV2RelationshipsAppStoreReviewScreenshotData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: InAppPurchaseV2RelationshipsAppStoreReviewScreenshotData | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsPromotedPurchaseDataType = "promotedPurchases";
 export interface InAppPurchaseV2RelationshipsPromotedPurchaseData {
@@ -199,8 +199,8 @@ export interface InAppPurchaseV2RelationshipsPromotedPurchaseData {
   id: string;
 }
 export interface InAppPurchaseV2RelationshipsPromotedPurchase {
-  links?: RelationshipLinks | undefined;
-  data?: InAppPurchaseV2RelationshipsPromotedPurchaseData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: InAppPurchaseV2RelationshipsPromotedPurchaseData | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsIapPriceScheduleDataType = "inAppPurchasePriceSchedules";
 export interface InAppPurchaseV2RelationshipsIapPriceScheduleData {
@@ -208,8 +208,8 @@ export interface InAppPurchaseV2RelationshipsIapPriceScheduleData {
   id: string;
 }
 export interface InAppPurchaseV2RelationshipsIapPriceSchedule {
-  links?: RelationshipLinks | undefined;
-  data?: InAppPurchaseV2RelationshipsIapPriceScheduleData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: InAppPurchaseV2RelationshipsIapPriceScheduleData | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsInAppPurchaseAvailabilityDataType =
   "inAppPurchaseAvailabilities";
@@ -218,8 +218,8 @@ export interface InAppPurchaseV2RelationshipsInAppPurchaseAvailabilityData {
   id: string;
 }
 export interface InAppPurchaseV2RelationshipsInAppPurchaseAvailability {
-  links?: RelationshipLinks | undefined;
-  data?: InAppPurchaseV2RelationshipsInAppPurchaseAvailabilityData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: InAppPurchaseV2RelationshipsInAppPurchaseAvailabilityData | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsImagesDataItemType = "inAppPurchaseImages";
 export interface InAppPurchaseV2RelationshipsImagesDataItem {
@@ -229,9 +229,9 @@ export interface InAppPurchaseV2RelationshipsImagesDataItem {
 export type InAppPurchaseV2RelationshipsImagesDataList =
   Array<InAppPurchaseV2RelationshipsImagesDataItem>;
 export interface InAppPurchaseV2RelationshipsImages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchaseV2RelationshipsImagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchaseV2RelationshipsImagesDataList | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsOfferCodesDataItemType = "inAppPurchaseOfferCodes";
 export interface InAppPurchaseV2RelationshipsOfferCodesDataItem {
@@ -241,9 +241,9 @@ export interface InAppPurchaseV2RelationshipsOfferCodesDataItem {
 export type InAppPurchaseV2RelationshipsOfferCodesDataList =
   Array<InAppPurchaseV2RelationshipsOfferCodesDataItem>;
 export interface InAppPurchaseV2RelationshipsOfferCodes {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchaseV2RelationshipsOfferCodesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchaseV2RelationshipsOfferCodesDataList | null | undefined;
 }
 export type InAppPurchaseV2RelationshipsVersionsDataItemType = "inAppPurchaseVersions";
 export interface InAppPurchaseV2RelationshipsVersionsDataItem {
@@ -253,28 +253,37 @@ export interface InAppPurchaseV2RelationshipsVersionsDataItem {
 export type InAppPurchaseV2RelationshipsVersionsDataList =
   Array<InAppPurchaseV2RelationshipsVersionsDataItem>;
 export interface InAppPurchaseV2RelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: InAppPurchaseV2RelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: InAppPurchaseV2RelationshipsVersionsDataList | null | undefined;
 }
 export interface InAppPurchaseV2Relationships {
-  inAppPurchaseLocalizations?: InAppPurchaseV2RelationshipsInAppPurchaseLocalizations | undefined;
-  pricePoints?: InAppPurchaseV2RelationshipsPricePoints | undefined;
-  content?: InAppPurchaseV2RelationshipsContent | undefined;
-  appStoreReviewScreenshot?: InAppPurchaseV2RelationshipsAppStoreReviewScreenshot | undefined;
-  promotedPurchase?: InAppPurchaseV2RelationshipsPromotedPurchase | undefined;
-  iapPriceSchedule?: InAppPurchaseV2RelationshipsIapPriceSchedule | undefined;
-  inAppPurchaseAvailability?: InAppPurchaseV2RelationshipsInAppPurchaseAvailability | undefined;
-  images?: InAppPurchaseV2RelationshipsImages | undefined;
-  offerCodes?: InAppPurchaseV2RelationshipsOfferCodes | undefined;
-  versions?: InAppPurchaseV2RelationshipsVersions | undefined;
+  inAppPurchaseLocalizations?:
+    | InAppPurchaseV2RelationshipsInAppPurchaseLocalizations
+    | null
+    | undefined;
+  pricePoints?: InAppPurchaseV2RelationshipsPricePoints | null | undefined;
+  content?: InAppPurchaseV2RelationshipsContent | null | undefined;
+  appStoreReviewScreenshot?:
+    | InAppPurchaseV2RelationshipsAppStoreReviewScreenshot
+    | null
+    | undefined;
+  promotedPurchase?: InAppPurchaseV2RelationshipsPromotedPurchase | null | undefined;
+  iapPriceSchedule?: InAppPurchaseV2RelationshipsIapPriceSchedule | null | undefined;
+  inAppPurchaseAvailability?:
+    | InAppPurchaseV2RelationshipsInAppPurchaseAvailability
+    | null
+    | undefined;
+  images?: InAppPurchaseV2RelationshipsImages | null | undefined;
+  offerCodes?: InAppPurchaseV2RelationshipsOfferCodes | null | undefined;
+  versions?: InAppPurchaseV2RelationshipsVersions | null | undefined;
 }
 export interface InAppPurchaseV2 {
   type: InAppPurchaseV2Type;
   id: string;
-  attributes?: InAppPurchaseV2Attributes | undefined;
-  relationships?: InAppPurchaseV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchaseV2Attributes | null | undefined;
+  relationships?: InAppPurchaseV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchaseImageResponseIncludedList = Array<InAppPurchaseV2>;
 export interface DocumentLinks {
@@ -282,7 +291,7 @@ export interface DocumentLinks {
 }
 export interface InAppPurchaseImageResponse {
   data: InAppPurchaseImage;
-  included?: InAppPurchaseImageResponseIncludedList | undefined;
+  included?: InAppPurchaseImageResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type CreateInAppPurchaseImageV2RequestDataType = "inAppPurchaseImages";
@@ -311,30 +320,30 @@ export interface CreateInAppPurchaseImageV2Request {
 export type InAppPurchaseImageV2Type = "inAppPurchaseImages";
 export type InAppPurchaseImageV2AttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface InAppPurchaseImageV2Attributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  assetToken?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  uploadOperations?: InAppPurchaseImageV2AttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  assetToken?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  uploadOperations?: InAppPurchaseImageV2AttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export interface InAppPurchaseImageV2 {
   type: InAppPurchaseImageV2Type;
   id: string;
-  attributes?: InAppPurchaseImageV2Attributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchaseImageV2Attributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface InAppPurchaseImageV2Response {
   data: InAppPurchaseImageV2;
@@ -637,16 +646,16 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 2:
@@ -654,11 +663,11 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(34, __c2, 2)),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 4:
@@ -666,7 +675,7 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 6:
@@ -695,25 +704,25 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.Number),
-          fileName: S.optional(S.String),
-          sourceFileChecksum: S.optional(S.String),
-          assetToken: S.optional(S.String),
-          imageAsset: S.optional(__S(32, __c2, 0)),
-          uploadOperations: S.optional(__S(36, __c2, 4)),
-          state: S.optional(S.String),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          assetToken: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(32, __c2, 0))),
+          uploadOperations: S.optional(S.NullOr(__S(36, __c2, 4))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "InAppPurchaseImageAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(48, __c3, 0)),
+          data: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseImageRelationshipsInAppPurchase" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          inAppPurchase: S.optional(__S(65, __c4, 1)),
+          inAppPurchase: S.optional(S.NullOr(__S(65, __c4, 1))),
         }),
       ).annotate({ identifier: "InAppPurchaseImageRelationships" });
     case 3:
@@ -721,36 +730,36 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(64, __c4, 0)),
-          relationships: S.optional(__S(66, __c4, 2)),
-          links: S.optional(__S(37, __c2, 5)),
+          attributes: S.optional(S.NullOr(__S(64, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(66, __c4, 2))),
+          links: S.optional(S.NullOr(__S(37, __c2, 5))),
         }),
       ).annotate({ identifier: "InAppPurchaseImage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          productId: S.optional(S.String),
-          inAppPurchaseType: S.optional(S.String),
-          state: S.optional(S.String),
-          reviewNote: S.optional(S.String),
-          familySharable: S.optional(S.Boolean),
-          contentHosting: S.optional(S.Boolean),
+          name: S.optional(S.NullOr(S.String)),
+          productId: S.optional(S.NullOr(S.String)),
+          inAppPurchaseType: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          reviewNote: S.optional(S.NullOr(S.String)),
+          familySharable: S.optional(S.NullOr(S.Boolean)),
+          contentHosting: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "InAppPurchaseV2Attributes" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 7:
@@ -764,31 +773,31 @@ function __c4(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(69, __c4, 5)),
-          meta: S.optional(__S(71, __c4, 7)),
-          data: S.optional(__S(72, __c4, 8)),
+          links: S.optional(S.NullOr(__S(69, __c4, 5))),
+          meta: S.optional(S.NullOr(__S(71, __c4, 7))),
+          data: S.optional(S.NullOr(__S(72, __c4, 8))),
         }),
       ).annotate({ identifier: "InAppPurchaseV2RelationshipsInAppPurchaseLocalizations" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(69, __c4, 5)),
-          data: S.optional(__S(48, __c3, 0)),
+          links: S.optional(S.NullOr(__S(69, __c4, 5))),
+          data: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseV2RelationshipsContent" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          inAppPurchaseLocalizations: S.optional(__S(73, __c4, 9)),
-          pricePoints: S.optional(__S(73, __c4, 9)),
-          content: S.optional(__S(74, __c4, 10)),
-          appStoreReviewScreenshot: S.optional(__S(74, __c4, 10)),
-          promotedPurchase: S.optional(__S(74, __c4, 10)),
-          iapPriceSchedule: S.optional(__S(74, __c4, 10)),
-          inAppPurchaseAvailability: S.optional(__S(74, __c4, 10)),
-          images: S.optional(__S(73, __c4, 9)),
-          offerCodes: S.optional(__S(73, __c4, 9)),
-          versions: S.optional(__S(73, __c4, 9)),
+          inAppPurchaseLocalizations: S.optional(S.NullOr(__S(73, __c4, 9))),
+          pricePoints: S.optional(S.NullOr(__S(73, __c4, 9))),
+          content: S.optional(S.NullOr(__S(74, __c4, 10))),
+          appStoreReviewScreenshot: S.optional(S.NullOr(__S(74, __c4, 10))),
+          promotedPurchase: S.optional(S.NullOr(__S(74, __c4, 10))),
+          iapPriceSchedule: S.optional(S.NullOr(__S(74, __c4, 10))),
+          inAppPurchaseAvailability: S.optional(S.NullOr(__S(74, __c4, 10))),
+          images: S.optional(S.NullOr(__S(73, __c4, 9))),
+          offerCodes: S.optional(S.NullOr(__S(73, __c4, 9))),
+          versions: S.optional(S.NullOr(__S(73, __c4, 9))),
         }),
       ).annotate({ identifier: "InAppPurchaseV2Relationships" });
     case 12:
@@ -796,9 +805,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(68, __c4, 4)),
-          relationships: S.optional(__S(75, __c4, 11)),
-          links: S.optional(__S(37, __c2, 5)),
+          attributes: S.optional(S.NullOr(__S(68, __c4, 4))),
+          relationships: S.optional(S.NullOr(__S(75, __c4, 11))),
+          links: S.optional(S.NullOr(__S(37, __c2, 5))),
         }),
       ).annotate({ identifier: "InAppPurchaseV2" });
     case 13:
@@ -807,7 +816,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(67, __c4, 3),
-          included: S.optional(__S(77, __c4, 13)),
+          included: S.optional(S.NullOr(__S(77, __c4, 13))),
           links: __S(38, __c2, 6),
         }),
       ).annotate({ identifier: "InAppPurchaseImageResponse" });
@@ -842,8 +851,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 1:
@@ -851,20 +860,20 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(97, __c6, 1)),
-          warnings: S.optional(__S(97, __c6, 1)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(97, __c6, 1))),
+          warnings: S.optional(S.NullOr(__S(97, __c6, 1))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.Number),
-          fileName: S.optional(S.String),
-          assetToken: S.optional(S.String),
-          imageAsset: S.optional(__S(32, __c2, 0)),
-          uploadOperations: S.optional(__S(36, __c2, 4)),
-          assetDeliveryState: S.optional(__S(98, __c6, 2)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          assetToken: S.optional(S.NullOr(S.String)),
+          imageAsset: S.optional(S.NullOr(__S(32, __c2, 0))),
+          uploadOperations: S.optional(S.NullOr(__S(36, __c2, 4))),
+          assetDeliveryState: S.optional(S.NullOr(__S(98, __c6, 2))),
         }),
       ).annotate({ identifier: "InAppPurchaseImageV2Attributes" });
     case 4:
@@ -872,8 +881,8 @@ function __c6(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(99, __c6, 3)),
-          links: S.optional(__S(37, __c2, 5)),
+          attributes: S.optional(S.NullOr(__S(99, __c6, 3))),
+          links: S.optional(S.NullOr(__S(37, __c2, 5))),
         }),
       ).annotate({ identifier: "InAppPurchaseImageV2" });
     case 5:

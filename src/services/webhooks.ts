@@ -79,10 +79,10 @@ export interface CreateWebhookRequest {
 export type WebhookType = "webhooks";
 export type WebhookAttributesEventTypesList = Array<WebhookEventType>;
 export interface WebhookAttributes {
-  enabled?: boolean | undefined;
-  eventTypes?: WebhookAttributesEventTypesList | undefined;
-  name?: string | undefined;
-  url?: string | undefined;
+  enabled?: boolean | null | undefined;
+  eventTypes?: WebhookAttributesEventTypesList | null | undefined;
+  name?: string | null | undefined;
+  url?: string | null | undefined;
 }
 export type WebhookRelationshipsAppDataType = "apps";
 export interface WebhookRelationshipsAppData {
@@ -90,28 +90,28 @@ export interface WebhookRelationshipsAppData {
   id: string;
 }
 export interface WebhookRelationshipsApp {
-  data?: WebhookRelationshipsAppData | undefined;
+  data?: WebhookRelationshipsAppData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface WebhookRelationshipsDeliveries {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface WebhookRelationships {
-  app?: WebhookRelationshipsApp | undefined;
-  deliveries?: WebhookRelationshipsDeliveries | undefined;
+  app?: WebhookRelationshipsApp | null | undefined;
+  deliveries?: WebhookRelationshipsDeliveries | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface Webhook {
   type: WebhookType;
   id: string;
-  attributes?: WebhookAttributes | undefined;
-  relationships?: WebhookRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: WebhookAttributes | null | undefined;
+  relationships?: WebhookRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppType = "apps";
 export type SubscriptionStatusUrlVersion = "V1" | "V2";
@@ -120,25 +120,25 @@ export type AppAttributesContentRightsDeclaration =
   | "USES_THIRD_PARTY_CONTENT";
 export type AppAttributesGroupPurchaseInvitationMode = "APPLE_HOSTED" | "DEVELOPER_HOSTED";
 export interface AppAttributes {
-  accessibilityUrl?: string | undefined;
-  name?: string | undefined;
-  bundleId?: string | undefined;
-  sku?: string | undefined;
-  primaryLocale?: string | undefined;
-  isOrEverWasMadeForKids?: boolean | undefined;
-  subscriptionStatusUrl?: string | undefined;
-  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | undefined;
-  subscriptionStatusUrlForSandbox?: string | undefined;
-  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | undefined;
-  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | undefined;
-  streamlinedPurchasingEnabled?: boolean | undefined;
-  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | undefined;
+  accessibilityUrl?: string | null | undefined;
+  name?: string | null | undefined;
+  bundleId?: string | null | undefined;
+  sku?: string | null | undefined;
+  primaryLocale?: string | null | undefined;
+  isOrEverWasMadeForKids?: boolean | null | undefined;
+  subscriptionStatusUrl?: string | null | undefined;
+  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | null | undefined;
+  subscriptionStatusUrlForSandbox?: string | null | undefined;
+  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | null | undefined;
+  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | null | undefined;
+  streamlinedPurchasingEnabled?: boolean | null | undefined;
+  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | null | undefined;
 }
 export type AppRelationshipsAccessibilityDeclarations = WebhookRelationshipsDeliveries;
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -151,9 +151,9 @@ export interface AppRelationshipsAppEncryptionDeclarationsDataItem {
 export type AppRelationshipsAppEncryptionDeclarationsDataList =
   Array<AppRelationshipsAppEncryptionDeclarationsDataItem>;
 export interface AppRelationshipsAppEncryptionDeclarations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEncryptionDeclarationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEncryptionDeclarationsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreIconDataType = "buildIcons";
 export interface AppRelationshipsAppStoreIconData {
@@ -161,7 +161,7 @@ export interface AppRelationshipsAppStoreIconData {
   id: string;
 }
 export interface AppRelationshipsAppStoreIcon {
-  data?: AppRelationshipsAppStoreIconData | undefined;
+  data?: AppRelationshipsAppStoreIconData | null | undefined;
 }
 export type AppRelationshipsCiProductDataType = "ciProducts";
 export interface AppRelationshipsCiProductData {
@@ -169,8 +169,8 @@ export interface AppRelationshipsCiProductData {
   id: string;
 }
 export interface AppRelationshipsCiProduct {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsCiProductData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsCiProductData | null | undefined;
 }
 export type AppRelationshipsBetaTesters = WebhookRelationshipsDeliveries;
 export type AppRelationshipsBetaGroupsDataItemType = "betaGroups";
@@ -180,9 +180,9 @@ export interface AppRelationshipsBetaGroupsDataItem {
 }
 export type AppRelationshipsBetaGroupsDataList = Array<AppRelationshipsBetaGroupsDataItem>;
 export interface AppRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionsDataItemType = "appStoreVersions";
 export interface AppRelationshipsAppStoreVersionsDataItem {
@@ -192,9 +192,9 @@ export interface AppRelationshipsAppStoreVersionsDataItem {
 export type AppRelationshipsAppStoreVersionsDataList =
   Array<AppRelationshipsAppStoreVersionsDataItem>;
 export interface AppRelationshipsAppStoreVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionsDataList | null | undefined;
 }
 export type AppRelationshipsAppTags = WebhookRelationshipsDeliveries;
 export type AppRelationshipsPreReleaseVersionsDataItemType = "preReleaseVersions";
@@ -205,9 +205,9 @@ export interface AppRelationshipsPreReleaseVersionsDataItem {
 export type AppRelationshipsPreReleaseVersionsDataList =
   Array<AppRelationshipsPreReleaseVersionsDataItem>;
 export interface AppRelationshipsPreReleaseVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPreReleaseVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPreReleaseVersionsDataList | null | undefined;
 }
 export type AppRelationshipsBetaAppLocalizationsDataItemType = "betaAppLocalizations";
 export interface AppRelationshipsBetaAppLocalizationsDataItem {
@@ -217,9 +217,9 @@ export interface AppRelationshipsBetaAppLocalizationsDataItem {
 export type AppRelationshipsBetaAppLocalizationsDataList =
   Array<AppRelationshipsBetaAppLocalizationsDataItem>;
 export interface AppRelationshipsBetaAppLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaAppLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaAppLocalizationsDataList | null | undefined;
 }
 export type AppRelationshipsBuildsDataItemType = "builds";
 export interface AppRelationshipsBuildsDataItem {
@@ -228,9 +228,9 @@ export interface AppRelationshipsBuildsDataItem {
 }
 export type AppRelationshipsBuildsDataList = Array<AppRelationshipsBuildsDataItem>;
 export interface AppRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBuildsDataList | null | undefined;
 }
 export type AppRelationshipsBetaLicenseAgreementDataType = "betaLicenseAgreements";
 export interface AppRelationshipsBetaLicenseAgreementData {
@@ -238,8 +238,8 @@ export interface AppRelationshipsBetaLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsBetaLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsBetaAppReviewDetailDataType = "betaAppReviewDetails";
 export interface AppRelationshipsBetaAppReviewDetailData {
@@ -247,8 +247,8 @@ export interface AppRelationshipsBetaAppReviewDetailData {
   id: string;
 }
 export interface AppRelationshipsBetaAppReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaAppReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaAppReviewDetailData | null | undefined;
 }
 export type AppRelationshipsAppInfosDataItemType = "appInfos";
 export interface AppRelationshipsAppInfosDataItem {
@@ -257,9 +257,9 @@ export interface AppRelationshipsAppInfosDataItem {
 }
 export type AppRelationshipsAppInfosDataList = Array<AppRelationshipsAppInfosDataItem>;
 export interface AppRelationshipsAppInfos {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppInfosDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppInfosDataList | null | undefined;
 }
 export type AppRelationshipsAppClipsDataItemType = "appClips";
 export interface AppRelationshipsAppClipsDataItem {
@@ -268,9 +268,9 @@ export interface AppRelationshipsAppClipsDataItem {
 }
 export type AppRelationshipsAppClipsDataList = Array<AppRelationshipsAppClipsDataItem>;
 export interface AppRelationshipsAppClips {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppClipsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppClipsDataList | null | undefined;
 }
 export type AppRelationshipsAppPricePoints = WebhookRelationshipsDeliveries;
 export type AppRelationshipsEndUserLicenseAgreementDataType = "endUserLicenseAgreements";
@@ -279,8 +279,8 @@ export interface AppRelationshipsEndUserLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsEndUserLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsEndUserLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsEndUserLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsAppPriceSchedule = WebhookRelationshipsDeliveries;
 export type AppRelationshipsAppAvailabilityV2 = WebhookRelationshipsDeliveries;
@@ -291,9 +291,9 @@ export interface AppRelationshipsInAppPurchasesDataItem {
 }
 export type AppRelationshipsInAppPurchasesDataList = Array<AppRelationshipsInAppPurchasesDataItem>;
 export interface AppRelationshipsInAppPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGroupsDataItemType = "subscriptionGroups";
 export interface AppRelationshipsSubscriptionGroupsDataItem {
@@ -303,9 +303,9 @@ export interface AppRelationshipsSubscriptionGroupsDataItem {
 export type AppRelationshipsSubscriptionGroupsDataList =
   Array<AppRelationshipsSubscriptionGroupsDataItem>;
 export interface AppRelationshipsSubscriptionGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsSubscriptionGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsSubscriptionGroupsDataList | null | undefined;
 }
 export type AppRelationshipsRetentionMessagesDataItemType = "retentionMessages";
 export interface AppRelationshipsRetentionMessagesDataItem {
@@ -315,9 +315,9 @@ export interface AppRelationshipsRetentionMessagesDataItem {
 export type AppRelationshipsRetentionMessagesDataList =
   Array<AppRelationshipsRetentionMessagesDataItem>;
 export interface AppRelationshipsRetentionMessages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsRetentionMessagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsRetentionMessagesDataList | null | undefined;
 }
 export type AppRelationshipsGameCenterEnabledVersionsDataItemType = "gameCenterEnabledVersions";
 export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
@@ -327,9 +327,9 @@ export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
 export type AppRelationshipsGameCenterEnabledVersionsDataList =
   Array<AppRelationshipsGameCenterEnabledVersionsDataItem>;
 export interface AppRelationshipsGameCenterEnabledVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsGameCenterEnabledVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsGameCenterEnabledVersionsDataList | null | undefined;
 }
 export type AppRelationshipsPerformanceOverviews = WebhookRelationshipsDeliveries;
 export type AppRelationshipsPerfPowerMetrics = WebhookRelationshipsDeliveries;
@@ -341,9 +341,9 @@ export interface AppRelationshipsAppCustomProductPagesDataItem {
 export type AppRelationshipsAppCustomProductPagesDataList =
   Array<AppRelationshipsAppCustomProductPagesDataItem>;
 export interface AppRelationshipsAppCustomProductPages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppCustomProductPagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppCustomProductPagesDataList | null | undefined;
 }
 export type AppRelationshipsInAppPurchasesV2DataItemType = "inAppPurchases";
 export interface AppRelationshipsInAppPurchasesV2DataItem {
@@ -353,9 +353,9 @@ export interface AppRelationshipsInAppPurchasesV2DataItem {
 export type AppRelationshipsInAppPurchasesV2DataList =
   Array<AppRelationshipsInAppPurchasesV2DataItem>;
 export interface AppRelationshipsInAppPurchasesV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesV2DataList | null | undefined;
 }
 export type AppRelationshipsPromotedPurchasesDataItemType = "promotedPurchases";
 export interface AppRelationshipsPromotedPurchasesDataItem {
@@ -365,9 +365,9 @@ export interface AppRelationshipsPromotedPurchasesDataItem {
 export type AppRelationshipsPromotedPurchasesDataList =
   Array<AppRelationshipsPromotedPurchasesDataItem>;
 export interface AppRelationshipsPromotedPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPromotedPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPromotedPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsAppEventsDataItemType = "appEvents";
 export interface AppRelationshipsAppEventsDataItem {
@@ -376,9 +376,9 @@ export interface AppRelationshipsAppEventsDataItem {
 }
 export type AppRelationshipsAppEventsDataList = Array<AppRelationshipsAppEventsDataItem>;
 export interface AppRelationshipsAppEvents {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEventsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEventsDataList | null | undefined;
 }
 export type AppRelationshipsReviewSubmissionsDataItemType = "reviewSubmissions";
 export interface AppRelationshipsReviewSubmissionsDataItem {
@@ -388,9 +388,9 @@ export interface AppRelationshipsReviewSubmissionsDataItem {
 export type AppRelationshipsReviewSubmissionsDataList =
   Array<AppRelationshipsReviewSubmissionsDataItem>;
 export interface AppRelationshipsReviewSubmissions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsReviewSubmissionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsReviewSubmissionsDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGracePeriodDataType = "subscriptionGracePeriods";
 export interface AppRelationshipsSubscriptionGracePeriodData {
@@ -398,8 +398,8 @@ export interface AppRelationshipsSubscriptionGracePeriodData {
   id: string;
 }
 export interface AppRelationshipsSubscriptionGracePeriod {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsSubscriptionGracePeriodData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsSubscriptionGracePeriodData | null | undefined;
 }
 export type AppRelationshipsCustomerReviews = WebhookRelationshipsDeliveries;
 export type AppRelationshipsCustomerReviewSummarizations = WebhookRelationshipsDeliveries;
@@ -409,8 +409,8 @@ export interface AppRelationshipsGameCenterDetailData {
   id: string;
 }
 export interface AppRelationshipsGameCenterDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsGameCenterDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsGameCenterDetailData | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionExperimentsV2DataItemType = "appStoreVersionExperiments";
 export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
@@ -420,9 +420,9 @@ export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
 export type AppRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export type AppRelationshipsAlternativeDistributionKey = WebhookRelationshipsDeliveries;
 export type AppRelationshipsAnalyticsReportRequests = WebhookRelationshipsDeliveries;
@@ -443,64 +443,64 @@ export interface AppRelationshipsAndroidToIosAppMappingDetailsDataItem {
 export type AppRelationshipsAndroidToIosAppMappingDetailsDataList =
   Array<AppRelationshipsAndroidToIosAppMappingDetailsDataItem>;
 export interface AppRelationshipsAndroidToIosAppMappingDetails {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
 export interface AppRelationships {
-  accessibilityDeclarations?: WebhookRelationshipsDeliveries | undefined;
-  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | undefined;
-  appStoreIcon?: AppRelationshipsAppStoreIcon | undefined;
-  ciProduct?: AppRelationshipsCiProduct | undefined;
-  betaTesters?: WebhookRelationshipsDeliveries | undefined;
-  betaGroups?: AppRelationshipsBetaGroups | undefined;
-  appStoreVersions?: AppRelationshipsAppStoreVersions | undefined;
-  appTags?: WebhookRelationshipsDeliveries | undefined;
-  preReleaseVersions?: AppRelationshipsPreReleaseVersions | undefined;
-  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | undefined;
-  builds?: AppRelationshipsBuilds | undefined;
-  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | undefined;
-  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | undefined;
-  appInfos?: AppRelationshipsAppInfos | undefined;
-  appClips?: AppRelationshipsAppClips | undefined;
-  appPricePoints?: WebhookRelationshipsDeliveries | undefined;
-  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | undefined;
-  appPriceSchedule?: WebhookRelationshipsDeliveries | undefined;
-  appAvailabilityV2?: WebhookRelationshipsDeliveries | undefined;
-  inAppPurchases?: AppRelationshipsInAppPurchases | undefined;
-  subscriptionGroups?: AppRelationshipsSubscriptionGroups | undefined;
-  retentionMessages?: AppRelationshipsRetentionMessages | undefined;
-  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | undefined;
-  performanceOverviews?: WebhookRelationshipsDeliveries | undefined;
-  perfPowerMetrics?: WebhookRelationshipsDeliveries | undefined;
-  appCustomProductPages?: AppRelationshipsAppCustomProductPages | undefined;
-  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | undefined;
-  promotedPurchases?: AppRelationshipsPromotedPurchases | undefined;
-  appEvents?: AppRelationshipsAppEvents | undefined;
-  reviewSubmissions?: AppRelationshipsReviewSubmissions | undefined;
-  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | undefined;
-  customerReviews?: WebhookRelationshipsDeliveries | undefined;
-  customerReviewSummarizations?: WebhookRelationshipsDeliveries | undefined;
-  gameCenterDetail?: AppRelationshipsGameCenterDetail | undefined;
-  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | undefined;
-  alternativeDistributionKey?: WebhookRelationshipsDeliveries | undefined;
-  analyticsReportRequests?: WebhookRelationshipsDeliveries | undefined;
-  marketplaceSearchDetail?: WebhookRelationshipsDeliveries | undefined;
-  buildUploads?: WebhookRelationshipsDeliveries | undefined;
-  backgroundAssets?: WebhookRelationshipsDeliveries | undefined;
-  assetLibrary?: WebhookRelationshipsDeliveries | undefined;
-  betaFeedbackScreenshotSubmissions?: WebhookRelationshipsDeliveries | undefined;
-  betaFeedbackCrashSubmissions?: WebhookRelationshipsDeliveries | undefined;
-  searchKeywords?: WebhookRelationshipsDeliveries | undefined;
-  webhooks?: WebhookRelationshipsDeliveries | undefined;
-  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | undefined;
+  accessibilityDeclarations?: WebhookRelationshipsDeliveries | null | undefined;
+  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
+  appStoreIcon?: AppRelationshipsAppStoreIcon | null | undefined;
+  ciProduct?: AppRelationshipsCiProduct | null | undefined;
+  betaTesters?: WebhookRelationshipsDeliveries | null | undefined;
+  betaGroups?: AppRelationshipsBetaGroups | null | undefined;
+  appStoreVersions?: AppRelationshipsAppStoreVersions | null | undefined;
+  appTags?: WebhookRelationshipsDeliveries | null | undefined;
+  preReleaseVersions?: AppRelationshipsPreReleaseVersions | null | undefined;
+  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | null | undefined;
+  builds?: AppRelationshipsBuilds | null | undefined;
+  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | null | undefined;
+  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | null | undefined;
+  appInfos?: AppRelationshipsAppInfos | null | undefined;
+  appClips?: AppRelationshipsAppClips | null | undefined;
+  appPricePoints?: WebhookRelationshipsDeliveries | null | undefined;
+  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | null | undefined;
+  appPriceSchedule?: WebhookRelationshipsDeliveries | null | undefined;
+  appAvailabilityV2?: WebhookRelationshipsDeliveries | null | undefined;
+  inAppPurchases?: AppRelationshipsInAppPurchases | null | undefined;
+  subscriptionGroups?: AppRelationshipsSubscriptionGroups | null | undefined;
+  retentionMessages?: AppRelationshipsRetentionMessages | null | undefined;
+  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | null | undefined;
+  performanceOverviews?: WebhookRelationshipsDeliveries | null | undefined;
+  perfPowerMetrics?: WebhookRelationshipsDeliveries | null | undefined;
+  appCustomProductPages?: AppRelationshipsAppCustomProductPages | null | undefined;
+  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | null | undefined;
+  promotedPurchases?: AppRelationshipsPromotedPurchases | null | undefined;
+  appEvents?: AppRelationshipsAppEvents | null | undefined;
+  reviewSubmissions?: AppRelationshipsReviewSubmissions | null | undefined;
+  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | null | undefined;
+  customerReviews?: WebhookRelationshipsDeliveries | null | undefined;
+  customerReviewSummarizations?: WebhookRelationshipsDeliveries | null | undefined;
+  gameCenterDetail?: AppRelationshipsGameCenterDetail | null | undefined;
+  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | null | undefined;
+  alternativeDistributionKey?: WebhookRelationshipsDeliveries | null | undefined;
+  analyticsReportRequests?: WebhookRelationshipsDeliveries | null | undefined;
+  marketplaceSearchDetail?: WebhookRelationshipsDeliveries | null | undefined;
+  buildUploads?: WebhookRelationshipsDeliveries | null | undefined;
+  backgroundAssets?: WebhookRelationshipsDeliveries | null | undefined;
+  assetLibrary?: WebhookRelationshipsDeliveries | null | undefined;
+  betaFeedbackScreenshotSubmissions?: WebhookRelationshipsDeliveries | null | undefined;
+  betaFeedbackCrashSubmissions?: WebhookRelationshipsDeliveries | null | undefined;
+  searchKeywords?: WebhookRelationshipsDeliveries | null | undefined;
+  webhooks?: WebhookRelationshipsDeliveries | null | undefined;
+  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
 }
 export interface App {
   type: AppType;
   id: string;
-  attributes?: AppAttributes | undefined;
-  relationships?: AppRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAttributes | null | undefined;
+  relationships?: AppRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WebhookResponseIncludedList = Array<App>;
 export interface DocumentLinks {
@@ -508,7 +508,7 @@ export interface DocumentLinks {
 }
 export interface WebhookResponse {
   data: Webhook;
-  included?: WebhookResponseIncludedList | undefined;
+  included?: WebhookResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteWebhookRequest {
@@ -661,20 +661,20 @@ export interface ListWebhookDeliveriesRequest {
 export type WebhookDeliveryType = "webhookDeliveries";
 export type WebhookDeliveryAttributesDeliveryState = "SUCCEEDED" | "FAILED" | "PENDING";
 export interface WebhookDeliveryAttributesRequest {
-  url?: string | undefined;
+  url?: string | null | undefined;
 }
 export interface WebhookDeliveryAttributesResponse {
-  httpStatusCode?: number | undefined;
-  body?: string | undefined;
+  httpStatusCode?: number | null | undefined;
+  body?: string | null | undefined;
 }
 export interface WebhookDeliveryAttributes {
-  createdDate?: string | undefined;
-  deliveryState?: WebhookDeliveryAttributesDeliveryState | undefined;
-  errorMessage?: string | undefined;
-  redelivery?: boolean | undefined;
-  sentDate?: string | undefined;
-  request?: WebhookDeliveryAttributesRequest | undefined;
-  response?: WebhookDeliveryAttributesResponse | undefined;
+  createdDate?: string | null | undefined;
+  deliveryState?: WebhookDeliveryAttributesDeliveryState | null | undefined;
+  errorMessage?: string | null | undefined;
+  redelivery?: boolean | null | undefined;
+  sentDate?: string | null | undefined;
+  request?: WebhookDeliveryAttributesRequest | null | undefined;
+  response?: WebhookDeliveryAttributesResponse | null | undefined;
 }
 export type WebhookDeliveryRelationshipsEventDataType = "webhookEvents";
 export interface WebhookDeliveryRelationshipsEventData {
@@ -682,43 +682,43 @@ export interface WebhookDeliveryRelationshipsEventData {
   id: string;
 }
 export interface WebhookDeliveryRelationshipsEvent {
-  data?: WebhookDeliveryRelationshipsEventData | undefined;
+  data?: WebhookDeliveryRelationshipsEventData | null | undefined;
 }
 export interface WebhookDeliveryRelationships {
-  event?: WebhookDeliveryRelationshipsEvent | undefined;
+  event?: WebhookDeliveryRelationshipsEvent | null | undefined;
 }
 export interface WebhookDelivery {
   type: WebhookDeliveryType;
   id: string;
-  attributes?: WebhookDeliveryAttributes | undefined;
-  relationships?: WebhookDeliveryRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: WebhookDeliveryAttributes | null | undefined;
+  relationships?: WebhookDeliveryRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WebhookDeliveriesResponseDataList = Array<WebhookDelivery>;
 export type WebhookEventType2 = "webhookEvents";
 export interface WebhookEventAttributes {
-  eventType?: WebhookEventType | undefined;
-  payload?: string | undefined;
-  ping?: boolean | undefined;
-  createdDate?: string | undefined;
+  eventType?: WebhookEventType | null | undefined;
+  payload?: string | null | undefined;
+  ping?: boolean | null | undefined;
+  createdDate?: string | null | undefined;
 }
 export interface WebhookEvent {
   type: WebhookEventType2;
   id: string;
-  attributes?: WebhookEventAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: WebhookEventAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WebhookDeliveriesResponseIncludedList = Array<WebhookEvent>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface WebhookDeliveriesResponse {
   data: WebhookDeliveriesResponseDataList;
-  included?: WebhookDeliveriesResponseIncludedList | undefined;
+  included?: WebhookDeliveriesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListWebhookDeliveryLinkagesRequest {
   /** the id of the requested resource */
@@ -738,7 +738,7 @@ export type WebhookDeliveriesLinkagesResponseDataList =
 export interface WebhookDeliveriesLinkagesResponse {
   data: WebhookDeliveriesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateWebhookRequestDataType = "webhooks";
 export type UpdateWebhookRequestDataAttributesEventTypesList = Array<
@@ -944,9 +944,9 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -964,13 +964,13 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "WebhookRelationshipsApp" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -986,30 +986,30 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          eventTypes: S.optional(__S(32, __c2, 0)),
-          name: S.optional(S.String),
-          url: S.optional(S.String),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          eventTypes: S.optional(S.NullOr(__S(32, __c2, 0))),
+          name: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebhookAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(65, __c4, 1)),
+          links: S.optional(S.NullOr(__S(65, __c4, 1))),
         }),
       ).annotate({ identifier: "WebhookRelationshipsDeliveries" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(33, __c2, 1)),
-          deliveries: S.optional(__S(66, __c4, 2)),
+          app: S.optional(S.NullOr(__S(33, __c2, 1))),
+          deliveries: S.optional(S.NullOr(__S(66, __c4, 2))),
         }),
       ).annotate({ identifier: "WebhookRelationships" });
     case 4:
@@ -1017,93 +1017,93 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(64, __c4, 0)),
-          relationships: S.optional(__S(67, __c4, 3)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(64, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(67, __c4, 3))),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "Webhook" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          accessibilityUrl: S.optional(S.String),
-          name: S.optional(S.String),
-          bundleId: S.optional(S.String),
-          sku: S.optional(S.String),
-          primaryLocale: S.optional(S.String),
-          isOrEverWasMadeForKids: S.optional(S.Boolean),
-          subscriptionStatusUrl: S.optional(S.String),
-          subscriptionStatusUrlVersion: S.optional(S.String),
-          subscriptionStatusUrlForSandbox: S.optional(S.String),
-          subscriptionStatusUrlVersionForSandbox: S.optional(S.String),
-          contentRightsDeclaration: S.optional(S.String),
-          streamlinedPurchasingEnabled: S.optional(S.Boolean),
-          groupPurchaseInvitationMode: S.optional(S.String),
+          accessibilityUrl: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          bundleId: S.optional(S.NullOr(S.String)),
+          sku: S.optional(S.NullOr(S.String)),
+          primaryLocale: S.optional(S.NullOr(S.String)),
+          isOrEverWasMadeForKids: S.optional(S.NullOr(S.Boolean)),
+          subscriptionStatusUrl: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersion: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlForSandbox: S.optional(S.NullOr(S.String)),
+          subscriptionStatusUrlVersionForSandbox: S.optional(S.NullOr(S.String)),
+          contentRightsDeclaration: S.optional(S.NullOr(S.String)),
+          streamlinedPurchasingEnabled: S.optional(S.NullOr(S.Boolean)),
+          groupPurchaseInvitationMode: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppAttributes" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(65, __c4, 1)),
-          meta: S.optional(__S(18, __c1, 2)),
-          data: S.optional(__S(48, __c3, 0)),
+          links: S.optional(S.NullOr(__S(65, __c4, 1))),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
+          data: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "AppRelationshipsAppEncryptionDeclarations" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(65, __c4, 1)),
-          data: S.optional(__S(16, __c1, 0)),
+          links: S.optional(S.NullOr(__S(65, __c4, 1))),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "AppRelationshipsCiProduct" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          accessibilityDeclarations: S.optional(__S(66, __c4, 2)),
-          appEncryptionDeclarations: S.optional(__S(70, __c4, 6)),
-          appStoreIcon: S.optional(__S(33, __c2, 1)),
-          ciProduct: S.optional(__S(71, __c4, 7)),
-          betaTesters: S.optional(__S(66, __c4, 2)),
-          betaGroups: S.optional(__S(70, __c4, 6)),
-          appStoreVersions: S.optional(__S(70, __c4, 6)),
-          appTags: S.optional(__S(66, __c4, 2)),
-          preReleaseVersions: S.optional(__S(70, __c4, 6)),
-          betaAppLocalizations: S.optional(__S(70, __c4, 6)),
-          builds: S.optional(__S(70, __c4, 6)),
-          betaLicenseAgreement: S.optional(__S(71, __c4, 7)),
-          betaAppReviewDetail: S.optional(__S(71, __c4, 7)),
-          appInfos: S.optional(__S(70, __c4, 6)),
-          appClips: S.optional(__S(70, __c4, 6)),
-          appPricePoints: S.optional(__S(66, __c4, 2)),
-          endUserLicenseAgreement: S.optional(__S(71, __c4, 7)),
-          appPriceSchedule: S.optional(__S(66, __c4, 2)),
-          appAvailabilityV2: S.optional(__S(66, __c4, 2)),
-          inAppPurchases: S.optional(__S(70, __c4, 6)),
-          subscriptionGroups: S.optional(__S(70, __c4, 6)),
-          retentionMessages: S.optional(__S(70, __c4, 6)),
-          gameCenterEnabledVersions: S.optional(__S(70, __c4, 6)),
-          performanceOverviews: S.optional(__S(66, __c4, 2)),
-          perfPowerMetrics: S.optional(__S(66, __c4, 2)),
-          appCustomProductPages: S.optional(__S(70, __c4, 6)),
-          inAppPurchasesV2: S.optional(__S(70, __c4, 6)),
-          promotedPurchases: S.optional(__S(70, __c4, 6)),
-          appEvents: S.optional(__S(70, __c4, 6)),
-          reviewSubmissions: S.optional(__S(70, __c4, 6)),
-          subscriptionGracePeriod: S.optional(__S(71, __c4, 7)),
-          customerReviews: S.optional(__S(66, __c4, 2)),
-          customerReviewSummarizations: S.optional(__S(66, __c4, 2)),
-          gameCenterDetail: S.optional(__S(71, __c4, 7)),
-          appStoreVersionExperimentsV2: S.optional(__S(70, __c4, 6)),
-          alternativeDistributionKey: S.optional(__S(66, __c4, 2)),
-          analyticsReportRequests: S.optional(__S(66, __c4, 2)),
-          marketplaceSearchDetail: S.optional(__S(66, __c4, 2)),
-          buildUploads: S.optional(__S(66, __c4, 2)),
-          backgroundAssets: S.optional(__S(66, __c4, 2)),
-          assetLibrary: S.optional(__S(66, __c4, 2)),
-          betaFeedbackScreenshotSubmissions: S.optional(__S(66, __c4, 2)),
-          betaFeedbackCrashSubmissions: S.optional(__S(66, __c4, 2)),
-          searchKeywords: S.optional(__S(66, __c4, 2)),
-          webhooks: S.optional(__S(66, __c4, 2)),
-          androidToIosAppMappingDetails: S.optional(__S(70, __c4, 6)),
+          accessibilityDeclarations: S.optional(S.NullOr(__S(66, __c4, 2))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(70, __c4, 6))),
+          appStoreIcon: S.optional(S.NullOr(__S(33, __c2, 1))),
+          ciProduct: S.optional(S.NullOr(__S(71, __c4, 7))),
+          betaTesters: S.optional(S.NullOr(__S(66, __c4, 2))),
+          betaGroups: S.optional(S.NullOr(__S(70, __c4, 6))),
+          appStoreVersions: S.optional(S.NullOr(__S(70, __c4, 6))),
+          appTags: S.optional(S.NullOr(__S(66, __c4, 2))),
+          preReleaseVersions: S.optional(S.NullOr(__S(70, __c4, 6))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(70, __c4, 6))),
+          builds: S.optional(S.NullOr(__S(70, __c4, 6))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(71, __c4, 7))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(71, __c4, 7))),
+          appInfos: S.optional(S.NullOr(__S(70, __c4, 6))),
+          appClips: S.optional(S.NullOr(__S(70, __c4, 6))),
+          appPricePoints: S.optional(S.NullOr(__S(66, __c4, 2))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(71, __c4, 7))),
+          appPriceSchedule: S.optional(S.NullOr(__S(66, __c4, 2))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(66, __c4, 2))),
+          inAppPurchases: S.optional(S.NullOr(__S(70, __c4, 6))),
+          subscriptionGroups: S.optional(S.NullOr(__S(70, __c4, 6))),
+          retentionMessages: S.optional(S.NullOr(__S(70, __c4, 6))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(70, __c4, 6))),
+          performanceOverviews: S.optional(S.NullOr(__S(66, __c4, 2))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(66, __c4, 2))),
+          appCustomProductPages: S.optional(S.NullOr(__S(70, __c4, 6))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(70, __c4, 6))),
+          promotedPurchases: S.optional(S.NullOr(__S(70, __c4, 6))),
+          appEvents: S.optional(S.NullOr(__S(70, __c4, 6))),
+          reviewSubmissions: S.optional(S.NullOr(__S(70, __c4, 6))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(71, __c4, 7))),
+          customerReviews: S.optional(S.NullOr(__S(66, __c4, 2))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(66, __c4, 2))),
+          gameCenterDetail: S.optional(S.NullOr(__S(71, __c4, 7))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(70, __c4, 6))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(66, __c4, 2))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(66, __c4, 2))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(66, __c4, 2))),
+          buildUploads: S.optional(S.NullOr(__S(66, __c4, 2))),
+          backgroundAssets: S.optional(S.NullOr(__S(66, __c4, 2))),
+          assetLibrary: S.optional(S.NullOr(__S(66, __c4, 2))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(66, __c4, 2))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(66, __c4, 2))),
+          searchKeywords: S.optional(S.NullOr(__S(66, __c4, 2))),
+          webhooks: S.optional(S.NullOr(__S(66, __c4, 2))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(70, __c4, 6))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 9:
@@ -1111,9 +1111,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(69, __c4, 5)),
-          relationships: S.optional(__S(72, __c4, 8)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(69, __c4, 5))),
+          relationships: S.optional(S.NullOr(__S(72, __c4, 8))),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "App" });
     case 10:
@@ -1128,7 +1128,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(68, __c4, 4),
-          included: S.optional(__S(74, __c4, 10)),
+          included: S.optional(S.NullOr(__S(74, __c4, 10))),
           links: __S(75, __c4, 11),
         }),
       ).annotate({ identifier: "WebhookResponse" });
@@ -1186,32 +1186,32 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
+          url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebhookDeliveryAttributesRequest" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          httpStatusCode: S.optional(S.Number),
-          body: S.optional(S.String),
+          httpStatusCode: S.optional(S.NullOr(S.Number)),
+          body: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebhookDeliveryAttributesResponse" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          createdDate: S.optional(S.String),
-          deliveryState: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-          redelivery: S.optional(S.Boolean),
-          sentDate: S.optional(S.String),
-          request: S.optional(__S(114, __c7, 2)),
-          response: S.optional(__S(115, __c7, 3)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          deliveryState: S.optional(S.NullOr(S.String)),
+          errorMessage: S.optional(S.NullOr(S.String)),
+          redelivery: S.optional(S.NullOr(S.Boolean)),
+          sentDate: S.optional(S.NullOr(S.String)),
+          request: S.optional(S.NullOr(__S(114, __c7, 2))),
+          response: S.optional(S.NullOr(__S(115, __c7, 3))),
         }),
       ).annotate({ identifier: "WebhookDeliveryAttributes" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          event: S.optional(__S(33, __c2, 1)),
+          event: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "WebhookDeliveryRelationships" });
     case 6:
@@ -1219,9 +1219,9 @@ function __c7(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(116, __c7, 4)),
-          relationships: S.optional(__S(117, __c7, 5)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(116, __c7, 4))),
+          relationships: S.optional(S.NullOr(__S(117, __c7, 5))),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "WebhookDelivery" });
     case 7:
@@ -1229,10 +1229,10 @@ function __c7(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          eventType: S.optional(S.String),
-          payload: S.optional(S.String),
-          ping: S.optional(S.Boolean),
-          createdDate: S.optional(S.String),
+          eventType: S.optional(S.NullOr(S.String)),
+          payload: S.optional(S.NullOr(S.String)),
+          ping: S.optional(S.NullOr(S.Boolean)),
+          createdDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebhookEventAttributes" });
     case 9:
@@ -1240,8 +1240,8 @@ function __c7(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(120, __c7, 8)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(120, __c7, 8))),
+          links: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "WebhookEvent" });
     case 10:
@@ -1250,9 +1250,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(119, __c7, 7),
-          included: S.optional(__S(122, __c7, 10)),
+          included: S.optional(S.NullOr(__S(122, __c7, 10))),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(18, __c1, 2)),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "WebhookDeliveriesResponse" });
   }
@@ -1263,8 +1263,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -1286,7 +1286,7 @@ function __c9(j: number): any {
         S.Struct({
           data: __S(48, __c3, 0),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(18, __c1, 2)),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "WebhookDeliveriesLinkagesResponse" });
   }

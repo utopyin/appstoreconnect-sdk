@@ -279,14 +279,14 @@ export type AppInfoAttributesKoreaAgeRating =
   | "NINETEEN"
   | "NOT_APPLICABLE";
 export interface AppInfoAttributes {
-  appStoreState?: AppStoreVersionState | undefined;
-  state?: AppInfoAttributesState | undefined;
-  appStoreAgeRating?: AppStoreAgeRating | undefined;
-  australiaAgeRating?: AppInfoAttributesAustraliaAgeRating | undefined;
-  brazilAgeRating?: BrazilAgeRating | undefined;
-  brazilAgeRatingV2?: AppInfoAttributesBrazilAgeRatingV2 | undefined;
-  franceAgeRating?: AppInfoAttributesFranceAgeRating | undefined;
-  koreaAgeRating?: AppInfoAttributesKoreaAgeRating | undefined;
+  appStoreState?: AppStoreVersionState | null | undefined;
+  state?: AppInfoAttributesState | null | undefined;
+  appStoreAgeRating?: AppStoreAgeRating | null | undefined;
+  australiaAgeRating?: AppInfoAttributesAustraliaAgeRating | null | undefined;
+  brazilAgeRating?: BrazilAgeRating | null | undefined;
+  brazilAgeRatingV2?: AppInfoAttributesBrazilAgeRatingV2 | null | undefined;
+  franceAgeRating?: AppInfoAttributesFranceAgeRating | null | undefined;
+  koreaAgeRating?: AppInfoAttributesKoreaAgeRating | null | undefined;
 }
 export type AppInfoRelationshipsAppDataType = "apps";
 export interface AppInfoRelationshipsAppData {
@@ -294,11 +294,11 @@ export interface AppInfoRelationshipsAppData {
   id: string;
 }
 export interface AppInfoRelationshipsApp {
-  data?: AppInfoRelationshipsAppData | undefined;
+  data?: AppInfoRelationshipsAppData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type AppInfoRelationshipsAgeRatingDeclarationDataType = "ageRatingDeclarations";
 export interface AppInfoRelationshipsAgeRatingDeclarationData {
@@ -306,13 +306,13 @@ export interface AppInfoRelationshipsAgeRatingDeclarationData {
   id: string;
 }
 export interface AppInfoRelationshipsAgeRatingDeclaration {
-  links?: RelationshipLinks | undefined;
-  data?: AppInfoRelationshipsAgeRatingDeclarationData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppInfoRelationshipsAgeRatingDeclarationData | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -325,9 +325,9 @@ export interface AppInfoRelationshipsAppInfoLocalizationsDataItem {
 export type AppInfoRelationshipsAppInfoLocalizationsDataList =
   Array<AppInfoRelationshipsAppInfoLocalizationsDataItem>;
 export interface AppInfoRelationshipsAppInfoLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppInfoRelationshipsAppInfoLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppInfoRelationshipsAppInfoLocalizationsDataList | null | undefined;
 }
 export type AppInfoRelationshipsPrimaryCategoryDataType = "appCategories";
 export interface AppInfoRelationshipsPrimaryCategoryData {
@@ -335,8 +335,8 @@ export interface AppInfoRelationshipsPrimaryCategoryData {
   id: string;
 }
 export interface AppInfoRelationshipsPrimaryCategory {
-  links?: RelationshipLinks | undefined;
-  data?: AppInfoRelationshipsPrimaryCategoryData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppInfoRelationshipsPrimaryCategoryData | null | undefined;
 }
 export type AppInfoRelationshipsPrimarySubcategoryOneDataType = "appCategories";
 export interface AppInfoRelationshipsPrimarySubcategoryOneData {
@@ -344,8 +344,8 @@ export interface AppInfoRelationshipsPrimarySubcategoryOneData {
   id: string;
 }
 export interface AppInfoRelationshipsPrimarySubcategoryOne {
-  links?: RelationshipLinks | undefined;
-  data?: AppInfoRelationshipsPrimarySubcategoryOneData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppInfoRelationshipsPrimarySubcategoryOneData | null | undefined;
 }
 export type AppInfoRelationshipsPrimarySubcategoryTwoDataType = "appCategories";
 export interface AppInfoRelationshipsPrimarySubcategoryTwoData {
@@ -353,8 +353,8 @@ export interface AppInfoRelationshipsPrimarySubcategoryTwoData {
   id: string;
 }
 export interface AppInfoRelationshipsPrimarySubcategoryTwo {
-  links?: RelationshipLinks | undefined;
-  data?: AppInfoRelationshipsPrimarySubcategoryTwoData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppInfoRelationshipsPrimarySubcategoryTwoData | null | undefined;
 }
 export type AppInfoRelationshipsSecondaryCategoryDataType = "appCategories";
 export interface AppInfoRelationshipsSecondaryCategoryData {
@@ -362,8 +362,8 @@ export interface AppInfoRelationshipsSecondaryCategoryData {
   id: string;
 }
 export interface AppInfoRelationshipsSecondaryCategory {
-  links?: RelationshipLinks | undefined;
-  data?: AppInfoRelationshipsSecondaryCategoryData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppInfoRelationshipsSecondaryCategoryData | null | undefined;
 }
 export type AppInfoRelationshipsSecondarySubcategoryOneDataType = "appCategories";
 export interface AppInfoRelationshipsSecondarySubcategoryOneData {
@@ -371,8 +371,8 @@ export interface AppInfoRelationshipsSecondarySubcategoryOneData {
   id: string;
 }
 export interface AppInfoRelationshipsSecondarySubcategoryOne {
-  links?: RelationshipLinks | undefined;
-  data?: AppInfoRelationshipsSecondarySubcategoryOneData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppInfoRelationshipsSecondarySubcategoryOneData | null | undefined;
 }
 export type AppInfoRelationshipsSecondarySubcategoryTwoDataType = "appCategories";
 export interface AppInfoRelationshipsSecondarySubcategoryTwoData {
@@ -380,33 +380,33 @@ export interface AppInfoRelationshipsSecondarySubcategoryTwoData {
   id: string;
 }
 export interface AppInfoRelationshipsSecondarySubcategoryTwo {
-  links?: RelationshipLinks | undefined;
-  data?: AppInfoRelationshipsSecondarySubcategoryTwoData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppInfoRelationshipsSecondarySubcategoryTwoData | null | undefined;
 }
 export interface AppInfoRelationshipsTerritoryAgeRatings {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface AppInfoRelationships {
-  app?: AppInfoRelationshipsApp | undefined;
-  ageRatingDeclaration?: AppInfoRelationshipsAgeRatingDeclaration | undefined;
-  appInfoLocalizations?: AppInfoRelationshipsAppInfoLocalizations | undefined;
-  primaryCategory?: AppInfoRelationshipsPrimaryCategory | undefined;
-  primarySubcategoryOne?: AppInfoRelationshipsPrimarySubcategoryOne | undefined;
-  primarySubcategoryTwo?: AppInfoRelationshipsPrimarySubcategoryTwo | undefined;
-  secondaryCategory?: AppInfoRelationshipsSecondaryCategory | undefined;
-  secondarySubcategoryOne?: AppInfoRelationshipsSecondarySubcategoryOne | undefined;
-  secondarySubcategoryTwo?: AppInfoRelationshipsSecondarySubcategoryTwo | undefined;
-  territoryAgeRatings?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
+  app?: AppInfoRelationshipsApp | null | undefined;
+  ageRatingDeclaration?: AppInfoRelationshipsAgeRatingDeclaration | null | undefined;
+  appInfoLocalizations?: AppInfoRelationshipsAppInfoLocalizations | null | undefined;
+  primaryCategory?: AppInfoRelationshipsPrimaryCategory | null | undefined;
+  primarySubcategoryOne?: AppInfoRelationshipsPrimarySubcategoryOne | null | undefined;
+  primarySubcategoryTwo?: AppInfoRelationshipsPrimarySubcategoryTwo | null | undefined;
+  secondaryCategory?: AppInfoRelationshipsSecondaryCategory | null | undefined;
+  secondarySubcategoryOne?: AppInfoRelationshipsSecondarySubcategoryOne | null | undefined;
+  secondarySubcategoryTwo?: AppInfoRelationshipsSecondarySubcategoryTwo | null | undefined;
+  territoryAgeRatings?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppInfo {
   type: AppInfoType;
   id: string;
-  attributes?: AppInfoAttributes | undefined;
-  relationships?: AppInfoRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppInfoAttributes | null | undefined;
+  relationships?: AppInfoRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AgeRatingDeclarationType = "ageRatingDeclarations";
 export type AgeRatingDeclarationAttributesAlcoholTobaccoOrDrugUseOrReferences =
@@ -509,58 +509,68 @@ export type AgeRatingDeclarationAttributesKoreaAgeRatingOverride =
   | "FIFTEEN_PLUS"
   | "NINETEEN_PLUS";
 export interface AgeRatingDeclarationAttributes {
-  advertising?: boolean | undefined;
+  advertising?: boolean | null | undefined;
   alcoholTobaccoOrDrugUseOrReferences?:
     | AgeRatingDeclarationAttributesAlcoholTobaccoOrDrugUseOrReferences
+    | null
     | undefined;
-  contests?: AgeRatingDeclarationAttributesContests | undefined;
-  datingAndRelationships?: boolean | undefined;
-  gambling?: boolean | undefined;
-  gamblingSimulated?: AgeRatingDeclarationAttributesGamblingSimulated | undefined;
-  gunsOrOtherWeapons?: AgeRatingDeclarationAttributesGunsOrOtherWeapons | undefined;
-  healthOrWellnessTopics?: boolean | undefined;
-  kidsAgeBand?: KidsAgeBand | undefined;
-  lootBox?: boolean | undefined;
+  contests?: AgeRatingDeclarationAttributesContests | null | undefined;
+  datingAndRelationships?: boolean | null | undefined;
+  gambling?: boolean | null | undefined;
+  gamblingSimulated?: AgeRatingDeclarationAttributesGamblingSimulated | null | undefined;
+  gunsOrOtherWeapons?: AgeRatingDeclarationAttributesGunsOrOtherWeapons | null | undefined;
+  healthOrWellnessTopics?: boolean | null | undefined;
+  kidsAgeBand?: KidsAgeBand | null | undefined;
+  lootBox?: boolean | null | undefined;
   medicalOrTreatmentInformation?:
     | AgeRatingDeclarationAttributesMedicalOrTreatmentInformation
+    | null
     | undefined;
-  messagingAndChat?: boolean | undefined;
-  parentalControls?: boolean | undefined;
-  profanityOrCrudeHumor?: AgeRatingDeclarationAttributesProfanityOrCrudeHumor | undefined;
-  ageAssurance?: boolean | undefined;
+  messagingAndChat?: boolean | null | undefined;
+  parentalControls?: boolean | null | undefined;
+  profanityOrCrudeHumor?: AgeRatingDeclarationAttributesProfanityOrCrudeHumor | null | undefined;
+  ageAssurance?: boolean | null | undefined;
   sexualContentGraphicAndNudity?:
     | AgeRatingDeclarationAttributesSexualContentGraphicAndNudity
+    | null
     | undefined;
-  sexualContentOrNudity?: AgeRatingDeclarationAttributesSexualContentOrNudity | undefined;
-  sharedLocation?: boolean | undefined;
-  socialMedia?: boolean | undefined;
-  socialMediaAgeRestricted?: boolean | undefined;
-  horrorOrFearThemes?: AgeRatingDeclarationAttributesHorrorOrFearThemes | undefined;
-  matureOrSuggestiveThemes?: AgeRatingDeclarationAttributesMatureOrSuggestiveThemes | undefined;
-  unrestrictedWebAccess?: boolean | undefined;
-  userGeneratedContent?: boolean | undefined;
-  violenceCartoonOrFantasy?: AgeRatingDeclarationAttributesViolenceCartoonOrFantasy | undefined;
+  sexualContentOrNudity?: AgeRatingDeclarationAttributesSexualContentOrNudity | null | undefined;
+  sharedLocation?: boolean | null | undefined;
+  socialMedia?: boolean | null | undefined;
+  socialMediaAgeRestricted?: boolean | null | undefined;
+  horrorOrFearThemes?: AgeRatingDeclarationAttributesHorrorOrFearThemes | null | undefined;
+  matureOrSuggestiveThemes?:
+    | AgeRatingDeclarationAttributesMatureOrSuggestiveThemes
+    | null
+    | undefined;
+  unrestrictedWebAccess?: boolean | null | undefined;
+  userGeneratedContent?: boolean | null | undefined;
+  violenceCartoonOrFantasy?:
+    | AgeRatingDeclarationAttributesViolenceCartoonOrFantasy
+    | null
+    | undefined;
   violenceRealisticProlongedGraphicOrSadistic?:
     | AgeRatingDeclarationAttributesViolenceRealisticProlongedGraphicOrSadistic
+    | null
     | undefined;
-  violenceRealistic?: AgeRatingDeclarationAttributesViolenceRealistic | undefined;
-  ageRatingOverride?: AgeRatingDeclarationAttributesAgeRatingOverride | undefined;
-  ageRatingOverrideV2?: AgeRatingDeclarationAttributesAgeRatingOverrideV2 | undefined;
-  koreaAgeRatingOverride?: AgeRatingDeclarationAttributesKoreaAgeRatingOverride | undefined;
-  gracRatingClassificationNumber?: string | undefined;
-  developerAgeRatingInfoUrl?: string | undefined;
+  violenceRealistic?: AgeRatingDeclarationAttributesViolenceRealistic | null | undefined;
+  ageRatingOverride?: AgeRatingDeclarationAttributesAgeRatingOverride | null | undefined;
+  ageRatingOverrideV2?: AgeRatingDeclarationAttributesAgeRatingOverrideV2 | null | undefined;
+  koreaAgeRatingOverride?: AgeRatingDeclarationAttributesKoreaAgeRatingOverride | null | undefined;
+  gracRatingClassificationNumber?: string | null | undefined;
+  developerAgeRatingInfoUrl?: string | null | undefined;
 }
 export interface AgeRatingDeclaration {
   type: AgeRatingDeclarationType;
   id: string;
-  attributes?: AgeRatingDeclarationAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AgeRatingDeclarationAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppCategoryType = "appCategories";
 export type Platform = "IOS" | "MAC_OS" | "TV_OS" | "VISION_OS";
 export type AppCategoryAttributesPlatformsList = Array<Platform>;
 export interface AppCategoryAttributes {
-  platforms?: AppCategoryAttributesPlatformsList | undefined;
+  platforms?: AppCategoryAttributesPlatformsList | null | undefined;
 }
 export type AppCategoryRelationshipsSubcategoriesDataItemType = "appCategories";
 export interface AppCategoryRelationshipsSubcategoriesDataItem {
@@ -570,9 +580,9 @@ export interface AppCategoryRelationshipsSubcategoriesDataItem {
 export type AppCategoryRelationshipsSubcategoriesDataList =
   Array<AppCategoryRelationshipsSubcategoriesDataItem>;
 export interface AppCategoryRelationshipsSubcategories {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppCategoryRelationshipsSubcategoriesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppCategoryRelationshipsSubcategoriesDataList | null | undefined;
 }
 export type AppCategoryRelationshipsParentDataType = "appCategories";
 export interface AppCategoryRelationshipsParentData {
@@ -580,28 +590,28 @@ export interface AppCategoryRelationshipsParentData {
   id: string;
 }
 export interface AppCategoryRelationshipsParent {
-  links?: RelationshipLinks | undefined;
-  data?: AppCategoryRelationshipsParentData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppCategoryRelationshipsParentData | null | undefined;
 }
 export interface AppCategoryRelationships {
-  subcategories?: AppCategoryRelationshipsSubcategories | undefined;
-  parent?: AppCategoryRelationshipsParent | undefined;
+  subcategories?: AppCategoryRelationshipsSubcategories | null | undefined;
+  parent?: AppCategoryRelationshipsParent | null | undefined;
 }
 export interface AppCategory {
   type: AppCategoryType;
   id: string;
-  attributes?: AppCategoryAttributes | undefined;
-  relationships?: AppCategoryRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppCategoryAttributes | null | undefined;
+  relationships?: AppCategoryRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppInfoLocalizationType = "appInfoLocalizations";
 export interface AppInfoLocalizationAttributes {
-  locale?: string | undefined;
-  name?: string | undefined;
-  subtitle?: string | undefined;
-  privacyPolicyUrl?: string | undefined;
-  privacyChoicesUrl?: string | undefined;
-  privacyPolicyText?: string | undefined;
+  locale?: string | null | undefined;
+  name?: string | null | undefined;
+  subtitle?: string | null | undefined;
+  privacyPolicyUrl?: string | null | undefined;
+  privacyChoicesUrl?: string | null | undefined;
+  privacyPolicyText?: string | null | undefined;
 }
 export type AppInfoLocalizationRelationshipsAppInfoDataType = "appInfos";
 export interface AppInfoLocalizationRelationshipsAppInfoData {
@@ -609,17 +619,17 @@ export interface AppInfoLocalizationRelationshipsAppInfoData {
   id: string;
 }
 export interface AppInfoLocalizationRelationshipsAppInfo {
-  data?: AppInfoLocalizationRelationshipsAppInfoData | undefined;
+  data?: AppInfoLocalizationRelationshipsAppInfoData | null | undefined;
 }
 export interface AppInfoLocalizationRelationships {
-  appInfo?: AppInfoLocalizationRelationshipsAppInfo | undefined;
+  appInfo?: AppInfoLocalizationRelationshipsAppInfo | null | undefined;
 }
 export interface AppInfoLocalization {
   type: AppInfoLocalizationType;
   id: string;
-  attributes?: AppInfoLocalizationAttributes | undefined;
-  relationships?: AppInfoLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppInfoLocalizationAttributes | null | undefined;
+  relationships?: AppInfoLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppType = "apps";
 export type SubscriptionStatusUrlVersion = "V1" | "V2";
@@ -628,19 +638,19 @@ export type AppAttributesContentRightsDeclaration =
   | "USES_THIRD_PARTY_CONTENT";
 export type AppAttributesGroupPurchaseInvitationMode = "APPLE_HOSTED" | "DEVELOPER_HOSTED";
 export interface AppAttributes {
-  accessibilityUrl?: string | undefined;
-  name?: string | undefined;
-  bundleId?: string | undefined;
-  sku?: string | undefined;
-  primaryLocale?: string | undefined;
-  isOrEverWasMadeForKids?: boolean | undefined;
-  subscriptionStatusUrl?: string | undefined;
-  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | undefined;
-  subscriptionStatusUrlForSandbox?: string | undefined;
-  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | undefined;
-  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | undefined;
-  streamlinedPurchasingEnabled?: boolean | undefined;
-  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | undefined;
+  accessibilityUrl?: string | null | undefined;
+  name?: string | null | undefined;
+  bundleId?: string | null | undefined;
+  sku?: string | null | undefined;
+  primaryLocale?: string | null | undefined;
+  isOrEverWasMadeForKids?: boolean | null | undefined;
+  subscriptionStatusUrl?: string | null | undefined;
+  subscriptionStatusUrlVersion?: SubscriptionStatusUrlVersion | null | undefined;
+  subscriptionStatusUrlForSandbox?: string | null | undefined;
+  subscriptionStatusUrlVersionForSandbox?: SubscriptionStatusUrlVersion | null | undefined;
+  contentRightsDeclaration?: AppAttributesContentRightsDeclaration | null | undefined;
+  streamlinedPurchasingEnabled?: boolean | null | undefined;
+  groupPurchaseInvitationMode?: AppAttributesGroupPurchaseInvitationMode | null | undefined;
 }
 export type AppRelationshipsAccessibilityDeclarations = AppInfoRelationshipsTerritoryAgeRatings;
 export type AppRelationshipsAppEncryptionDeclarationsDataItemType = "appEncryptionDeclarations";
@@ -651,9 +661,9 @@ export interface AppRelationshipsAppEncryptionDeclarationsDataItem {
 export type AppRelationshipsAppEncryptionDeclarationsDataList =
   Array<AppRelationshipsAppEncryptionDeclarationsDataItem>;
 export interface AppRelationshipsAppEncryptionDeclarations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEncryptionDeclarationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEncryptionDeclarationsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreIconDataType = "buildIcons";
 export interface AppRelationshipsAppStoreIconData {
@@ -661,7 +671,7 @@ export interface AppRelationshipsAppStoreIconData {
   id: string;
 }
 export interface AppRelationshipsAppStoreIcon {
-  data?: AppRelationshipsAppStoreIconData | undefined;
+  data?: AppRelationshipsAppStoreIconData | null | undefined;
 }
 export type AppRelationshipsCiProductDataType = "ciProducts";
 export interface AppRelationshipsCiProductData {
@@ -669,8 +679,8 @@ export interface AppRelationshipsCiProductData {
   id: string;
 }
 export interface AppRelationshipsCiProduct {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsCiProductData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsCiProductData | null | undefined;
 }
 export type AppRelationshipsBetaTesters = AppInfoRelationshipsTerritoryAgeRatings;
 export type AppRelationshipsBetaGroupsDataItemType = "betaGroups";
@@ -680,9 +690,9 @@ export interface AppRelationshipsBetaGroupsDataItem {
 }
 export type AppRelationshipsBetaGroupsDataList = Array<AppRelationshipsBetaGroupsDataItem>;
 export interface AppRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionsDataItemType = "appStoreVersions";
 export interface AppRelationshipsAppStoreVersionsDataItem {
@@ -692,9 +702,9 @@ export interface AppRelationshipsAppStoreVersionsDataItem {
 export type AppRelationshipsAppStoreVersionsDataList =
   Array<AppRelationshipsAppStoreVersionsDataItem>;
 export interface AppRelationshipsAppStoreVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionsDataList | null | undefined;
 }
 export type AppRelationshipsAppTags = AppInfoRelationshipsTerritoryAgeRatings;
 export type AppRelationshipsPreReleaseVersionsDataItemType = "preReleaseVersions";
@@ -705,9 +715,9 @@ export interface AppRelationshipsPreReleaseVersionsDataItem {
 export type AppRelationshipsPreReleaseVersionsDataList =
   Array<AppRelationshipsPreReleaseVersionsDataItem>;
 export interface AppRelationshipsPreReleaseVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPreReleaseVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPreReleaseVersionsDataList | null | undefined;
 }
 export type AppRelationshipsBetaAppLocalizationsDataItemType = "betaAppLocalizations";
 export interface AppRelationshipsBetaAppLocalizationsDataItem {
@@ -717,9 +727,9 @@ export interface AppRelationshipsBetaAppLocalizationsDataItem {
 export type AppRelationshipsBetaAppLocalizationsDataList =
   Array<AppRelationshipsBetaAppLocalizationsDataItem>;
 export interface AppRelationshipsBetaAppLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBetaAppLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBetaAppLocalizationsDataList | null | undefined;
 }
 export type AppRelationshipsBuildsDataItemType = "builds";
 export interface AppRelationshipsBuildsDataItem {
@@ -728,9 +738,9 @@ export interface AppRelationshipsBuildsDataItem {
 }
 export type AppRelationshipsBuildsDataList = Array<AppRelationshipsBuildsDataItem>;
 export interface AppRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsBuildsDataList | null | undefined;
 }
 export type AppRelationshipsBetaLicenseAgreementDataType = "betaLicenseAgreements";
 export interface AppRelationshipsBetaLicenseAgreementData {
@@ -738,8 +748,8 @@ export interface AppRelationshipsBetaLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsBetaLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsBetaAppReviewDetailDataType = "betaAppReviewDetails";
 export interface AppRelationshipsBetaAppReviewDetailData {
@@ -747,8 +757,8 @@ export interface AppRelationshipsBetaAppReviewDetailData {
   id: string;
 }
 export interface AppRelationshipsBetaAppReviewDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsBetaAppReviewDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsBetaAppReviewDetailData | null | undefined;
 }
 export type AppRelationshipsAppInfosDataItemType = "appInfos";
 export interface AppRelationshipsAppInfosDataItem {
@@ -757,9 +767,9 @@ export interface AppRelationshipsAppInfosDataItem {
 }
 export type AppRelationshipsAppInfosDataList = Array<AppRelationshipsAppInfosDataItem>;
 export interface AppRelationshipsAppInfos {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppInfosDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppInfosDataList | null | undefined;
 }
 export type AppRelationshipsAppClipsDataItemType = "appClips";
 export interface AppRelationshipsAppClipsDataItem {
@@ -768,9 +778,9 @@ export interface AppRelationshipsAppClipsDataItem {
 }
 export type AppRelationshipsAppClipsDataList = Array<AppRelationshipsAppClipsDataItem>;
 export interface AppRelationshipsAppClips {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppClipsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppClipsDataList | null | undefined;
 }
 export type AppRelationshipsAppPricePoints = AppInfoRelationshipsTerritoryAgeRatings;
 export type AppRelationshipsEndUserLicenseAgreementDataType = "endUserLicenseAgreements";
@@ -779,8 +789,8 @@ export interface AppRelationshipsEndUserLicenseAgreementData {
   id: string;
 }
 export interface AppRelationshipsEndUserLicenseAgreement {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsEndUserLicenseAgreementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsEndUserLicenseAgreementData | null | undefined;
 }
 export type AppRelationshipsAppPriceSchedule = AppInfoRelationshipsTerritoryAgeRatings;
 export type AppRelationshipsAppAvailabilityV2 = AppInfoRelationshipsTerritoryAgeRatings;
@@ -791,9 +801,9 @@ export interface AppRelationshipsInAppPurchasesDataItem {
 }
 export type AppRelationshipsInAppPurchasesDataList = Array<AppRelationshipsInAppPurchasesDataItem>;
 export interface AppRelationshipsInAppPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGroupsDataItemType = "subscriptionGroups";
 export interface AppRelationshipsSubscriptionGroupsDataItem {
@@ -803,9 +813,9 @@ export interface AppRelationshipsSubscriptionGroupsDataItem {
 export type AppRelationshipsSubscriptionGroupsDataList =
   Array<AppRelationshipsSubscriptionGroupsDataItem>;
 export interface AppRelationshipsSubscriptionGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsSubscriptionGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsSubscriptionGroupsDataList | null | undefined;
 }
 export type AppRelationshipsRetentionMessagesDataItemType = "retentionMessages";
 export interface AppRelationshipsRetentionMessagesDataItem {
@@ -815,9 +825,9 @@ export interface AppRelationshipsRetentionMessagesDataItem {
 export type AppRelationshipsRetentionMessagesDataList =
   Array<AppRelationshipsRetentionMessagesDataItem>;
 export interface AppRelationshipsRetentionMessages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsRetentionMessagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsRetentionMessagesDataList | null | undefined;
 }
 export type AppRelationshipsGameCenterEnabledVersionsDataItemType = "gameCenterEnabledVersions";
 export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
@@ -827,9 +837,9 @@ export interface AppRelationshipsGameCenterEnabledVersionsDataItem {
 export type AppRelationshipsGameCenterEnabledVersionsDataList =
   Array<AppRelationshipsGameCenterEnabledVersionsDataItem>;
 export interface AppRelationshipsGameCenterEnabledVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsGameCenterEnabledVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsGameCenterEnabledVersionsDataList | null | undefined;
 }
 export type AppRelationshipsPerformanceOverviews = AppInfoRelationshipsTerritoryAgeRatings;
 export type AppRelationshipsPerfPowerMetrics = AppInfoRelationshipsTerritoryAgeRatings;
@@ -841,9 +851,9 @@ export interface AppRelationshipsAppCustomProductPagesDataItem {
 export type AppRelationshipsAppCustomProductPagesDataList =
   Array<AppRelationshipsAppCustomProductPagesDataItem>;
 export interface AppRelationshipsAppCustomProductPages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppCustomProductPagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppCustomProductPagesDataList | null | undefined;
 }
 export type AppRelationshipsInAppPurchasesV2DataItemType = "inAppPurchases";
 export interface AppRelationshipsInAppPurchasesV2DataItem {
@@ -853,9 +863,9 @@ export interface AppRelationshipsInAppPurchasesV2DataItem {
 export type AppRelationshipsInAppPurchasesV2DataList =
   Array<AppRelationshipsInAppPurchasesV2DataItem>;
 export interface AppRelationshipsInAppPurchasesV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsInAppPurchasesV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsInAppPurchasesV2DataList | null | undefined;
 }
 export type AppRelationshipsPromotedPurchasesDataItemType = "promotedPurchases";
 export interface AppRelationshipsPromotedPurchasesDataItem {
@@ -865,9 +875,9 @@ export interface AppRelationshipsPromotedPurchasesDataItem {
 export type AppRelationshipsPromotedPurchasesDataList =
   Array<AppRelationshipsPromotedPurchasesDataItem>;
 export interface AppRelationshipsPromotedPurchases {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsPromotedPurchasesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsPromotedPurchasesDataList | null | undefined;
 }
 export type AppRelationshipsAppEventsDataItemType = "appEvents";
 export interface AppRelationshipsAppEventsDataItem {
@@ -876,9 +886,9 @@ export interface AppRelationshipsAppEventsDataItem {
 }
 export type AppRelationshipsAppEventsDataList = Array<AppRelationshipsAppEventsDataItem>;
 export interface AppRelationshipsAppEvents {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppEventsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppEventsDataList | null | undefined;
 }
 export type AppRelationshipsReviewSubmissionsDataItemType = "reviewSubmissions";
 export interface AppRelationshipsReviewSubmissionsDataItem {
@@ -888,9 +898,9 @@ export interface AppRelationshipsReviewSubmissionsDataItem {
 export type AppRelationshipsReviewSubmissionsDataList =
   Array<AppRelationshipsReviewSubmissionsDataItem>;
 export interface AppRelationshipsReviewSubmissions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsReviewSubmissionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsReviewSubmissionsDataList | null | undefined;
 }
 export type AppRelationshipsSubscriptionGracePeriodDataType = "subscriptionGracePeriods";
 export interface AppRelationshipsSubscriptionGracePeriodData {
@@ -898,8 +908,8 @@ export interface AppRelationshipsSubscriptionGracePeriodData {
   id: string;
 }
 export interface AppRelationshipsSubscriptionGracePeriod {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsSubscriptionGracePeriodData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsSubscriptionGracePeriodData | null | undefined;
 }
 export type AppRelationshipsCustomerReviews = AppInfoRelationshipsTerritoryAgeRatings;
 export type AppRelationshipsCustomerReviewSummarizations = AppInfoRelationshipsTerritoryAgeRatings;
@@ -909,8 +919,8 @@ export interface AppRelationshipsGameCenterDetailData {
   id: string;
 }
 export interface AppRelationshipsGameCenterDetail {
-  links?: RelationshipLinks | undefined;
-  data?: AppRelationshipsGameCenterDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppRelationshipsGameCenterDetailData | null | undefined;
 }
 export type AppRelationshipsAppStoreVersionExperimentsV2DataItemType = "appStoreVersionExperiments";
 export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
@@ -920,9 +930,9 @@ export interface AppRelationshipsAppStoreVersionExperimentsV2DataItem {
 export type AppRelationshipsAppStoreVersionExperimentsV2DataList =
   Array<AppRelationshipsAppStoreVersionExperimentsV2DataItem>;
 export interface AppRelationshipsAppStoreVersionExperimentsV2 {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAppStoreVersionExperimentsV2DataList | null | undefined;
 }
 export type AppRelationshipsAlternativeDistributionKey = AppInfoRelationshipsTerritoryAgeRatings;
 export type AppRelationshipsAnalyticsReportRequests = AppInfoRelationshipsTerritoryAgeRatings;
@@ -944,64 +954,64 @@ export interface AppRelationshipsAndroidToIosAppMappingDetailsDataItem {
 export type AppRelationshipsAndroidToIosAppMappingDetailsDataList =
   Array<AppRelationshipsAndroidToIosAppMappingDetailsDataItem>;
 export interface AppRelationshipsAndroidToIosAppMappingDetails {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
 export interface AppRelationships {
-  accessibilityDeclarations?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | undefined;
-  appStoreIcon?: AppRelationshipsAppStoreIcon | undefined;
-  ciProduct?: AppRelationshipsCiProduct | undefined;
-  betaTesters?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  betaGroups?: AppRelationshipsBetaGroups | undefined;
-  appStoreVersions?: AppRelationshipsAppStoreVersions | undefined;
-  appTags?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  preReleaseVersions?: AppRelationshipsPreReleaseVersions | undefined;
-  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | undefined;
-  builds?: AppRelationshipsBuilds | undefined;
-  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | undefined;
-  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | undefined;
-  appInfos?: AppRelationshipsAppInfos | undefined;
-  appClips?: AppRelationshipsAppClips | undefined;
-  appPricePoints?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | undefined;
-  appPriceSchedule?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  appAvailabilityV2?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  inAppPurchases?: AppRelationshipsInAppPurchases | undefined;
-  subscriptionGroups?: AppRelationshipsSubscriptionGroups | undefined;
-  retentionMessages?: AppRelationshipsRetentionMessages | undefined;
-  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | undefined;
-  performanceOverviews?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  perfPowerMetrics?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  appCustomProductPages?: AppRelationshipsAppCustomProductPages | undefined;
-  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | undefined;
-  promotedPurchases?: AppRelationshipsPromotedPurchases | undefined;
-  appEvents?: AppRelationshipsAppEvents | undefined;
-  reviewSubmissions?: AppRelationshipsReviewSubmissions | undefined;
-  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | undefined;
-  customerReviews?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  customerReviewSummarizations?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  gameCenterDetail?: AppRelationshipsGameCenterDetail | undefined;
-  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | undefined;
-  alternativeDistributionKey?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  analyticsReportRequests?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  marketplaceSearchDetail?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  buildUploads?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  backgroundAssets?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  assetLibrary?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  betaFeedbackScreenshotSubmissions?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  betaFeedbackCrashSubmissions?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  searchKeywords?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  webhooks?: AppInfoRelationshipsTerritoryAgeRatings | undefined;
-  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | undefined;
+  accessibilityDeclarations?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
+  appStoreIcon?: AppRelationshipsAppStoreIcon | null | undefined;
+  ciProduct?: AppRelationshipsCiProduct | null | undefined;
+  betaTesters?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  betaGroups?: AppRelationshipsBetaGroups | null | undefined;
+  appStoreVersions?: AppRelationshipsAppStoreVersions | null | undefined;
+  appTags?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  preReleaseVersions?: AppRelationshipsPreReleaseVersions | null | undefined;
+  betaAppLocalizations?: AppRelationshipsBetaAppLocalizations | null | undefined;
+  builds?: AppRelationshipsBuilds | null | undefined;
+  betaLicenseAgreement?: AppRelationshipsBetaLicenseAgreement | null | undefined;
+  betaAppReviewDetail?: AppRelationshipsBetaAppReviewDetail | null | undefined;
+  appInfos?: AppRelationshipsAppInfos | null | undefined;
+  appClips?: AppRelationshipsAppClips | null | undefined;
+  appPricePoints?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  endUserLicenseAgreement?: AppRelationshipsEndUserLicenseAgreement | null | undefined;
+  appPriceSchedule?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  appAvailabilityV2?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  inAppPurchases?: AppRelationshipsInAppPurchases | null | undefined;
+  subscriptionGroups?: AppRelationshipsSubscriptionGroups | null | undefined;
+  retentionMessages?: AppRelationshipsRetentionMessages | null | undefined;
+  gameCenterEnabledVersions?: AppRelationshipsGameCenterEnabledVersions | null | undefined;
+  performanceOverviews?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  perfPowerMetrics?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  appCustomProductPages?: AppRelationshipsAppCustomProductPages | null | undefined;
+  inAppPurchasesV2?: AppRelationshipsInAppPurchasesV2 | null | undefined;
+  promotedPurchases?: AppRelationshipsPromotedPurchases | null | undefined;
+  appEvents?: AppRelationshipsAppEvents | null | undefined;
+  reviewSubmissions?: AppRelationshipsReviewSubmissions | null | undefined;
+  subscriptionGracePeriod?: AppRelationshipsSubscriptionGracePeriod | null | undefined;
+  customerReviews?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  customerReviewSummarizations?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  gameCenterDetail?: AppRelationshipsGameCenterDetail | null | undefined;
+  appStoreVersionExperimentsV2?: AppRelationshipsAppStoreVersionExperimentsV2 | null | undefined;
+  alternativeDistributionKey?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  analyticsReportRequests?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  marketplaceSearchDetail?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  buildUploads?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  backgroundAssets?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  assetLibrary?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  betaFeedbackScreenshotSubmissions?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  betaFeedbackCrashSubmissions?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  searchKeywords?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  webhooks?: AppInfoRelationshipsTerritoryAgeRatings | null | undefined;
+  androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
 }
 export interface App {
   type: AppType;
   id: string;
-  attributes?: AppAttributes | undefined;
-  relationships?: AppRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAttributes | null | undefined;
+  relationships?: AppRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppInfoResponseIncludedItem =
   | AgeRatingDeclaration
@@ -1014,7 +1024,7 @@ export interface DocumentLinks {
 }
 export interface AppInfoResponse {
   data: AppInfo;
-  included?: AppInfoResponseIncludedList | undefined;
+  included?: AppInfoResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetAppInfoAgeRatingDeclarationRequestFieldsAgeRatingDeclarationsItem =
@@ -1061,21 +1071,21 @@ export interface GetAppInfoAgeRatingDeclarationRequest {
     | GetAppInfoAgeRatingDeclarationRequestFieldsAgeRatingDeclarationsList
     | undefined;
 }
-export interface AgeRatingDeclarationResponse {
-  data: AgeRatingDeclaration;
+export interface GetAppInfoAgeRatingDeclarationResponse {
+  data: AgeRatingDeclaration | null;
   links: DocumentLinks;
 }
 export interface GetAppInfoAgeRatingDeclarationLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppInfoAgeRatingDeclarationLinkageResponseDataType = "ageRatingDeclarations";
-export interface AppInfoAgeRatingDeclarationLinkageResponseData {
-  type: AppInfoAgeRatingDeclarationLinkageResponseDataType;
+export type GetAppInfoAgeRatingDeclarationLinkageResponseDataType = "ageRatingDeclarations";
+export interface GetAppInfoAgeRatingDeclarationLinkageResponseData {
+  type: GetAppInfoAgeRatingDeclarationLinkageResponseDataType;
   id: string;
 }
-export interface AppInfoAgeRatingDeclarationLinkageResponse {
-  data: AppInfoAgeRatingDeclarationLinkageResponseData;
+export interface GetAppInfoAgeRatingDeclarationLinkageResponse {
+  data: GetAppInfoAgeRatingDeclarationLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppInfoPrimaryCategoryRequestFieldsAppCategoriesItem =
@@ -1099,23 +1109,23 @@ export interface GetAppInfoPrimaryCategoryRequest {
   /** maximum number of related subcategories returned (when they are included) */
   "limit[subcategories]"?: number | undefined;
 }
-export type AppCategoryResponseIncludedList = Array<AppCategory>;
-export interface AppCategoryResponse {
-  data: AppCategory;
-  included?: AppCategoryResponseIncludedList | undefined;
+export type GetAppInfoPrimaryCategoryResponseIncludedList = Array<AppCategory>;
+export interface GetAppInfoPrimaryCategoryResponse {
+  data: AppCategory | null;
+  included?: GetAppInfoPrimaryCategoryResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface GetAppInfoPrimaryCategoryLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppInfoPrimaryCategoryLinkageResponseDataType = "appCategories";
-export interface AppInfoPrimaryCategoryLinkageResponseData {
-  type: AppInfoPrimaryCategoryLinkageResponseDataType;
+export type GetAppInfoPrimaryCategoryLinkageResponseDataType = "appCategories";
+export interface GetAppInfoPrimaryCategoryLinkageResponseData {
+  type: GetAppInfoPrimaryCategoryLinkageResponseDataType;
   id: string;
 }
-export interface AppInfoPrimaryCategoryLinkageResponse {
-  data: AppInfoPrimaryCategoryLinkageResponseData;
+export interface GetAppInfoPrimaryCategoryLinkageResponse {
+  data: GetAppInfoPrimaryCategoryLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppInfoPrimarySubcategoryOneRequestFieldsAppCategoriesItem =
@@ -1141,17 +1151,23 @@ export interface GetAppInfoPrimarySubcategoryOneRequest {
   /** maximum number of related subcategories returned (when they are included) */
   "limit[subcategories]"?: number | undefined;
 }
+export type GetAppInfoPrimarySubcategoryOneResponseIncludedList = Array<AppCategory>;
+export interface GetAppInfoPrimarySubcategoryOneResponse {
+  data: AppCategory | null;
+  included?: GetAppInfoPrimarySubcategoryOneResponseIncludedList | null | undefined;
+  links: DocumentLinks;
+}
 export interface GetAppInfoPrimarySubcategoryOneLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppInfoPrimarySubcategoryOneLinkageResponseDataType = "appCategories";
-export interface AppInfoPrimarySubcategoryOneLinkageResponseData {
-  type: AppInfoPrimarySubcategoryOneLinkageResponseDataType;
+export type GetAppInfoPrimarySubcategoryOneLinkageResponseDataType = "appCategories";
+export interface GetAppInfoPrimarySubcategoryOneLinkageResponseData {
+  type: GetAppInfoPrimarySubcategoryOneLinkageResponseDataType;
   id: string;
 }
-export interface AppInfoPrimarySubcategoryOneLinkageResponse {
-  data: AppInfoPrimarySubcategoryOneLinkageResponseData;
+export interface GetAppInfoPrimarySubcategoryOneLinkageResponse {
+  data: GetAppInfoPrimarySubcategoryOneLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppInfoPrimarySubcategoryTwoRequestFieldsAppCategoriesItem =
@@ -1177,17 +1193,23 @@ export interface GetAppInfoPrimarySubcategoryTwoRequest {
   /** maximum number of related subcategories returned (when they are included) */
   "limit[subcategories]"?: number | undefined;
 }
+export type GetAppInfoPrimarySubcategoryTwoResponseIncludedList = Array<AppCategory>;
+export interface GetAppInfoPrimarySubcategoryTwoResponse {
+  data: AppCategory | null;
+  included?: GetAppInfoPrimarySubcategoryTwoResponseIncludedList | null | undefined;
+  links: DocumentLinks;
+}
 export interface GetAppInfoPrimarySubcategoryTwoLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppInfoPrimarySubcategoryTwoLinkageResponseDataType = "appCategories";
-export interface AppInfoPrimarySubcategoryTwoLinkageResponseData {
-  type: AppInfoPrimarySubcategoryTwoLinkageResponseDataType;
+export type GetAppInfoPrimarySubcategoryTwoLinkageResponseDataType = "appCategories";
+export interface GetAppInfoPrimarySubcategoryTwoLinkageResponseData {
+  type: GetAppInfoPrimarySubcategoryTwoLinkageResponseDataType;
   id: string;
 }
-export interface AppInfoPrimarySubcategoryTwoLinkageResponse {
-  data: AppInfoPrimarySubcategoryTwoLinkageResponseData;
+export interface GetAppInfoPrimarySubcategoryTwoLinkageResponse {
+  data: GetAppInfoPrimarySubcategoryTwoLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppInfoSecondaryCategoryRequestFieldsAppCategoriesItem =
@@ -1211,17 +1233,23 @@ export interface GetAppInfoSecondaryCategoryRequest {
   /** maximum number of related subcategories returned (when they are included) */
   "limit[subcategories]"?: number | undefined;
 }
+export type GetAppInfoSecondaryCategoryResponseIncludedList = Array<AppCategory>;
+export interface GetAppInfoSecondaryCategoryResponse {
+  data: AppCategory | null;
+  included?: GetAppInfoSecondaryCategoryResponseIncludedList | null | undefined;
+  links: DocumentLinks;
+}
 export interface GetAppInfoSecondaryCategoryLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppInfoSecondaryCategoryLinkageResponseDataType = "appCategories";
-export interface AppInfoSecondaryCategoryLinkageResponseData {
-  type: AppInfoSecondaryCategoryLinkageResponseDataType;
+export type GetAppInfoSecondaryCategoryLinkageResponseDataType = "appCategories";
+export interface GetAppInfoSecondaryCategoryLinkageResponseData {
+  type: GetAppInfoSecondaryCategoryLinkageResponseDataType;
   id: string;
 }
-export interface AppInfoSecondaryCategoryLinkageResponse {
-  data: AppInfoSecondaryCategoryLinkageResponseData;
+export interface GetAppInfoSecondaryCategoryLinkageResponse {
+  data: GetAppInfoSecondaryCategoryLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppInfoSecondarySubcategoryOneRequestFieldsAppCategoriesItem =
@@ -1247,17 +1275,23 @@ export interface GetAppInfoSecondarySubcategoryOneRequest {
   /** maximum number of related subcategories returned (when they are included) */
   "limit[subcategories]"?: number | undefined;
 }
+export type GetAppInfoSecondarySubcategoryOneResponseIncludedList = Array<AppCategory>;
+export interface GetAppInfoSecondarySubcategoryOneResponse {
+  data: AppCategory | null;
+  included?: GetAppInfoSecondarySubcategoryOneResponseIncludedList | null | undefined;
+  links: DocumentLinks;
+}
 export interface GetAppInfoSecondarySubcategoryOneLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppInfoSecondarySubcategoryOneLinkageResponseDataType = "appCategories";
-export interface AppInfoSecondarySubcategoryOneLinkageResponseData {
-  type: AppInfoSecondarySubcategoryOneLinkageResponseDataType;
+export type GetAppInfoSecondarySubcategoryOneLinkageResponseDataType = "appCategories";
+export interface GetAppInfoSecondarySubcategoryOneLinkageResponseData {
+  type: GetAppInfoSecondarySubcategoryOneLinkageResponseDataType;
   id: string;
 }
-export interface AppInfoSecondarySubcategoryOneLinkageResponse {
-  data: AppInfoSecondarySubcategoryOneLinkageResponseData;
+export interface GetAppInfoSecondarySubcategoryOneLinkageResponse {
+  data: GetAppInfoSecondarySubcategoryOneLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetAppInfoSecondarySubcategoryTwoRequestFieldsAppCategoriesItem =
@@ -1283,17 +1317,23 @@ export interface GetAppInfoSecondarySubcategoryTwoRequest {
   /** maximum number of related subcategories returned (when they are included) */
   "limit[subcategories]"?: number | undefined;
 }
+export type GetAppInfoSecondarySubcategoryTwoResponseIncludedList = Array<AppCategory>;
+export interface GetAppInfoSecondarySubcategoryTwoResponse {
+  data: AppCategory | null;
+  included?: GetAppInfoSecondarySubcategoryTwoResponseIncludedList | null | undefined;
+  links: DocumentLinks;
+}
 export interface GetAppInfoSecondarySubcategoryTwoLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppInfoSecondarySubcategoryTwoLinkageResponseDataType = "appCategories";
-export interface AppInfoSecondarySubcategoryTwoLinkageResponseData {
-  type: AppInfoSecondarySubcategoryTwoLinkageResponseDataType;
+export type GetAppInfoSecondarySubcategoryTwoLinkageResponseDataType = "appCategories";
+export interface GetAppInfoSecondarySubcategoryTwoLinkageResponseData {
+  type: GetAppInfoSecondarySubcategoryTwoLinkageResponseDataType;
   id: string;
 }
-export interface AppInfoSecondarySubcategoryTwoLinkageResponse {
-  data: AppInfoSecondarySubcategoryTwoLinkageResponseData;
+export interface GetAppInfoSecondarySubcategoryTwoLinkageResponse {
+  data: GetAppInfoSecondarySubcategoryTwoLinkageResponseData | null;
   links: DocumentLinks;
 }
 export interface ListAppInfoAppInfoLocalizationLinkagesRequest {
@@ -1313,13 +1353,13 @@ export type AppInfoAppInfoLocalizationsLinkagesResponseDataList =
   Array<AppInfoAppInfoLocalizationsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface AppInfoAppInfoLocalizationsLinkagesResponse {
   data: AppInfoAppInfoLocalizationsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppInfoAppInfoLocalizationsRequestFilterLocaleList = Array<string>;
 export type ListAppInfoAppInfoLocalizationsRequestFieldsAppInfoLocalizationsItem =
@@ -1381,9 +1421,9 @@ export type AppInfoLocalizationsResponseDataList = Array<AppInfoLocalization>;
 export type AppInfoLocalizationsResponseIncludedList = Array<AppInfo>;
 export interface AppInfoLocalizationsResponse {
   data: AppInfoLocalizationsResponseDataList;
-  included?: AppInfoLocalizationsResponseIncludedList | undefined;
+  included?: AppInfoLocalizationsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAppInfoTerritoryAgeRatingLinkagesRequest {
   /** the id of the requested resource */
@@ -1403,7 +1443,7 @@ export type AppInfoTerritoryAgeRatingsLinkagesResponseDataList =
 export interface AppInfoTerritoryAgeRatingsLinkagesResponse {
   data: AppInfoTerritoryAgeRatingsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppInfoTerritoryAgeRatingsRequestFieldsTerritoryAgeRatingsItem =
   | "appStoreAgeRating"
@@ -1437,7 +1477,7 @@ export interface ListAppInfoTerritoryAgeRatingsRequest {
 }
 export type TerritoryAgeRatingType = "territoryAgeRatings";
 export interface TerritoryAgeRatingAttributes {
-  appStoreAgeRating?: AppStoreAgeRating | undefined;
+  appStoreAgeRating?: AppStoreAgeRating | null | undefined;
 }
 export type TerritoryAgeRatingRelationshipsTerritoryDataType = "territories";
 export interface TerritoryAgeRatingRelationshipsTerritoryData {
@@ -1445,35 +1485,35 @@ export interface TerritoryAgeRatingRelationshipsTerritoryData {
   id: string;
 }
 export interface TerritoryAgeRatingRelationshipsTerritory {
-  data?: TerritoryAgeRatingRelationshipsTerritoryData | undefined;
+  data?: TerritoryAgeRatingRelationshipsTerritoryData | null | undefined;
 }
 export interface TerritoryAgeRatingRelationships {
-  territory?: TerritoryAgeRatingRelationshipsTerritory | undefined;
+  territory?: TerritoryAgeRatingRelationshipsTerritory | null | undefined;
 }
 export interface TerritoryAgeRating {
   type: TerritoryAgeRatingType;
   id: string;
-  attributes?: TerritoryAgeRatingAttributes | undefined;
-  relationships?: TerritoryAgeRatingRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAgeRatingAttributes | null | undefined;
+  relationships?: TerritoryAgeRatingRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryAgeRatingsResponseDataList = Array<TerritoryAgeRating>;
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryAgeRatingsResponseIncludedList = Array<Territory>;
 export interface TerritoryAgeRatingsResponse {
   data: TerritoryAgeRatingsResponseDataList;
-  included?: TerritoryAgeRatingsResponseIncludedList | undefined;
+  included?: TerritoryAgeRatingsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateAppInfoRequestDataType = "appInfos";
 export type UpdateAppInfoRequestDataRelationshipsPrimaryCategoryDataType = "appCategories";
@@ -1568,12 +1608,12 @@ export type GetAppInfoAgeRatingDeclarationError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/ageRatingDeclaration](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-ageratingdeclaration) */
 export const getAppInfoAgeRatingDeclaration: API.OperationMethod<
   GetAppInfoAgeRatingDeclarationRequest,
-  AgeRatingDeclarationResponse,
+  GetAppInfoAgeRatingDeclarationResponse,
   GetAppInfoAgeRatingDeclarationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(178, __c11, 2) as any as S.Schema<GetAppInfoAgeRatingDeclarationRequest>,
-  output: __S(179, __c11, 3) as any as S.Schema<AgeRatingDeclarationResponse>,
+  output: __S(179, __c11, 3) as any as S.Schema<GetAppInfoAgeRatingDeclarationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1586,12 +1626,12 @@ export type GetAppInfoAgeRatingDeclarationLinkageError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/relationships/ageRatingDeclaration](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-relationships-ageratingdeclaration) */
 export const getAppInfoAgeRatingDeclarationLinkage: API.OperationMethod<
   GetAppInfoAgeRatingDeclarationLinkageRequest,
-  AppInfoAgeRatingDeclarationLinkageResponse,
+  GetAppInfoAgeRatingDeclarationLinkageResponse,
   GetAppInfoAgeRatingDeclarationLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<GetAppInfoAgeRatingDeclarationLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AppInfoAgeRatingDeclarationLinkageResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoAgeRatingDeclarationLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1604,12 +1644,12 @@ export type GetAppInfoPrimaryCategoryError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/primaryCategory](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-primarycategory) */
 export const getAppInfoPrimaryCategory: API.OperationMethod<
   GetAppInfoPrimaryCategoryRequest,
-  AppCategoryResponse,
+  GetAppInfoPrimaryCategoryResponse,
   GetAppInfoPrimaryCategoryError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<GetAppInfoPrimaryCategoryRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<AppCategoryResponse>,
+  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoPrimaryCategoryResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1622,12 +1662,12 @@ export type GetAppInfoPrimaryCategoryLinkageError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/relationships/primaryCategory](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-relationships-primarycategory) */
 export const getAppInfoPrimaryCategoryLinkage: API.OperationMethod<
   GetAppInfoPrimaryCategoryLinkageRequest,
-  AppInfoPrimaryCategoryLinkageResponse,
+  GetAppInfoPrimaryCategoryLinkageResponse,
   GetAppInfoPrimaryCategoryLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(448, __c28, 0) as any as S.Schema<GetAppInfoPrimaryCategoryLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AppInfoPrimaryCategoryLinkageResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoPrimaryCategoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1640,12 +1680,12 @@ export type GetAppInfoPrimarySubcategoryOneError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/primarySubcategoryOne](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-primarysubcategoryone) */
 export const getAppInfoPrimarySubcategoryOne: API.OperationMethod<
   GetAppInfoPrimarySubcategoryOneRequest,
-  AppCategoryResponse,
+  GetAppInfoPrimarySubcategoryOneResponse,
   GetAppInfoPrimarySubcategoryOneError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(464, __c29, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<AppCategoryResponse>,
+  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoPrimarySubcategoryOneResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1658,12 +1698,12 @@ export type GetAppInfoPrimarySubcategoryOneLinkageError = AppStoreConnectOpError
 /** [GET /v1/appInfos/{id}/relationships/primarySubcategoryOne](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-relationships-primarysubcategoryone) */
 export const getAppInfoPrimarySubcategoryOneLinkage: API.OperationMethod<
   GetAppInfoPrimarySubcategoryOneLinkageRequest,
-  AppInfoPrimarySubcategoryOneLinkageResponse,
+  GetAppInfoPrimarySubcategoryOneLinkageResponse,
   GetAppInfoPrimarySubcategoryOneLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c30, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AppInfoPrimarySubcategoryOneLinkageResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryOneLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1676,12 +1716,12 @@ export type GetAppInfoPrimarySubcategoryTwoError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/primarySubcategoryTwo](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-primarysubcategorytwo) */
 export const getAppInfoPrimarySubcategoryTwo: API.OperationMethod<
   GetAppInfoPrimarySubcategoryTwoRequest,
-  AppCategoryResponse,
+  GetAppInfoPrimarySubcategoryTwoResponse,
   GetAppInfoPrimarySubcategoryTwoError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(496, __c31, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<AppCategoryResponse>,
+  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1694,12 +1734,12 @@ export type GetAppInfoPrimarySubcategoryTwoLinkageError = AppStoreConnectOpError
 /** [GET /v1/appInfos/{id}/relationships/primarySubcategoryTwo](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-relationships-primarysubcategorytwo) */
 export const getAppInfoPrimarySubcategoryTwoLinkage: API.OperationMethod<
   GetAppInfoPrimarySubcategoryTwoLinkageRequest,
-  AppInfoPrimarySubcategoryTwoLinkageResponse,
+  GetAppInfoPrimarySubcategoryTwoLinkageResponse,
   GetAppInfoPrimarySubcategoryTwoLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c32, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AppInfoPrimarySubcategoryTwoLinkageResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoPrimarySubcategoryTwoLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1712,12 +1752,12 @@ export type GetAppInfoSecondaryCategoryError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/secondaryCategory](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-secondarycategory) */
 export const getAppInfoSecondaryCategory: API.OperationMethod<
   GetAppInfoSecondaryCategoryRequest,
-  AppCategoryResponse,
+  GetAppInfoSecondaryCategoryResponse,
   GetAppInfoSecondaryCategoryError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(528, __c33, 0) as any as S.Schema<GetAppInfoSecondaryCategoryRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<AppCategoryResponse>,
+  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoSecondaryCategoryResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1730,12 +1770,12 @@ export type GetAppInfoSecondaryCategoryLinkageError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/relationships/secondaryCategory](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-relationships-secondarycategory) */
 export const getAppInfoSecondaryCategoryLinkage: API.OperationMethod<
   GetAppInfoSecondaryCategoryLinkageRequest,
-  AppInfoSecondaryCategoryLinkageResponse,
+  GetAppInfoSecondaryCategoryLinkageResponse,
   GetAppInfoSecondaryCategoryLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<GetAppInfoSecondaryCategoryLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AppInfoSecondaryCategoryLinkageResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoSecondaryCategoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1748,12 +1788,12 @@ export type GetAppInfoSecondarySubcategoryOneError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/secondarySubcategoryOne](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-secondarysubcategoryone) */
 export const getAppInfoSecondarySubcategoryOne: API.OperationMethod<
   GetAppInfoSecondarySubcategoryOneRequest,
-  AppCategoryResponse,
+  GetAppInfoSecondarySubcategoryOneResponse,
   GetAppInfoSecondarySubcategoryOneError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<AppCategoryResponse>,
+  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoSecondarySubcategoryOneResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1766,12 +1806,12 @@ export type GetAppInfoSecondarySubcategoryOneLinkageError = AppStoreConnectOpErr
 /** [GET /v1/appInfos/{id}/relationships/secondarySubcategoryOne](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-relationships-secondarysubcategoryone) */
 export const getAppInfoSecondarySubcategoryOneLinkage: API.OperationMethod<
   GetAppInfoSecondarySubcategoryOneLinkageRequest,
-  AppInfoSecondarySubcategoryOneLinkageResponse,
+  GetAppInfoSecondarySubcategoryOneLinkageResponse,
   GetAppInfoSecondarySubcategoryOneLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c14, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AppInfoSecondarySubcategoryOneLinkageResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryOneLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1784,12 +1824,12 @@ export type GetAppInfoSecondarySubcategoryTwoError = AppStoreConnectOpError;
 /** [GET /v1/appInfos/{id}/secondarySubcategoryTwo](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-secondarysubcategorytwo) */
 export const getAppInfoSecondarySubcategoryTwo: API.OperationMethod<
   GetAppInfoSecondarySubcategoryTwoRequest,
-  AppCategoryResponse,
+  GetAppInfoSecondarySubcategoryTwoResponse,
   GetAppInfoSecondarySubcategoryTwoError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(240, __c15, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoRequest>,
-  output: __S(436, __c27, 4) as any as S.Schema<AppCategoryResponse>,
+  output: __S(436, __c27, 4) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1802,12 +1842,12 @@ export type GetAppInfoSecondarySubcategoryTwoLinkageError = AppStoreConnectOpErr
 /** [GET /v1/appInfos/{id}/relationships/secondarySubcategoryTwo](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appinfos-_id_-relationships-secondarysubcategorytwo) */
 export const getAppInfoSecondarySubcategoryTwoLinkage: API.OperationMethod<
   GetAppInfoSecondarySubcategoryTwoLinkageRequest,
-  AppInfoSecondarySubcategoryTwoLinkageResponse,
+  GetAppInfoSecondarySubcategoryTwoLinkageResponse,
   GetAppInfoSecondarySubcategoryTwoLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c16, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoLinkageRequest>,
-  output: __S(400, __c25, 0) as any as S.Schema<AppInfoSecondarySubcategoryTwoLinkageResponse>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetAppInfoSecondarySubcategoryTwoLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1940,7 +1980,7 @@ export const updateAppInfo: API.OperationMethod<
   UpdateAppInfoError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(370, __c23, 2) as any as S.Schema<UpdateAppInfoRequest>,
+  input: __S(371, __c23, 3) as any as S.Schema<UpdateAppInfoRequest>,
   output: __S(97, __c6, 1) as any as S.Schema<AppInfoResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1993,7 +2033,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -2003,7 +2043,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(112, __c7, 0)),
+          data: S.optional(S.NullOr(__S(112, __c7, 0))),
         }),
       ).annotate({ identifier: "AppInfoRelationshipsApp" });
   }
@@ -2013,35 +2053,35 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          appStoreState: S.optional(S.String),
-          state: S.optional(S.String),
-          appStoreAgeRating: S.optional(S.String),
-          australiaAgeRating: S.optional(S.String),
-          brazilAgeRating: S.optional(S.String),
-          brazilAgeRatingV2: S.optional(S.String),
-          franceAgeRating: S.optional(S.String),
-          koreaAgeRating: S.optional(S.String),
+          appStoreState: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          appStoreAgeRating: S.optional(S.NullOr(S.String)),
+          australiaAgeRating: S.optional(S.NullOr(S.String)),
+          brazilAgeRating: S.optional(S.NullOr(S.String)),
+          brazilAgeRatingV2: S.optional(S.NullOr(S.String)),
+          franceAgeRating: S.optional(S.NullOr(S.String)),
+          koreaAgeRating: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppInfoAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(160, __c10, 0)),
+          links: S.optional(S.NullOr(__S(160, __c10, 0))),
         }),
       ).annotate({ identifier: "AppInfoRelationshipsTerritoryAgeRatings" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(__S(64, __c4, 0)),
-          ageRatingDeclaration: S.optional(__S(161, __c10, 1)),
-          appInfoLocalizations: S.optional(__S(162, __c10, 2)),
-          primaryCategory: S.optional(__S(161, __c10, 1)),
-          primarySubcategoryOne: S.optional(__S(161, __c10, 1)),
-          primarySubcategoryTwo: S.optional(__S(161, __c10, 1)),
-          secondaryCategory: S.optional(__S(161, __c10, 1)),
-          secondarySubcategoryOne: S.optional(__S(161, __c10, 1)),
-          secondarySubcategoryTwo: S.optional(__S(161, __c10, 1)),
-          territoryAgeRatings: S.optional(__S(81, __c5, 1)),
+          app: S.optional(S.NullOr(__S(64, __c4, 0))),
+          ageRatingDeclaration: S.optional(S.NullOr(__S(161, __c10, 1))),
+          appInfoLocalizations: S.optional(S.NullOr(__S(162, __c10, 2))),
+          primaryCategory: S.optional(S.NullOr(__S(161, __c10, 1))),
+          primarySubcategoryOne: S.optional(S.NullOr(__S(161, __c10, 1))),
+          primarySubcategoryTwo: S.optional(S.NullOr(__S(161, __c10, 1))),
+          secondaryCategory: S.optional(S.NullOr(__S(161, __c10, 1))),
+          secondarySubcategoryOne: S.optional(S.NullOr(__S(161, __c10, 1))),
+          secondarySubcategoryTwo: S.optional(S.NullOr(__S(161, __c10, 1))),
+          territoryAgeRatings: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "AppInfoRelationships" });
     case 3:
@@ -2049,9 +2089,9 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(80, __c5, 0)),
-          relationships: S.optional(__S(82, __c5, 2)),
-          links: S.optional(__S(48, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(80, __c5, 0))),
+          relationships: S.optional(S.NullOr(__S(82, __c5, 2))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "AppInfo" });
   }
@@ -2064,7 +2104,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(83, __c5, 3),
-          included: S.optional(__S(96, __c6, 0)),
+          included: S.optional(S.NullOr(__S(96, __c6, 0))),
           links: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "AppInfoResponse" });
@@ -2086,9 +2126,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -2110,23 +2150,23 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(160, __c10, 0)),
-          data: S.optional(__S(112, __c7, 0)),
+          links: S.optional(S.NullOr(__S(160, __c10, 0))),
+          data: S.optional(S.NullOr(__S(112, __c7, 0))),
         }),
       ).annotate({ identifier: "AppInfoRelationshipsAgeRatingDeclaration" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(160, __c10, 0)),
-          meta: S.optional(__S(129, __c8, 1)),
-          data: S.optional(__S(144, __c9, 0)),
+          links: S.optional(S.NullOr(__S(160, __c10, 0))),
+          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
+          data: S.optional(S.NullOr(__S(144, __c9, 0))),
         }),
       ).annotate({ identifier: "AppInfoRelationshipsAppInfoLocalizations" });
   }
@@ -2136,38 +2176,38 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          advertising: S.optional(S.Boolean),
-          alcoholTobaccoOrDrugUseOrReferences: S.optional(S.String),
-          contests: S.optional(S.String),
-          datingAndRelationships: S.optional(S.Boolean),
-          gambling: S.optional(S.Boolean),
-          gamblingSimulated: S.optional(S.String),
-          gunsOrOtherWeapons: S.optional(S.String),
-          healthOrWellnessTopics: S.optional(S.Boolean),
-          kidsAgeBand: S.optional(S.String),
-          lootBox: S.optional(S.Boolean),
-          medicalOrTreatmentInformation: S.optional(S.String),
-          messagingAndChat: S.optional(S.Boolean),
-          parentalControls: S.optional(S.Boolean),
-          profanityOrCrudeHumor: S.optional(S.String),
-          ageAssurance: S.optional(S.Boolean),
-          sexualContentGraphicAndNudity: S.optional(S.String),
-          sexualContentOrNudity: S.optional(S.String),
-          sharedLocation: S.optional(S.Boolean),
-          socialMedia: S.optional(S.Boolean),
-          socialMediaAgeRestricted: S.optional(S.Boolean),
-          horrorOrFearThemes: S.optional(S.String),
-          matureOrSuggestiveThemes: S.optional(S.String),
-          unrestrictedWebAccess: S.optional(S.Boolean),
-          userGeneratedContent: S.optional(S.Boolean),
-          violenceCartoonOrFantasy: S.optional(S.String),
-          violenceRealisticProlongedGraphicOrSadistic: S.optional(S.String),
-          violenceRealistic: S.optional(S.String),
-          ageRatingOverride: S.optional(S.String),
-          ageRatingOverrideV2: S.optional(S.String),
-          koreaAgeRatingOverride: S.optional(S.String),
-          gracRatingClassificationNumber: S.optional(S.String),
-          developerAgeRatingInfoUrl: S.optional(S.String),
+          advertising: S.optional(S.NullOr(S.Boolean)),
+          alcoholTobaccoOrDrugUseOrReferences: S.optional(S.NullOr(S.String)),
+          contests: S.optional(S.NullOr(S.String)),
+          datingAndRelationships: S.optional(S.NullOr(S.Boolean)),
+          gambling: S.optional(S.NullOr(S.Boolean)),
+          gamblingSimulated: S.optional(S.NullOr(S.String)),
+          gunsOrOtherWeapons: S.optional(S.NullOr(S.String)),
+          healthOrWellnessTopics: S.optional(S.NullOr(S.Boolean)),
+          kidsAgeBand: S.optional(S.NullOr(S.String)),
+          lootBox: S.optional(S.NullOr(S.Boolean)),
+          medicalOrTreatmentInformation: S.optional(S.NullOr(S.String)),
+          messagingAndChat: S.optional(S.NullOr(S.Boolean)),
+          parentalControls: S.optional(S.NullOr(S.Boolean)),
+          profanityOrCrudeHumor: S.optional(S.NullOr(S.String)),
+          ageAssurance: S.optional(S.NullOr(S.Boolean)),
+          sexualContentGraphicAndNudity: S.optional(S.NullOr(S.String)),
+          sexualContentOrNudity: S.optional(S.NullOr(S.String)),
+          sharedLocation: S.optional(S.NullOr(S.Boolean)),
+          socialMedia: S.optional(S.NullOr(S.Boolean)),
+          socialMediaAgeRestricted: S.optional(S.NullOr(S.Boolean)),
+          horrorOrFearThemes: S.optional(S.NullOr(S.String)),
+          matureOrSuggestiveThemes: S.optional(S.NullOr(S.String)),
+          unrestrictedWebAccess: S.optional(S.NullOr(S.Boolean)),
+          userGeneratedContent: S.optional(S.NullOr(S.Boolean)),
+          violenceCartoonOrFantasy: S.optional(S.NullOr(S.String)),
+          violenceRealisticProlongedGraphicOrSadistic: S.optional(S.NullOr(S.String)),
+          violenceRealistic: S.optional(S.NullOr(S.String)),
+          ageRatingOverride: S.optional(S.NullOr(S.String)),
+          ageRatingOverrideV2: S.optional(S.NullOr(S.String)),
+          koreaAgeRatingOverride: S.optional(S.NullOr(S.String)),
+          gracRatingClassificationNumber: S.optional(S.NullOr(S.String)),
+          developerAgeRatingInfoUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AgeRatingDeclarationAttributes" });
     case 1:
@@ -2175,8 +2215,8 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(176, __c11, 0)),
-          links: S.optional(__S(48, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(176, __c11, 0))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "AgeRatingDeclaration" });
     case 2:
@@ -2193,10 +2233,10 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(177, __c11, 1),
+          data: S.NullOr(__S(177, __c11, 1)),
           links: __S(16, __c1, 0),
         }),
-      ).annotate({ identifier: "AgeRatingDeclarationResponse" });
+      ).annotate({ identifier: "GetAppInfoAgeRatingDeclarationResponse" });
   }
 }
 function __c12(j: number): any {
@@ -2301,8 +2341,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -2314,7 +2354,7 @@ function __c19(j: number): any {
         S.Struct({
           data: __S(144, __c9, 0),
           links: __S(288, __c18, 0),
-          meta: S.optional(__S(129, __c8, 1)),
+          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
       ).annotate({ identifier: "AppInfoAppInfoLocalizationsLinkagesResponse" });
   }
@@ -2324,18 +2364,18 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(S.String),
-          name: S.optional(S.String),
-          subtitle: S.optional(S.String),
-          privacyPolicyUrl: S.optional(S.String),
-          privacyChoicesUrl: S.optional(S.String),
-          privacyPolicyText: S.optional(S.String),
+          locale: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          subtitle: S.optional(S.NullOr(S.String)),
+          privacyPolicyUrl: S.optional(S.NullOr(S.String)),
+          privacyChoicesUrl: S.optional(S.NullOr(S.String)),
+          privacyPolicyText: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppInfoLocalizationAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appInfo: S.optional(__S(64, __c4, 0)),
+          appInfo: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "AppInfoLocalizationRelationships" });
     case 2:
@@ -2343,9 +2383,9 @@ function __c20(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(320, __c20, 0)),
-          relationships: S.optional(__S(321, __c20, 1)),
-          links: S.optional(__S(48, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(320, __c20, 0))),
+          relationships: S.optional(S.NullOr(__S(321, __c20, 1))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "AppInfoLocalization" });
     case 3:
@@ -2374,9 +2414,9 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(325, __c20, 5),
-          included: S.optional(__S(326, __c20, 6)),
+          included: S.optional(S.NullOr(__S(326, __c20, 6))),
           links: __S(288, __c18, 0),
-          meta: S.optional(__S(129, __c8, 1)),
+          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
       ).annotate({ identifier: "AppInfoLocalizationsResponse" });
   }
@@ -2417,13 +2457,13 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          appStoreAgeRating: S.optional(S.String),
+          appStoreAgeRating: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TerritoryAgeRatingAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(__S(64, __c4, 0)),
+          territory: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "TerritoryAgeRatingRelationships" });
     case 3:
@@ -2431,9 +2471,9 @@ function __c22(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(353, __c22, 1)),
-          relationships: S.optional(__S(354, __c22, 2)),
-          links: S.optional(__S(48, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(353, __c22, 1))),
+          relationships: S.optional(S.NullOr(__S(354, __c22, 2))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "TerritoryAgeRating" });
     case 4:
@@ -2441,7 +2481,7 @@ function __c22(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.String),
+          currency: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TerritoryAttributes" });
     case 6:
@@ -2449,8 +2489,8 @@ function __c22(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(357, __c22, 5)),
-          links: S.optional(__S(48, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(357, __c22, 5))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "Territory" });
     case 7:
@@ -2459,9 +2499,9 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(356, __c22, 4),
-          included: S.optional(__S(359, __c22, 7)),
+          included: S.optional(S.NullOr(__S(359, __c22, 7))),
           links: __S(288, __c18, 0),
-          meta: S.optional(__S(129, __c8, 1)),
+          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
       ).annotate({ identifier: "TerritoryAgeRatingsResponse" });
   }
@@ -2471,27 +2511,33 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primaryCategory: S.optional(__S(64, __c4, 0)),
-          primarySubcategoryOne: S.optional(__S(64, __c4, 0)),
-          primarySubcategoryTwo: S.optional(__S(64, __c4, 0)),
-          secondaryCategory: S.optional(__S(64, __c4, 0)),
-          secondarySubcategoryOne: S.optional(__S(64, __c4, 0)),
-          secondarySubcategoryTwo: S.optional(__S(64, __c4, 0)),
+          data: S.optional(__S(112, __c7, 0)),
+        }),
+      ).annotate({ identifier: "UpdateAppInfoRequestDataRelationshipsPrimaryCategory" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          primaryCategory: S.optional(__S(368, __c23, 0)),
+          primarySubcategoryOne: S.optional(__S(368, __c23, 0)),
+          primarySubcategoryTwo: S.optional(__S(368, __c23, 0)),
+          secondaryCategory: S.optional(__S(368, __c23, 0)),
+          secondarySubcategoryOne: S.optional(__S(368, __c23, 0)),
+          secondarySubcategoryTwo: S.optional(__S(368, __c23, 0)),
         }),
       ).annotate({ identifier: "UpdateAppInfoRequestDataRelationships" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(__S(368, __c23, 0)),
+          relationships: S.optional(__S(369, __c23, 1)),
         }),
       ).annotate({ identifier: "UpdateAppInfoRequestData" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(369, __c23, 1),
+          data: __S(370, __c23, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appInfos/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppInfoRequest" });
   }
@@ -2517,10 +2563,10 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(112, __c7, 0),
+          data: S.NullOr(__S(112, __c7, 0)),
           links: __S(16, __c1, 0),
         }),
-      ).annotate({ identifier: "AppInfoAgeRatingDeclarationLinkageResponse" });
+      ).annotate({ identifier: "GetAppInfoAgeRatingDeclarationLinkageResponse" });
   }
 }
 function __c26(j: number): any {
@@ -2541,14 +2587,14 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          platforms: S.optional(__S(32, __c2, 0)),
+          platforms: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "AppCategoryAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subcategories: S.optional(__S(162, __c10, 2)),
-          parent: S.optional(__S(161, __c10, 1)),
+          subcategories: S.optional(S.NullOr(__S(162, __c10, 2))),
+          parent: S.optional(S.NullOr(__S(161, __c10, 1))),
         }),
       ).annotate({ identifier: "AppCategoryRelationships" });
     case 2:
@@ -2556,9 +2602,9 @@ function __c27(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(432, __c27, 0)),
-          relationships: S.optional(__S(433, __c27, 1)),
-          links: S.optional(__S(48, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(432, __c27, 0))),
+          relationships: S.optional(S.NullOr(__S(433, __c27, 1))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "AppCategory" });
     case 3:
@@ -2566,11 +2612,11 @@ function __c27(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(434, __c27, 2),
-          included: S.optional(__S(435, __c27, 3)),
+          data: S.NullOr(__S(434, __c27, 2)),
+          included: S.optional(S.NullOr(__S(435, __c27, 3))),
           links: __S(16, __c1, 0),
         }),
-      ).annotate({ identifier: "AppCategoryResponse" });
+      ).annotate({ identifier: "GetAppInfoPrimaryCategoryResponse" });
   }
 }
 function __c28(j: number): any {

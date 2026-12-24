@@ -67,44 +67,44 @@ export type AppClipDomainStatusAttributesDomainsItemErrorCode =
   | "TOO_MANY_REDIRECTS"
   | "UNEXPECTED_ERROR";
 export interface AppClipDomainStatusAttributesDomainsItem {
-  domain?: string | undefined;
-  isValid?: boolean | undefined;
-  lastUpdatedDate?: string | undefined;
-  errorCode?: AppClipDomainStatusAttributesDomainsItemErrorCode | undefined;
+  domain?: string | null | undefined;
+  isValid?: boolean | null | undefined;
+  lastUpdatedDate?: string | null | undefined;
+  errorCode?: AppClipDomainStatusAttributesDomainsItemErrorCode | null | undefined;
 }
 export type AppClipDomainStatusAttributesDomainsList =
   Array<AppClipDomainStatusAttributesDomainsItem>;
 export interface AppClipDomainStatusAttributes {
-  domains?: AppClipDomainStatusAttributesDomainsList | undefined;
-  lastUpdatedDate?: string | undefined;
+  domains?: AppClipDomainStatusAttributesDomainsList | null | undefined;
+  lastUpdatedDate?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppClipDomainStatus {
   type: AppClipDomainStatusType;
   id: string;
-  attributes?: AppClipDomainStatusAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipDomainStatusAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
 }
-export interface AppClipDomainStatusResponse {
-  data: AppClipDomainStatus;
+export interface GetBuildBundleAppClipDomainCacheStatusResponse {
+  data: AppClipDomainStatus | null;
   links: DocumentLinks;
 }
 export interface GetBuildBundleAppClipDomainCacheStatusLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type BuildBundleAppClipDomainCacheStatusLinkageResponseDataType = "appClipDomainStatuses";
-export interface BuildBundleAppClipDomainCacheStatusLinkageResponseData {
-  type: BuildBundleAppClipDomainCacheStatusLinkageResponseDataType;
+export type GetBuildBundleAppClipDomainCacheStatusLinkageResponseDataType = "appClipDomainStatuses";
+export interface GetBuildBundleAppClipDomainCacheStatusLinkageResponseData {
+  type: GetBuildBundleAppClipDomainCacheStatusLinkageResponseDataType;
   id: string;
 }
-export interface BuildBundleAppClipDomainCacheStatusLinkageResponse {
-  data: BuildBundleAppClipDomainCacheStatusLinkageResponseData;
+export interface GetBuildBundleAppClipDomainCacheStatusLinkageResponse {
+  data: GetBuildBundleAppClipDomainCacheStatusLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetBuildBundleAppClipDomainDebugStatusRequestFieldsAppClipDomainStatusesItem =
@@ -121,17 +121,21 @@ export interface GetBuildBundleAppClipDomainDebugStatusRequest {
     | GetBuildBundleAppClipDomainDebugStatusRequestFieldsAppClipDomainStatusesList
     | undefined;
 }
+export interface GetBuildBundleAppClipDomainDebugStatusResponse {
+  data: AppClipDomainStatus | null;
+  links: DocumentLinks;
+}
 export interface GetBuildBundleAppClipDomainDebugStatusLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type BuildBundleAppClipDomainDebugStatusLinkageResponseDataType = "appClipDomainStatuses";
-export interface BuildBundleAppClipDomainDebugStatusLinkageResponseData {
-  type: BuildBundleAppClipDomainDebugStatusLinkageResponseDataType;
+export type GetBuildBundleAppClipDomainDebugStatusLinkageResponseDataType = "appClipDomainStatuses";
+export interface GetBuildBundleAppClipDomainDebugStatusLinkageResponseData {
+  type: GetBuildBundleAppClipDomainDebugStatusLinkageResponseDataType;
   id: string;
 }
-export interface BuildBundleAppClipDomainDebugStatusLinkageResponse {
-  data: BuildBundleAppClipDomainDebugStatusLinkageResponseData;
+export interface GetBuildBundleAppClipDomainDebugStatusLinkageResponse {
+  data: GetBuildBundleAppClipDomainDebugStatusLinkageResponseData | null;
   links: DocumentLinks;
 }
 export interface ListBuildBundleBetaAppClipInvocationLinkagesRequest {
@@ -152,13 +156,13 @@ export type BuildBundleBetaAppClipInvocationsLinkagesResponseDataList =
   Array<BuildBundleBetaAppClipInvocationsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -166,7 +170,7 @@ export interface PagingInformation {
 export interface BuildBundleBetaAppClipInvocationsLinkagesResponse {
   data: BuildBundleBetaAppClipInvocationsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListBuildBundleBetaAppClipInvocationsRequestFieldsBetaAppClipInvocationsItem =
   | "url"
@@ -209,7 +213,7 @@ export interface ListBuildBundleBetaAppClipInvocationsRequest {
 }
 export type BetaAppClipInvocationType = "betaAppClipInvocations";
 export interface BetaAppClipInvocationAttributes {
-  url?: string | undefined;
+  url?: string | null | undefined;
 }
 export type BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataItemType =
   "betaAppClipInvocationLocalizations";
@@ -220,39 +224,43 @@ export interface BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocaliza
 export type BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataList =
   Array<BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataItem>;
 export interface BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizations {
-  meta?: PagingInformation | undefined;
-  data?: BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?:
+    | BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataList
+    | null
+    | undefined;
 }
 export interface BetaAppClipInvocationRelationships {
   betaAppClipInvocationLocalizations?:
     | BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizations
+    | null
     | undefined;
 }
 export interface BetaAppClipInvocation {
   type: BetaAppClipInvocationType;
   id: string;
-  attributes?: BetaAppClipInvocationAttributes | undefined;
-  relationships?: BetaAppClipInvocationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaAppClipInvocationAttributes | null | undefined;
+  relationships?: BetaAppClipInvocationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaAppClipInvocationsResponseDataList = Array<BetaAppClipInvocation>;
 export type BetaAppClipInvocationLocalizationType = "betaAppClipInvocationLocalizations";
 export interface BetaAppClipInvocationLocalizationAttributes {
-  title?: string | undefined;
-  locale?: string | undefined;
+  title?: string | null | undefined;
+  locale?: string | null | undefined;
 }
 export interface BetaAppClipInvocationLocalization {
   type: BetaAppClipInvocationLocalizationType;
   id: string;
-  attributes?: BetaAppClipInvocationLocalizationAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaAppClipInvocationLocalizationAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaAppClipInvocationsResponseIncludedList = Array<BetaAppClipInvocationLocalization>;
 export interface BetaAppClipInvocationsResponse {
   data: BetaAppClipInvocationsResponseDataList;
-  included?: BetaAppClipInvocationsResponseIncludedList | undefined;
+  included?: BetaAppClipInvocationsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListBuildBundleBuildBundleFileSizeLinkagesRequest {
   /** the id of the requested resource */
@@ -272,7 +280,7 @@ export type BuildBundleBuildBundleFileSizesLinkagesResponseDataList =
 export interface BuildBundleBuildBundleFileSizesLinkagesResponse {
   data: BuildBundleBuildBundleFileSizesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListBuildBundleBuildBundleFileSizesRequestFieldsBuildBundleFileSizesItem =
   | "deviceModel"
@@ -296,33 +304,33 @@ export interface ListBuildBundleBuildBundleFileSizesRequest {
 }
 export type BuildBundleFileSizeType = "buildBundleFileSizes";
 export interface BuildBundleFileSizeAttributes {
-  deviceModel?: string | undefined;
-  osVersion?: string | undefined;
-  downloadBytes?: number | undefined;
-  installBytes?: number | undefined;
+  deviceModel?: string | null | undefined;
+  osVersion?: string | null | undefined;
+  downloadBytes?: number | null | undefined;
+  installBytes?: number | null | undefined;
 }
 export interface BuildBundleFileSize {
   type: BuildBundleFileSizeType;
   id: string;
-  attributes?: BuildBundleFileSizeAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildBundleFileSizeAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildBundleFileSizesResponseDataList = Array<BuildBundleFileSize>;
 export interface BuildBundleFileSizesResponse {
   data: BuildBundleFileSizesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetBuildBundleAppClipDomainCacheStatusError = AppStoreConnectOpError;
 /** [GET /v1/buildBundles/{id}/appClipDomainCacheStatus](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-appclipdomaincachestatus) */
 export const getBuildBundleAppClipDomainCacheStatus: API.OperationMethod<
   GetBuildBundleAppClipDomainCacheStatusRequest,
-  AppClipDomainStatusResponse,
+  GetBuildBundleAppClipDomainCacheStatusResponse,
   GetBuildBundleAppClipDomainCacheStatusError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusRequest>,
-  output: __S(36, __c2, 4) as any as S.Schema<AppClipDomainStatusResponse>,
+  output: __S(36, __c2, 4) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -335,12 +343,16 @@ export type GetBuildBundleAppClipDomainCacheStatusLinkageError = AppStoreConnect
 /** [GET /v1/buildBundles/{id}/relationships/appClipDomainCacheStatus](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-relationships-appclipdomaincachestatus) */
 export const getBuildBundleAppClipDomainCacheStatusLinkage: API.OperationMethod<
   GetBuildBundleAppClipDomainCacheStatusLinkageRequest,
-  BuildBundleAppClipDomainCacheStatusLinkageResponse,
+  GetBuildBundleAppClipDomainCacheStatusLinkageResponse,
   GetBuildBundleAppClipDomainCacheStatusLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusLinkageRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<BuildBundleAppClipDomainCacheStatusLinkageResponse>,
+  output: __S(
+    80,
+    __c5,
+    0,
+  ) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -353,12 +365,12 @@ export type GetBuildBundleAppClipDomainDebugStatusError = AppStoreConnectOpError
 /** [GET /v1/buildBundles/{id}/appClipDomainDebugStatus](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-appclipdomaindebugstatus) */
 export const getBuildBundleAppClipDomainDebugStatus: API.OperationMethod<
   GetBuildBundleAppClipDomainDebugStatusRequest,
-  AppClipDomainStatusResponse,
+  GetBuildBundleAppClipDomainDebugStatusResponse,
   GetBuildBundleAppClipDomainDebugStatusError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(112, __c7, 0) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusRequest>,
-  output: __S(36, __c2, 4) as any as S.Schema<AppClipDomainStatusResponse>,
+  output: __S(36, __c2, 4) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -371,12 +383,16 @@ export type GetBuildBundleAppClipDomainDebugStatusLinkageError = AppStoreConnect
 /** [GET /v1/buildBundles/{id}/relationships/appClipDomainDebugStatus](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-relationships-appclipdomaindebugstatus) */
 export const getBuildBundleAppClipDomainDebugStatusLinkage: API.OperationMethod<
   GetBuildBundleAppClipDomainDebugStatusLinkageRequest,
-  BuildBundleAppClipDomainDebugStatusLinkageResponse,
+  GetBuildBundleAppClipDomainDebugStatusLinkageResponse,
   GetBuildBundleAppClipDomainDebugStatusLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusLinkageRequest>,
-  output: __S(80, __c5, 0) as any as S.Schema<BuildBundleAppClipDomainDebugStatusLinkageResponse>,
+  output: __S(
+    80,
+    __c5,
+    0,
+  ) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -544,10 +560,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(S.String),
-          isValid: S.optional(S.Boolean),
-          lastUpdatedDate: S.optional(S.String),
-          errorCode: S.optional(S.String),
+          domain: S.optional(S.NullOr(S.String)),
+          isValid: S.optional(S.NullOr(S.Boolean)),
+          lastUpdatedDate: S.optional(S.NullOr(S.String)),
+          errorCode: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipDomainStatusAttributesDomainsItem" });
     case 1:
@@ -555,8 +571,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: S.optional(__S(33, __c2, 1)),
-          lastUpdatedDate: S.optional(S.String),
+          domains: S.optional(S.NullOr(__S(33, __c2, 1))),
+          lastUpdatedDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipDomainStatusAttributes" });
     case 3:
@@ -564,17 +580,17 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(34, __c2, 2)),
-          links: S.optional(__S(49, __c3, 1)),
+          attributes: S.optional(S.NullOr(__S(34, __c2, 2))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "AppClipDomainStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(35, __c2, 3),
+          data: S.NullOr(__S(35, __c2, 3)),
           links: __S(16, __c1, 0),
         }),
-      ).annotate({ identifier: "AppClipDomainStatusResponse" });
+      ).annotate({ identifier: "GetBuildBundleAppClipDomainCacheStatusResponse" });
   }
 }
 function __c3(j: number): any {
@@ -584,7 +600,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -610,10 +626,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(96, __c6, 0),
+          data: S.NullOr(__S(96, __c6, 0)),
           links: __S(16, __c1, 0),
         }),
-      ).annotate({ identifier: "BuildBundleAppClipDomainCacheStatusLinkageResponse" });
+      ).annotate({ identifier: "GetBuildBundleAppClipDomainCacheStatusLinkageResponse" });
   }
 }
 function __c6(j: number): any {
@@ -624,7 +640,7 @@ function __c6(j: number): any {
           type: S.String,
           id: S.String,
         }),
-      ).annotate({ identifier: "BuildBundleAppClipDomainCacheStatusLinkageResponseData" });
+      ).annotate({ identifier: "GetBuildBundleAppClipDomainCacheStatusLinkageResponseData" });
   }
 }
 function __c7(j: number): any {
@@ -692,16 +708,16 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -719,7 +735,7 @@ function __c12(j: number): any {
         S.Struct({
           data: __S(160, __c10, 0),
           links: __S(176, __c11, 0),
-          meta: S.optional(__S(178, __c11, 2)),
+          meta: S.optional(S.NullOr(__S(178, __c11, 2))),
         }),
       ).annotate({ identifier: "BuildBundleBetaAppClipInvocationsLinkagesResponse" });
   }
@@ -747,14 +763,14 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
+          url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(178, __c11, 2)),
-          data: S.optional(__S(160, __c10, 0)),
+          meta: S.optional(S.NullOr(__S(178, __c11, 2))),
+          data: S.optional(S.NullOr(__S(160, __c10, 0))),
         }),
       ).annotate({
         identifier: "BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizations",
@@ -762,7 +778,7 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          betaAppClipInvocationLocalizations: S.optional(__S(210, __c13, 2)),
+          betaAppClipInvocationLocalizations: S.optional(S.NullOr(__S(210, __c13, 2))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationRelationships" });
     case 4:
@@ -770,9 +786,9 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(209, __c13, 1)),
-          relationships: S.optional(__S(211, __c13, 3)),
-          links: S.optional(__S(49, __c3, 1)),
+          attributes: S.optional(S.NullOr(__S(209, __c13, 1))),
+          relationships: S.optional(S.NullOr(__S(211, __c13, 3))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocation" });
     case 5:
@@ -780,8 +796,8 @@ function __c13(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          locale: S.optional(S.String),
+          title: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationLocalizationAttributes" });
     case 7:
@@ -789,8 +805,8 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(214, __c13, 6)),
-          links: S.optional(__S(49, __c3, 1)),
+          attributes: S.optional(S.NullOr(__S(214, __c13, 6))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationLocalization" });
     case 8:
@@ -799,9 +815,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(213, __c13, 5),
-          included: S.optional(__S(216, __c13, 8)),
+          included: S.optional(S.NullOr(__S(216, __c13, 8))),
           links: __S(176, __c11, 0),
-          meta: S.optional(__S(178, __c11, 2)),
+          meta: S.optional(S.NullOr(__S(178, __c11, 2))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationsResponse" });
   }
@@ -842,10 +858,10 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          deviceModel: S.optional(S.String),
-          osVersion: S.optional(S.String),
-          downloadBytes: S.optional(S.Number),
-          installBytes: S.optional(S.Number),
+          deviceModel: S.optional(S.NullOr(S.String)),
+          osVersion: S.optional(S.NullOr(S.String)),
+          downloadBytes: S.optional(S.NullOr(S.Number)),
+          installBytes: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "BuildBundleFileSizeAttributes" });
     case 2:
@@ -853,8 +869,8 @@ function __c15(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(241, __c15, 1)),
-          links: S.optional(__S(49, __c3, 1)),
+          attributes: S.optional(S.NullOr(__S(241, __c15, 1))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "BuildBundleFileSize" });
     case 3:
@@ -864,7 +880,7 @@ function __c15(j: number): any {
         S.Struct({
           data: __S(243, __c15, 3),
           links: __S(176, __c11, 0),
-          meta: S.optional(__S(178, __c11, 2)),
+          meta: S.optional(S.NullOr(__S(178, __c11, 2))),
         }),
       ).annotate({ identifier: "BuildBundleFileSizesResponse" });
   }

@@ -51,19 +51,19 @@ export type SubscriptionGracePeriodType = "subscriptionGracePeriods";
 export type SubscriptionGracePeriodDuration = "THREE_DAYS" | "SIXTEEN_DAYS" | "TWENTY_EIGHT_DAYS";
 export type SubscriptionGracePeriodAttributesRenewalType = "ALL_RENEWALS" | "PAID_TO_PAID_ONLY";
 export interface SubscriptionGracePeriodAttributes {
-  optIn?: boolean | undefined;
-  sandboxOptIn?: boolean | undefined;
-  duration?: SubscriptionGracePeriodDuration | undefined;
-  renewalType?: SubscriptionGracePeriodAttributesRenewalType | undefined;
+  optIn?: boolean | null | undefined;
+  sandboxOptIn?: boolean | null | undefined;
+  duration?: SubscriptionGracePeriodDuration | null | undefined;
+  renewalType?: SubscriptionGracePeriodAttributesRenewalType | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface SubscriptionGracePeriod {
   type: SubscriptionGracePeriodType;
   id: string;
-  attributes?: SubscriptionGracePeriodAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionGracePeriodAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -122,7 +122,7 @@ export const updateSubscriptionGracePeriod: API.OperationMethod<
   UpdateSubscriptionGracePeriodError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(18, __c2, 2) as any as S.Schema<UpdateSubscriptionGracePeriodRequest>,
+  input: __S(17, __c2, 1) as any as S.Schema<UpdateSubscriptionGracePeriodRequest>,
   output: __S(12, __c1, 4) as any as S.Schema<SubscriptionGracePeriodResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -153,16 +153,16 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          optIn: S.optional(S.Boolean),
-          sandboxOptIn: S.optional(S.Boolean),
-          duration: S.optional(S.String),
-          renewalType: S.optional(S.String),
+          optIn: S.optional(S.NullOr(S.Boolean)),
+          sandboxOptIn: S.optional(S.NullOr(S.Boolean)),
+          duration: S.optional(S.NullOr(S.String)),
+          renewalType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionGracePeriodAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -170,8 +170,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          links: S.optional(__S(9, __c1, 1)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "SubscriptionGracePeriod" });
     case 3:
@@ -194,25 +194,16 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          optIn: S.optional(S.NullOr(S.Boolean)),
-          sandboxOptIn: S.optional(S.NullOr(S.Boolean)),
-          duration: S.optional(S.NullOr(S.String)),
-          renewalType: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(__S(8, __c1, 0)),
         }),
-      ).annotate({ identifier: "UpdateSubscriptionGracePeriodRequestDataAttributes" });
+      ).annotate({ identifier: "UpdateSubscriptionGracePeriodRequestData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(__S(16, __c2, 0)),
-        }),
-      ).annotate({ identifier: "UpdateSubscriptionGracePeriodRequestData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(17, __c2, 1),
+          data: __S(16, __c2, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/subscriptionGracePeriods/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateSubscriptionGracePeriodRequest" });
   }

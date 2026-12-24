@@ -48,13 +48,13 @@ export interface UpdateGameCenterScoreModerationRequest {
 export type GameCenterScoreModerationType = "gameCenterScoreModerations";
 export type GameCenterScoreModerationAttributesChallengeIdsList = Array<string>;
 export interface GameCenterScoreModerationAttributes {
-  rank?: string | undefined;
-  score?: string | undefined;
-  submittedDate?: string | undefined;
-  blocked?: boolean | undefined;
-  preReleased?: boolean | undefined;
-  context?: string | undefined;
-  challengeIds?: GameCenterScoreModerationAttributesChallengeIdsList | undefined;
+  rank?: string | null | undefined;
+  score?: string | null | undefined;
+  submittedDate?: string | null | undefined;
+  blocked?: boolean | null | undefined;
+  preReleased?: boolean | null | undefined;
+  context?: string | null | undefined;
+  challengeIds?: GameCenterScoreModerationAttributesChallengeIdsList | null | undefined;
 }
 export type GameCenterScoreModerationRelationshipsPlayerDataType = "gameCenterDetailPlayers";
 export interface GameCenterScoreModerationRelationshipsPlayerData {
@@ -62,32 +62,32 @@ export interface GameCenterScoreModerationRelationshipsPlayerData {
   id: string;
 }
 export interface GameCenterScoreModerationRelationshipsPlayer {
-  data?: GameCenterScoreModerationRelationshipsPlayerData | undefined;
+  data?: GameCenterScoreModerationRelationshipsPlayerData | null | undefined;
 }
 export interface GameCenterScoreModerationRelationships {
-  player?: GameCenterScoreModerationRelationshipsPlayer | undefined;
+  player?: GameCenterScoreModerationRelationshipsPlayer | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface GameCenterScoreModeration {
   type: GameCenterScoreModerationType;
   id: string;
-  attributes?: GameCenterScoreModerationAttributes | undefined;
-  relationships?: GameCenterScoreModerationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterScoreModerationAttributes | null | undefined;
+  relationships?: GameCenterScoreModerationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterDetailPlayerType = "gameCenterDetailPlayers";
 export interface GameCenterDetailPlayerAttributes {
-  nickname?: string | undefined;
-  blocked?: boolean | undefined;
-  bundleId?: string | undefined;
+  nickname?: string | null | undefined;
+  blocked?: boolean | null | undefined;
+  bundleId?: string | null | undefined;
 }
 export interface GameCenterDetailPlayer {
   type: GameCenterDetailPlayerType;
   id: string;
-  attributes?: GameCenterDetailPlayerAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterDetailPlayerAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterScoreModerationResponseIncludedList = Array<GameCenterDetailPlayer>;
 export interface DocumentLinks {
@@ -95,7 +95,7 @@ export interface DocumentLinks {
 }
 export interface GameCenterScoreModerationResponse {
   data: GameCenterScoreModeration;
-  included?: GameCenterScoreModerationResponseIncludedList | undefined;
+  included?: GameCenterScoreModerationResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type UpdateGameCenterScoreModerationError = AppStoreConnectOpError;
@@ -145,13 +145,13 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          rank: S.optional(S.String),
-          score: S.optional(S.String),
-          submittedDate: S.optional(S.String),
-          blocked: S.optional(S.Boolean),
-          preReleased: S.optional(S.Boolean),
-          context: S.optional(S.String),
-          challengeIds: S.optional(__S(3, __c0, 3)),
+          rank: S.optional(S.NullOr(S.String)),
+          score: S.optional(S.NullOr(S.String)),
+          submittedDate: S.optional(S.NullOr(S.String)),
+          blocked: S.optional(S.NullOr(S.Boolean)),
+          preReleased: S.optional(S.NullOr(S.Boolean)),
+          context: S.optional(S.NullOr(S.String)),
+          challengeIds: S.optional(S.NullOr(__S(3, __c0, 3))),
         }),
       ).annotate({ identifier: "GameCenterScoreModerationAttributes" });
     case 5:
@@ -164,19 +164,19 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(5, __c0, 5)),
+          data: S.optional(S.NullOr(__S(5, __c0, 5))),
         }),
       ).annotate({ identifier: "GameCenterScoreModerationRelationshipsPlayer" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          player: S.optional(__S(6, __c0, 6)),
+          player: S.optional(S.NullOr(__S(6, __c0, 6))),
         }),
       ).annotate({ identifier: "GameCenterScoreModerationRelationships" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 9:
@@ -184,17 +184,17 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(4, __c0, 4)),
-          relationships: S.optional(__S(7, __c0, 7)),
-          links: S.optional(__S(8, __c0, 8)),
+          attributes: S.optional(S.NullOr(__S(4, __c0, 4))),
+          relationships: S.optional(S.NullOr(__S(7, __c0, 7))),
+          links: S.optional(S.NullOr(__S(8, __c0, 8))),
         }),
       ).annotate({ identifier: "GameCenterScoreModeration" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          nickname: S.optional(S.String),
-          blocked: S.optional(S.Boolean),
-          bundleId: S.optional(S.String),
+          nickname: S.optional(S.NullOr(S.String)),
+          blocked: S.optional(S.NullOr(S.Boolean)),
+          bundleId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "GameCenterDetailPlayerAttributes" });
     case 11:
@@ -202,8 +202,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(10, __c0, 10)),
-          links: S.optional(__S(8, __c0, 8)),
+          attributes: S.optional(S.NullOr(__S(10, __c0, 10))),
+          links: S.optional(S.NullOr(__S(8, __c0, 8))),
         }),
       ).annotate({ identifier: "GameCenterDetailPlayer" });
     case 12:
@@ -218,7 +218,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(9, __c0, 9),
-          included: S.optional(__S(12, __c0, 12)),
+          included: S.optional(S.NullOr(__S(12, __c0, 12))),
           links: __S(13, __c0, 13),
         }),
       ).annotate({ identifier: "GameCenterScoreModerationResponse" });

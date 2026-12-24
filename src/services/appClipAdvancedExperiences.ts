@@ -288,30 +288,32 @@ export type AppClipAdvancedExperienceAttributesPlaceMainAddressStructuredAddress
 export interface AppClipAdvancedExperienceAttributesPlaceMainAddressStructuredAddress {
   streetAddress?:
     | AppClipAdvancedExperienceAttributesPlaceMainAddressStructuredAddressStreetAddressList
+    | null
     | undefined;
-  floor?: string | undefined;
-  neighborhood?: string | undefined;
-  locality?: string | undefined;
-  stateProvince?: string | undefined;
-  postalCode?: string | undefined;
-  countryCode?: string | undefined;
+  floor?: string | null | undefined;
+  neighborhood?: string | null | undefined;
+  locality?: string | null | undefined;
+  stateProvince?: string | null | undefined;
+  postalCode?: string | null | undefined;
+  countryCode?: string | null | undefined;
 }
 export interface AppClipAdvancedExperienceAttributesPlaceMainAddress {
-  fullAddress?: string | undefined;
+  fullAddress?: string | null | undefined;
   structuredAddress?:
     | AppClipAdvancedExperienceAttributesPlaceMainAddressStructuredAddress
+    | null
     | undefined;
 }
-export type AppClipAdvancedExperienceAttributesPlaceDisplayPointCoordinates =
-  CreateAppClipAdvancedExperienceRequestDataAttributesPlaceDisplayPointCoordinates;
+export interface AppClipAdvancedExperienceAttributesPlaceDisplayPointCoordinates {
+  latitude?: number | null | undefined;
+  longitude?: number | null | undefined;
+}
 export type AppClipAdvancedExperienceAttributesPlaceDisplayPointSource =
   | "CALCULATED"
   | "MANUALLY_PLACED";
 export interface AppClipAdvancedExperienceAttributesPlaceDisplayPoint {
-  coordinates?:
-    | CreateAppClipAdvancedExperienceRequestDataAttributesPlaceDisplayPointCoordinates
-    | undefined;
-  source?: AppClipAdvancedExperienceAttributesPlaceDisplayPointSource | undefined;
+  coordinates?: AppClipAdvancedExperienceAttributesPlaceDisplayPointCoordinates | null | undefined;
+  source?: AppClipAdvancedExperienceAttributesPlaceDisplayPointSource | null | undefined;
 }
 export type AppClipAdvancedExperienceAttributesPlaceMapAction =
   | "BUY_TICKETS"
@@ -362,21 +364,21 @@ export type AppClipAdvancedExperienceAttributesPlacePhoneNumberType =
   | "MOBILE"
   | "TOLLFREE";
 export interface AppClipAdvancedExperienceAttributesPlacePhoneNumber {
-  number?: string | undefined;
-  type?: AppClipAdvancedExperienceAttributesPlacePhoneNumberType | undefined;
-  intent?: string | undefined;
+  number?: string | null | undefined;
+  type?: AppClipAdvancedExperienceAttributesPlacePhoneNumberType | null | undefined;
+  intent?: string | null | undefined;
 }
 export type AppClipAdvancedExperienceAttributesPlaceCategoriesList = Array<string>;
 export interface AppClipAdvancedExperienceAttributesPlace {
-  placeId?: string | undefined;
-  names?: AppClipAdvancedExperienceAttributesPlaceNamesList | undefined;
-  mainAddress?: AppClipAdvancedExperienceAttributesPlaceMainAddress | undefined;
-  displayPoint?: AppClipAdvancedExperienceAttributesPlaceDisplayPoint | undefined;
-  mapAction?: AppClipAdvancedExperienceAttributesPlaceMapAction | undefined;
-  relationship?: AppClipAdvancedExperienceAttributesPlaceRelationship | undefined;
-  phoneNumber?: AppClipAdvancedExperienceAttributesPlacePhoneNumber | undefined;
-  homePage?: string | undefined;
-  categories?: AppClipAdvancedExperienceAttributesPlaceCategoriesList | undefined;
+  placeId?: string | null | undefined;
+  names?: AppClipAdvancedExperienceAttributesPlaceNamesList | null | undefined;
+  mainAddress?: AppClipAdvancedExperienceAttributesPlaceMainAddress | null | undefined;
+  displayPoint?: AppClipAdvancedExperienceAttributesPlaceDisplayPoint | null | undefined;
+  mapAction?: AppClipAdvancedExperienceAttributesPlaceMapAction | null | undefined;
+  relationship?: AppClipAdvancedExperienceAttributesPlaceRelationship | null | undefined;
+  phoneNumber?: AppClipAdvancedExperienceAttributesPlacePhoneNumber | null | undefined;
+  homePage?: string | null | undefined;
+  categories?: AppClipAdvancedExperienceAttributesPlaceCategoriesList | null | undefined;
 }
 export type AppClipAdvancedExperienceAttributesPlaceStatus = "PENDING" | "MATCHED" | "NO_MATCH";
 export type AppClipAdvancedExperienceAttributesBusinessCategory =
@@ -408,15 +410,15 @@ export type AppClipAdvancedExperienceAttributesBusinessCategory =
   | "TICKETING"
   | "TRANSIT";
 export interface AppClipAdvancedExperienceAttributes {
-  link?: string | undefined;
-  version?: number | undefined;
-  status?: AppClipAdvancedExperienceAttributesStatus | undefined;
-  action?: AppClipAction | undefined;
-  isPoweredBy?: boolean | undefined;
-  place?: AppClipAdvancedExperienceAttributesPlace | undefined;
-  placeStatus?: AppClipAdvancedExperienceAttributesPlaceStatus | undefined;
-  businessCategory?: AppClipAdvancedExperienceAttributesBusinessCategory | undefined;
-  defaultLanguage?: AppClipAdvancedExperienceLanguage | undefined;
+  link?: string | null | undefined;
+  version?: number | null | undefined;
+  status?: AppClipAdvancedExperienceAttributesStatus | null | undefined;
+  action?: AppClipAction | null | undefined;
+  isPoweredBy?: boolean | null | undefined;
+  place?: AppClipAdvancedExperienceAttributesPlace | null | undefined;
+  placeStatus?: AppClipAdvancedExperienceAttributesPlaceStatus | null | undefined;
+  businessCategory?: AppClipAdvancedExperienceAttributesBusinessCategory | null | undefined;
+  defaultLanguage?: AppClipAdvancedExperienceLanguage | null | undefined;
 }
 export type AppClipAdvancedExperienceRelationshipsAppClipDataType = "appClips";
 export interface AppClipAdvancedExperienceRelationshipsAppClipData {
@@ -424,7 +426,7 @@ export interface AppClipAdvancedExperienceRelationshipsAppClipData {
   id: string;
 }
 export interface AppClipAdvancedExperienceRelationshipsAppClip {
-  data?: AppClipAdvancedExperienceRelationshipsAppClipData | undefined;
+  data?: AppClipAdvancedExperienceRelationshipsAppClipData | null | undefined;
 }
 export type AppClipAdvancedExperienceRelationshipsHeaderImageDataType =
   "appClipAdvancedExperienceImages";
@@ -433,12 +435,12 @@ export interface AppClipAdvancedExperienceRelationshipsHeaderImageData {
   id: string;
 }
 export interface AppClipAdvancedExperienceRelationshipsHeaderImage {
-  data?: AppClipAdvancedExperienceRelationshipsHeaderImageData | undefined;
+  data?: AppClipAdvancedExperienceRelationshipsHeaderImageData | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -452,84 +454,87 @@ export interface AppClipAdvancedExperienceRelationshipsLocalizationsDataItem {
 export type AppClipAdvancedExperienceRelationshipsLocalizationsDataList =
   Array<AppClipAdvancedExperienceRelationshipsLocalizationsDataItem>;
 export interface AppClipAdvancedExperienceRelationshipsLocalizations {
-  meta?: PagingInformation | undefined;
-  data?: AppClipAdvancedExperienceRelationshipsLocalizationsDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppClipAdvancedExperienceRelationshipsLocalizationsDataList | null | undefined;
 }
 export interface AppClipAdvancedExperienceRelationships {
-  appClip?: AppClipAdvancedExperienceRelationshipsAppClip | undefined;
-  headerImage?: AppClipAdvancedExperienceRelationshipsHeaderImage | undefined;
-  localizations?: AppClipAdvancedExperienceRelationshipsLocalizations | undefined;
+  appClip?: AppClipAdvancedExperienceRelationshipsAppClip | null | undefined;
+  headerImage?: AppClipAdvancedExperienceRelationshipsHeaderImage | null | undefined;
+  localizations?: AppClipAdvancedExperienceRelationshipsLocalizations | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppClipAdvancedExperience {
   type: AppClipAdvancedExperienceType;
   id: string;
-  attributes?: AppClipAdvancedExperienceAttributes | undefined;
-  relationships?: AppClipAdvancedExperienceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipAdvancedExperienceAttributes | null | undefined;
+  relationships?: AppClipAdvancedExperienceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipAdvancedExperienceImageType = "appClipAdvancedExperienceImages";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type AppClipAdvancedExperienceImageAttributesUploadOperationsList = Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface AppClipAdvancedExperienceImageAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  uploadOperations?: AppClipAdvancedExperienceImageAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  uploadOperations?:
+    | AppClipAdvancedExperienceImageAttributesUploadOperationsList
+    | null
+    | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export interface AppClipAdvancedExperienceImage {
   type: AppClipAdvancedExperienceImageType;
   id: string;
-  attributes?: AppClipAdvancedExperienceImageAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipAdvancedExperienceImageAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipAdvancedExperienceLocalizationType = "appClipAdvancedExperienceLocalizations";
 export interface AppClipAdvancedExperienceLocalizationAttributes {
-  language?: AppClipAdvancedExperienceLanguage | undefined;
-  title?: string | undefined;
-  subtitle?: string | undefined;
+  language?: AppClipAdvancedExperienceLanguage | null | undefined;
+  title?: string | null | undefined;
+  subtitle?: string | null | undefined;
 }
 export interface AppClipAdvancedExperienceLocalization {
   type: AppClipAdvancedExperienceLocalizationType;
   id: string;
-  attributes?: AppClipAdvancedExperienceLocalizationAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipAdvancedExperienceLocalizationAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipType = "appClips";
 export interface AppClipAttributes {
-  bundleId?: string | undefined;
+  bundleId?: string | null | undefined;
 }
 export type AppClipRelationshipsAppDataType = "apps";
 export interface AppClipRelationshipsAppData {
@@ -537,11 +542,11 @@ export interface AppClipRelationshipsAppData {
   id: string;
 }
 export interface AppClipRelationshipsApp {
-  data?: AppClipRelationshipsAppData | undefined;
+  data?: AppClipRelationshipsAppData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type AppClipRelationshipsAppClipDefaultExperiencesDataItemType = "appClipDefaultExperiences";
 export interface AppClipRelationshipsAppClipDefaultExperiencesDataItem {
@@ -551,24 +556,24 @@ export interface AppClipRelationshipsAppClipDefaultExperiencesDataItem {
 export type AppClipRelationshipsAppClipDefaultExperiencesDataList =
   Array<AppClipRelationshipsAppClipDefaultExperiencesDataItem>;
 export interface AppClipRelationshipsAppClipDefaultExperiences {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppClipRelationshipsAppClipDefaultExperiencesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppClipRelationshipsAppClipDefaultExperiencesDataList | null | undefined;
 }
 export interface AppClipRelationshipsAppClipAdvancedExperiences {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface AppClipRelationships {
-  app?: AppClipRelationshipsApp | undefined;
-  appClipDefaultExperiences?: AppClipRelationshipsAppClipDefaultExperiences | undefined;
-  appClipAdvancedExperiences?: AppClipRelationshipsAppClipAdvancedExperiences | undefined;
+  app?: AppClipRelationshipsApp | null | undefined;
+  appClipDefaultExperiences?: AppClipRelationshipsAppClipDefaultExperiences | null | undefined;
+  appClipAdvancedExperiences?: AppClipRelationshipsAppClipAdvancedExperiences | null | undefined;
 }
 export interface AppClip {
   type: AppClipType;
   id: string;
-  attributes?: AppClipAttributes | undefined;
-  relationships?: AppClipRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppClipAttributes | null | undefined;
+  relationships?: AppClipRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppClipAdvancedExperienceResponseIncludedItem =
   | AppClipAdvancedExperienceImage
@@ -581,7 +586,7 @@ export interface DocumentLinks {
 }
 export interface AppClipAdvancedExperienceResponse {
   data: AppClipAdvancedExperience;
-  included?: AppClipAdvancedExperienceResponseIncludedList | undefined;
+  included?: AppClipAdvancedExperienceResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetAppClipAdvancedExperienceRequestFieldsAppClipAdvancedExperiencesItem =
@@ -901,7 +906,7 @@ export const updateAppClipAdvancedExperience: API.OperationMethod<
   UpdateAppClipAdvancedExperienceError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c4, 4) as any as S.Schema<UpdateAppClipAdvancedExperienceRequest>,
+  input: __S(133, __c4, 5) as any as S.Schema<UpdateAppClipAdvancedExperienceRequest>,
   output: __S(51, __c1, 19) as any as S.Schema<AppClipAdvancedExperienceResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -920,7 +925,7 @@ function __c0(j: number): any {
           link: S.String,
           action: S.optional(S.NullOr(S.String)),
           isPoweredBy: S.Boolean,
-          place: S.optional(S.NullOr(__S(38, __c1, 6))),
+          place: S.optional(S.NullOr(__S(69, __c2, 5))),
           businessCategory: S.optional(S.NullOr(S.String)),
           defaultLanguage: S.String,
         }),
@@ -928,13 +933,13 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(39, __c1, 7),
+          data: __S(33, __c1, 1),
         }),
       ).annotate({ identifier: "CreateAppClipAdvancedExperienceRequestDataRelationshipsAppClip" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(40, __c1, 8),
+          data: __S(34, __c1, 2),
         }),
       ).annotate({
         identifier: "CreateAppClipAdvancedExperienceRequestDataRelationshipsLocalizations",
@@ -959,7 +964,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(4, __c0, 4),
-          included: S.optional(__S(66, __c2, 2)),
+          included: S.optional(__S(72, __c2, 8)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/appClipAdvancedExperiences", code: 200 })),
       ).annotate({ identifier: "CreateAppClipAdvancedExperienceRequest" });
   }
@@ -971,107 +976,97 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          streetAddress: S.optional(__S(32, __c1, 0)),
-          floor: S.optional(S.String),
-          neighborhood: S.optional(S.String),
-          locality: S.optional(S.String),
-          stateProvince: S.optional(S.String),
-          postalCode: S.optional(S.String),
-          countryCode: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceMainAddressStructuredAddress",
-      });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          fullAddress: S.optional(S.String),
-          structuredAddress: S.optional(__S(33, __c1, 1)),
-        }),
-      ).annotate({
-        identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceMainAddress",
-      });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          latitude: S.optional(S.Number),
-          longitude: S.optional(S.Number),
-        }),
-      ).annotate({
-        identifier:
-          "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceDisplayPointCoordinates",
-      });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          coordinates: S.optional(__S(35, __c1, 3)),
-          source: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceDisplayPoint",
-      });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          number: S.optional(S.String),
-          type: S.optional(S.String),
-          intent: S.optional(S.String),
-        }),
-      ).annotate({
-        identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlacePhoneNumber",
-      });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          placeId: S.optional(S.String),
-          names: S.optional(__S(32, __c1, 0)),
-          mainAddress: S.optional(__S(34, __c1, 2)),
-          displayPoint: S.optional(__S(36, __c1, 4)),
-          mapAction: S.optional(S.String),
-          relationship: S.optional(S.String),
-          phoneNumber: S.optional(__S(37, __c1, 5)),
-          homePage: S.optional(S.String),
-          categories: S.optional(__S(32, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlace" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           type: S.String,
           id: S.String,
         }),
       ).annotate({
         identifier: "CreateAppClipAdvancedExperienceRequestDataRelationshipsAppClipData",
       });
+    case 2:
+      return S.Array(__S(33, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          streetAddress: S.optional(S.NullOr(__S(32, __c1, 0))),
+          floor: S.optional(S.NullOr(S.String)),
+          neighborhood: S.optional(S.NullOr(S.String)),
+          locality: S.optional(S.NullOr(S.String)),
+          stateProvince: S.optional(S.NullOr(S.String)),
+          postalCode: S.optional(S.NullOr(S.String)),
+          countryCode: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({
+        identifier: "AppClipAdvancedExperienceAttributesPlaceMainAddressStructuredAddress",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          fullAddress: S.optional(S.NullOr(S.String)),
+          structuredAddress: S.optional(S.NullOr(__S(35, __c1, 3))),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlaceMainAddress" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          latitude: S.optional(S.NullOr(S.Number)),
+          longitude: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlaceDisplayPointCoordinates" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          coordinates: S.optional(S.NullOr(__S(37, __c1, 5))),
+          source: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlaceDisplayPoint" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          number: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          intent: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlacePhoneNumber" });
     case 8:
-      return S.Array(__S(39, __c1, 7));
+      return S.suspend(() =>
+        S.Struct({
+          placeId: S.optional(S.NullOr(S.String)),
+          names: S.optional(S.NullOr(__S(32, __c1, 0))),
+          mainAddress: S.optional(S.NullOr(__S(36, __c1, 4))),
+          displayPoint: S.optional(S.NullOr(__S(38, __c1, 6))),
+          mapAction: S.optional(S.NullOr(S.String)),
+          relationship: S.optional(S.NullOr(S.String)),
+          phoneNumber: S.optional(S.NullOr(__S(39, __c1, 7))),
+          homePage: S.optional(S.NullOr(S.String)),
+          categories: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "AppClipAdvancedExperienceAttributesPlace" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          link: S.optional(S.String),
-          version: S.optional(S.Number),
-          status: S.optional(S.String),
-          action: S.optional(S.String),
-          isPoweredBy: S.optional(S.Boolean),
-          place: S.optional(__S(38, __c1, 6)),
-          placeStatus: S.optional(S.String),
-          businessCategory: S.optional(S.String),
-          defaultLanguage: S.optional(S.String),
+          link: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.NullOr(S.Number)),
+          status: S.optional(S.NullOr(S.String)),
+          action: S.optional(S.NullOr(S.String)),
+          isPoweredBy: S.optional(S.NullOr(S.Boolean)),
+          place: S.optional(S.NullOr(__S(40, __c1, 8))),
+          placeStatus: S.optional(S.NullOr(S.String)),
+          businessCategory: S.optional(S.NullOr(S.String)),
+          defaultLanguage: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceAttributes" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(39, __c1, 7)),
+          data: S.optional(S.NullOr(__S(33, __c1, 1))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceRelationshipsAppClip" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 12:
@@ -1083,22 +1078,22 @@ function __c1(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(44, __c1, 12)),
-          data: S.optional(__S(40, __c1, 8)),
+          meta: S.optional(S.NullOr(__S(44, __c1, 12))),
+          data: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceRelationshipsLocalizations" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          appClip: S.optional(__S(42, __c1, 10)),
-          headerImage: S.optional(__S(42, __c1, 10)),
-          localizations: S.optional(__S(45, __c1, 13)),
+          appClip: S.optional(S.NullOr(__S(42, __c1, 10))),
+          headerImage: S.optional(S.NullOr(__S(42, __c1, 10))),
+          localizations: S.optional(S.NullOr(__S(45, __c1, 13))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceRelationships" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 16:
@@ -1106,9 +1101,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(41, __c1, 9)),
-          relationships: S.optional(__S(46, __c1, 14)),
-          links: S.optional(__S(47, __c1, 15)),
+          attributes: S.optional(S.NullOr(__S(41, __c1, 9))),
+          relationships: S.optional(S.NullOr(__S(46, __c1, 14))),
+          links: S.optional(S.NullOr(__S(47, __c1, 15))),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperience" });
     case 17:
@@ -1123,7 +1118,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(48, __c1, 16),
-          included: S.optional(__S(49, __c1, 17)),
+          included: S.optional(S.NullOr(__S(49, __c1, 17))),
           links: __S(50, __c1, 18),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceResponse" });
@@ -1134,21 +1129,88 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          streetAddress: S.optional(__S(32, __c1, 0)),
+          floor: S.optional(S.String),
+          neighborhood: S.optional(S.String),
+          locality: S.optional(S.String),
+          stateProvince: S.optional(S.String),
+          postalCode: S.optional(S.String),
+          countryCode: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceMainAddressStructuredAddress",
+      });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fullAddress: S.optional(S.String),
+          structuredAddress: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({
+        identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceMainAddress",
+      });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          latitude: S.optional(S.Number),
+          longitude: S.optional(S.Number),
+        }),
+      ).annotate({
+        identifier:
+          "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceDisplayPointCoordinates",
+      });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          coordinates: S.optional(__S(66, __c2, 2)),
+          source: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlaceDisplayPoint",
+      });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          number: S.optional(S.String),
+          type: S.optional(S.String),
+          intent: S.optional(S.String),
+        }),
+      ).annotate({
+        identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlacePhoneNumber",
+      });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          placeId: S.optional(S.String),
+          names: S.optional(__S(32, __c1, 0)),
+          mainAddress: S.optional(__S(65, __c2, 1)),
+          displayPoint: S.optional(__S(67, __c2, 3)),
+          mapAction: S.optional(S.String),
+          relationship: S.optional(S.String),
+          phoneNumber: S.optional(__S(68, __c2, 4)),
+          homePage: S.optional(S.String),
+          categories: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CreateAppClipAdvancedExperienceRequestDataAttributesPlace" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           language: S.optional(S.NullOr(S.String)),
           title: S.optional(S.NullOr(S.String)),
           subtitle: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceLocalizationInlineCreateAttributes" });
-    case 1:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.optional(S.String),
-          attributes: S.optional(__S(64, __c2, 0)),
+          attributes: S.optional(__S(70, __c2, 6)),
         }),
       ).annotate({ identifier: "AppClipAdvancedExperienceLocalizationInlineCreate" });
-    case 2:
-      return S.Array(__S(65, __c2, 1));
+    case 8:
+      return S.Array(__S(71, __c2, 7));
   }
 }
 function __c3(j: number): any {
@@ -1182,7 +1244,7 @@ function __c4(j: number): any {
         S.Struct({
           action: S.optional(S.NullOr(S.String)),
           isPoweredBy: S.optional(S.NullOr(S.Boolean)),
-          place: S.optional(S.NullOr(__S(38, __c1, 6))),
+          place: S.optional(S.NullOr(__S(69, __c2, 5))),
           businessCategory: S.optional(S.NullOr(S.String)),
           defaultLanguage: S.optional(S.NullOr(S.String)),
           removed: S.optional(S.NullOr(S.Boolean)),
@@ -1191,34 +1253,40 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(40, __c1, 8)),
+          data: S.optional(__S(33, __c1, 1)),
+        }),
+      ).annotate({ identifier: "UpdateAppClipAdvancedExperienceRequestDataRelationshipsAppClip" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(__S(34, __c1, 2)),
         }),
       ).annotate({
         identifier: "UpdateAppClipAdvancedExperienceRequestDataRelationshipsLocalizations",
       });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          appClip: S.optional(__S(42, __c1, 10)),
-          headerImage: S.optional(__S(42, __c1, 10)),
-          localizations: S.optional(__S(129, __c4, 1)),
+          appClip: S.optional(__S(129, __c4, 1)),
+          headerImage: S.optional(__S(129, __c4, 1)),
+          localizations: S.optional(__S(130, __c4, 2)),
         }),
       ).annotate({ identifier: "UpdateAppClipAdvancedExperienceRequestDataRelationships" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
           attributes: S.optional(__S(128, __c4, 0)),
-          relationships: S.optional(__S(130, __c4, 2)),
+          relationships: S.optional(__S(131, __c4, 3)),
         }),
       ).annotate({ identifier: "UpdateAppClipAdvancedExperienceRequestData" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(131, __c4, 3),
-          included: S.optional(__S(66, __c2, 2)),
+          data: __S(132, __c4, 4),
+          included: S.optional(__S(72, __c2, 8)),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appClipAdvancedExperiences/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppClipAdvancedExperienceRequest" });
   }

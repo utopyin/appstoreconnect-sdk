@@ -54,16 +54,16 @@ export type AppCategoryType = "appCategories";
 export type Platform = "IOS" | "MAC_OS" | "TV_OS" | "VISION_OS";
 export type AppCategoryAttributesPlatformsList = Array<Platform>;
 export interface AppCategoryAttributes {
-  platforms?: AppCategoryAttributesPlatformsList | undefined;
+  platforms?: AppCategoryAttributesPlatformsList | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -76,9 +76,9 @@ export interface AppCategoryRelationshipsSubcategoriesDataItem {
 export type AppCategoryRelationshipsSubcategoriesDataList =
   Array<AppCategoryRelationshipsSubcategoriesDataItem>;
 export interface AppCategoryRelationshipsSubcategories {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppCategoryRelationshipsSubcategoriesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppCategoryRelationshipsSubcategoriesDataList | null | undefined;
 }
 export type AppCategoryRelationshipsParentDataType = "appCategories";
 export interface AppCategoryRelationshipsParentData {
@@ -86,22 +86,22 @@ export interface AppCategoryRelationshipsParentData {
   id: string;
 }
 export interface AppCategoryRelationshipsParent {
-  links?: RelationshipLinks | undefined;
-  data?: AppCategoryRelationshipsParentData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: AppCategoryRelationshipsParentData | null | undefined;
 }
 export interface AppCategoryRelationships {
-  subcategories?: AppCategoryRelationshipsSubcategories | undefined;
-  parent?: AppCategoryRelationshipsParent | undefined;
+  subcategories?: AppCategoryRelationshipsSubcategories | null | undefined;
+  parent?: AppCategoryRelationshipsParent | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppCategory {
   type: AppCategoryType;
   id: string;
-  attributes?: AppCategoryAttributes | undefined;
-  relationships?: AppCategoryRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppCategoryAttributes | null | undefined;
+  relationships?: AppCategoryRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppCategoryResponseIncludedList = Array<AppCategory>;
 export interface DocumentLinks {
@@ -109,7 +109,7 @@ export interface DocumentLinks {
 }
 export interface AppCategoryResponse {
   data: AppCategory;
-  included?: AppCategoryResponseIncludedList | undefined;
+  included?: AppCategoryResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetAppCategoryParentRequestFieldsAppCategoriesItem =
@@ -125,21 +125,21 @@ export interface GetAppCategoryParentRequest {
   /** the fields to include for returned resources of type appCategories */
   "fields[appCategories]"?: GetAppCategoryParentRequestFieldsAppCategoriesList | undefined;
 }
-export interface AppCategoryWithoutIncludesResponse {
-  data: AppCategory;
+export interface GetAppCategoryParentResponse {
+  data: AppCategory | null;
   links: DocumentLinks;
 }
 export interface GetAppCategoryParentLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type AppCategoryParentLinkageResponseDataType = "appCategories";
-export interface AppCategoryParentLinkageResponseData {
-  type: AppCategoryParentLinkageResponseDataType;
+export type GetAppCategoryParentLinkageResponseDataType = "appCategories";
+export interface GetAppCategoryParentLinkageResponseData {
+  type: GetAppCategoryParentLinkageResponseDataType;
   id: string;
 }
-export interface AppCategoryParentLinkageResponse {
-  data: AppCategoryParentLinkageResponseData;
+export interface GetAppCategoryParentLinkageResponse {
+  data: GetAppCategoryParentLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type ListAppCategoriesRequestFilterPlatformsItem = "IOS" | "MAC_OS" | "TV_OS" | "VISION_OS";
@@ -177,14 +177,14 @@ export type AppCategoriesResponseDataList = Array<AppCategory>;
 export type AppCategoriesResponseIncludedList = Array<AppCategory>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface AppCategoriesResponse {
   data: AppCategoriesResponseDataList;
-  included?: AppCategoriesResponseIncludedList | undefined;
+  included?: AppCategoriesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAppCategorySubcategoriesRequestFieldsAppCategoriesItem =
   | "platforms"
@@ -207,7 +207,7 @@ export type AppCategoriesWithoutIncludesResponseDataList = Array<AppCategory>;
 export interface AppCategoriesWithoutIncludesResponse {
   data: AppCategoriesWithoutIncludesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAppCategorySubcategoryLinkagesRequest {
   /** the id of the requested resource */
@@ -227,7 +227,7 @@ export type AppCategorySubcategoriesLinkagesResponseDataList =
 export interface AppCategorySubcategoriesLinkagesResponse {
   data: AppCategorySubcategoriesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetAppCategoryError = AppStoreConnectOpError;
 /** [GET /v1/appCategories/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appcategories-_id_) */
@@ -251,12 +251,12 @@ export type GetAppCategoryParentError = AppStoreConnectOpError;
 /** [GET /v1/appCategories/{id}/parent](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appcategories-_id_-parent) */
 export const getAppCategoryParent: API.OperationMethod<
   GetAppCategoryParentRequest,
-  AppCategoryWithoutIncludesResponse,
+  GetAppCategoryParentResponse,
   GetAppCategoryParentError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<GetAppCategoryParentRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<AppCategoryWithoutIncludesResponse>,
+  output: __S(49, __c6, 1) as any as S.Schema<GetAppCategoryParentResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -269,12 +269,12 @@ export type GetAppCategoryParentLinkageError = AppStoreConnectOpError;
 /** [GET /v1/appCategories/{id}/relationships/parent](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appcategories-_id_-relationships-parent) */
 export const getAppCategoryParentLinkage: API.OperationMethod<
   GetAppCategoryParentLinkageRequest,
-  AppCategoryParentLinkageResponse,
+  GetAppCategoryParentLinkageResponse,
   GetAppCategoryParentLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<GetAppCategoryParentLinkageRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<AppCategoryParentLinkageResponse>,
+  output: __S(57, __c7, 1) as any as S.Schema<GetAppCategoryParentLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -386,7 +386,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(31, __c3, 7),
-          included: S.optional(__S(40, __c5, 0)),
+          included: S.optional(S.NullOr(__S(40, __c5, 0))),
           links: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "AppCategoryResponse" });
@@ -420,42 +420,42 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          platforms: S.optional(__S(24, __c3, 0)),
+          platforms: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "AppCategoryAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(26, __c3, 2)),
-          meta: S.optional(__S(33, __c4, 1)),
-          data: S.optional(__S(34, __c4, 2)),
+          links: S.optional(S.NullOr(__S(26, __c3, 2))),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
+          data: S.optional(S.NullOr(__S(34, __c4, 2))),
         }),
       ).annotate({ identifier: "AppCategoryRelationshipsSubcategories" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(26, __c3, 2)),
-          data: S.optional(__S(16, __c2, 0)),
+          links: S.optional(S.NullOr(__S(26, __c3, 2))),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "AppCategoryRelationshipsParent" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          subcategories: S.optional(__S(27, __c3, 3)),
-          parent: S.optional(__S(28, __c3, 4)),
+          subcategories: S.optional(S.NullOr(__S(27, __c3, 3))),
+          parent: S.optional(S.NullOr(__S(28, __c3, 4))),
         }),
       ).annotate({ identifier: "AppCategoryRelationships" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 7:
@@ -463,9 +463,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(25, __c3, 1)),
-          relationships: S.optional(__S(29, __c3, 5)),
-          links: S.optional(__S(30, __c3, 6)),
+          attributes: S.optional(S.NullOr(__S(25, __c3, 1))),
+          relationships: S.optional(S.NullOr(__S(29, __c3, 5))),
+          links: S.optional(S.NullOr(__S(30, __c3, 6))),
         }),
       ).annotate({ identifier: "AppCategory" });
   }
@@ -475,9 +475,9 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -508,10 +508,10 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(31, __c3, 7),
+          data: S.NullOr(__S(31, __c3, 7)),
           links: __S(8, __c1, 0),
         }),
-      ).annotate({ identifier: "AppCategoryWithoutIncludesResponse" });
+      ).annotate({ identifier: "GetAppCategoryParentResponse" });
   }
 }
 function __c7(j: number): any {
@@ -527,10 +527,10 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
+          data: S.NullOr(__S(16, __c2, 0)),
           links: __S(8, __c1, 0),
         }),
-      ).annotate({ identifier: "AppCategoryParentLinkageResponse" });
+      ).annotate({ identifier: "GetAppCategoryParentLinkageResponse" });
   }
 }
 function __c8(j: number): any {
@@ -551,9 +551,9 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(40, __c5, 0),
-          included: S.optional(__S(40, __c5, 0)),
+          included: S.optional(S.NullOr(__S(40, __c5, 0))),
           links: __S(72, __c9, 0),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "AppCategoriesResponse" });
   }
@@ -564,8 +564,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -586,7 +586,7 @@ function __c10(j: number): any {
         S.Struct({
           data: __S(40, __c5, 0),
           links: __S(72, __c9, 0),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "AppCategoriesWithoutIncludesResponse" });
   }
@@ -612,7 +612,7 @@ function __c11(j: number): any {
         S.Struct({
           data: __S(34, __c4, 2),
           links: __S(72, __c9, 0),
-          meta: S.optional(__S(33, __c4, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "AppCategorySubcategoriesLinkagesResponse" });
   }

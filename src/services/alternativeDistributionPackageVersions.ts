@@ -110,20 +110,20 @@ export interface GetAlternativeDistributionPackageVersionRequest {
 export type AlternativeDistributionPackageVersionType = "alternativeDistributionPackageVersions";
 export type AlternativeDistributionPackageVersionAttributesState = "COMPLETED" | "REPLACED";
 export interface AlternativeDistributionPackageVersionAttributes {
-  url?: string | undefined;
-  urlExpirationDate?: string | undefined;
-  version?: string | undefined;
-  fileChecksum?: string | undefined;
-  state?: AlternativeDistributionPackageVersionAttributesState | undefined;
+  url?: string | null | undefined;
+  urlExpirationDate?: string | null | undefined;
+  version?: string | null | undefined;
+  fileChecksum?: string | null | undefined;
+  state?: AlternativeDistributionPackageVersionAttributesState | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -137,9 +137,9 @@ export interface AlternativeDistributionPackageVersionRelationshipsVariantsDataI
 export type AlternativeDistributionPackageVersionRelationshipsVariantsDataList =
   Array<AlternativeDistributionPackageVersionRelationshipsVariantsDataItem>;
 export interface AlternativeDistributionPackageVersionRelationshipsVariants {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AlternativeDistributionPackageVersionRelationshipsVariantsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AlternativeDistributionPackageVersionRelationshipsVariantsDataList | null | undefined;
 }
 export type AlternativeDistributionPackageVersionRelationshipsDeltasDataItemType =
   "alternativeDistributionPackageDeltas";
@@ -150,9 +150,9 @@ export interface AlternativeDistributionPackageVersionRelationshipsDeltasDataIte
 export type AlternativeDistributionPackageVersionRelationshipsDeltasDataList =
   Array<AlternativeDistributionPackageVersionRelationshipsDeltasDataItem>;
 export interface AlternativeDistributionPackageVersionRelationshipsDeltas {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AlternativeDistributionPackageVersionRelationshipsDeltasDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AlternativeDistributionPackageVersionRelationshipsDeltasDataList | null | undefined;
 }
 export type AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackageDataType =
   "alternativeDistributionPackages";
@@ -163,37 +163,39 @@ export interface AlternativeDistributionPackageVersionRelationshipsAlternativeDi
 export interface AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackage {
   data?:
     | AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackageData
+    | null
     | undefined;
 }
 export interface AlternativeDistributionPackageVersionRelationships {
-  variants?: AlternativeDistributionPackageVersionRelationshipsVariants | undefined;
-  deltas?: AlternativeDistributionPackageVersionRelationshipsDeltas | undefined;
+  variants?: AlternativeDistributionPackageVersionRelationshipsVariants | null | undefined;
+  deltas?: AlternativeDistributionPackageVersionRelationshipsDeltas | null | undefined;
   alternativeDistributionPackage?:
     | AlternativeDistributionPackageVersionRelationshipsAlternativeDistributionPackage
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AlternativeDistributionPackageVersion {
   type: AlternativeDistributionPackageVersionType;
   id: string;
-  attributes?: AlternativeDistributionPackageVersionAttributes | undefined;
-  relationships?: AlternativeDistributionPackageVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AlternativeDistributionPackageVersionAttributes | null | undefined;
+  relationships?: AlternativeDistributionPackageVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AlternativeDistributionPackageDeltaType = "alternativeDistributionPackageDeltas";
 export interface AlternativeDistributionPackageDeltaAttributes {
-  url?: string | undefined;
-  urlExpirationDate?: string | undefined;
-  alternativeDistributionKeyBlob?: string | undefined;
-  fileChecksum?: string | undefined;
+  url?: string | null | undefined;
+  urlExpirationDate?: string | null | undefined;
+  alternativeDistributionKeyBlob?: string | null | undefined;
+  fileChecksum?: string | null | undefined;
 }
 export interface AlternativeDistributionPackageDelta {
   type: AlternativeDistributionPackageDeltaType;
   id: string;
-  attributes?: AlternativeDistributionPackageDeltaAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AlternativeDistributionPackageDeltaAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AlternativeDistributionPackageVariantType = "alternativeDistributionPackageVariants";
 export type AlternativeDistributionPackageVariantAttributes =
@@ -201,26 +203,26 @@ export type AlternativeDistributionPackageVariantAttributes =
 export interface AlternativeDistributionPackageVariant {
   type: AlternativeDistributionPackageVariantType;
   id: string;
-  attributes?: AlternativeDistributionPackageDeltaAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AlternativeDistributionPackageDeltaAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AlternativeDistributionPackageType = "alternativeDistributionPackages";
 export type ChecksumAlgorithm = "MD5" | "SHA_256";
 export interface ChecksumsFile {
-  hash?: string | undefined;
-  algorithm?: ChecksumAlgorithm | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumAlgorithm | null | undefined;
 }
 export type ChecksumsCompositeAlgorithm = "MD5";
 export interface ChecksumsComposite {
-  hash?: string | undefined;
-  algorithm?: ChecksumsCompositeAlgorithm | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumsCompositeAlgorithm | null | undefined;
 }
 export interface Checksums {
-  file?: ChecksumsFile | undefined;
-  composite?: ChecksumsComposite | undefined;
+  file?: ChecksumsFile | null | undefined;
+  composite?: ChecksumsComposite | null | undefined;
 }
 export interface AlternativeDistributionPackageAttributes {
-  sourceFileChecksum?: Checksums | undefined;
+  sourceFileChecksum?: Checksums | null | undefined;
 }
 export type AlternativeDistributionPackageRelationshipsVersionsDataItemType =
   "alternativeDistributionPackageVersions";
@@ -231,19 +233,19 @@ export interface AlternativeDistributionPackageRelationshipsVersionsDataItem {
 export type AlternativeDistributionPackageRelationshipsVersionsDataList =
   Array<AlternativeDistributionPackageRelationshipsVersionsDataItem>;
 export interface AlternativeDistributionPackageRelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AlternativeDistributionPackageRelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AlternativeDistributionPackageRelationshipsVersionsDataList | null | undefined;
 }
 export interface AlternativeDistributionPackageRelationships {
-  versions?: AlternativeDistributionPackageRelationshipsVersions | undefined;
+  versions?: AlternativeDistributionPackageRelationshipsVersions | null | undefined;
 }
 export interface AlternativeDistributionPackage {
   type: AlternativeDistributionPackageType;
   id: string;
-  attributes?: AlternativeDistributionPackageAttributes | undefined;
-  relationships?: AlternativeDistributionPackageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AlternativeDistributionPackageAttributes | null | undefined;
+  relationships?: AlternativeDistributionPackageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AlternativeDistributionPackageVersionResponseIncludedItem =
   | AlternativeDistributionPackageDelta
@@ -256,7 +258,7 @@ export interface DocumentLinks {
 }
 export interface AlternativeDistributionPackageVersionResponse {
   data: AlternativeDistributionPackageVersion;
-  included?: AlternativeDistributionPackageVersionResponseIncludedList | undefined;
+  included?: AlternativeDistributionPackageVersionResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface ListAlternativeDistributionPackageVersionDeltaLinkagesRequest {
@@ -277,13 +279,13 @@ export type AlternativeDistributionPackageVersionDeltasLinkagesResponseDataList 
   Array<AlternativeDistributionPackageVersionDeltasLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface AlternativeDistributionPackageVersionDeltasLinkagesResponse {
   data: AlternativeDistributionPackageVersionDeltasLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAlternativeDistributionPackageVersionDeltasRequestFieldsAlternativeDistributionPackageDeltasItem =
   | "url"
@@ -312,7 +314,7 @@ export type AlternativeDistributionPackageDeltasResponseDataList =
 export interface AlternativeDistributionPackageDeltasResponse {
   data: AlternativeDistributionPackageDeltasResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAlternativeDistributionPackageVersionVariantLinkagesRequest {
   /** the id of the requested resource */
@@ -333,7 +335,7 @@ export type AlternativeDistributionPackageVersionVariantsLinkagesResponseDataLis
 export interface AlternativeDistributionPackageVersionVariantsLinkagesResponse {
   data: AlternativeDistributionPackageVersionVariantsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListAlternativeDistributionPackageVersionVariantsRequestFieldsAlternativeDistributionPackageVariantsItem =
   | "url"
@@ -362,7 +364,7 @@ export type AlternativeDistributionPackageVariantsResponseDataList =
 export interface AlternativeDistributionPackageVariantsResponse {
   data: AlternativeDistributionPackageVariantsResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetAlternativeDistributionPackageVersionError = AppStoreConnectOpError;
 /** [GET /v1/alternativeDistributionPackageVersions/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-alternativedistributionpackageversions-_id_) */
@@ -555,32 +557,32 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          urlExpirationDate: S.optional(S.String),
-          version: S.optional(S.String),
-          fileChecksum: S.optional(S.String),
-          state: S.optional(S.String),
+          url: S.optional(S.NullOr(S.String)),
+          urlExpirationDate: S.optional(S.NullOr(S.String)),
+          version: S.optional(S.NullOr(S.String)),
+          fileChecksum: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(2, __c0, 2)),
-          meta: S.optional(__S(17, __c1, 1)),
-          data: S.optional(__S(33, __c2, 1)),
+          links: S.optional(S.NullOr(__S(2, __c0, 2))),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
+          data: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionRelationshipsVariants" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c2, 0)),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({
         identifier:
@@ -589,9 +591,9 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          variants: S.optional(__S(3, __c0, 3)),
-          deltas: S.optional(__S(3, __c0, 3)),
-          alternativeDistributionPackage: S.optional(__S(4, __c0, 4)),
+          variants: S.optional(S.NullOr(__S(3, __c0, 3))),
+          deltas: S.optional(S.NullOr(__S(3, __c0, 3))),
+          alternativeDistributionPackage: S.optional(S.NullOr(__S(4, __c0, 4))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionRelationships" });
     case 6:
@@ -599,9 +601,9 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(1, __c0, 1)),
-          relationships: S.optional(__S(5, __c0, 5)),
-          links: S.optional(__S(49, __c3, 1)),
+          attributes: S.optional(S.NullOr(__S(1, __c0, 1))),
+          relationships: S.optional(S.NullOr(__S(5, __c0, 5))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersion" });
     case 7:
@@ -616,7 +618,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(6, __c0, 6),
-          included: S.optional(__S(7, __c0, 7)),
+          included: S.optional(S.NullOr(__S(7, __c0, 7))),
           links: __S(8, __c0, 8),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionResponse" });
@@ -627,9 +629,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -662,7 +664,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -691,8 +693,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -704,7 +706,7 @@ function __c6(j: number): any {
         S.Struct({
           data: __S(33, __c2, 1),
           links: __S(80, __c5, 0),
-          meta: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionDeltasLinkagesResponse" });
   }
@@ -735,10 +737,10 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          urlExpirationDate: S.optional(S.String),
-          alternativeDistributionKeyBlob: S.optional(S.String),
-          fileChecksum: S.optional(S.String),
+          url: S.optional(S.NullOr(S.String)),
+          urlExpirationDate: S.optional(S.NullOr(S.String)),
+          alternativeDistributionKeyBlob: S.optional(S.NullOr(S.String)),
+          fileChecksum: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageDeltaAttributes" });
     case 1:
@@ -746,8 +748,8 @@ function __c8(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(128, __c8, 0)),
-          links: S.optional(__S(49, __c3, 1)),
+          attributes: S.optional(S.NullOr(__S(128, __c8, 0))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageDelta" });
     case 2:
@@ -757,7 +759,7 @@ function __c8(j: number): any {
         S.Struct({
           data: __S(130, __c8, 2),
           links: __S(80, __c5, 0),
-          meta: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageDeltasResponse" });
   }

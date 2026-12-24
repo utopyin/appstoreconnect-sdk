@@ -61,19 +61,20 @@ export type AndroidToIosAppMappingDetailType = "androidToIosAppMappingDetails";
 export type AndroidToIosAppMappingDetailAttributesAppSigningKeyPublicCertificateSha256FingerprintsList =
   Array<string>;
 export interface AndroidToIosAppMappingDetailAttributes {
-  packageName?: string | undefined;
+  packageName?: string | null | undefined;
   appSigningKeyPublicCertificateSha256Fingerprints?:
     | AndroidToIosAppMappingDetailAttributesAppSigningKeyPublicCertificateSha256FingerprintsList
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AndroidToIosAppMappingDetail {
   type: AndroidToIosAppMappingDetailType;
   id: string;
-  attributes?: AndroidToIosAppMappingDetailAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AndroidToIosAppMappingDetailAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -183,7 +184,7 @@ export const updateAndroidToIosAppMappingDetail: API.OperationMethod<
   UpdateAndroidToIosAppMappingDetailError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(34, __c4, 2) as any as S.Schema<UpdateAndroidToIosAppMappingDetailRequest>,
+  input: __S(33, __c4, 1) as any as S.Schema<UpdateAndroidToIosAppMappingDetailRequest>,
   output: __S(13, __c1, 5) as any as S.Schema<AndroidToIosAppMappingDetailResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -247,14 +248,14 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.optional(S.String),
-          appSigningKeyPublicCertificateSha256Fingerprints: S.optional(__S(8, __c1, 0)),
+          packageName: S.optional(S.NullOr(S.String)),
+          appSigningKeyPublicCertificateSha256Fingerprints: S.optional(S.NullOr(__S(8, __c1, 0))),
         }),
       ).annotate({ identifier: "AndroidToIosAppMappingDetailAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 3:
@@ -262,8 +263,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(9, __c1, 1)),
-          links: S.optional(__S(10, __c1, 2)),
+          attributes: S.optional(S.NullOr(__S(9, __c1, 1))),
+          links: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AndroidToIosAppMappingDetail" });
     case 4:
@@ -319,23 +320,16 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          packageName: S.optional(S.NullOr(S.String)),
-          appSigningKeyPublicCertificateSha256Fingerprints: S.optional(S.NullOr(__S(8, __c1, 0))),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(__S(9, __c1, 1)),
         }),
-      ).annotate({ identifier: "UpdateAndroidToIosAppMappingDetailRequestDataAttributes" });
+      ).annotate({ identifier: "UpdateAndroidToIosAppMappingDetailRequestData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(__S(32, __c4, 0)),
-        }),
-      ).annotate({ identifier: "UpdateAndroidToIosAppMappingDetailRequestData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(33, __c4, 1),
+          data: __S(32, __c4, 0),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/androidToIosAppMappingDetails/{id}", code: 200 }),
         ),

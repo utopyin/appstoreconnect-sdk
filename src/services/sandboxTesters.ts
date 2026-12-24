@@ -293,33 +293,33 @@ export type SandboxTesterV2AttributesSubscriptionRenewalRate =
   | "MONTHLY_RENEWAL_EVERY_FIVE_MINUTES"
   | "MONTHLY_RENEWAL_EVERY_THREE_MINUTES";
 export interface SandboxTesterV2Attributes {
-  firstName?: string | undefined;
-  lastName?: string | undefined;
-  acAccountName?: string | undefined;
-  territory?: TerritoryCode | undefined;
-  applePayCompatible?: boolean | undefined;
-  interruptPurchases?: boolean | undefined;
-  subscriptionRenewalRate?: SandboxTesterV2AttributesSubscriptionRenewalRate | undefined;
+  firstName?: string | null | undefined;
+  lastName?: string | null | undefined;
+  acAccountName?: string | null | undefined;
+  territory?: TerritoryCode | null | undefined;
+  applePayCompatible?: boolean | null | undefined;
+  interruptPurchases?: boolean | null | undefined;
+  subscriptionRenewalRate?: SandboxTesterV2AttributesSubscriptionRenewalRate | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface SandboxTesterV2 {
   type: SandboxTesterV2Type;
   id: string;
-  attributes?: SandboxTesterV2Attributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SandboxTesterV2Attributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SandboxTestersV2ResponseDataList = Array<SandboxTesterV2>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -327,7 +327,7 @@ export interface PagingInformation {
 export interface SandboxTestersV2Response {
   data: SandboxTestersV2ResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateSandboxTesterV2RequestDataType = "sandboxTesters";
 export type UpdateSandboxTesterV2RequestDataAttributesSubscriptionRenewalRate =
@@ -428,16 +428,16 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 5:
@@ -451,7 +451,7 @@ function __c0(j: number): any {
         S.Struct({
           data: __S(2, __c0, 2),
           links: __S(3, __c0, 3),
-          meta: S.optional(__S(5, __c0, 5)),
+          meta: S.optional(S.NullOr(__S(5, __c0, 5))),
         }),
       ).annotate({ identifier: "SandboxTestersV2Response" });
   }
@@ -461,19 +461,19 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          firstName: S.optional(S.String),
-          lastName: S.optional(S.String),
-          acAccountName: S.optional(S.String),
-          territory: S.optional(S.String),
-          applePayCompatible: S.optional(S.Boolean),
-          interruptPurchases: S.optional(S.Boolean),
-          subscriptionRenewalRate: S.optional(S.String),
+          firstName: S.optional(S.NullOr(S.String)),
+          lastName: S.optional(S.NullOr(S.String)),
+          acAccountName: S.optional(S.NullOr(S.String)),
+          territory: S.optional(S.NullOr(S.String)),
+          applePayCompatible: S.optional(S.NullOr(S.Boolean)),
+          interruptPurchases: S.optional(S.NullOr(S.Boolean)),
+          subscriptionRenewalRate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SandboxTesterV2Attributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -481,8 +481,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          links: S.optional(__S(9, __c1, 1)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "SandboxTesterV2" });
   }

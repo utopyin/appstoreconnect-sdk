@@ -129,33 +129,33 @@ export type DeviceConnectionType = "WIFI" | "MOBILE_DATA" | "WIRE" | "UNKNOWN" |
 export type Platform = "IOS" | "MAC_OS" | "TV_OS" | "VISION_OS";
 export type DeviceFamily = "IPHONE" | "IPAD" | "APPLE_TV" | "APPLE_WATCH" | "MAC" | "VISION";
 export interface BetaFeedbackCrashSubmissionAttributes {
-  createdDate?: string | undefined;
-  comment?: string | undefined;
-  email?: string | undefined;
-  deviceModel?: string | undefined;
-  osVersion?: string | undefined;
-  locale?: string | undefined;
-  timeZone?: string | undefined;
-  architecture?: string | undefined;
-  connectionType?: DeviceConnectionType | undefined;
-  pairedAppleWatch?: string | undefined;
-  appUptimeInMilliseconds?: number | undefined;
-  diskBytesAvailable?: number | undefined;
-  diskBytesTotal?: number | undefined;
-  batteryPercentage?: number | undefined;
-  screenWidthInPoints?: number | undefined;
-  screenHeightInPoints?: number | undefined;
-  appPlatform?: Platform | undefined;
-  devicePlatform?: Platform | undefined;
-  deviceFamily?: DeviceFamily | undefined;
-  buildBundleId?: string | undefined;
+  createdDate?: string | null | undefined;
+  comment?: string | null | undefined;
+  email?: string | null | undefined;
+  deviceModel?: string | null | undefined;
+  osVersion?: string | null | undefined;
+  locale?: string | null | undefined;
+  timeZone?: string | null | undefined;
+  architecture?: string | null | undefined;
+  connectionType?: DeviceConnectionType | null | undefined;
+  pairedAppleWatch?: string | null | undefined;
+  appUptimeInMilliseconds?: number | null | undefined;
+  diskBytesAvailable?: number | null | undefined;
+  diskBytesTotal?: number | null | undefined;
+  batteryPercentage?: number | null | undefined;
+  screenWidthInPoints?: number | null | undefined;
+  screenHeightInPoints?: number | null | undefined;
+  appPlatform?: Platform | null | undefined;
+  devicePlatform?: Platform | null | undefined;
+  deviceFamily?: DeviceFamily | null | undefined;
+  buildBundleId?: string | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface BetaFeedbackCrashSubmissionRelationshipsCrashLog {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type BetaFeedbackCrashSubmissionRelationshipsBuildDataType = "builds";
 export interface BetaFeedbackCrashSubmissionRelationshipsBuildData {
@@ -163,7 +163,7 @@ export interface BetaFeedbackCrashSubmissionRelationshipsBuildData {
   id: string;
 }
 export interface BetaFeedbackCrashSubmissionRelationshipsBuild {
-  data?: BetaFeedbackCrashSubmissionRelationshipsBuildData | undefined;
+  data?: BetaFeedbackCrashSubmissionRelationshipsBuildData | null | undefined;
 }
 export type BetaFeedbackCrashSubmissionRelationshipsTesterDataType = "betaTesters";
 export interface BetaFeedbackCrashSubmissionRelationshipsTesterData {
@@ -171,22 +171,22 @@ export interface BetaFeedbackCrashSubmissionRelationshipsTesterData {
   id: string;
 }
 export interface BetaFeedbackCrashSubmissionRelationshipsTester {
-  data?: BetaFeedbackCrashSubmissionRelationshipsTesterData | undefined;
+  data?: BetaFeedbackCrashSubmissionRelationshipsTesterData | null | undefined;
 }
 export interface BetaFeedbackCrashSubmissionRelationships {
-  crashLog?: BetaFeedbackCrashSubmissionRelationshipsCrashLog | undefined;
-  build?: BetaFeedbackCrashSubmissionRelationshipsBuild | undefined;
-  tester?: BetaFeedbackCrashSubmissionRelationshipsTester | undefined;
+  crashLog?: BetaFeedbackCrashSubmissionRelationshipsCrashLog | null | undefined;
+  build?: BetaFeedbackCrashSubmissionRelationshipsBuild | null | undefined;
+  tester?: BetaFeedbackCrashSubmissionRelationshipsTester | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BetaFeedbackCrashSubmission {
   type: BetaFeedbackCrashSubmissionType;
   id: string;
-  attributes?: BetaFeedbackCrashSubmissionAttributes | undefined;
-  relationships?: BetaFeedbackCrashSubmissionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaFeedbackCrashSubmissionAttributes | null | undefined;
+  relationships?: BetaFeedbackCrashSubmissionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaTesterType = "betaTesters";
 export type BetaInviteType = "EMAIL" | "PUBLIC_LINK";
@@ -198,24 +198,24 @@ export type BetaTesterAttributesAppDevicesItemPlatform =
   | "WATCH_OS"
   | "VISION_OS";
 export interface BetaTesterAttributesAppDevicesItem {
-  model?: string | undefined;
-  platform?: BetaTesterAttributesAppDevicesItemPlatform | undefined;
-  osVersion?: string | undefined;
-  appBuildVersion?: string | undefined;
+  model?: string | null | undefined;
+  platform?: BetaTesterAttributesAppDevicesItemPlatform | null | undefined;
+  osVersion?: string | null | undefined;
+  appBuildVersion?: string | null | undefined;
 }
 export type BetaTesterAttributesAppDevicesList = Array<BetaTesterAttributesAppDevicesItem>;
 export interface BetaTesterAttributes {
-  firstName?: string | undefined;
-  lastName?: string | undefined;
-  email?: string | undefined;
-  inviteType?: BetaInviteType | undefined;
-  state?: BetaTesterState | undefined;
-  appDevices?: BetaTesterAttributesAppDevicesList | undefined;
+  firstName?: string | null | undefined;
+  lastName?: string | null | undefined;
+  email?: string | null | undefined;
+  inviteType?: BetaInviteType | null | undefined;
+  state?: BetaTesterState | null | undefined;
+  appDevices?: BetaTesterAttributesAppDevicesList | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -227,9 +227,9 @@ export interface BetaTesterRelationshipsAppsDataItem {
 }
 export type BetaTesterRelationshipsAppsDataList = Array<BetaTesterRelationshipsAppsDataItem>;
 export interface BetaTesterRelationshipsApps {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BetaTesterRelationshipsAppsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BetaTesterRelationshipsAppsDataList | null | undefined;
 }
 export type BetaTesterRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BetaTesterRelationshipsBetaGroupsDataItem {
@@ -239,9 +239,9 @@ export interface BetaTesterRelationshipsBetaGroupsDataItem {
 export type BetaTesterRelationshipsBetaGroupsDataList =
   Array<BetaTesterRelationshipsBetaGroupsDataItem>;
 export interface BetaTesterRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BetaTesterRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BetaTesterRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BetaTesterRelationshipsBuildsDataItemType = "builds";
 export interface BetaTesterRelationshipsBuildsDataItem {
@@ -250,43 +250,43 @@ export interface BetaTesterRelationshipsBuildsDataItem {
 }
 export type BetaTesterRelationshipsBuildsDataList = Array<BetaTesterRelationshipsBuildsDataItem>;
 export interface BetaTesterRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BetaTesterRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BetaTesterRelationshipsBuildsDataList | null | undefined;
 }
 export interface BetaTesterRelationships {
-  apps?: BetaTesterRelationshipsApps | undefined;
-  betaGroups?: BetaTesterRelationshipsBetaGroups | undefined;
-  builds?: BetaTesterRelationshipsBuilds | undefined;
+  apps?: BetaTesterRelationshipsApps | null | undefined;
+  betaGroups?: BetaTesterRelationshipsBetaGroups | null | undefined;
+  builds?: BetaTesterRelationshipsBuilds | null | undefined;
 }
 export interface BetaTester {
   type: BetaTesterType;
   id: string;
-  attributes?: BetaTesterAttributes | undefined;
-  relationships?: BetaTesterRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaTesterAttributes | null | undefined;
+  relationships?: BetaTesterRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildType = "builds";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type BuildAttributesProcessingState = "PROCESSING" | "FAILED" | "INVALID" | "VALID";
 export type BuildAudienceType = "INTERNAL_ONLY" | "APP_STORE_ELIGIBLE";
 export interface BuildAttributes {
-  version?: string | undefined;
-  uploadedDate?: string | undefined;
-  expirationDate?: string | undefined;
-  expired?: boolean | undefined;
-  minOsVersion?: string | undefined;
-  lsMinimumSystemVersion?: string | undefined;
-  computedMinMacOsVersion?: string | undefined;
-  computedMinVisionOsVersion?: string | undefined;
-  iconAssetToken?: ImageAsset | undefined;
-  processingState?: BuildAttributesProcessingState | undefined;
-  buildAudienceType?: BuildAudienceType | undefined;
-  usesNonExemptEncryption?: boolean | undefined;
+  version?: string | null | undefined;
+  uploadedDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  expired?: boolean | null | undefined;
+  minOsVersion?: string | null | undefined;
+  lsMinimumSystemVersion?: string | null | undefined;
+  computedMinMacOsVersion?: string | null | undefined;
+  computedMinVisionOsVersion?: string | null | undefined;
+  iconAssetToken?: ImageAsset | null | undefined;
+  processingState?: BuildAttributesProcessingState | null | undefined;
+  buildAudienceType?: BuildAudienceType | null | undefined;
+  usesNonExemptEncryption?: boolean | null | undefined;
 }
 export type BuildRelationshipsPreReleaseVersionDataType = "preReleaseVersions";
 export interface BuildRelationshipsPreReleaseVersionData {
@@ -294,8 +294,8 @@ export interface BuildRelationshipsPreReleaseVersionData {
   id: string;
 }
 export interface BuildRelationshipsPreReleaseVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsPreReleaseVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsPreReleaseVersionData | null | undefined;
 }
 export type BuildRelationshipsIndividualTestersDataItemType = "betaTesters";
 export interface BuildRelationshipsIndividualTestersDataItem {
@@ -305,9 +305,9 @@ export interface BuildRelationshipsIndividualTestersDataItem {
 export type BuildRelationshipsIndividualTestersDataList =
   Array<BuildRelationshipsIndividualTestersDataItem>;
 export interface BuildRelationshipsIndividualTesters {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIndividualTestersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIndividualTestersDataList | null | undefined;
 }
 export type BuildRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BuildRelationshipsBetaGroupsDataItem {
@@ -316,9 +316,9 @@ export interface BuildRelationshipsBetaGroupsDataItem {
 }
 export type BuildRelationshipsBetaGroupsDataList = Array<BuildRelationshipsBetaGroupsDataItem>;
 export interface BuildRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BuildRelationshipsBetaBuildLocalizationsDataItemType = "betaBuildLocalizations";
 export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
@@ -328,9 +328,9 @@ export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
 export type BuildRelationshipsBetaBuildLocalizationsDataList =
   Array<BuildRelationshipsBetaBuildLocalizationsDataItem>;
 export interface BuildRelationshipsBetaBuildLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaBuildLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaBuildLocalizationsDataList | null | undefined;
 }
 export type BuildRelationshipsAppEncryptionDeclarationDataType = "appEncryptionDeclarations";
 export interface BuildRelationshipsAppEncryptionDeclarationData {
@@ -338,8 +338,8 @@ export interface BuildRelationshipsAppEncryptionDeclarationData {
   id: string;
 }
 export interface BuildRelationshipsAppEncryptionDeclaration {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppEncryptionDeclarationData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppEncryptionDeclarationData | null | undefined;
 }
 export type BuildRelationshipsBetaAppReviewSubmissionDataType = "betaAppReviewSubmissions";
 export interface BuildRelationshipsBetaAppReviewSubmissionData {
@@ -347,8 +347,8 @@ export interface BuildRelationshipsBetaAppReviewSubmissionData {
   id: string;
 }
 export interface BuildRelationshipsBetaAppReviewSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBetaAppReviewSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBetaAppReviewSubmissionData | null | undefined;
 }
 export type BuildRelationshipsAppDataType = "apps";
 export interface BuildRelationshipsAppData {
@@ -356,8 +356,8 @@ export interface BuildRelationshipsAppData {
   id: string;
 }
 export interface BuildRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppData | null | undefined;
 }
 export type BuildRelationshipsBuildBetaDetailDataType = "buildBetaDetails";
 export interface BuildRelationshipsBuildBetaDetailData {
@@ -365,8 +365,8 @@ export interface BuildRelationshipsBuildBetaDetailData {
   id: string;
 }
 export interface BuildRelationshipsBuildBetaDetail {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBuildBetaDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBuildBetaDetailData | null | undefined;
 }
 export type BuildRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface BuildRelationshipsAppStoreVersionData {
@@ -374,8 +374,8 @@ export interface BuildRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface BuildRelationshipsAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppStoreVersionData | null | undefined;
 }
 export type BuildRelationshipsIconsDataItemType = "buildIcons";
 export interface BuildRelationshipsIconsDataItem {
@@ -384,9 +384,9 @@ export interface BuildRelationshipsIconsDataItem {
 }
 export type BuildRelationshipsIconsDataList = Array<BuildRelationshipsIconsDataItem>;
 export interface BuildRelationshipsIcons {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIconsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIconsDataList | null | undefined;
 }
 export type BuildRelationshipsBuildBundlesDataItemType = "buildBundles";
 export interface BuildRelationshipsBuildBundlesDataItem {
@@ -395,8 +395,8 @@ export interface BuildRelationshipsBuildBundlesDataItem {
 }
 export type BuildRelationshipsBuildBundlesDataList = Array<BuildRelationshipsBuildBundlesDataItem>;
 export interface BuildRelationshipsBuildBundles {
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBuildBundlesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBuildBundlesDataList | null | undefined;
 }
 export type BuildRelationshipsBuildUploadDataType = "buildUploads";
 export interface BuildRelationshipsBuildUploadData {
@@ -404,33 +404,33 @@ export interface BuildRelationshipsBuildUploadData {
   id: string;
 }
 export interface BuildRelationshipsBuildUpload {
-  data?: BuildRelationshipsBuildUploadData | undefined;
+  data?: BuildRelationshipsBuildUploadData | null | undefined;
 }
 export type BuildRelationshipsPerfPowerMetrics = BetaFeedbackCrashSubmissionRelationshipsCrashLog;
 export type BuildRelationshipsDiagnosticSignatures =
   BetaFeedbackCrashSubmissionRelationshipsCrashLog;
 export interface BuildRelationships {
-  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | undefined;
-  individualTesters?: BuildRelationshipsIndividualTesters | undefined;
-  betaGroups?: BuildRelationshipsBetaGroups | undefined;
-  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | undefined;
-  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | undefined;
-  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | undefined;
-  app?: BuildRelationshipsApp | undefined;
-  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | undefined;
-  appStoreVersion?: BuildRelationshipsAppStoreVersion | undefined;
-  icons?: BuildRelationshipsIcons | undefined;
-  buildBundles?: BuildRelationshipsBuildBundles | undefined;
-  buildUpload?: BuildRelationshipsBuildUpload | undefined;
-  perfPowerMetrics?: BetaFeedbackCrashSubmissionRelationshipsCrashLog | undefined;
-  diagnosticSignatures?: BetaFeedbackCrashSubmissionRelationshipsCrashLog | undefined;
+  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | null | undefined;
+  individualTesters?: BuildRelationshipsIndividualTesters | null | undefined;
+  betaGroups?: BuildRelationshipsBetaGroups | null | undefined;
+  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | null | undefined;
+  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | null | undefined;
+  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | null | undefined;
+  app?: BuildRelationshipsApp | null | undefined;
+  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | null | undefined;
+  appStoreVersion?: BuildRelationshipsAppStoreVersion | null | undefined;
+  icons?: BuildRelationshipsIcons | null | undefined;
+  buildBundles?: BuildRelationshipsBuildBundles | null | undefined;
+  buildUpload?: BuildRelationshipsBuildUpload | null | undefined;
+  perfPowerMetrics?: BetaFeedbackCrashSubmissionRelationshipsCrashLog | null | undefined;
+  diagnosticSignatures?: BetaFeedbackCrashSubmissionRelationshipsCrashLog | null | undefined;
 }
 export interface Build {
   type: BuildType;
   id: string;
-  attributes?: BuildAttributes | undefined;
-  relationships?: BuildRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildAttributes | null | undefined;
+  relationships?: BuildRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaFeedbackCrashSubmissionResponseIncludedItem = BetaTester | Build;
 export type BetaFeedbackCrashSubmissionResponseIncludedList =
@@ -440,7 +440,7 @@ export interface DocumentLinks {
 }
 export interface BetaFeedbackCrashSubmissionResponse {
   data: BetaFeedbackCrashSubmission;
-  included?: BetaFeedbackCrashSubmissionResponseIncludedList | undefined;
+  included?: BetaFeedbackCrashSubmissionResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetBetaFeedbackCrashSubmissionCrashLogRequestFieldsBetaCrashLogsItem = "logText";
@@ -457,29 +457,29 @@ export interface GetBetaFeedbackCrashSubmissionCrashLogRequest {
 }
 export type BetaCrashLogType = "betaCrashLogs";
 export interface BetaCrashLogAttributes {
-  logText?: string | undefined;
+  logText?: string | null | undefined;
 }
 export interface BetaCrashLog {
   type: BetaCrashLogType;
   id: string;
-  attributes?: BetaCrashLogAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaCrashLogAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
-export interface BetaCrashLogResponse {
-  data: BetaCrashLog;
+export interface GetBetaFeedbackCrashSubmissionCrashLogResponse {
+  data: BetaCrashLog | null;
   links: DocumentLinks;
 }
 export interface GetBetaFeedbackCrashSubmissionCrashLogLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type BetaFeedbackCrashSubmissionCrashLogLinkageResponseDataType = "betaCrashLogs";
-export interface BetaFeedbackCrashSubmissionCrashLogLinkageResponseData {
-  type: BetaFeedbackCrashSubmissionCrashLogLinkageResponseDataType;
+export type GetBetaFeedbackCrashSubmissionCrashLogLinkageResponseDataType = "betaCrashLogs";
+export interface GetBetaFeedbackCrashSubmissionCrashLogLinkageResponseData {
+  type: GetBetaFeedbackCrashSubmissionCrashLogLinkageResponseDataType;
   id: string;
 }
-export interface BetaFeedbackCrashSubmissionCrashLogLinkageResponse {
-  data: BetaFeedbackCrashSubmissionCrashLogLinkageResponseData;
+export interface GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse {
+  data: GetBetaFeedbackCrashSubmissionCrashLogLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type DeleteBetaFeedbackCrashSubmissionError = AppStoreConnectOpError;
@@ -522,12 +522,12 @@ export type GetBetaFeedbackCrashSubmissionCrashLogError = AppStoreConnectOpError
 /** [GET /v1/betaFeedbackCrashSubmissions/{id}/crashLog](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betafeedbackcrashsubmissions-_id_-crashlog) */
 export const getBetaFeedbackCrashSubmissionCrashLog: API.OperationMethod<
   GetBetaFeedbackCrashSubmissionCrashLogRequest,
-  BetaCrashLogResponse,
+  GetBetaFeedbackCrashSubmissionCrashLogResponse,
   GetBetaFeedbackCrashSubmissionCrashLogError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogRequest>,
-  output: __S(83, __c5, 3) as any as S.Schema<BetaCrashLogResponse>,
+  output: __S(83, __c5, 3) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -540,12 +540,16 @@ export type GetBetaFeedbackCrashSubmissionCrashLogLinkageError = AppStoreConnect
 /** [GET /v1/betaFeedbackCrashSubmissions/{id}/relationships/crashLog](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betafeedbackcrashsubmissions-_id_-relationships-crashlog) */
 export const getBetaFeedbackCrashSubmissionCrashLogLinkage: API.OperationMethod<
   GetBetaFeedbackCrashSubmissionCrashLogLinkageRequest,
-  BetaFeedbackCrashSubmissionCrashLogLinkageResponse,
+  GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse,
   GetBetaFeedbackCrashSubmissionCrashLogLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c6, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogLinkageRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<BetaFeedbackCrashSubmissionCrashLogLinkageResponse>,
+  output: __S(
+    97,
+    __c6,
+    1,
+  ) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -588,53 +592,53 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          createdDate: S.optional(S.String),
-          comment: S.optional(S.String),
-          email: S.optional(S.String),
-          deviceModel: S.optional(S.String),
-          osVersion: S.optional(S.String),
-          locale: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          architecture: S.optional(S.String),
-          connectionType: S.optional(S.String),
-          pairedAppleWatch: S.optional(S.String),
-          appUptimeInMilliseconds: S.optional(S.Number),
-          diskBytesAvailable: S.optional(S.Number),
-          diskBytesTotal: S.optional(S.Number),
-          batteryPercentage: S.optional(S.Number),
-          screenWidthInPoints: S.optional(S.Number),
-          screenHeightInPoints: S.optional(S.Number),
-          appPlatform: S.optional(S.String),
-          devicePlatform: S.optional(S.String),
-          deviceFamily: S.optional(S.String),
-          buildBundleId: S.optional(S.String),
+          createdDate: S.optional(S.NullOr(S.String)),
+          comment: S.optional(S.NullOr(S.String)),
+          email: S.optional(S.NullOr(S.String)),
+          deviceModel: S.optional(S.NullOr(S.String)),
+          osVersion: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
+          timeZone: S.optional(S.NullOr(S.String)),
+          architecture: S.optional(S.NullOr(S.String)),
+          connectionType: S.optional(S.NullOr(S.String)),
+          pairedAppleWatch: S.optional(S.NullOr(S.String)),
+          appUptimeInMilliseconds: S.optional(S.NullOr(S.Number)),
+          diskBytesAvailable: S.optional(S.NullOr(S.Number)),
+          diskBytesTotal: S.optional(S.NullOr(S.Number)),
+          batteryPercentage: S.optional(S.NullOr(S.Number)),
+          screenWidthInPoints: S.optional(S.NullOr(S.Number)),
+          screenHeightInPoints: S.optional(S.NullOr(S.Number)),
+          appPlatform: S.optional(S.NullOr(S.String)),
+          devicePlatform: S.optional(S.NullOr(S.String)),
+          deviceFamily: S.optional(S.NullOr(S.String)),
+          buildBundleId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(18, __c1, 2)),
+          links: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionRelationshipsCrashLog" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(64, __c4, 0)),
+          data: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionRelationshipsBuild" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          crashLog: S.optional(__S(19, __c1, 3)),
-          build: S.optional(__S(20, __c1, 4)),
-          tester: S.optional(__S(20, __c1, 4)),
+          crashLog: S.optional(S.NullOr(__S(19, __c1, 3))),
+          build: S.optional(S.NullOr(__S(20, __c1, 4))),
+          tester: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionRelationships" });
     case 6:
@@ -642,9 +646,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(17, __c1, 1)),
-          relationships: S.optional(__S(21, __c1, 5)),
-          links: S.optional(__S(33, __c2, 1)),
+          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmission" });
     case 7:
@@ -653,7 +657,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(22, __c1, 6),
-          included: S.optional(__S(23, __c1, 7)),
+          included: S.optional(S.NullOr(__S(23, __c1, 7))),
           links: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionResponse" });
@@ -666,7 +670,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -710,7 +714,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          logText: S.optional(S.String),
+          logText: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaCrashLogAttributes" });
     case 2:
@@ -718,17 +722,17 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(81, __c5, 1)),
-          links: S.optional(__S(33, __c2, 1)),
+          attributes: S.optional(S.NullOr(__S(81, __c5, 1))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "BetaCrashLog" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(82, __c5, 2),
+          data: S.NullOr(__S(82, __c5, 2)),
           links: __S(48, __c3, 0),
         }),
-      ).annotate({ identifier: "BetaCrashLogResponse" });
+      ).annotate({ identifier: "GetBetaFeedbackCrashSubmissionCrashLogResponse" });
   }
 }
 function __c6(j: number): any {
@@ -748,10 +752,10 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(64, __c4, 0),
+          data: S.NullOr(__S(64, __c4, 0)),
           links: __S(48, __c3, 0),
         }),
-      ).annotate({ identifier: "BetaFeedbackCrashSubmissionCrashLogLinkageResponse" });
+      ).annotate({ identifier: "GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

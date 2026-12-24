@@ -63,12 +63,34 @@ const normalizeResponse = (response: any): string | undefined => {
   return type;
 };
 
-/** Whether a success response is a page: its `links` are `PagedDocumentLinks`. */
-const isPage = (response: any): boolean => {
+/** The component a success response's JSON schema refers to. */
+const responseSchema = (response: any): any => {
   const ref: string | undefined = response.content?.[JSON_TYPE]?.schema?.$ref;
-  const schema = ref && spec.components.schemas[ref.slice(ref.lastIndexOf("/") + 1)];
-  return schema?.properties?.links?.$ref === "#/components/schemas/PagedDocumentLinks";
+  return ref && spec.components.schemas[ref.slice(ref.lastIndexOf("/") + 1)];
 };
+
+/**
+ * A related resource that does not exist answers `200 { "data": null }`: a
+ * build without a beta review submission, for one. The document reuses the
+ * response of the resource itself, where `data` is always there, so these
+ * operations get a response of their own.
+ */
+const allowNoData = (response: any): void => {
+  const schema = responseSchema(response);
+  const data = schema?.properties?.data;
+  if (data === undefined) throw new Error("a to-one response has no `data`");
+  response.content[JSON_TYPE].schema = {
+    ...schema,
+    properties: {
+      ...schema.properties,
+      data: "$ref" in data ? { allOf: [data], nullable: true } : { ...data, nullable: true },
+    },
+  };
+};
+
+/** Whether a success response is a page: its `links` are `PagedDocumentLinks`. */
+const isPage = (response: any): boolean =>
+  responseSchema(response)?.properties?.links?.$ref === "#/components/schemas/PagedDocumentLinks";
 
 /** `"GET /v1/apps"` -> the `Accept` header, for operations that need one. */
 const accepts = new Map<string, string>();
@@ -86,6 +108,9 @@ for (const [route, item] of Object.entries<any>(spec.paths)) {
       if (!status.startsWith("2")) continue;
       const accept = normalizeResponse(response);
       if (accept !== undefined) accepts.set(id, accept);
+      if (/_getToOne(Related|Relationship)$/.test(op.operationId) && accept === undefined) {
+        allowNoData(response);
+      }
       // The document leaves out the parameter that `links.next` carries.
       if (isPage(response)) {
         op.parameters.push({

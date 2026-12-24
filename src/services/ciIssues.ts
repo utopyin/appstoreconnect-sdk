@@ -48,23 +48,23 @@ export interface GetCiIssueRequest {
 export type CiIssueType = "ciIssues";
 export type CiIssueAttributesIssueType = "ANALYZER_WARNING" | "ERROR" | "TEST_FAILURE" | "WARNING";
 export interface FileLocation {
-  path?: string | undefined;
-  lineNumber?: number | undefined;
+  path?: string | null | undefined;
+  lineNumber?: number | null | undefined;
 }
 export interface CiIssueAttributes {
-  issueType?: CiIssueAttributesIssueType | undefined;
-  message?: string | undefined;
-  fileSource?: FileLocation | undefined;
-  category?: string | undefined;
+  issueType?: CiIssueAttributesIssueType | null | undefined;
+  message?: string | null | undefined;
+  fileSource?: FileLocation | null | undefined;
+  category?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface CiIssue {
   type: CiIssueType;
   id: string;
-  attributes?: CiIssueAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiIssueAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -106,23 +106,23 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          path: S.optional(S.String),
-          lineNumber: S.optional(S.Number),
+          path: S.optional(S.NullOr(S.String)),
+          lineNumber: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "FileLocation" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          issueType: S.optional(S.String),
-          message: S.optional(S.String),
-          fileSource: S.optional(__S(2, __c0, 2)),
-          category: S.optional(S.String),
+          issueType: S.optional(S.NullOr(S.String)),
+          message: S.optional(S.NullOr(S.String)),
+          fileSource: S.optional(S.NullOr(__S(2, __c0, 2))),
+          category: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiIssueAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -130,8 +130,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(3, __c0, 3)),
-          links: S.optional(__S(4, __c0, 4)),
+          attributes: S.optional(S.NullOr(__S(3, __c0, 3))),
+          links: S.optional(S.NullOr(__S(4, __c0, 4))),
         }),
       ).annotate({ identifier: "CiIssue" });
     case 6:

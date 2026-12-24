@@ -57,23 +57,23 @@ export interface CreateGameCenterLeaderboardEntrySubmissionRequest {
 export type GameCenterLeaderboardEntrySubmissionType = "gameCenterLeaderboardEntrySubmissions";
 export type GameCenterLeaderboardEntrySubmissionAttributesChallengeIdsList = Array<string>;
 export interface GameCenterLeaderboardEntrySubmissionAttributes {
-  bundleId?: string | undefined;
-  challengeIds?: GameCenterLeaderboardEntrySubmissionAttributesChallengeIdsList | undefined;
-  context?: string | undefined;
-  scopedPlayerId?: string | undefined;
-  score?: string | undefined;
-  submittedDate?: string | undefined;
-  vendorIdentifier?: string | undefined;
-  preReleased?: boolean | undefined;
+  bundleId?: string | null | undefined;
+  challengeIds?: GameCenterLeaderboardEntrySubmissionAttributesChallengeIdsList | null | undefined;
+  context?: string | null | undefined;
+  scopedPlayerId?: string | null | undefined;
+  score?: string | null | undefined;
+  submittedDate?: string | null | undefined;
+  vendorIdentifier?: string | null | undefined;
+  preReleased?: boolean | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface GameCenterLeaderboardEntrySubmission {
   type: GameCenterLeaderboardEntrySubmissionType;
   id: string;
-  attributes?: GameCenterLeaderboardEntrySubmissionAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterLeaderboardEntrySubmissionAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -136,20 +136,20 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          bundleId: S.optional(S.String),
-          challengeIds: S.optional(__S(0, __c0, 0)),
-          context: S.optional(S.String),
-          scopedPlayerId: S.optional(S.String),
-          score: S.optional(S.String),
-          submittedDate: S.optional(S.String),
-          vendorIdentifier: S.optional(S.String),
-          preReleased: S.optional(S.Boolean),
+          bundleId: S.optional(S.NullOr(S.String)),
+          challengeIds: S.optional(S.NullOr(__S(0, __c0, 0))),
+          context: S.optional(S.NullOr(S.String)),
+          scopedPlayerId: S.optional(S.NullOr(S.String)),
+          score: S.optional(S.NullOr(S.String)),
+          submittedDate: S.optional(S.NullOr(S.String)),
+          vendorIdentifier: S.optional(S.NullOr(S.String)),
+          preReleased: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardEntrySubmissionAttributes" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 6:
@@ -157,8 +157,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(4, __c0, 4)),
-          links: S.optional(__S(5, __c0, 5)),
+          attributes: S.optional(S.NullOr(__S(4, __c0, 4))),
+          links: S.optional(S.NullOr(__S(5, __c0, 5))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardEntrySubmission" });
     case 7:

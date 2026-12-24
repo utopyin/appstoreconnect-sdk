@@ -46,17 +46,17 @@ export interface CreatePassTypeIdRequest {
 }
 export type PassTypeIdType = "passTypeIds";
 export interface PassTypeIdAttributes {
-  name?: string | undefined;
-  identifier?: string | undefined;
+  name?: string | null | undefined;
+  identifier?: string | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -69,22 +69,22 @@ export interface PassTypeIdRelationshipsCertificatesDataItem {
 export type PassTypeIdRelationshipsCertificatesDataList =
   Array<PassTypeIdRelationshipsCertificatesDataItem>;
 export interface PassTypeIdRelationshipsCertificates {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: PassTypeIdRelationshipsCertificatesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: PassTypeIdRelationshipsCertificatesDataList | null | undefined;
 }
 export interface PassTypeIdRelationships {
-  certificates?: PassTypeIdRelationshipsCertificates | undefined;
+  certificates?: PassTypeIdRelationshipsCertificates | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface PassTypeId {
   type: PassTypeIdType;
   id: string;
-  attributes?: PassTypeIdAttributes | undefined;
-  relationships?: PassTypeIdRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: PassTypeIdAttributes | null | undefined;
+  relationships?: PassTypeIdRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CertificateType = "certificates";
 export type CertificateType2 =
@@ -108,14 +108,14 @@ export type CertificateType2 =
   | "PASS_TYPE_ID_WITH_NFC";
 export type BundleIdPlatform = "IOS" | "MAC_OS" | "UNIVERSAL";
 export interface CertificateAttributes {
-  name?: string | undefined;
-  certificateType?: CertificateType2 | undefined;
-  displayName?: string | undefined;
-  serialNumber?: string | undefined;
-  platform?: BundleIdPlatform | undefined;
-  expirationDate?: string | undefined;
-  certificateContent?: string | undefined;
-  activated?: boolean | undefined;
+  name?: string | null | undefined;
+  certificateType?: CertificateType2 | null | undefined;
+  displayName?: string | null | undefined;
+  serialNumber?: string | null | undefined;
+  platform?: BundleIdPlatform | null | undefined;
+  expirationDate?: string | null | undefined;
+  certificateContent?: string | null | undefined;
+  activated?: boolean | null | undefined;
 }
 export type CertificateRelationshipsPassTypeIdDataType = "passTypeIds";
 export interface CertificateRelationshipsPassTypeIdData {
@@ -123,18 +123,18 @@ export interface CertificateRelationshipsPassTypeIdData {
   id: string;
 }
 export interface CertificateRelationshipsPassTypeId {
-  links?: RelationshipLinks | undefined;
-  data?: CertificateRelationshipsPassTypeIdData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CertificateRelationshipsPassTypeIdData | null | undefined;
 }
 export interface CertificateRelationships {
-  passTypeId?: CertificateRelationshipsPassTypeId | undefined;
+  passTypeId?: CertificateRelationshipsPassTypeId | null | undefined;
 }
 export interface Certificate {
   type: CertificateType;
   id: string;
-  attributes?: CertificateAttributes | undefined;
-  relationships?: CertificateRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CertificateAttributes | null | undefined;
+  relationships?: CertificateRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type PassTypeIdResponseIncludedList = Array<Certificate>;
 export interface DocumentLinks {
@@ -142,7 +142,7 @@ export interface DocumentLinks {
 }
 export interface PassTypeIdResponse {
   data: PassTypeId;
-  included?: PassTypeIdResponseIncludedList | undefined;
+  included?: PassTypeIdResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeletePassTypeIdRequest {
@@ -200,13 +200,13 @@ export type PassTypeIdCertificatesLinkagesResponseDataList =
   Array<PassTypeIdCertificatesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PassTypeIdCertificatesLinkagesResponse {
   data: PassTypeIdCertificatesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListPassTypeIdCertificatesRequestFilterDisplayNameList = Array<string>;
 export type ListPassTypeIdCertificatesRequestFilterCertificateTypeItem =
@@ -299,9 +299,9 @@ export type CertificatesResponseDataList = Array<Certificate>;
 export type CertificatesResponseIncludedList = Array<PassTypeId>;
 export interface CertificatesResponse {
   data: CertificatesResponseDataList;
-  included?: CertificatesResponseIncludedList | undefined;
+  included?: CertificatesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListPassTypeIdsRequestFilterNameList = Array<string>;
 export type ListPassTypeIdsRequestFilterIdentifierList = Array<string>;
@@ -361,9 +361,9 @@ export type PassTypeIdsResponseDataList = Array<PassTypeId>;
 export type PassTypeIdsResponseIncludedList = Array<Certificate>;
 export interface PassTypeIdsResponse {
   data: PassTypeIdsResponseDataList;
-  included?: PassTypeIdsResponseIncludedList | undefined;
+  included?: PassTypeIdsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdatePassTypeIdRequestDataType = "passTypeIds";
 export interface UpdatePassTypeIdRequestDataAttributes {
@@ -568,9 +568,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -595,35 +595,35 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          identifier: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          identifier: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PassTypeIdAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c2, 1)),
-          meta: S.optional(__S(17, __c1, 1)),
-          data: S.optional(__S(19, __c1, 3)),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
+          data: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "PassTypeIdRelationshipsCertificates" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          certificates: S.optional(__S(34, __c2, 2)),
+          certificates: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "PassTypeIdRelationships" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -631,35 +631,35 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(32, __c2, 0)),
-          relationships: S.optional(__S(35, __c2, 3)),
-          links: S.optional(__S(36, __c2, 4)),
+          attributes: S.optional(S.NullOr(__S(32, __c2, 0))),
+          relationships: S.optional(S.NullOr(__S(35, __c2, 3))),
+          links: S.optional(S.NullOr(__S(36, __c2, 4))),
         }),
       ).annotate({ identifier: "PassTypeId" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          certificateType: S.optional(S.String),
-          displayName: S.optional(S.String),
-          serialNumber: S.optional(S.String),
-          platform: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          certificateContent: S.optional(S.String),
-          activated: S.optional(S.Boolean),
+          name: S.optional(S.NullOr(S.String)),
+          certificateType: S.optional(S.NullOr(S.String)),
+          displayName: S.optional(S.NullOr(S.String)),
+          serialNumber: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          certificateContent: S.optional(S.NullOr(S.String)),
+          activated: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CertificateAttributes" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(33, __c2, 1)),
-          data: S.optional(__S(18, __c1, 2)),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
+          data: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "CertificateRelationshipsPassTypeId" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          passTypeId: S.optional(__S(39, __c2, 7)),
+          passTypeId: S.optional(S.NullOr(__S(39, __c2, 7))),
         }),
       ).annotate({ identifier: "CertificateRelationships" });
     case 9:
@@ -667,9 +667,9 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(38, __c2, 6)),
-          relationships: S.optional(__S(40, __c2, 8)),
-          links: S.optional(__S(36, __c2, 4)),
+          attributes: S.optional(S.NullOr(__S(38, __c2, 6))),
+          relationships: S.optional(S.NullOr(__S(40, __c2, 8))),
+          links: S.optional(S.NullOr(__S(36, __c2, 4))),
         }),
       ).annotate({ identifier: "Certificate" });
     case 10:
@@ -688,7 +688,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(37, __c2, 5),
-          included: S.optional(__S(42, __c2, 10)),
+          included: S.optional(S.NullOr(__S(42, __c2, 10))),
           links: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "PassTypeIdResponse" });
@@ -747,7 +747,7 @@ function __c7(j: number): any {
         S.Struct({
           data: __S(19, __c1, 3),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "PassTypeIdCertificatesLinkagesResponse" });
   }
@@ -758,8 +758,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -790,9 +790,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(42, __c2, 10),
-          included: S.optional(__S(161, __c10, 1)),
+          included: S.optional(S.NullOr(__S(161, __c10, 1))),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CertificatesResponse" });
   }
@@ -826,9 +826,9 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(161, __c10, 1),
-          included: S.optional(__S(42, __c2, 10)),
+          included: S.optional(S.NullOr(__S(42, __c2, 10))),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "PassTypeIdsResponse" });
   }

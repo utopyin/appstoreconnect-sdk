@@ -65,33 +65,36 @@ export interface GetCiXcodeVersionRequest {
 }
 export type CiXcodeVersionType = "ciXcodeVersions";
 export interface CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesItem {
-  runtimeName?: string | undefined;
-  runtimeIdentifier?: string | undefined;
+  runtimeName?: string | null | undefined;
+  runtimeIdentifier?: string | null | undefined;
 }
 export type CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesList =
   Array<CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesItem>;
 export type CiTestDestinationKind = "SIMULATOR" | "MAC";
 export interface CiXcodeVersionAttributesTestDestinationsItem {
-  deviceTypeName?: string | undefined;
-  deviceTypeIdentifier?: string | undefined;
-  availableRuntimes?: CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesList | undefined;
-  kind?: CiTestDestinationKind | undefined;
+  deviceTypeName?: string | null | undefined;
+  deviceTypeIdentifier?: string | null | undefined;
+  availableRuntimes?:
+    | CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesList
+    | null
+    | undefined;
+  kind?: CiTestDestinationKind | null | undefined;
 }
 export type CiXcodeVersionAttributesTestDestinationsList =
   Array<CiXcodeVersionAttributesTestDestinationsItem>;
 export interface CiXcodeVersionAttributes {
-  version?: string | undefined;
-  name?: string | undefined;
-  testDestinations?: CiXcodeVersionAttributesTestDestinationsList | undefined;
+  version?: string | null | undefined;
+  name?: string | null | undefined;
+  testDestinations?: CiXcodeVersionAttributesTestDestinationsList | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -104,27 +107,27 @@ export interface CiXcodeVersionRelationshipsMacOsVersionsDataItem {
 export type CiXcodeVersionRelationshipsMacOsVersionsDataList =
   Array<CiXcodeVersionRelationshipsMacOsVersionsDataItem>;
 export interface CiXcodeVersionRelationshipsMacOsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: CiXcodeVersionRelationshipsMacOsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: CiXcodeVersionRelationshipsMacOsVersionsDataList | null | undefined;
 }
 export interface CiXcodeVersionRelationships {
-  macOsVersions?: CiXcodeVersionRelationshipsMacOsVersions | undefined;
+  macOsVersions?: CiXcodeVersionRelationshipsMacOsVersions | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface CiXcodeVersion {
   type: CiXcodeVersionType;
   id: string;
-  attributes?: CiXcodeVersionAttributes | undefined;
-  relationships?: CiXcodeVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiXcodeVersionAttributes | null | undefined;
+  relationships?: CiXcodeVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiMacOsVersionType = "ciMacOsVersions";
 export interface CiMacOsVersionAttributes {
-  version?: string | undefined;
-  name?: string | undefined;
+  version?: string | null | undefined;
+  name?: string | null | undefined;
 }
 export type CiMacOsVersionRelationshipsXcodeVersionsDataItemType = "ciXcodeVersions";
 export interface CiMacOsVersionRelationshipsXcodeVersionsDataItem {
@@ -134,19 +137,19 @@ export interface CiMacOsVersionRelationshipsXcodeVersionsDataItem {
 export type CiMacOsVersionRelationshipsXcodeVersionsDataList =
   Array<CiMacOsVersionRelationshipsXcodeVersionsDataItem>;
 export interface CiMacOsVersionRelationshipsXcodeVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: CiMacOsVersionRelationshipsXcodeVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: CiMacOsVersionRelationshipsXcodeVersionsDataList | null | undefined;
 }
 export interface CiMacOsVersionRelationships {
-  xcodeVersions?: CiMacOsVersionRelationshipsXcodeVersions | undefined;
+  xcodeVersions?: CiMacOsVersionRelationshipsXcodeVersions | null | undefined;
 }
 export interface CiMacOsVersion {
   type: CiMacOsVersionType;
   id: string;
-  attributes?: CiMacOsVersionAttributes | undefined;
-  relationships?: CiMacOsVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiMacOsVersionAttributes | null | undefined;
+  relationships?: CiMacOsVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiXcodeVersionResponseIncludedList = Array<CiMacOsVersion>;
 export interface DocumentLinks {
@@ -154,7 +157,7 @@ export interface DocumentLinks {
 }
 export interface CiXcodeVersionResponse {
   data: CiXcodeVersion;
-  included?: CiXcodeVersionResponseIncludedList | undefined;
+  included?: CiXcodeVersionResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface ListCiXcodeVersionMacOsVersionLinkagesRequest {
@@ -174,13 +177,13 @@ export type CiXcodeVersionMacOsVersionsLinkagesResponseDataList =
   Array<CiXcodeVersionMacOsVersionsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface CiXcodeVersionMacOsVersionsLinkagesResponse {
   data: CiXcodeVersionMacOsVersionsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListCiXcodeVersionMacOsVersionsRequestFieldsCiMacOsVersionsItem =
   | "version"
@@ -225,9 +228,9 @@ export type CiMacOsVersionsResponseDataList = Array<CiMacOsVersion>;
 export type CiMacOsVersionsResponseIncludedList = Array<CiXcodeVersion>;
 export interface CiMacOsVersionsResponse {
   data: CiMacOsVersionsResponseDataList;
-  included?: CiMacOsVersionsResponseIncludedList | undefined;
+  included?: CiMacOsVersionsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListCiXcodeVersionsRequestFieldsCiXcodeVersionsItem =
   | "version"
@@ -266,9 +269,9 @@ export type CiXcodeVersionsResponseDataList = Array<CiXcodeVersion>;
 export type CiXcodeVersionsResponseIncludedList = Array<CiMacOsVersion>;
 export interface CiXcodeVersionsResponse {
   data: CiXcodeVersionsResponseDataList;
-  included?: CiXcodeVersionsResponseIncludedList | undefined;
+  included?: CiXcodeVersionsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type GetCiXcodeVersionError = AppStoreConnectOpError;
 /** [GET /v1/ciXcodeVersions/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-cixcodeversions-_id_) */
@@ -402,7 +405,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(42, __c2, 10),
-          included: S.optional(__S(46, __c2, 14)),
+          included: S.optional(S.NullOr(__S(46, __c2, 14))),
           links: __S(1, __c0, 1),
         }),
       ).annotate({ identifier: "CiXcodeVersionResponse" });
@@ -413,9 +416,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -442,8 +445,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          runtimeName: S.optional(S.String),
-          runtimeIdentifier: S.optional(S.String),
+          runtimeName: S.optional(S.NullOr(S.String)),
+          runtimeIdentifier: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier: "CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesItem",
@@ -453,10 +456,10 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deviceTypeName: S.optional(S.String),
-          deviceTypeIdentifier: S.optional(S.String),
-          availableRuntimes: S.optional(__S(34, __c2, 2)),
-          kind: S.optional(S.String),
+          deviceTypeName: S.optional(S.NullOr(S.String)),
+          deviceTypeIdentifier: S.optional(S.NullOr(S.String)),
+          availableRuntimes: S.optional(S.NullOr(__S(34, __c2, 2))),
+          kind: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiXcodeVersionAttributesTestDestinationsItem" });
     case 4:
@@ -464,36 +467,36 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          name: S.optional(S.String),
-          testDestinations: S.optional(__S(36, __c2, 4)),
+          version: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          testDestinations: S.optional(S.NullOr(__S(36, __c2, 4))),
         }),
       ).annotate({ identifier: "CiXcodeVersionAttributes" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(38, __c2, 6)),
-          meta: S.optional(__S(17, __c1, 1)),
-          data: S.optional(__S(19, __c1, 3)),
+          links: S.optional(S.NullOr(__S(38, __c2, 6))),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
+          data: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "CiXcodeVersionRelationshipsMacOsVersions" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          macOsVersions: S.optional(__S(39, __c2, 7)),
+          macOsVersions: S.optional(S.NullOr(__S(39, __c2, 7))),
         }),
       ).annotate({ identifier: "CiXcodeVersionRelationships" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 10:
@@ -501,22 +504,22 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(37, __c2, 5)),
-          relationships: S.optional(__S(40, __c2, 8)),
-          links: S.optional(__S(41, __c2, 9)),
+          attributes: S.optional(S.NullOr(__S(37, __c2, 5))),
+          relationships: S.optional(S.NullOr(__S(40, __c2, 8))),
+          links: S.optional(S.NullOr(__S(41, __c2, 9))),
         }),
       ).annotate({ identifier: "CiXcodeVersion" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          name: S.optional(S.String),
+          version: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiMacOsVersionAttributes" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          xcodeVersions: S.optional(__S(39, __c2, 7)),
+          xcodeVersions: S.optional(S.NullOr(__S(39, __c2, 7))),
         }),
       ).annotate({ identifier: "CiMacOsVersionRelationships" });
     case 13:
@@ -524,9 +527,9 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(43, __c2, 11)),
-          relationships: S.optional(__S(44, __c2, 12)),
-          links: S.optional(__S(41, __c2, 9)),
+          attributes: S.optional(S.NullOr(__S(43, __c2, 11))),
+          relationships: S.optional(S.NullOr(__S(44, __c2, 12))),
+          links: S.optional(S.NullOr(__S(41, __c2, 9))),
         }),
       ).annotate({ identifier: "CiMacOsVersion" });
     case 14:
@@ -554,7 +557,7 @@ function __c3(j: number): any {
         S.Struct({
           data: __S(19, __c1, 3),
           links: __S(64, __c4, 0),
-          meta: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CiXcodeVersionMacOsVersionsLinkagesResponse" });
   }
@@ -565,8 +568,8 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -595,9 +598,9 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(46, __c2, 14),
-          included: S.optional(__S(96, __c6, 0)),
+          included: S.optional(S.NullOr(__S(96, __c6, 0))),
           links: __S(64, __c4, 0),
-          meta: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CiMacOsVersionsResponse" });
   }
@@ -629,9 +632,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(96, __c6, 0),
-          included: S.optional(__S(46, __c2, 14)),
+          included: S.optional(S.NullOr(__S(46, __c2, 14))),
           links: __S(64, __c4, 0),
-          meta: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CiXcodeVersionsResponse" });
   }

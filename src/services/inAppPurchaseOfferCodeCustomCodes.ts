@@ -62,11 +62,11 @@ export interface CreateInAppPurchaseOfferCodeCustomCodeRequest {
 }
 export type InAppPurchaseOfferCodeCustomCodeType = "inAppPurchaseOfferCodeCustomCodes";
 export interface InAppPurchaseOfferCodeCustomCodeAttributes {
-  customCode?: string | undefined;
-  numberOfCodes?: number | undefined;
-  createdDate?: string | undefined;
-  expirationDate?: string | undefined;
-  active?: boolean | undefined;
+  customCode?: string | null | undefined;
+  numberOfCodes?: number | null | undefined;
+  createdDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  active?: boolean | null | undefined;
 }
 export type InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActorDataType = "actors";
 export interface InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActorData {
@@ -74,7 +74,7 @@ export interface InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActorData
   id: string;
 }
 export interface InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActor {
-  data?: InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActorData | undefined;
+  data?: InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActorData | null | undefined;
 }
 export type InAppPurchaseOfferCodeCustomCodeRelationshipsDeactivatedByActorDataType = "actors";
 export interface InAppPurchaseOfferCodeCustomCodeRelationshipsDeactivatedByActorData {
@@ -82,36 +82,39 @@ export interface InAppPurchaseOfferCodeCustomCodeRelationshipsDeactivatedByActor
   id: string;
 }
 export interface InAppPurchaseOfferCodeCustomCodeRelationshipsDeactivatedByActor {
-  data?: InAppPurchaseOfferCodeCustomCodeRelationshipsDeactivatedByActorData | undefined;
+  data?: InAppPurchaseOfferCodeCustomCodeRelationshipsDeactivatedByActorData | null | undefined;
 }
 export interface InAppPurchaseOfferCodeCustomCodeRelationships {
-  createdByActor?: InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActor | undefined;
-  deactivatedByActor?: InAppPurchaseOfferCodeCustomCodeRelationshipsDeactivatedByActor | undefined;
+  createdByActor?: InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActor | null | undefined;
+  deactivatedByActor?:
+    | InAppPurchaseOfferCodeCustomCodeRelationshipsDeactivatedByActor
+    | null
+    | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface InAppPurchaseOfferCodeCustomCode {
   type: InAppPurchaseOfferCodeCustomCodeType;
   id: string;
-  attributes?: InAppPurchaseOfferCodeCustomCodeAttributes | undefined;
-  relationships?: InAppPurchaseOfferCodeCustomCodeRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchaseOfferCodeCustomCodeAttributes | null | undefined;
+  relationships?: InAppPurchaseOfferCodeCustomCodeRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ActorType = "actors";
 export type ActorAttributesActorType = "USER" | "API_KEY" | "XCODE_CLOUD" | "APPLE";
 export interface ActorAttributes {
-  actorType?: ActorAttributesActorType | undefined;
-  userFirstName?: string | undefined;
-  userLastName?: string | undefined;
-  userEmail?: string | undefined;
-  apiKeyId?: string | undefined;
+  actorType?: ActorAttributesActorType | null | undefined;
+  userFirstName?: string | null | undefined;
+  userLastName?: string | null | undefined;
+  userEmail?: string | null | undefined;
+  apiKeyId?: string | null | undefined;
 }
 export interface Actor {
   type: ActorType;
   id: string;
-  attributes?: ActorAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ActorAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchaseOfferCodeCustomCodeResponseIncludedList = Array<Actor>;
 export interface DocumentLinks {
@@ -119,7 +122,7 @@ export interface DocumentLinks {
 }
 export interface InAppPurchaseOfferCodeCustomCodeResponse {
   data: InAppPurchaseOfferCodeCustomCode;
-  included?: InAppPurchaseOfferCodeCustomCodeResponseIncludedList | undefined;
+  included?: InAppPurchaseOfferCodeCustomCodeResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetInAppPurchaseOfferCodeCustomCodeRequestFieldsInAppPurchaseOfferCodeCustomCodesItem =
@@ -288,30 +291,30 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customCode: S.optional(S.String),
-          numberOfCodes: S.optional(S.Number),
-          createdDate: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          active: S.optional(S.Boolean),
+          customCode: S.optional(S.NullOr(S.String)),
+          numberOfCodes: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          active: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeRelationshipsCreatedByActor" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          createdByActor: S.optional(__S(18, __c1, 2)),
-          deactivatedByActor: S.optional(__S(18, __c1, 2)),
+          createdByActor: S.optional(S.NullOr(__S(18, __c1, 2))),
+          deactivatedByActor: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeRelationships" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 5:
@@ -319,19 +322,19 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(17, __c1, 1)),
-          relationships: S.optional(__S(19, __c1, 3)),
-          links: S.optional(__S(20, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(19, __c1, 3))),
+          links: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCode" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          actorType: S.optional(S.String),
-          userFirstName: S.optional(S.String),
-          userLastName: S.optional(S.String),
-          userEmail: S.optional(S.String),
-          apiKeyId: S.optional(S.String),
+          actorType: S.optional(S.NullOr(S.String)),
+          userFirstName: S.optional(S.NullOr(S.String)),
+          userLastName: S.optional(S.NullOr(S.String)),
+          userEmail: S.optional(S.NullOr(S.String)),
+          apiKeyId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ActorAttributes" });
     case 7:
@@ -339,8 +342,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(22, __c1, 6)),
-          links: S.optional(__S(20, __c1, 4)),
+          attributes: S.optional(S.NullOr(__S(22, __c1, 6))),
+          links: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "Actor" });
     case 8:
@@ -355,7 +358,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(21, __c1, 5),
-          included: S.optional(__S(24, __c1, 8)),
+          included: S.optional(S.NullOr(__S(24, __c1, 8))),
           links: __S(25, __c1, 9),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeCustomCodeResponse" });

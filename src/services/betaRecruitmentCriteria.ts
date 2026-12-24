@@ -34,9 +34,9 @@ const TELEMETRY = {
 export type CreateBetaRecruitmentCriterionRequestDataType = "betaRecruitmentCriteria";
 export type DeviceFamily = "IPHONE" | "IPAD" | "APPLE_TV" | "APPLE_WATCH" | "MAC" | "VISION";
 export interface DeviceFamilyOsVersionFilter {
-  deviceFamily?: DeviceFamily | (string & {}) | undefined;
-  minimumOsInclusive?: string | undefined;
-  maximumOsInclusive?: string | undefined;
+  deviceFamily?: DeviceFamily | (string & {}) | null | undefined;
+  minimumOsInclusive?: string | null | undefined;
+  maximumOsInclusive?: string | null | undefined;
 }
 export type CreateBetaRecruitmentCriterionRequestDataAttributesDeviceFamilyOsVersionFiltersList =
   Array<DeviceFamilyOsVersionFilter>;
@@ -66,19 +66,20 @@ export type BetaRecruitmentCriterionType = "betaRecruitmentCriteria";
 export type BetaRecruitmentCriterionAttributesDeviceFamilyOsVersionFiltersList =
   Array<DeviceFamilyOsVersionFilter>;
 export interface BetaRecruitmentCriterionAttributes {
-  lastModifiedDate?: string | undefined;
+  lastModifiedDate?: string | null | undefined;
   deviceFamilyOsVersionFilters?:
     | BetaRecruitmentCriterionAttributesDeviceFamilyOsVersionFiltersList
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BetaRecruitmentCriterion {
   type: BetaRecruitmentCriterionType;
   id: string;
-  attributes?: BetaRecruitmentCriterionAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaRecruitmentCriterionAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -216,9 +217,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceFamily: S.optional(S.String),
-          minimumOsInclusive: S.optional(S.String),
-          maximumOsInclusive: S.optional(S.String),
+          deviceFamily: S.optional(S.NullOr(S.String)),
+          minimumOsInclusive: S.optional(S.NullOr(S.String)),
+          maximumOsInclusive: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DeviceFamilyOsVersionFilter" });
     case 1:
@@ -226,14 +227,14 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lastModifiedDate: S.optional(S.String),
-          deviceFamilyOsVersionFilters: S.optional(__S(9, __c1, 1)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          deviceFamilyOsVersionFilters: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "BetaRecruitmentCriterionAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 4:
@@ -241,8 +242,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(10, __c1, 2)),
-          links: S.optional(__S(11, __c1, 3)),
+          attributes: S.optional(S.NullOr(__S(10, __c1, 2))),
+          links: S.optional(S.NullOr(__S(11, __c1, 3))),
         }),
       ).annotate({ identifier: "BetaRecruitmentCriterion" });
     case 5:

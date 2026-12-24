@@ -59,46 +59,46 @@ export interface CreateAppPreviewRequest {
 }
 export type AppPreviewType = "appPreviews";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaPreviewFrameImageStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaPreviewFrameImageStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaPreviewFrameImageStateState = "PROCESSING" | "COMPLETE" | "FAILED";
 export interface AppMediaPreviewFrameImageState {
-  errors?: AppMediaPreviewFrameImageStateErrorsList | undefined;
-  warnings?: AppMediaPreviewFrameImageStateWarningsList | undefined;
-  state?: AppMediaPreviewFrameImageStateState | undefined;
+  errors?: AppMediaPreviewFrameImageStateErrorsList | null | undefined;
+  warnings?: AppMediaPreviewFrameImageStateWarningsList | null | undefined;
+  state?: AppMediaPreviewFrameImageStateState | null | undefined;
 }
 export interface PreviewFrameImage {
-  image?: ImageAsset | undefined;
-  state?: AppMediaPreviewFrameImageState | undefined;
+  image?: ImageAsset | null | undefined;
+  state?: AppMediaPreviewFrameImageState | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type AppPreviewAttributesUploadOperationsList = Array<UploadOperation>;
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export type AppMediaVideoStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaVideoStateWarningsList = Array<AppMediaStateError>;
@@ -109,22 +109,22 @@ export type AppMediaVideoStateState =
   | "COMPLETE"
   | "FAILED";
 export interface AppMediaVideoState {
-  errors?: AppMediaVideoStateErrorsList | undefined;
-  warnings?: AppMediaVideoStateWarningsList | undefined;
-  state?: AppMediaVideoStateState | undefined;
+  errors?: AppMediaVideoStateErrorsList | null | undefined;
+  warnings?: AppMediaVideoStateWarningsList | null | undefined;
+  state?: AppMediaVideoStateState | null | undefined;
 }
 export interface AppPreviewAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  previewFrameTimeCode?: string | undefined;
-  mimeType?: string | undefined;
-  videoUrl?: string | undefined;
-  previewFrameImage?: PreviewFrameImage | undefined;
-  previewImage?: ImageAsset | undefined;
-  uploadOperations?: AppPreviewAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
-  videoDeliveryState?: AppMediaVideoState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  previewFrameTimeCode?: string | null | undefined;
+  mimeType?: string | null | undefined;
+  videoUrl?: string | null | undefined;
+  previewFrameImage?: PreviewFrameImage | null | undefined;
+  previewImage?: ImageAsset | null | undefined;
+  uploadOperations?: AppPreviewAttributesUploadOperationsList | null | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
+  videoDeliveryState?: AppMediaVideoState | null | undefined;
 }
 export type AppPreviewRelationshipsAppPreviewSetDataType = "appPreviewSets";
 export interface AppPreviewRelationshipsAppPreviewSetData {
@@ -132,20 +132,20 @@ export interface AppPreviewRelationshipsAppPreviewSetData {
   id: string;
 }
 export interface AppPreviewRelationshipsAppPreviewSet {
-  data?: AppPreviewRelationshipsAppPreviewSetData | undefined;
+  data?: AppPreviewRelationshipsAppPreviewSetData | null | undefined;
 }
 export interface AppPreviewRelationships {
-  appPreviewSet?: AppPreviewRelationshipsAppPreviewSet | undefined;
+  appPreviewSet?: AppPreviewRelationshipsAppPreviewSet | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppPreview {
   type: AppPreviewType;
   id: string;
-  attributes?: AppPreviewAttributes | undefined;
-  relationships?: AppPreviewRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppPreviewAttributes | null | undefined;
+  relationships?: AppPreviewRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppPreviewSetType = "appPreviewSets";
 export type PreviewType =
@@ -166,7 +166,7 @@ export type PreviewType =
   | "APPLE_TV"
   | "APPLE_VISION_PRO";
 export interface AppPreviewSetAttributes {
-  previewType?: PreviewType | undefined;
+  previewType?: PreviewType | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -175,7 +175,7 @@ export interface AppPreviewSetRelationshipsAppStoreVersionLocalizationData {
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppStoreVersionLocalization {
-  data?: AppPreviewSetRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?: AppPreviewSetRelationshipsAppStoreVersionLocalizationData | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -184,7 +184,7 @@ export interface AppPreviewSetRelationshipsAppCustomProductPageLocalizationData 
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppCustomProductPageLocalization {
-  data?: AppPreviewSetRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?: AppPreviewSetRelationshipsAppCustomProductPageLocalizationData | null | undefined;
 }
 export type AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -193,16 +193,19 @@ export interface AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLoc
   id: string;
 }
 export interface AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalization {
-  data?: AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData | undefined;
+  data?:
+    | AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
+    | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -215,26 +218,31 @@ export interface AppPreviewSetRelationshipsAppPreviewsDataItem {
 export type AppPreviewSetRelationshipsAppPreviewsDataList =
   Array<AppPreviewSetRelationshipsAppPreviewsDataItem>;
 export interface AppPreviewSetRelationshipsAppPreviews {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppPreviewSetRelationshipsAppPreviewsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppPreviewSetRelationshipsAppPreviewsDataList | null | undefined;
 }
 export interface AppPreviewSetRelationships {
-  appStoreVersionLocalization?: AppPreviewSetRelationshipsAppStoreVersionLocalization | undefined;
+  appStoreVersionLocalization?:
+    | AppPreviewSetRelationshipsAppStoreVersionLocalization
+    | null
+    | undefined;
   appCustomProductPageLocalization?:
     | AppPreviewSetRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppPreviewSetRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
-  appPreviews?: AppPreviewSetRelationshipsAppPreviews | undefined;
+  appPreviews?: AppPreviewSetRelationshipsAppPreviews | null | undefined;
 }
 export interface AppPreviewSet {
   type: AppPreviewSetType;
   id: string;
-  attributes?: AppPreviewSetAttributes | undefined;
-  relationships?: AppPreviewSetRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppPreviewSetAttributes | null | undefined;
+  relationships?: AppPreviewSetRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppPreviewResponseIncludedList = Array<AppPreviewSet>;
 export interface DocumentLinks {
@@ -242,7 +250,7 @@ export interface DocumentLinks {
 }
 export interface AppPreviewResponse {
   data: AppPreview;
-  included?: AppPreviewResponseIncludedList | undefined;
+  included?: AppPreviewResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteAppPreviewRequest {
@@ -429,16 +437,16 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          templateUrl: S.optional(S.String),
-          width: S.optional(S.Number),
-          height: S.optional(S.Number),
+          templateUrl: S.optional(S.NullOr(S.String)),
+          width: S.optional(S.NullOr(S.Number)),
+          height: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "ImageAsset" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 3:
@@ -446,23 +454,23 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(35, __c1, 3)),
-          warnings: S.optional(__S(35, __c1, 3)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(35, __c1, 3))),
+          warnings: S.optional(S.NullOr(__S(35, __c1, 3))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaPreviewFrameImageState" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          image: S.optional(__S(33, __c1, 1)),
-          state: S.optional(__S(36, __c1, 4)),
+          image: S.optional(S.NullOr(__S(33, __c1, 1))),
+          state: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "PreviewFrameImage" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 7:
@@ -470,11 +478,11 @@ function __c1(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(39, __c1, 7)),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(39, __c1, 7))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 9:
@@ -482,35 +490,35 @@ function __c1(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          fileSize: S.optional(S.Number),
-          fileName: S.optional(S.String),
-          sourceFileChecksum: S.optional(S.String),
-          previewFrameTimeCode: S.optional(S.String),
-          mimeType: S.optional(S.String),
-          videoUrl: S.optional(S.String),
-          previewFrameImage: S.optional(__S(37, __c1, 5)),
-          previewImage: S.optional(__S(33, __c1, 1)),
-          uploadOperations: S.optional(__S(41, __c1, 9)),
-          assetDeliveryState: S.optional(__S(36, __c1, 4)),
-          videoDeliveryState: S.optional(__S(36, __c1, 4)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          fileName: S.optional(S.NullOr(S.String)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          previewFrameTimeCode: S.optional(S.NullOr(S.String)),
+          mimeType: S.optional(S.NullOr(S.String)),
+          videoUrl: S.optional(S.NullOr(S.String)),
+          previewFrameImage: S.optional(S.NullOr(__S(37, __c1, 5))),
+          previewImage: S.optional(S.NullOr(__S(33, __c1, 1))),
+          uploadOperations: S.optional(S.NullOr(__S(41, __c1, 9))),
+          assetDeliveryState: S.optional(S.NullOr(__S(36, __c1, 4))),
+          videoDeliveryState: S.optional(S.NullOr(__S(36, __c1, 4))),
         }),
       ).annotate({ identifier: "AppPreviewAttributes" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c1, 0)),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "AppPreviewRelationshipsAppPreviewSet" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          appPreviewSet: S.optional(__S(43, __c1, 11)),
+          appPreviewSet: S.optional(S.NullOr(__S(43, __c1, 11))),
         }),
       ).annotate({ identifier: "AppPreviewRelationships" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 14:
@@ -518,30 +526,30 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(42, __c1, 10)),
-          relationships: S.optional(__S(44, __c1, 12)),
-          links: S.optional(__S(45, __c1, 13)),
+          attributes: S.optional(S.NullOr(__S(42, __c1, 10))),
+          relationships: S.optional(S.NullOr(__S(44, __c1, 12))),
+          links: S.optional(S.NullOr(__S(45, __c1, 13))),
         }),
       ).annotate({ identifier: "AppPreview" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          previewType: S.optional(S.String),
+          previewType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppPreviewSetAttributes" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 18:
@@ -555,18 +563,18 @@ function __c1(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(48, __c1, 16)),
-          meta: S.optional(__S(50, __c1, 18)),
-          data: S.optional(__S(51, __c1, 19)),
+          links: S.optional(S.NullOr(__S(48, __c1, 16))),
+          meta: S.optional(S.NullOr(__S(50, __c1, 18))),
+          data: S.optional(S.NullOr(__S(51, __c1, 19))),
         }),
       ).annotate({ identifier: "AppPreviewSetRelationshipsAppPreviews" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          appStoreVersionLocalization: S.optional(__S(43, __c1, 11)),
-          appCustomProductPageLocalization: S.optional(__S(43, __c1, 11)),
-          appStoreVersionExperimentTreatmentLocalization: S.optional(__S(43, __c1, 11)),
-          appPreviews: S.optional(__S(52, __c1, 20)),
+          appStoreVersionLocalization: S.optional(S.NullOr(__S(43, __c1, 11))),
+          appCustomProductPageLocalization: S.optional(S.NullOr(__S(43, __c1, 11))),
+          appStoreVersionExperimentTreatmentLocalization: S.optional(S.NullOr(__S(43, __c1, 11))),
+          appPreviews: S.optional(S.NullOr(__S(52, __c1, 20))),
         }),
       ).annotate({ identifier: "AppPreviewSetRelationships" });
     case 22:
@@ -574,9 +582,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(47, __c1, 15)),
-          relationships: S.optional(__S(53, __c1, 21)),
-          links: S.optional(__S(45, __c1, 13)),
+          attributes: S.optional(S.NullOr(__S(47, __c1, 15))),
+          relationships: S.optional(S.NullOr(__S(53, __c1, 21))),
+          links: S.optional(S.NullOr(__S(45, __c1, 13))),
         }),
       ).annotate({ identifier: "AppPreviewSet" });
     case 23:
@@ -591,7 +599,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(46, __c1, 14),
-          included: S.optional(__S(55, __c1, 23)),
+          included: S.optional(S.NullOr(__S(55, __c1, 23))),
           links: __S(56, __c1, 24),
         }),
       ).annotate({ identifier: "AppPreviewResponse" });

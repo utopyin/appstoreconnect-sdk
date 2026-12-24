@@ -48,27 +48,27 @@ export interface ListAppTagTerritoriesRequest {
 }
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoriesResponseDataList = Array<Territory>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -76,7 +76,7 @@ export interface PagingInformation {
 export interface TerritoriesResponse {
   data: TerritoriesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAppTagTerritoryLinkagesRequest {
   /** the id of the requested resource */
@@ -96,7 +96,7 @@ export type AppTagTerritoriesLinkagesResponseDataList =
 export interface AppTagTerritoriesLinkagesResponse {
   data: AppTagTerritoriesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateAppTagRequestDataType = "appTags";
 export interface UpdateAppTagRequestDataAttributes {
@@ -114,12 +114,12 @@ export interface UpdateAppTagRequest {
 }
 export type AppTagType = "appTags";
 export interface AppTagAttributes {
-  name?: string | undefined;
-  visibleInAppStore?: boolean | undefined;
+  name?: string | null | undefined;
+  visibleInAppStore?: boolean | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type AppTagRelationshipsTerritoriesDataItemType = "territories";
 export interface AppTagRelationshipsTerritoriesDataItem {
@@ -128,19 +128,19 @@ export interface AppTagRelationshipsTerritoriesDataItem {
 }
 export type AppTagRelationshipsTerritoriesDataList = Array<AppTagRelationshipsTerritoriesDataItem>;
 export interface AppTagRelationshipsTerritories {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppTagRelationshipsTerritoriesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppTagRelationshipsTerritoriesDataList | null | undefined;
 }
 export interface AppTagRelationships {
-  territories?: AppTagRelationshipsTerritories | undefined;
+  territories?: AppTagRelationshipsTerritories | null | undefined;
 }
 export interface AppTag {
   type: AppTagType;
   id: string;
-  attributes?: AppTagAttributes | undefined;
-  relationships?: AppTagRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppTagAttributes | null | undefined;
+  relationships?: AppTagRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppTagResponseIncludedList = Array<Territory>;
 export interface DocumentLinks {
@@ -148,7 +148,7 @@ export interface DocumentLinks {
 }
 export interface AppTagResponse {
   data: AppTag;
-  included?: AppTagResponseIncludedList | undefined;
+  included?: AppTagResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type ListAppTagTerritoriesError = AppStoreConnectOpError;
@@ -246,7 +246,7 @@ function __c0(j: number): any {
         S.Struct({
           data: __S(51, __c3, 3),
           links: __S(16, __c1, 0),
-          meta: S.optional(__S(33, __c2, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "TerritoriesResponse" });
   }
@@ -257,8 +257,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -268,9 +268,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -286,13 +286,13 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.String),
+          currency: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TerritoryAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -300,8 +300,8 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(48, __c3, 0)),
-          links: S.optional(__S(49, __c3, 1)),
+          attributes: S.optional(S.NullOr(__S(48, __c3, 0))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "Territory" });
     case 3:
@@ -325,7 +325,7 @@ function __c4(j: number): any {
         S.Struct({
           data: __S(81, __c5, 1),
           links: __S(16, __c1, 0),
-          meta: S.optional(__S(33, __c2, 1)),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "AppTagTerritoriesLinkagesResponse" });
   }
@@ -369,29 +369,29 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          visibleInAppStore: S.optional(S.Boolean),
+          name: S.optional(S.NullOr(S.String)),
+          visibleInAppStore: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AppTagAttributes" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(100, __c6, 4)),
-          meta: S.optional(__S(33, __c2, 1)),
-          data: S.optional(__S(81, __c5, 1)),
+          links: S.optional(S.NullOr(__S(100, __c6, 4))),
+          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
+          data: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "AppTagRelationshipsTerritories" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          territories: S.optional(__S(101, __c6, 5)),
+          territories: S.optional(S.NullOr(__S(101, __c6, 5))),
         }),
       ).annotate({ identifier: "AppTagRelationships" });
     case 7:
@@ -399,9 +399,9 @@ function __c6(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(99, __c6, 3)),
-          relationships: S.optional(__S(102, __c6, 6)),
-          links: S.optional(__S(49, __c3, 1)),
+          attributes: S.optional(S.NullOr(__S(99, __c6, 3))),
+          relationships: S.optional(S.NullOr(__S(102, __c6, 6))),
+          links: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "AppTag" });
     case 8:
@@ -414,7 +414,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(103, __c6, 7),
-          included: S.optional(__S(51, __c3, 3)),
+          included: S.optional(S.NullOr(__S(51, __c3, 3))),
           links: __S(104, __c6, 8),
         }),
       ).annotate({ identifier: "AppTagResponse" });

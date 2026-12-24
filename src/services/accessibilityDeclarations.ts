@@ -67,26 +67,26 @@ export interface CreateAccessibilityDeclarationRequest {
 export type AccessibilityDeclarationType = "accessibilityDeclarations";
 export type AccessibilityDeclarationAttributesState = "DRAFT" | "PUBLISHED" | "REPLACED";
 export interface AccessibilityDeclarationAttributes {
-  deviceFamily?: DeviceFamily | undefined;
-  state?: AccessibilityDeclarationAttributesState | undefined;
-  supportsAudioDescriptions?: boolean | undefined;
-  supportsCaptions?: boolean | undefined;
-  supportsDarkInterface?: boolean | undefined;
-  supportsDifferentiateWithoutColorAlone?: boolean | undefined;
-  supportsLargerText?: boolean | undefined;
-  supportsReducedMotion?: boolean | undefined;
-  supportsSufficientContrast?: boolean | undefined;
-  supportsVoiceControl?: boolean | undefined;
-  supportsVoiceover?: boolean | undefined;
+  deviceFamily?: DeviceFamily | null | undefined;
+  state?: AccessibilityDeclarationAttributesState | null | undefined;
+  supportsAudioDescriptions?: boolean | null | undefined;
+  supportsCaptions?: boolean | null | undefined;
+  supportsDarkInterface?: boolean | null | undefined;
+  supportsDifferentiateWithoutColorAlone?: boolean | null | undefined;
+  supportsLargerText?: boolean | null | undefined;
+  supportsReducedMotion?: boolean | null | undefined;
+  supportsSufficientContrast?: boolean | null | undefined;
+  supportsVoiceControl?: boolean | null | undefined;
+  supportsVoiceover?: boolean | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AccessibilityDeclaration {
   type: AccessibilityDeclarationType;
   id: string;
-  attributes?: AccessibilityDeclarationAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AccessibilityDeclarationAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -276,23 +276,23 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          deviceFamily: S.optional(S.String),
-          state: S.optional(S.String),
-          supportsAudioDescriptions: S.optional(S.Boolean),
-          supportsCaptions: S.optional(S.Boolean),
-          supportsDarkInterface: S.optional(S.Boolean),
-          supportsDifferentiateWithoutColorAlone: S.optional(S.Boolean),
-          supportsLargerText: S.optional(S.Boolean),
-          supportsReducedMotion: S.optional(S.Boolean),
-          supportsSufficientContrast: S.optional(S.Boolean),
-          supportsVoiceControl: S.optional(S.Boolean),
-          supportsVoiceover: S.optional(S.Boolean),
+          deviceFamily: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
+          supportsAudioDescriptions: S.optional(S.NullOr(S.Boolean)),
+          supportsCaptions: S.optional(S.NullOr(S.Boolean)),
+          supportsDarkInterface: S.optional(S.NullOr(S.Boolean)),
+          supportsDifferentiateWithoutColorAlone: S.optional(S.NullOr(S.Boolean)),
+          supportsLargerText: S.optional(S.NullOr(S.Boolean)),
+          supportsReducedMotion: S.optional(S.NullOr(S.Boolean)),
+          supportsSufficientContrast: S.optional(S.NullOr(S.Boolean)),
+          supportsVoiceControl: S.optional(S.NullOr(S.Boolean)),
+          supportsVoiceover: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AccessibilityDeclarationAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 2:
@@ -300,8 +300,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(8, __c1, 0)),
-          links: S.optional(__S(9, __c1, 1)),
+          attributes: S.optional(S.NullOr(__S(8, __c1, 0))),
+          links: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "AccessibilityDeclaration" });
     case 3:

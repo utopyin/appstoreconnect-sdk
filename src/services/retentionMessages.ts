@@ -57,16 +57,16 @@ export interface CreateRetentionMessageRequest {
 }
 export type RetentionMessageType = "retentionMessages";
 export interface RetentionMessageAttributes {
-  referenceName?: string | undefined;
+  referenceName?: string | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -79,9 +79,9 @@ export interface RetentionMessageRelationshipsVersionsDataItem {
 export type RetentionMessageRelationshipsVersionsDataList =
   Array<RetentionMessageRelationshipsVersionsDataItem>;
 export interface RetentionMessageRelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: RetentionMessageRelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: RetentionMessageRelationshipsVersionsDataList | null | undefined;
 }
 export type RetentionMessageRelationshipsSubscriptionsDataItemType = "subscriptions";
 export interface RetentionMessageRelationshipsSubscriptionsDataItem {
@@ -91,23 +91,23 @@ export interface RetentionMessageRelationshipsSubscriptionsDataItem {
 export type RetentionMessageRelationshipsSubscriptionsDataList =
   Array<RetentionMessageRelationshipsSubscriptionsDataItem>;
 export interface RetentionMessageRelationshipsSubscriptions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: RetentionMessageRelationshipsSubscriptionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: RetentionMessageRelationshipsSubscriptionsDataList | null | undefined;
 }
 export interface RetentionMessageRelationships {
-  versions?: RetentionMessageRelationshipsVersions | undefined;
-  subscriptions?: RetentionMessageRelationshipsSubscriptions | undefined;
+  versions?: RetentionMessageRelationshipsVersions | null | undefined;
+  subscriptions?: RetentionMessageRelationshipsSubscriptions | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface RetentionMessage {
   type: RetentionMessageType;
   id: string;
-  attributes?: RetentionMessageAttributes | undefined;
-  relationships?: RetentionMessageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RetentionMessageAttributes | null | undefined;
+  relationships?: RetentionMessageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RetentionMessageVersionType = "retentionMessageVersions";
 export type RetentionMessageVersionAttributesState =
@@ -120,7 +120,7 @@ export type RetentionMessageVersionAttributesState =
   | "ACCEPTED"
   | "APPROVED";
 export interface RetentionMessageVersionAttributes {
-  state?: RetentionMessageVersionAttributesState | undefined;
+  state?: RetentionMessageVersionAttributesState | null | undefined;
 }
 export type RetentionMessageVersionRelationshipsRetentionMessageDataType = "retentionMessages";
 export interface RetentionMessageVersionRelationshipsRetentionMessageData {
@@ -128,7 +128,7 @@ export interface RetentionMessageVersionRelationshipsRetentionMessageData {
   id: string;
 }
 export interface RetentionMessageVersionRelationshipsRetentionMessage {
-  data?: RetentionMessageVersionRelationshipsRetentionMessageData | undefined;
+  data?: RetentionMessageVersionRelationshipsRetentionMessageData | null | undefined;
 }
 export type RetentionMessageVersionRelationshipsLocalizationsDataItemType =
   "retentionMessageLocalizations";
@@ -139,9 +139,9 @@ export interface RetentionMessageVersionRelationshipsLocalizationsDataItem {
 export type RetentionMessageVersionRelationshipsLocalizationsDataList =
   Array<RetentionMessageVersionRelationshipsLocalizationsDataItem>;
 export interface RetentionMessageVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: RetentionMessageVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: RetentionMessageVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export type RetentionMessageVersionRelationshipsPlacementDataType = "appAssetLibraryPlacements";
 export interface RetentionMessageVersionRelationshipsPlacementData {
@@ -149,20 +149,20 @@ export interface RetentionMessageVersionRelationshipsPlacementData {
   id: string;
 }
 export interface RetentionMessageVersionRelationshipsPlacement {
-  links?: RelationshipLinks | undefined;
-  data?: RetentionMessageVersionRelationshipsPlacementData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: RetentionMessageVersionRelationshipsPlacementData | null | undefined;
 }
 export interface RetentionMessageVersionRelationships {
-  retentionMessage?: RetentionMessageVersionRelationshipsRetentionMessage | undefined;
-  localizations?: RetentionMessageVersionRelationshipsLocalizations | undefined;
-  placement?: RetentionMessageVersionRelationshipsPlacement | undefined;
+  retentionMessage?: RetentionMessageVersionRelationshipsRetentionMessage | null | undefined;
+  localizations?: RetentionMessageVersionRelationshipsLocalizations | null | undefined;
+  placement?: RetentionMessageVersionRelationshipsPlacement | null | undefined;
 }
 export interface RetentionMessageVersion {
   type: RetentionMessageVersionType;
   id: string;
-  attributes?: RetentionMessageVersionAttributes | undefined;
-  relationships?: RetentionMessageVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RetentionMessageVersionAttributes | null | undefined;
+  relationships?: RetentionMessageVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionType = "subscriptions";
 export type SubscriptionAttributesState =
@@ -191,15 +191,15 @@ export type SubscriptionAttributesMarketSettingsItem =
 export type SubscriptionAttributesMarketSettingsList =
   Array<SubscriptionAttributesMarketSettingsItem>;
 export interface SubscriptionAttributes {
-  name?: string | undefined;
-  productId?: string | undefined;
-  familySharable?: boolean | undefined;
-  state?: SubscriptionAttributesState | undefined;
-  subscriptionPeriod?: SubscriptionAttributesSubscriptionPeriod | undefined;
-  reviewNote?: string | undefined;
-  groupLevel?: number | undefined;
-  multiSeatStatus?: SubscriptionAttributesMultiSeatStatus | undefined;
-  marketSettings?: SubscriptionAttributesMarketSettingsList | undefined;
+  name?: string | null | undefined;
+  productId?: string | null | undefined;
+  familySharable?: boolean | null | undefined;
+  state?: SubscriptionAttributesState | null | undefined;
+  subscriptionPeriod?: SubscriptionAttributesSubscriptionPeriod | null | undefined;
+  reviewNote?: string | null | undefined;
+  groupLevel?: number | null | undefined;
+  multiSeatStatus?: SubscriptionAttributesMultiSeatStatus | null | undefined;
+  marketSettings?: SubscriptionAttributesMarketSettingsList | null | undefined;
 }
 export type SubscriptionRelationshipsSubscriptionLocalizationsDataItemType =
   "subscriptionLocalizations";
@@ -210,9 +210,9 @@ export interface SubscriptionRelationshipsSubscriptionLocalizationsDataItem {
 export type SubscriptionRelationshipsSubscriptionLocalizationsDataList =
   Array<SubscriptionRelationshipsSubscriptionLocalizationsDataItem>;
 export interface SubscriptionRelationshipsSubscriptionLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsSubscriptionLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsSubscriptionLocalizationsDataList | null | undefined;
 }
 export type SubscriptionRelationshipsAppStoreReviewScreenshotDataType =
   "subscriptionAppStoreReviewScreenshots";
@@ -221,8 +221,8 @@ export interface SubscriptionRelationshipsAppStoreReviewScreenshotData {
   id: string;
 }
 export interface SubscriptionRelationshipsAppStoreReviewScreenshot {
-  links?: RelationshipLinks | undefined;
-  data?: SubscriptionRelationshipsAppStoreReviewScreenshotData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: SubscriptionRelationshipsAppStoreReviewScreenshotData | null | undefined;
 }
 export type SubscriptionRelationshipsGroupDataType = "subscriptionGroups";
 export interface SubscriptionRelationshipsGroupData {
@@ -230,7 +230,7 @@ export interface SubscriptionRelationshipsGroupData {
   id: string;
 }
 export interface SubscriptionRelationshipsGroup {
-  data?: SubscriptionRelationshipsGroupData | undefined;
+  data?: SubscriptionRelationshipsGroupData | null | undefined;
 }
 export type SubscriptionRelationshipsIntroductoryOffersDataItemType =
   "subscriptionIntroductoryOffers";
@@ -241,9 +241,9 @@ export interface SubscriptionRelationshipsIntroductoryOffersDataItem {
 export type SubscriptionRelationshipsIntroductoryOffersDataList =
   Array<SubscriptionRelationshipsIntroductoryOffersDataItem>;
 export interface SubscriptionRelationshipsIntroductoryOffers {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsIntroductoryOffersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsIntroductoryOffersDataList | null | undefined;
 }
 export type SubscriptionRelationshipsPromotionalOffersDataItemType =
   "subscriptionPromotionalOffers";
@@ -254,9 +254,9 @@ export interface SubscriptionRelationshipsPromotionalOffersDataItem {
 export type SubscriptionRelationshipsPromotionalOffersDataList =
   Array<SubscriptionRelationshipsPromotionalOffersDataItem>;
 export interface SubscriptionRelationshipsPromotionalOffers {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsPromotionalOffersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsPromotionalOffersDataList | null | undefined;
 }
 export type SubscriptionRelationshipsOfferCodesDataItemType = "subscriptionOfferCodes";
 export interface SubscriptionRelationshipsOfferCodesDataItem {
@@ -266,9 +266,9 @@ export interface SubscriptionRelationshipsOfferCodesDataItem {
 export type SubscriptionRelationshipsOfferCodesDataList =
   Array<SubscriptionRelationshipsOfferCodesDataItem>;
 export interface SubscriptionRelationshipsOfferCodes {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsOfferCodesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsOfferCodesDataList | null | undefined;
 }
 export type SubscriptionRelationshipsPricesDataItemType = "subscriptionPrices";
 export interface SubscriptionRelationshipsPricesDataItem {
@@ -278,12 +278,12 @@ export interface SubscriptionRelationshipsPricesDataItem {
 export type SubscriptionRelationshipsPricesDataList =
   Array<SubscriptionRelationshipsPricesDataItem>;
 export interface SubscriptionRelationshipsPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsPricesDataList | null | undefined;
 }
 export interface SubscriptionRelationshipsPricePoints {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type SubscriptionRelationshipsPromotedPurchaseDataType = "promotedPurchases";
 export interface SubscriptionRelationshipsPromotedPurchaseData {
@@ -291,8 +291,8 @@ export interface SubscriptionRelationshipsPromotedPurchaseData {
   id: string;
 }
 export interface SubscriptionRelationshipsPromotedPurchase {
-  links?: RelationshipLinks | undefined;
-  data?: SubscriptionRelationshipsPromotedPurchaseData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: SubscriptionRelationshipsPromotedPurchaseData | null | undefined;
 }
 export type SubscriptionRelationshipsSubscriptionAvailabilityDataType =
   "subscriptionAvailabilities";
@@ -301,8 +301,8 @@ export interface SubscriptionRelationshipsSubscriptionAvailabilityData {
   id: string;
 }
 export interface SubscriptionRelationshipsSubscriptionAvailability {
-  links?: RelationshipLinks | undefined;
-  data?: SubscriptionRelationshipsSubscriptionAvailabilityData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: SubscriptionRelationshipsSubscriptionAvailabilityData | null | undefined;
 }
 export type SubscriptionRelationshipsWinBackOffersDataItemType = "winBackOffers";
 export interface SubscriptionRelationshipsWinBackOffersDataItem {
@@ -312,9 +312,9 @@ export interface SubscriptionRelationshipsWinBackOffersDataItem {
 export type SubscriptionRelationshipsWinBackOffersDataList =
   Array<SubscriptionRelationshipsWinBackOffersDataItem>;
 export interface SubscriptionRelationshipsWinBackOffers {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsWinBackOffersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsWinBackOffersDataList | null | undefined;
 }
 export type SubscriptionRelationshipsImagesDataItemType = "subscriptionImages";
 export interface SubscriptionRelationshipsImagesDataItem {
@@ -324,9 +324,9 @@ export interface SubscriptionRelationshipsImagesDataItem {
 export type SubscriptionRelationshipsImagesDataList =
   Array<SubscriptionRelationshipsImagesDataItem>;
 export interface SubscriptionRelationshipsImages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsImagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsImagesDataList | null | undefined;
 }
 export type SubscriptionRelationshipsPlanAvailabilitiesDataItemType =
   "subscriptionPlanAvailabilities";
@@ -337,9 +337,9 @@ export interface SubscriptionRelationshipsPlanAvailabilitiesDataItem {
 export type SubscriptionRelationshipsPlanAvailabilitiesDataList =
   Array<SubscriptionRelationshipsPlanAvailabilitiesDataItem>;
 export interface SubscriptionRelationshipsPlanAvailabilities {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsPlanAvailabilitiesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsPlanAvailabilitiesDataList | null | undefined;
 }
 export type SubscriptionRelationshipsVersionsDataItemType = "subscriptionVersions";
 export interface SubscriptionRelationshipsVersionsDataItem {
@@ -349,9 +349,9 @@ export interface SubscriptionRelationshipsVersionsDataItem {
 export type SubscriptionRelationshipsVersionsDataList =
   Array<SubscriptionRelationshipsVersionsDataItem>;
 export interface SubscriptionRelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsVersionsDataList | null | undefined;
 }
 export type SubscriptionRelationshipsRetentionOffersDataItemType = "retentionOffers";
 export interface SubscriptionRelationshipsRetentionOffersDataItem {
@@ -361,9 +361,9 @@ export interface SubscriptionRelationshipsRetentionOffersDataItem {
 export type SubscriptionRelationshipsRetentionOffersDataList =
   Array<SubscriptionRelationshipsRetentionOffersDataItem>;
 export interface SubscriptionRelationshipsRetentionOffers {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsRetentionOffersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsRetentionOffersDataList | null | undefined;
 }
 export type SubscriptionRelationshipsRetentionMessageDataType = "retentionMessages";
 export interface SubscriptionRelationshipsRetentionMessageData {
@@ -371,8 +371,8 @@ export interface SubscriptionRelationshipsRetentionMessageData {
   id: string;
 }
 export interface SubscriptionRelationshipsRetentionMessage {
-  links?: RelationshipLinks | undefined;
-  data?: SubscriptionRelationshipsRetentionMessageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: SubscriptionRelationshipsRetentionMessageData | null | undefined;
 }
 export type SubscriptionRelationshipsRetentionMessageOffersDataItemType = "retentionOffers";
 export interface SubscriptionRelationshipsRetentionMessageOffersDataItem {
@@ -382,35 +382,35 @@ export interface SubscriptionRelationshipsRetentionMessageOffersDataItem {
 export type SubscriptionRelationshipsRetentionMessageOffersDataList =
   Array<SubscriptionRelationshipsRetentionMessageOffersDataItem>;
 export interface SubscriptionRelationshipsRetentionMessageOffers {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionRelationshipsRetentionMessageOffersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionRelationshipsRetentionMessageOffersDataList | null | undefined;
 }
 export interface SubscriptionRelationships {
-  subscriptionLocalizations?: SubscriptionRelationshipsSubscriptionLocalizations | undefined;
-  appStoreReviewScreenshot?: SubscriptionRelationshipsAppStoreReviewScreenshot | undefined;
-  group?: SubscriptionRelationshipsGroup | undefined;
-  introductoryOffers?: SubscriptionRelationshipsIntroductoryOffers | undefined;
-  promotionalOffers?: SubscriptionRelationshipsPromotionalOffers | undefined;
-  offerCodes?: SubscriptionRelationshipsOfferCodes | undefined;
-  prices?: SubscriptionRelationshipsPrices | undefined;
-  pricePoints?: SubscriptionRelationshipsPricePoints | undefined;
-  promotedPurchase?: SubscriptionRelationshipsPromotedPurchase | undefined;
-  subscriptionAvailability?: SubscriptionRelationshipsSubscriptionAvailability | undefined;
-  winBackOffers?: SubscriptionRelationshipsWinBackOffers | undefined;
-  images?: SubscriptionRelationshipsImages | undefined;
-  planAvailabilities?: SubscriptionRelationshipsPlanAvailabilities | undefined;
-  versions?: SubscriptionRelationshipsVersions | undefined;
-  retentionOffers?: SubscriptionRelationshipsRetentionOffers | undefined;
-  retentionMessage?: SubscriptionRelationshipsRetentionMessage | undefined;
-  retentionMessageOffers?: SubscriptionRelationshipsRetentionMessageOffers | undefined;
+  subscriptionLocalizations?: SubscriptionRelationshipsSubscriptionLocalizations | null | undefined;
+  appStoreReviewScreenshot?: SubscriptionRelationshipsAppStoreReviewScreenshot | null | undefined;
+  group?: SubscriptionRelationshipsGroup | null | undefined;
+  introductoryOffers?: SubscriptionRelationshipsIntroductoryOffers | null | undefined;
+  promotionalOffers?: SubscriptionRelationshipsPromotionalOffers | null | undefined;
+  offerCodes?: SubscriptionRelationshipsOfferCodes | null | undefined;
+  prices?: SubscriptionRelationshipsPrices | null | undefined;
+  pricePoints?: SubscriptionRelationshipsPricePoints | null | undefined;
+  promotedPurchase?: SubscriptionRelationshipsPromotedPurchase | null | undefined;
+  subscriptionAvailability?: SubscriptionRelationshipsSubscriptionAvailability | null | undefined;
+  winBackOffers?: SubscriptionRelationshipsWinBackOffers | null | undefined;
+  images?: SubscriptionRelationshipsImages | null | undefined;
+  planAvailabilities?: SubscriptionRelationshipsPlanAvailabilities | null | undefined;
+  versions?: SubscriptionRelationshipsVersions | null | undefined;
+  retentionOffers?: SubscriptionRelationshipsRetentionOffers | null | undefined;
+  retentionMessage?: SubscriptionRelationshipsRetentionMessage | null | undefined;
+  retentionMessageOffers?: SubscriptionRelationshipsRetentionMessageOffers | null | undefined;
 }
 export interface Subscription {
   type: SubscriptionType;
   id: string;
-  attributes?: SubscriptionAttributes | undefined;
-  relationships?: SubscriptionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionAttributes | null | undefined;
+  relationships?: SubscriptionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RetentionMessageResponseIncludedItem = RetentionMessageVersion | Subscription;
 export type RetentionMessageResponseIncludedList = Array<RetentionMessageResponseIncludedItem>;
@@ -419,7 +419,7 @@ export interface DocumentLinks {
 }
 export interface RetentionMessageResponse {
   data: RetentionMessage;
-  included?: RetentionMessageResponseIncludedList | undefined;
+  included?: RetentionMessageResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteRetentionMessageRequest {
@@ -511,13 +511,13 @@ export type RetentionMessageSubscriptionsLinkagesResponseDataList =
   Array<RetentionMessageSubscriptionsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface RetentionMessageSubscriptionsLinkagesResponse {
   data: RetentionMessageSubscriptionsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListRetentionMessageSubscriptionsRequestFilterProductIdList = Array<string>;
 export type ListRetentionMessageSubscriptionsRequestFilterNameList = Array<string>;
@@ -873,9 +873,9 @@ export type PromotedPurchaseAttributesState =
   | "PREPARE_FOR_SUBMISSION"
   | "REJECTED";
 export interface PromotedPurchaseAttributes {
-  visibleForAllUsers?: boolean | undefined;
-  enabled?: boolean | undefined;
-  state?: PromotedPurchaseAttributesState | undefined;
+  visibleForAllUsers?: boolean | null | undefined;
+  enabled?: boolean | null | undefined;
+  state?: PromotedPurchaseAttributesState | null | undefined;
 }
 export type PromotedPurchaseRelationshipsInAppPurchaseV2DataType = "inAppPurchases";
 export interface PromotedPurchaseRelationshipsInAppPurchaseV2Data {
@@ -883,7 +883,7 @@ export interface PromotedPurchaseRelationshipsInAppPurchaseV2Data {
   id: string;
 }
 export interface PromotedPurchaseRelationshipsInAppPurchaseV2 {
-  data?: PromotedPurchaseRelationshipsInAppPurchaseV2Data | undefined;
+  data?: PromotedPurchaseRelationshipsInAppPurchaseV2Data | null | undefined;
 }
 export type PromotedPurchaseRelationshipsSubscriptionDataType = "subscriptions";
 export interface PromotedPurchaseRelationshipsSubscriptionData {
@@ -891,18 +891,18 @@ export interface PromotedPurchaseRelationshipsSubscriptionData {
   id: string;
 }
 export interface PromotedPurchaseRelationshipsSubscription {
-  data?: PromotedPurchaseRelationshipsSubscriptionData | undefined;
+  data?: PromotedPurchaseRelationshipsSubscriptionData | null | undefined;
 }
 export interface PromotedPurchaseRelationships {
-  inAppPurchaseV2?: PromotedPurchaseRelationshipsInAppPurchaseV2 | undefined;
-  subscription?: PromotedPurchaseRelationshipsSubscription | undefined;
+  inAppPurchaseV2?: PromotedPurchaseRelationshipsInAppPurchaseV2 | null | undefined;
+  subscription?: PromotedPurchaseRelationshipsSubscription | null | undefined;
 }
 export interface PromotedPurchase {
   type: PromotedPurchaseType;
   id: string;
-  attributes?: PromotedPurchaseAttributes | undefined;
-  relationships?: PromotedPurchaseRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: PromotedPurchaseAttributes | null | undefined;
+  relationships?: PromotedPurchaseRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RetentionOfferType = "retentionOffers";
 export type SubscriptionOfferDuration =
@@ -917,14 +917,14 @@ export type SubscriptionOfferDuration =
 export type SubscriptionOfferMode = "PAY_AS_YOU_GO" | "PAY_UP_FRONT" | "FREE_TRIAL";
 export type SubscriptionPlanType = "MONTHLY" | "UPFRONT";
 export interface RetentionOfferAttributes {
-  referenceName?: string | undefined;
-  offerId?: string | undefined;
-  duration?: SubscriptionOfferDuration | undefined;
-  offerMode?: SubscriptionOfferMode | undefined;
-  periodCount?: number | undefined;
-  customerEligibilityPaidSubscriptionDurationInMonths?: number | undefined;
-  customerEligibilityWaitBetweenOffersInMonths?: number | undefined;
-  targetSubscriptionPlanType?: SubscriptionPlanType | undefined;
+  referenceName?: string | null | undefined;
+  offerId?: string | null | undefined;
+  duration?: SubscriptionOfferDuration | null | undefined;
+  offerMode?: SubscriptionOfferMode | null | undefined;
+  periodCount?: number | null | undefined;
+  customerEligibilityPaidSubscriptionDurationInMonths?: number | null | undefined;
+  customerEligibilityWaitBetweenOffersInMonths?: number | null | undefined;
+  targetSubscriptionPlanType?: SubscriptionPlanType | null | undefined;
 }
 export type RetentionOfferRelationshipsSubscriptionDataType = "subscriptions";
 export interface RetentionOfferRelationshipsSubscriptionData {
@@ -932,7 +932,7 @@ export interface RetentionOfferRelationshipsSubscriptionData {
   id: string;
 }
 export interface RetentionOfferRelationshipsSubscription {
-  data?: RetentionOfferRelationshipsSubscriptionData | undefined;
+  data?: RetentionOfferRelationshipsSubscriptionData | null | undefined;
 }
 export type RetentionOfferRelationshipsPricesDataItemType = "retentionOfferPrices";
 export interface RetentionOfferRelationshipsPricesDataItem {
@@ -942,62 +942,65 @@ export interface RetentionOfferRelationshipsPricesDataItem {
 export type RetentionOfferRelationshipsPricesDataList =
   Array<RetentionOfferRelationshipsPricesDataItem>;
 export interface RetentionOfferRelationshipsPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: RetentionOfferRelationshipsPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: RetentionOfferRelationshipsPricesDataList | null | undefined;
 }
 export interface RetentionOfferRelationships {
-  subscription?: RetentionOfferRelationshipsSubscription | undefined;
-  prices?: RetentionOfferRelationshipsPrices | undefined;
+  subscription?: RetentionOfferRelationshipsSubscription | null | undefined;
+  prices?: RetentionOfferRelationshipsPrices | null | undefined;
 }
 export interface RetentionOffer {
   type: RetentionOfferType;
   id: string;
-  attributes?: RetentionOfferAttributes | undefined;
-  relationships?: RetentionOfferRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RetentionOfferAttributes | null | undefined;
+  relationships?: RetentionOfferRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionAppStoreReviewScreenshotType = "subscriptionAppStoreReviewScreenshots";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type UploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface UploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: UploadOperationRequestHeadersList | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: UploadOperationRequestHeadersList | null | undefined;
 }
 export type SubscriptionAppStoreReviewScreenshotAttributesUploadOperationsList =
   Array<UploadOperation>;
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export interface SubscriptionAppStoreReviewScreenshotAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  assetToken?: string | undefined;
-  assetType?: string | undefined;
-  uploadOperations?: SubscriptionAppStoreReviewScreenshotAttributesUploadOperationsList | undefined;
-  assetDeliveryState?: AppMediaAssetState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  assetToken?: string | null | undefined;
+  assetType?: string | null | undefined;
+  uploadOperations?:
+    | SubscriptionAppStoreReviewScreenshotAttributesUploadOperationsList
+    | null
+    | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
 }
 export type SubscriptionAppStoreReviewScreenshotRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionAppStoreReviewScreenshotRelationshipsSubscriptionData {
@@ -1005,21 +1008,21 @@ export interface SubscriptionAppStoreReviewScreenshotRelationshipsSubscriptionDa
   id: string;
 }
 export interface SubscriptionAppStoreReviewScreenshotRelationshipsSubscription {
-  data?: SubscriptionAppStoreReviewScreenshotRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionAppStoreReviewScreenshotRelationshipsSubscriptionData | null | undefined;
 }
 export interface SubscriptionAppStoreReviewScreenshotRelationships {
-  subscription?: SubscriptionAppStoreReviewScreenshotRelationshipsSubscription | undefined;
+  subscription?: SubscriptionAppStoreReviewScreenshotRelationshipsSubscription | null | undefined;
 }
 export interface SubscriptionAppStoreReviewScreenshot {
   type: SubscriptionAppStoreReviewScreenshotType;
   id: string;
-  attributes?: SubscriptionAppStoreReviewScreenshotAttributes | undefined;
-  relationships?: SubscriptionAppStoreReviewScreenshotRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionAppStoreReviewScreenshotAttributes | null | undefined;
+  relationships?: SubscriptionAppStoreReviewScreenshotRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionAvailabilityType = "subscriptionAvailabilities";
 export interface SubscriptionAvailabilityAttributes {
-  availableInNewTerritories?: boolean | undefined;
+  availableInNewTerritories?: boolean | null | undefined;
 }
 export type SubscriptionAvailabilityRelationshipsAvailableTerritoriesDataItemType = "territories";
 export interface SubscriptionAvailabilityRelationshipsAvailableTerritoriesDataItem {
@@ -1029,19 +1032,22 @@ export interface SubscriptionAvailabilityRelationshipsAvailableTerritoriesDataIt
 export type SubscriptionAvailabilityRelationshipsAvailableTerritoriesDataList =
   Array<SubscriptionAvailabilityRelationshipsAvailableTerritoriesDataItem>;
 export interface SubscriptionAvailabilityRelationshipsAvailableTerritories {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionAvailabilityRelationshipsAvailableTerritoriesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionAvailabilityRelationshipsAvailableTerritoriesDataList | null | undefined;
 }
 export interface SubscriptionAvailabilityRelationships {
-  availableTerritories?: SubscriptionAvailabilityRelationshipsAvailableTerritories | undefined;
+  availableTerritories?:
+    | SubscriptionAvailabilityRelationshipsAvailableTerritories
+    | null
+    | undefined;
 }
 export interface SubscriptionAvailability {
   type: SubscriptionAvailabilityType;
   id: string;
-  attributes?: SubscriptionAvailabilityAttributes | undefined;
-  relationships?: SubscriptionAvailabilityRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionAvailabilityAttributes | null | undefined;
+  relationships?: SubscriptionAvailabilityRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionGroupType = "subscriptionGroups";
 export type SubscriptionGroupAttributes = RetentionMessageAttributes;
@@ -1053,9 +1059,9 @@ export interface SubscriptionGroupRelationshipsSubscriptionsDataItem {
 export type SubscriptionGroupRelationshipsSubscriptionsDataList =
   Array<SubscriptionGroupRelationshipsSubscriptionsDataItem>;
 export interface SubscriptionGroupRelationshipsSubscriptions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionGroupRelationshipsSubscriptionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionGroupRelationshipsSubscriptionsDataList | null | undefined;
 }
 export type SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataItemType =
   "subscriptionGroupLocalizations";
@@ -1066,9 +1072,9 @@ export interface SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDat
 export type SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataList =
   Array<SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataItem>;
 export interface SubscriptionGroupRelationshipsSubscriptionGroupLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionGroupRelationshipsSubscriptionGroupLocalizationsDataList | null | undefined;
 }
 export type SubscriptionGroupRelationshipsVersionsDataItemType = "subscriptionGroupVersions";
 export interface SubscriptionGroupRelationshipsVersionsDataItem {
@@ -1078,23 +1084,24 @@ export interface SubscriptionGroupRelationshipsVersionsDataItem {
 export type SubscriptionGroupRelationshipsVersionsDataList =
   Array<SubscriptionGroupRelationshipsVersionsDataItem>;
 export interface SubscriptionGroupRelationshipsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionGroupRelationshipsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionGroupRelationshipsVersionsDataList | null | undefined;
 }
 export interface SubscriptionGroupRelationships {
-  subscriptions?: SubscriptionGroupRelationshipsSubscriptions | undefined;
+  subscriptions?: SubscriptionGroupRelationshipsSubscriptions | null | undefined;
   subscriptionGroupLocalizations?:
     | SubscriptionGroupRelationshipsSubscriptionGroupLocalizations
+    | null
     | undefined;
-  versions?: SubscriptionGroupRelationshipsVersions | undefined;
+  versions?: SubscriptionGroupRelationshipsVersions | null | undefined;
 }
 export interface SubscriptionGroup {
   type: SubscriptionGroupType;
   id: string;
-  attributes?: RetentionMessageAttributes | undefined;
-  relationships?: SubscriptionGroupRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RetentionMessageAttributes | null | undefined;
+  relationships?: SubscriptionGroupRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionImageType = "subscriptionImages";
 export type SubscriptionImageAttributesUploadOperationsList = Array<UploadOperation>;
@@ -1107,13 +1114,13 @@ export type SubscriptionImageAttributesState =
   | "APPROVED"
   | "REJECTED";
 export interface SubscriptionImageAttributes {
-  fileSize?: number | undefined;
-  fileName?: string | undefined;
-  sourceFileChecksum?: string | undefined;
-  assetToken?: string | undefined;
-  imageAsset?: ImageAsset | undefined;
-  uploadOperations?: SubscriptionImageAttributesUploadOperationsList | undefined;
-  state?: SubscriptionImageAttributesState | undefined;
+  fileSize?: number | null | undefined;
+  fileName?: string | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  assetToken?: string | null | undefined;
+  imageAsset?: ImageAsset | null | undefined;
+  uploadOperations?: SubscriptionImageAttributesUploadOperationsList | null | undefined;
+  state?: SubscriptionImageAttributesState | null | undefined;
 }
 export type SubscriptionImageRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionImageRelationshipsSubscriptionData {
@@ -1121,26 +1128,26 @@ export interface SubscriptionImageRelationshipsSubscriptionData {
   id: string;
 }
 export interface SubscriptionImageRelationshipsSubscription {
-  data?: SubscriptionImageRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionImageRelationshipsSubscriptionData | null | undefined;
 }
 export interface SubscriptionImageRelationships {
-  subscription?: SubscriptionImageRelationshipsSubscription | undefined;
+  subscription?: SubscriptionImageRelationshipsSubscription | null | undefined;
 }
 export interface SubscriptionImage {
   type: SubscriptionImageType;
   id: string;
-  attributes?: SubscriptionImageAttributes | undefined;
-  relationships?: SubscriptionImageRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionImageAttributes | null | undefined;
+  relationships?: SubscriptionImageRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionIntroductoryOfferType = "subscriptionIntroductoryOffers";
 export interface SubscriptionIntroductoryOfferAttributes {
-  startDate?: string | undefined;
-  endDate?: string | undefined;
-  duration?: SubscriptionOfferDuration | undefined;
-  offerMode?: SubscriptionOfferMode | undefined;
-  numberOfPeriods?: number | undefined;
-  targetSubscriptionPlanType?: SubscriptionPlanType | undefined;
+  startDate?: string | null | undefined;
+  endDate?: string | null | undefined;
+  duration?: SubscriptionOfferDuration | null | undefined;
+  offerMode?: SubscriptionOfferMode | null | undefined;
+  numberOfPeriods?: number | null | undefined;
+  targetSubscriptionPlanType?: SubscriptionPlanType | null | undefined;
 }
 export type SubscriptionIntroductoryOfferRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionIntroductoryOfferRelationshipsSubscriptionData {
@@ -1148,7 +1155,7 @@ export interface SubscriptionIntroductoryOfferRelationshipsSubscriptionData {
   id: string;
 }
 export interface SubscriptionIntroductoryOfferRelationshipsSubscription {
-  data?: SubscriptionIntroductoryOfferRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionIntroductoryOfferRelationshipsSubscriptionData | null | undefined;
 }
 export type SubscriptionIntroductoryOfferRelationshipsTerritoryDataType = "territories";
 export interface SubscriptionIntroductoryOfferRelationshipsTerritoryData {
@@ -1156,7 +1163,7 @@ export interface SubscriptionIntroductoryOfferRelationshipsTerritoryData {
   id: string;
 }
 export interface SubscriptionIntroductoryOfferRelationshipsTerritory {
-  data?: SubscriptionIntroductoryOfferRelationshipsTerritoryData | undefined;
+  data?: SubscriptionIntroductoryOfferRelationshipsTerritoryData | null | undefined;
 }
 export type SubscriptionIntroductoryOfferRelationshipsSubscriptionPricePointDataType =
   "subscriptionPricePoints";
@@ -1165,21 +1172,22 @@ export interface SubscriptionIntroductoryOfferRelationshipsSubscriptionPricePoin
   id: string;
 }
 export interface SubscriptionIntroductoryOfferRelationshipsSubscriptionPricePoint {
-  data?: SubscriptionIntroductoryOfferRelationshipsSubscriptionPricePointData | undefined;
+  data?: SubscriptionIntroductoryOfferRelationshipsSubscriptionPricePointData | null | undefined;
 }
 export interface SubscriptionIntroductoryOfferRelationships {
-  subscription?: SubscriptionIntroductoryOfferRelationshipsSubscription | undefined;
-  territory?: SubscriptionIntroductoryOfferRelationshipsTerritory | undefined;
+  subscription?: SubscriptionIntroductoryOfferRelationshipsSubscription | null | undefined;
+  territory?: SubscriptionIntroductoryOfferRelationshipsTerritory | null | undefined;
   subscriptionPricePoint?:
     | SubscriptionIntroductoryOfferRelationshipsSubscriptionPricePoint
+    | null
     | undefined;
 }
 export interface SubscriptionIntroductoryOffer {
   type: SubscriptionIntroductoryOfferType;
   id: string;
-  attributes?: SubscriptionIntroductoryOfferAttributes | undefined;
-  relationships?: SubscriptionIntroductoryOfferRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionIntroductoryOfferAttributes | null | undefined;
+  relationships?: SubscriptionIntroductoryOfferRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionLocalizationType = "subscriptionLocalizations";
 export type SubscriptionLocalizationAttributesState =
@@ -1188,10 +1196,10 @@ export type SubscriptionLocalizationAttributesState =
   | "APPROVED"
   | "REJECTED";
 export interface SubscriptionLocalizationAttributes {
-  name?: string | undefined;
-  locale?: string | undefined;
-  description?: string | undefined;
-  state?: SubscriptionLocalizationAttributesState | undefined;
+  name?: string | null | undefined;
+  locale?: string | null | undefined;
+  description?: string | null | undefined;
+  state?: SubscriptionLocalizationAttributesState | null | undefined;
 }
 export type SubscriptionLocalizationRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionLocalizationRelationshipsSubscriptionData {
@@ -1199,17 +1207,17 @@ export interface SubscriptionLocalizationRelationshipsSubscriptionData {
   id: string;
 }
 export interface SubscriptionLocalizationRelationshipsSubscription {
-  data?: SubscriptionLocalizationRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionLocalizationRelationshipsSubscriptionData | null | undefined;
 }
 export interface SubscriptionLocalizationRelationships {
-  subscription?: SubscriptionLocalizationRelationshipsSubscription | undefined;
+  subscription?: SubscriptionLocalizationRelationshipsSubscription | null | undefined;
 }
 export interface SubscriptionLocalization {
   type: SubscriptionLocalizationType;
   id: string;
-  attributes?: SubscriptionLocalizationAttributes | undefined;
-  relationships?: SubscriptionLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionLocalizationAttributes | null | undefined;
+  relationships?: SubscriptionLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionOfferCodeType = "subscriptionOfferCodes";
 export type SubscriptionCustomerEligibility = "NEW" | "EXISTING" | "EXPIRED";
@@ -1217,18 +1225,21 @@ export type SubscriptionOfferCodeAttributesCustomerEligibilitiesList =
   Array<SubscriptionCustomerEligibility>;
 export type SubscriptionOfferEligibility = "STACK_WITH_INTRO_OFFERS" | "REPLACE_INTRO_OFFERS";
 export interface SubscriptionOfferCodeAttributes {
-  name?: string | undefined;
-  customerEligibilities?: SubscriptionOfferCodeAttributesCustomerEligibilitiesList | undefined;
-  offerEligibility?: SubscriptionOfferEligibility | undefined;
-  duration?: SubscriptionOfferDuration | undefined;
-  offerMode?: SubscriptionOfferMode | undefined;
-  numberOfPeriods?: number | undefined;
-  totalNumberOfCodes?: number | undefined;
-  productionCodeCount?: number | undefined;
-  sandboxCodeCount?: number | undefined;
-  active?: boolean | undefined;
-  autoRenewEnabled?: boolean | undefined;
-  targetSubscriptionPlanType?: SubscriptionPlanType | undefined;
+  name?: string | null | undefined;
+  customerEligibilities?:
+    | SubscriptionOfferCodeAttributesCustomerEligibilitiesList
+    | null
+    | undefined;
+  offerEligibility?: SubscriptionOfferEligibility | null | undefined;
+  duration?: SubscriptionOfferDuration | null | undefined;
+  offerMode?: SubscriptionOfferMode | null | undefined;
+  numberOfPeriods?: number | null | undefined;
+  totalNumberOfCodes?: number | null | undefined;
+  productionCodeCount?: number | null | undefined;
+  sandboxCodeCount?: number | null | undefined;
+  active?: boolean | null | undefined;
+  autoRenewEnabled?: boolean | null | undefined;
+  targetSubscriptionPlanType?: SubscriptionPlanType | null | undefined;
 }
 export type SubscriptionOfferCodeRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionOfferCodeRelationshipsSubscriptionData {
@@ -1236,7 +1247,7 @@ export interface SubscriptionOfferCodeRelationshipsSubscriptionData {
   id: string;
 }
 export interface SubscriptionOfferCodeRelationshipsSubscription {
-  data?: SubscriptionOfferCodeRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionOfferCodeRelationshipsSubscriptionData | null | undefined;
 }
 export type SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataItemType =
   "subscriptionOfferCodeOneTimeUseCodes";
@@ -1247,9 +1258,9 @@ export interface SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataItem {
 export type SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataList =
   Array<SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataItem>;
 export interface SubscriptionOfferCodeRelationshipsOneTimeUseCodes {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionOfferCodeRelationshipsOneTimeUseCodesDataList | null | undefined;
 }
 export type SubscriptionOfferCodeRelationshipsCustomCodesDataItemType =
   "subscriptionOfferCodeCustomCodes";
@@ -1260,9 +1271,9 @@ export interface SubscriptionOfferCodeRelationshipsCustomCodesDataItem {
 export type SubscriptionOfferCodeRelationshipsCustomCodesDataList =
   Array<SubscriptionOfferCodeRelationshipsCustomCodesDataItem>;
 export interface SubscriptionOfferCodeRelationshipsCustomCodes {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionOfferCodeRelationshipsCustomCodesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionOfferCodeRelationshipsCustomCodesDataList | null | undefined;
 }
 export type SubscriptionOfferCodeRelationshipsPricesDataItemType = "subscriptionOfferCodePrices";
 export interface SubscriptionOfferCodeRelationshipsPricesDataItem {
@@ -1272,27 +1283,27 @@ export interface SubscriptionOfferCodeRelationshipsPricesDataItem {
 export type SubscriptionOfferCodeRelationshipsPricesDataList =
   Array<SubscriptionOfferCodeRelationshipsPricesDataItem>;
 export interface SubscriptionOfferCodeRelationshipsPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionOfferCodeRelationshipsPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionOfferCodeRelationshipsPricesDataList | null | undefined;
 }
 export interface SubscriptionOfferCodeRelationships {
-  subscription?: SubscriptionOfferCodeRelationshipsSubscription | undefined;
-  oneTimeUseCodes?: SubscriptionOfferCodeRelationshipsOneTimeUseCodes | undefined;
-  customCodes?: SubscriptionOfferCodeRelationshipsCustomCodes | undefined;
-  prices?: SubscriptionOfferCodeRelationshipsPrices | undefined;
+  subscription?: SubscriptionOfferCodeRelationshipsSubscription | null | undefined;
+  oneTimeUseCodes?: SubscriptionOfferCodeRelationshipsOneTimeUseCodes | null | undefined;
+  customCodes?: SubscriptionOfferCodeRelationshipsCustomCodes | null | undefined;
+  prices?: SubscriptionOfferCodeRelationshipsPrices | null | undefined;
 }
 export interface SubscriptionOfferCode {
   type: SubscriptionOfferCodeType;
   id: string;
-  attributes?: SubscriptionOfferCodeAttributes | undefined;
-  relationships?: SubscriptionOfferCodeRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionOfferCodeAttributes | null | undefined;
+  relationships?: SubscriptionOfferCodeRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPlanAvailabilityType = "subscriptionPlanAvailabilities";
 export interface SubscriptionPlanAvailabilityAttributes {
-  availableInNewTerritories?: boolean | undefined;
-  planType?: SubscriptionPlanType | undefined;
+  availableInNewTerritories?: boolean | null | undefined;
+  planType?: SubscriptionPlanType | null | undefined;
 }
 export type SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataItemType =
   "territories";
@@ -1303,23 +1314,26 @@ export interface SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDa
 export type SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataList =
   Array<SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataItem>;
 export interface SubscriptionPlanAvailabilityRelationshipsAvailableTerritories {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionPlanAvailabilityRelationshipsAvailableTerritoriesDataList | null | undefined;
 }
 export interface SubscriptionPlanAvailabilityRelationships {
-  availableTerritories?: SubscriptionPlanAvailabilityRelationshipsAvailableTerritories | undefined;
+  availableTerritories?:
+    | SubscriptionPlanAvailabilityRelationshipsAvailableTerritories
+    | null
+    | undefined;
 }
 export interface SubscriptionPlanAvailability {
   type: SubscriptionPlanAvailabilityType;
   id: string;
-  attributes?: SubscriptionPlanAvailabilityAttributes | undefined;
-  relationships?: SubscriptionPlanAvailabilityRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPlanAvailabilityAttributes | null | undefined;
+  relationships?: SubscriptionPlanAvailabilityRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPriceTierType = "subscriptionPriceTiers";
 export interface SubscriptionPriceTierAttributes {
-  minQuantity?: number | undefined;
+  minQuantity?: number | null | undefined;
 }
 export type SubscriptionPriceTierRelationshipsSubscriptionPricePointDataType =
   "subscriptionPricePoints";
@@ -1328,23 +1342,26 @@ export interface SubscriptionPriceTierRelationshipsSubscriptionPricePointData {
   id: string;
 }
 export interface SubscriptionPriceTierRelationshipsSubscriptionPricePoint {
-  data?: SubscriptionPriceTierRelationshipsSubscriptionPricePointData | undefined;
+  data?: SubscriptionPriceTierRelationshipsSubscriptionPricePointData | null | undefined;
 }
 export interface SubscriptionPriceTierRelationships {
-  subscriptionPricePoint?: SubscriptionPriceTierRelationshipsSubscriptionPricePoint | undefined;
+  subscriptionPricePoint?:
+    | SubscriptionPriceTierRelationshipsSubscriptionPricePoint
+    | null
+    | undefined;
 }
 export interface SubscriptionPriceTier {
   type: SubscriptionPriceTierType;
   id: string;
-  attributes?: SubscriptionPriceTierAttributes | undefined;
-  relationships?: SubscriptionPriceTierRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPriceTierAttributes | null | undefined;
+  relationships?: SubscriptionPriceTierRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPriceType = "subscriptionPrices";
 export interface SubscriptionPriceAttributes {
-  startDate?: string | undefined;
-  preserved?: boolean | undefined;
-  planType?: SubscriptionPlanType | undefined;
+  startDate?: string | null | undefined;
+  preserved?: boolean | null | undefined;
+  planType?: SubscriptionPlanType | null | undefined;
 }
 export type SubscriptionPriceRelationshipsTerritoryDataType = "territories";
 export interface SubscriptionPriceRelationshipsTerritoryData {
@@ -1352,7 +1369,7 @@ export interface SubscriptionPriceRelationshipsTerritoryData {
   id: string;
 }
 export interface SubscriptionPriceRelationshipsTerritory {
-  data?: SubscriptionPriceRelationshipsTerritoryData | undefined;
+  data?: SubscriptionPriceRelationshipsTerritoryData | null | undefined;
 }
 export type SubscriptionPriceRelationshipsSubscriptionPricePointDataType =
   "subscriptionPricePoints";
@@ -1361,7 +1378,7 @@ export interface SubscriptionPriceRelationshipsSubscriptionPricePointData {
   id: string;
 }
 export interface SubscriptionPriceRelationshipsSubscriptionPricePoint {
-  data?: SubscriptionPriceRelationshipsSubscriptionPricePointData | undefined;
+  data?: SubscriptionPriceRelationshipsSubscriptionPricePointData | null | undefined;
 }
 export type SubscriptionPriceRelationshipsAdditionalPriceTiersDataItemType =
   "subscriptionPriceTiers";
@@ -1372,30 +1389,30 @@ export interface SubscriptionPriceRelationshipsAdditionalPriceTiersDataItem {
 export type SubscriptionPriceRelationshipsAdditionalPriceTiersDataList =
   Array<SubscriptionPriceRelationshipsAdditionalPriceTiersDataItem>;
 export interface SubscriptionPriceRelationshipsAdditionalPriceTiers {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionPriceRelationshipsAdditionalPriceTiersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionPriceRelationshipsAdditionalPriceTiersDataList | null | undefined;
 }
 export interface SubscriptionPriceRelationships {
-  territory?: SubscriptionPriceRelationshipsTerritory | undefined;
-  subscriptionPricePoint?: SubscriptionPriceRelationshipsSubscriptionPricePoint | undefined;
-  additionalPriceTiers?: SubscriptionPriceRelationshipsAdditionalPriceTiers | undefined;
+  territory?: SubscriptionPriceRelationshipsTerritory | null | undefined;
+  subscriptionPricePoint?: SubscriptionPriceRelationshipsSubscriptionPricePoint | null | undefined;
+  additionalPriceTiers?: SubscriptionPriceRelationshipsAdditionalPriceTiers | null | undefined;
 }
 export interface SubscriptionPrice {
   type: SubscriptionPriceType;
   id: string;
-  attributes?: SubscriptionPriceAttributes | undefined;
-  relationships?: SubscriptionPriceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPriceAttributes | null | undefined;
+  relationships?: SubscriptionPriceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionPromotionalOfferType = "subscriptionPromotionalOffers";
 export interface SubscriptionPromotionalOfferAttributes {
-  duration?: SubscriptionOfferDuration | undefined;
-  name?: string | undefined;
-  numberOfPeriods?: number | undefined;
-  offerCode?: string | undefined;
-  offerMode?: SubscriptionOfferMode | undefined;
-  targetSubscriptionPlanType?: SubscriptionPlanType | undefined;
+  duration?: SubscriptionOfferDuration | null | undefined;
+  name?: string | null | undefined;
+  numberOfPeriods?: number | null | undefined;
+  offerCode?: string | null | undefined;
+  offerMode?: SubscriptionOfferMode | null | undefined;
+  targetSubscriptionPlanType?: SubscriptionPlanType | null | undefined;
 }
 export type SubscriptionPromotionalOfferRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionPromotionalOfferRelationshipsSubscriptionData {
@@ -1403,7 +1420,7 @@ export interface SubscriptionPromotionalOfferRelationshipsSubscriptionData {
   id: string;
 }
 export interface SubscriptionPromotionalOfferRelationshipsSubscription {
-  data?: SubscriptionPromotionalOfferRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionPromotionalOfferRelationshipsSubscriptionData | null | undefined;
 }
 export type SubscriptionPromotionalOfferRelationshipsPricesDataItemType =
   "subscriptionPromotionalOfferPrices";
@@ -1414,20 +1431,20 @@ export interface SubscriptionPromotionalOfferRelationshipsPricesDataItem {
 export type SubscriptionPromotionalOfferRelationshipsPricesDataList =
   Array<SubscriptionPromotionalOfferRelationshipsPricesDataItem>;
 export interface SubscriptionPromotionalOfferRelationshipsPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionPromotionalOfferRelationshipsPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionPromotionalOfferRelationshipsPricesDataList | null | undefined;
 }
 export interface SubscriptionPromotionalOfferRelationships {
-  subscription?: SubscriptionPromotionalOfferRelationshipsSubscription | undefined;
-  prices?: SubscriptionPromotionalOfferRelationshipsPrices | undefined;
+  subscription?: SubscriptionPromotionalOfferRelationshipsSubscription | null | undefined;
+  prices?: SubscriptionPromotionalOfferRelationshipsPrices | null | undefined;
 }
 export interface SubscriptionPromotionalOffer {
   type: SubscriptionPromotionalOfferType;
   id: string;
-  attributes?: SubscriptionPromotionalOfferAttributes | undefined;
-  relationships?: SubscriptionPromotionalOfferRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPromotionalOfferAttributes | null | undefined;
+  relationships?: SubscriptionPromotionalOfferRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionVersionType = "subscriptionVersions";
 export type SubscriptionVersionAttributesState =
@@ -1441,8 +1458,8 @@ export type SubscriptionVersionAttributesState =
   | "REJECTED"
   | "DEVELOPER_REJECTED";
 export interface SubscriptionVersionAttributes {
-  version?: number | undefined;
-  state?: SubscriptionVersionAttributesState | undefined;
+  version?: number | null | undefined;
+  state?: SubscriptionVersionAttributesState | null | undefined;
 }
 export type SubscriptionVersionRelationshipsSubscriptionDataType = "subscriptions";
 export interface SubscriptionVersionRelationshipsSubscriptionData {
@@ -1450,7 +1467,7 @@ export interface SubscriptionVersionRelationshipsSubscriptionData {
   id: string;
 }
 export interface SubscriptionVersionRelationshipsSubscription {
-  data?: SubscriptionVersionRelationshipsSubscriptionData | undefined;
+  data?: SubscriptionVersionRelationshipsSubscriptionData | null | undefined;
 }
 export type SubscriptionVersionRelationshipsImageDataType = "subscriptionImages";
 export interface SubscriptionVersionRelationshipsImageData {
@@ -1458,8 +1475,8 @@ export interface SubscriptionVersionRelationshipsImageData {
   id: string;
 }
 export interface SubscriptionVersionRelationshipsImage {
-  links?: RelationshipLinks | undefined;
-  data?: SubscriptionVersionRelationshipsImageData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: SubscriptionVersionRelationshipsImageData | null | undefined;
 }
 export type SubscriptionVersionRelationshipsImagesDataItemType = "subscriptionImages";
 export interface SubscriptionVersionRelationshipsImagesDataItem {
@@ -1469,9 +1486,9 @@ export interface SubscriptionVersionRelationshipsImagesDataItem {
 export type SubscriptionVersionRelationshipsImagesDataList =
   Array<SubscriptionVersionRelationshipsImagesDataItem>;
 export interface SubscriptionVersionRelationshipsImages {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionVersionRelationshipsImagesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionVersionRelationshipsImagesDataList | null | undefined;
 }
 export type SubscriptionVersionRelationshipsLocalizationsDataItemType = "subscriptionLocalizations";
 export interface SubscriptionVersionRelationshipsLocalizationsDataItem {
@@ -1481,44 +1498,44 @@ export interface SubscriptionVersionRelationshipsLocalizationsDataItem {
 export type SubscriptionVersionRelationshipsLocalizationsDataList =
   Array<SubscriptionVersionRelationshipsLocalizationsDataItem>;
 export interface SubscriptionVersionRelationshipsLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: SubscriptionVersionRelationshipsLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: SubscriptionVersionRelationshipsLocalizationsDataList | null | undefined;
 }
 export interface SubscriptionVersionRelationships {
-  subscription?: SubscriptionVersionRelationshipsSubscription | undefined;
-  image?: SubscriptionVersionRelationshipsImage | undefined;
-  images?: SubscriptionVersionRelationshipsImages | undefined;
-  localizations?: SubscriptionVersionRelationshipsLocalizations | undefined;
+  subscription?: SubscriptionVersionRelationshipsSubscription | null | undefined;
+  image?: SubscriptionVersionRelationshipsImage | null | undefined;
+  images?: SubscriptionVersionRelationshipsImages | null | undefined;
+  localizations?: SubscriptionVersionRelationshipsLocalizations | null | undefined;
 }
 export interface SubscriptionVersion {
   type: SubscriptionVersionType;
   id: string;
-  attributes?: SubscriptionVersionAttributes | undefined;
-  relationships?: SubscriptionVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionVersionAttributes | null | undefined;
+  relationships?: SubscriptionVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WinBackOfferType = "winBackOffers";
 export interface IntegerRange {
-  minimum?: number | undefined;
-  maximum?: number | undefined;
+  minimum?: number | null | undefined;
+  maximum?: number | null | undefined;
 }
 export type WinBackOfferAttributesPriority = "HIGH" | "NORMAL";
 export type WinBackOfferAttributesPromotionIntent = "NOT_PROMOTED" | "USE_AUTO_GENERATED_ASSETS";
 export interface WinBackOfferAttributes {
-  referenceName?: string | undefined;
-  offerId?: string | undefined;
-  duration?: SubscriptionOfferDuration | undefined;
-  offerMode?: SubscriptionOfferMode | undefined;
-  periodCount?: number | undefined;
-  customerEligibilityPaidSubscriptionDurationInMonths?: number | undefined;
-  customerEligibilityTimeSinceLastSubscribedInMonths?: IntegerRange | undefined;
-  customerEligibilityWaitBetweenOffersInMonths?: number | undefined;
-  startDate?: string | undefined;
-  endDate?: string | undefined;
-  priority?: WinBackOfferAttributesPriority | undefined;
-  promotionIntent?: WinBackOfferAttributesPromotionIntent | undefined;
-  targetSubscriptionPlanType?: SubscriptionPlanType | undefined;
+  referenceName?: string | null | undefined;
+  offerId?: string | null | undefined;
+  duration?: SubscriptionOfferDuration | null | undefined;
+  offerMode?: SubscriptionOfferMode | null | undefined;
+  periodCount?: number | null | undefined;
+  customerEligibilityPaidSubscriptionDurationInMonths?: number | null | undefined;
+  customerEligibilityTimeSinceLastSubscribedInMonths?: IntegerRange | null | undefined;
+  customerEligibilityWaitBetweenOffersInMonths?: number | null | undefined;
+  startDate?: string | null | undefined;
+  endDate?: string | null | undefined;
+  priority?: WinBackOfferAttributesPriority | null | undefined;
+  promotionIntent?: WinBackOfferAttributesPromotionIntent | null | undefined;
+  targetSubscriptionPlanType?: SubscriptionPlanType | null | undefined;
 }
 export type WinBackOfferRelationshipsPricesDataItemType = "winBackOfferPrices";
 export interface WinBackOfferRelationshipsPricesDataItem {
@@ -1528,19 +1545,19 @@ export interface WinBackOfferRelationshipsPricesDataItem {
 export type WinBackOfferRelationshipsPricesDataList =
   Array<WinBackOfferRelationshipsPricesDataItem>;
 export interface WinBackOfferRelationshipsPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: WinBackOfferRelationshipsPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: WinBackOfferRelationshipsPricesDataList | null | undefined;
 }
 export interface WinBackOfferRelationships {
-  prices?: WinBackOfferRelationshipsPrices | undefined;
+  prices?: WinBackOfferRelationshipsPrices | null | undefined;
 }
 export interface WinBackOffer {
   type: WinBackOfferType;
   id: string;
-  attributes?: WinBackOfferAttributes | undefined;
-  relationships?: WinBackOfferRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: WinBackOfferAttributes | null | undefined;
+  relationships?: WinBackOfferRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type SubscriptionsResponseIncludedItem =
   | PromotedPurchase
@@ -1562,9 +1579,9 @@ export type SubscriptionsResponseIncludedItem =
 export type SubscriptionsResponseIncludedList = Array<SubscriptionsResponseIncludedItem>;
 export interface SubscriptionsResponse {
   data: SubscriptionsResponseDataList;
-  included?: SubscriptionsResponseIncludedList | undefined;
+  included?: SubscriptionsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListRetentionMessageVersionLinkagesRequest {
   /** the id of the requested resource */
@@ -1584,7 +1601,7 @@ export type RetentionMessageVersionsLinkagesResponseDataList =
 export interface RetentionMessageVersionsLinkagesResponse {
   data: RetentionMessageVersionsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListRetentionMessageVersionsRequestFieldsRetentionMessageVersionsItem =
   | "state"
@@ -1687,13 +1704,13 @@ export type AppAssetLibraryPlacementState =
 export type StateDetail = AppMediaStateError;
 export type AppAssetLibraryPlacementAttributesStateDetailsList = Array<AppMediaStateError>;
 export interface AppAssetLibraryPlacementAttributes {
-  mediaType?: AppAssetLibraryMediaType | undefined;
-  placementType?: AppAssetLibraryPlacementType2 | undefined;
-  placementGroup?: string | undefined;
-  createdDate?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  state?: AppAssetLibraryPlacementState | undefined;
-  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | undefined;
+  mediaType?: AppAssetLibraryMediaType | null | undefined;
+  placementType?: AppAssetLibraryPlacementType2 | null | undefined;
+  placementGroup?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  state?: AppAssetLibraryPlacementState | null | undefined;
+  stateDetails?: AppAssetLibraryPlacementAttributesStateDetailsList | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -1702,7 +1719,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -1711,7 +1728,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -1720,7 +1740,10 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -1731,6 +1754,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionDataType =
@@ -1740,7 +1764,7 @@ export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementImageRelationshipsImageDataType = "appAssetLibraryImages";
 export interface AppAssetLibraryPlacementImageRelationshipsImageData {
@@ -1748,23 +1772,30 @@ export interface AppAssetLibraryPlacementImageRelationshipsImageData {
   id: string;
 }
 export interface AppAssetLibraryPlacementImageRelationshipsImage {
-  data?: AppAssetLibraryPlacementImageRelationshipsImageData | undefined;
+  data?: AppAssetLibraryPlacementImageRelationshipsImageData | null | undefined;
 }
 export interface AppAssetLibraryPlacementImageRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementImageRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementImageRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementImageRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementImageRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  image?: AppAssetLibraryPlacementImageRelationshipsImage | undefined;
+  image?: AppAssetLibraryPlacementImageRelationshipsImage | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationDataType =
   "appEventLocalizations";
@@ -1773,7 +1804,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationD
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalizationData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationDataType =
   "appStoreVersionLocalizations";
@@ -1782,7 +1813,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocali
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationDataType =
   "appCustomProductPageLocalizations";
@@ -1791,7 +1825,10 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageL
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization {
-  data?: AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData | undefined;
+  data?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalizationData
+    | null
+    | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationDataType =
   "appStoreVersionExperimentTreatmentLocalizations";
@@ -1802,6 +1839,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperi
 export interface AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization {
   data?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalizationData
+    | null
     | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionDataType =
@@ -1811,7 +1849,7 @@ export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersi
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion {
-  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export type AppAssetLibraryPlacementVideoRelationshipsVideoDataType = "appAssetLibraryVideos";
 export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
@@ -1819,23 +1857,30 @@ export interface AppAssetLibraryPlacementVideoRelationshipsVideoData {
   id: string;
 }
 export interface AppAssetLibraryPlacementVideoRelationshipsVideo {
-  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | undefined;
+  data?: AppAssetLibraryPlacementVideoRelationshipsVideoData | null | undefined;
 }
 export interface AppAssetLibraryPlacementVideoRelationships {
-  appEventLocalization?: AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization | undefined;
+  appEventLocalization?:
+    | AppAssetLibraryPlacementVideoRelationshipsAppEventLocalization
+    | null
+    | undefined;
   appStoreVersionLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionLocalization
+    | null
     | undefined;
   appCustomProductPageLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppCustomProductPageLocalization
+    | null
     | undefined;
   appStoreVersionExperimentTreatmentLocalization?:
     | AppAssetLibraryPlacementVideoRelationshipsAppStoreVersionExperimentTreatmentLocalization
+    | null
     | undefined;
   retentionMessageVersion?:
     | AppAssetLibraryPlacementVideoRelationshipsRetentionMessageVersion
+    | null
     | undefined;
-  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | undefined;
+  video?: AppAssetLibraryPlacementVideoRelationshipsVideo | null | undefined;
 }
 export type AppAssetLibraryPlacementRelationships =
   | AppAssetLibraryPlacementImageRelationships
@@ -1843,15 +1888,15 @@ export type AppAssetLibraryPlacementRelationships =
 export interface AppAssetLibraryPlacement {
   type: AppAssetLibraryPlacementType;
   id: string;
-  attributes?: AppAssetLibraryPlacementAttributes | undefined;
-  relationships?: AppAssetLibraryPlacementRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAssetLibraryPlacementAttributes | null | undefined;
+  relationships?: AppAssetLibraryPlacementRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RetentionMessageLocalizationType = "retentionMessageLocalizations";
 export interface RetentionMessageLocalizationAttributes {
-  locale?: string | undefined;
-  header?: string | undefined;
-  body?: string | undefined;
+  locale?: string | null | undefined;
+  header?: string | null | undefined;
+  body?: string | null | undefined;
 }
 export type RetentionMessageLocalizationRelationshipsRetentionMessageVersionDataType =
   "retentionMessageVersions";
@@ -1860,19 +1905,20 @@ export interface RetentionMessageLocalizationRelationshipsRetentionMessageVersio
   id: string;
 }
 export interface RetentionMessageLocalizationRelationshipsRetentionMessageVersion {
-  data?: RetentionMessageLocalizationRelationshipsRetentionMessageVersionData | undefined;
+  data?: RetentionMessageLocalizationRelationshipsRetentionMessageVersionData | null | undefined;
 }
 export interface RetentionMessageLocalizationRelationships {
   retentionMessageVersion?:
     | RetentionMessageLocalizationRelationshipsRetentionMessageVersion
+    | null
     | undefined;
 }
 export interface RetentionMessageLocalization {
   type: RetentionMessageLocalizationType;
   id: string;
-  attributes?: RetentionMessageLocalizationAttributes | undefined;
-  relationships?: RetentionMessageLocalizationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: RetentionMessageLocalizationAttributes | null | undefined;
+  relationships?: RetentionMessageLocalizationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type RetentionMessageVersionsResponseIncludedItem =
   | AppAssetLibraryPlacement
@@ -1882,9 +1928,9 @@ export type RetentionMessageVersionsResponseIncludedList =
   Array<RetentionMessageVersionsResponseIncludedItem>;
 export interface RetentionMessageVersionsResponse {
   data: RetentionMessageVersionsResponseDataList;
-  included?: RetentionMessageVersionsResponseIncludedList | undefined;
+  included?: RetentionMessageVersionsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type CreateRetentionMessageError = AppStoreConnectOpError;
 /** [POST /v1/retentionMessages](https://developer.apple.com/documentation/appstoreconnectapi/post-v1-retentionmessages) */
@@ -2098,14 +2144,14 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
+          referenceName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RetentionMessageAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          versions: S.optional(__S(49, __c3, 1)),
-          subscriptions: S.optional(__S(49, __c3, 1)),
+          versions: S.optional(S.NullOr(__S(49, __c3, 1))),
+          subscriptions: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "RetentionMessageRelationships" });
     case 2:
@@ -2113,9 +2159,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(16, __c1, 0)),
-          relationships: S.optional(__S(17, __c1, 1)),
-          links: S.optional(__S(50, __c3, 2)),
+          attributes: S.optional(S.NullOr(__S(16, __c1, 0))),
+          relationships: S.optional(S.NullOr(__S(17, __c1, 1))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "RetentionMessage" });
     case 3:
@@ -2130,7 +2176,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(18, __c1, 2),
-          included: S.optional(__S(19, __c1, 3)),
+          included: S.optional(S.NullOr(__S(19, __c1, 3))),
           links: __S(20, __c1, 4),
         }),
       ).annotate({ identifier: "RetentionMessageResponse" });
@@ -2148,9 +2194,9 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -2168,22 +2214,22 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(48, __c3, 0)),
-          meta: S.optional(__S(34, __c2, 2)),
-          data: S.optional(__S(35, __c2, 3)),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
+          data: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
       ).annotate({ identifier: "RetentionMessageRelationshipsVersions" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -2252,8 +2298,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -2265,7 +2311,7 @@ function __c9(j: number): any {
         S.Struct({
           data: __S(35, __c2, 3),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(34, __c2, 2)),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "RetentionMessageSubscriptionsLinkagesResponse" });
   }
@@ -2275,43 +2321,43 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          productId: S.optional(S.String),
-          familySharable: S.optional(S.Boolean),
-          state: S.optional(S.String),
-          subscriptionPeriod: S.optional(S.String),
-          reviewNote: S.optional(S.String),
-          groupLevel: S.optional(S.Number),
-          multiSeatStatus: S.optional(S.String),
-          marketSettings: S.optional(__S(96, __c6, 0)),
+          name: S.optional(S.NullOr(S.String)),
+          productId: S.optional(S.NullOr(S.String)),
+          familySharable: S.optional(S.NullOr(S.Boolean)),
+          state: S.optional(S.NullOr(S.String)),
+          subscriptionPeriod: S.optional(S.NullOr(S.String)),
+          reviewNote: S.optional(S.NullOr(S.String)),
+          groupLevel: S.optional(S.NullOr(S.Number)),
+          multiSeatStatus: S.optional(S.NullOr(S.String)),
+          marketSettings: S.optional(S.NullOr(__S(96, __c6, 0))),
         }),
       ).annotate({ identifier: "SubscriptionAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(48, __c3, 0)),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "SubscriptionRelationshipsPricePoints" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subscriptionLocalizations: S.optional(__S(49, __c3, 1)),
-          appStoreReviewScreenshot: S.optional(__S(177, __c11, 1)),
-          group: S.optional(__S(176, __c11, 0)),
-          introductoryOffers: S.optional(__S(49, __c3, 1)),
-          promotionalOffers: S.optional(__S(49, __c3, 1)),
-          offerCodes: S.optional(__S(49, __c3, 1)),
-          prices: S.optional(__S(49, __c3, 1)),
-          pricePoints: S.optional(__S(161, __c10, 1)),
-          promotedPurchase: S.optional(__S(177, __c11, 1)),
-          subscriptionAvailability: S.optional(__S(177, __c11, 1)),
-          winBackOffers: S.optional(__S(49, __c3, 1)),
-          images: S.optional(__S(49, __c3, 1)),
-          planAvailabilities: S.optional(__S(49, __c3, 1)),
-          versions: S.optional(__S(49, __c3, 1)),
-          retentionOffers: S.optional(__S(49, __c3, 1)),
-          retentionMessage: S.optional(__S(177, __c11, 1)),
-          retentionMessageOffers: S.optional(__S(49, __c3, 1)),
+          subscriptionLocalizations: S.optional(S.NullOr(__S(49, __c3, 1))),
+          appStoreReviewScreenshot: S.optional(S.NullOr(__S(177, __c11, 1))),
+          group: S.optional(S.NullOr(__S(176, __c11, 0))),
+          introductoryOffers: S.optional(S.NullOr(__S(49, __c3, 1))),
+          promotionalOffers: S.optional(S.NullOr(__S(49, __c3, 1))),
+          offerCodes: S.optional(S.NullOr(__S(49, __c3, 1))),
+          prices: S.optional(S.NullOr(__S(49, __c3, 1))),
+          pricePoints: S.optional(S.NullOr(__S(161, __c10, 1))),
+          promotedPurchase: S.optional(S.NullOr(__S(177, __c11, 1))),
+          subscriptionAvailability: S.optional(S.NullOr(__S(177, __c11, 1))),
+          winBackOffers: S.optional(S.NullOr(__S(49, __c3, 1))),
+          images: S.optional(S.NullOr(__S(49, __c3, 1))),
+          planAvailabilities: S.optional(S.NullOr(__S(49, __c3, 1))),
+          versions: S.optional(S.NullOr(__S(49, __c3, 1))),
+          retentionOffers: S.optional(S.NullOr(__S(49, __c3, 1))),
+          retentionMessage: S.optional(S.NullOr(__S(177, __c11, 1))),
+          retentionMessageOffers: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "SubscriptionRelationships" });
     case 3:
@@ -2319,9 +2365,9 @@ function __c10(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(160, __c10, 0)),
-          relationships: S.optional(__S(162, __c10, 2)),
-          links: S.optional(__S(50, __c3, 2)),
+          attributes: S.optional(S.NullOr(__S(160, __c10, 0))),
+          relationships: S.optional(S.NullOr(__S(162, __c10, 2))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "Subscription" });
     case 4:
@@ -2404,9 +2450,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(166, __c10, 6),
-          included: S.optional(__S(167, __c10, 7)),
+          included: S.optional(S.NullOr(__S(167, __c10, 7))),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(34, __c2, 2)),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionsResponse" });
   }
@@ -2416,14 +2462,14 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c2, 0)),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationshipsRetentionMessage" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(48, __c3, 0)),
-          data: S.optional(__S(32, __c2, 0)),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationshipsPlacement" });
   }
@@ -2451,15 +2497,15 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RetentionMessageVersionAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          retentionMessage: S.optional(__S(176, __c11, 0)),
-          localizations: S.optional(__S(49, __c3, 1)),
-          placement: S.optional(__S(177, __c11, 1)),
+          retentionMessage: S.optional(S.NullOr(__S(176, __c11, 0))),
+          localizations: S.optional(S.NullOr(__S(49, __c3, 1))),
+          placement: S.optional(S.NullOr(__S(177, __c11, 1))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionRelationships" });
     case 2:
@@ -2467,9 +2513,9 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(208, __c13, 0)),
-          relationships: S.optional(__S(209, __c13, 1)),
-          links: S.optional(__S(50, __c3, 2)),
+          attributes: S.optional(S.NullOr(__S(208, __c13, 0))),
+          relationships: S.optional(S.NullOr(__S(209, __c13, 1))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "RetentionMessageVersion" });
     case 3:
@@ -2502,9 +2548,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(212, __c13, 4),
-          included: S.optional(__S(213, __c13, 5)),
+          included: S.optional(S.NullOr(__S(213, __c13, 5))),
           links: __S(128, __c8, 0),
-          meta: S.optional(__S(34, __c2, 2)),
+          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "RetentionMessageVersionsResponse" });
   }

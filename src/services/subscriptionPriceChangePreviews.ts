@@ -82,22 +82,25 @@ export type SubscriptionPriceChangePreviewAttributesChangeResultsItemChangeType 
   | "MIXED_NOT_PRESERVABLE"
   | "NO_CHANGE";
 export interface SubscriptionPriceChangePreviewAttributesChangeResultsItem {
-  territoryId?: string | undefined;
-  changeType?: SubscriptionPriceChangePreviewAttributesChangeResultsItemChangeType | undefined;
+  territoryId?: string | null | undefined;
+  changeType?:
+    | SubscriptionPriceChangePreviewAttributesChangeResultsItemChangeType
+    | null
+    | undefined;
 }
 export type SubscriptionPriceChangePreviewAttributesChangeResultsList =
   Array<SubscriptionPriceChangePreviewAttributesChangeResultsItem>;
 export interface SubscriptionPriceChangePreviewAttributes {
-  changeResults?: SubscriptionPriceChangePreviewAttributesChangeResultsList | undefined;
+  changeResults?: SubscriptionPriceChangePreviewAttributesChangeResultsList | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface SubscriptionPriceChangePreview {
   type: SubscriptionPriceChangePreviewType;
   id: string;
-  attributes?: SubscriptionPriceChangePreviewAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPriceChangePreviewAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -195,8 +198,8 @@ function __c0(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          territoryId: S.optional(S.String),
-          changeType: S.optional(S.String),
+          territoryId: S.optional(S.NullOr(S.String)),
+          changeType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SubscriptionPriceChangePreviewAttributesChangeResultsItem" });
     case 11:
@@ -204,13 +207,13 @@ function __c0(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          changeResults: S.optional(__S(11, __c0, 11)),
+          changeResults: S.optional(S.NullOr(__S(11, __c0, 11))),
         }),
       ).annotate({ identifier: "SubscriptionPriceChangePreviewAttributes" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 14:
@@ -218,8 +221,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(12, __c0, 12)),
-          links: S.optional(__S(13, __c0, 13)),
+          attributes: S.optional(S.NullOr(__S(12, __c0, 12))),
+          links: S.optional(S.NullOr(__S(13, __c0, 13))),
         }),
       ).annotate({ identifier: "SubscriptionPriceChangePreview" });
     case 15:

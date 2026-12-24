@@ -309,16 +309,16 @@ export type TerritoryCode =
   | "ZMB"
   | "ZWE";
 export interface CustomerReviewAttributes {
-  rating?: number | undefined;
-  title?: string | undefined;
-  body?: string | undefined;
-  reviewerNickname?: string | undefined;
-  createdDate?: string | undefined;
-  territory?: TerritoryCode | undefined;
+  rating?: number | null | undefined;
+  title?: string | null | undefined;
+  body?: string | null | undefined;
+  reviewerNickname?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  territory?: TerritoryCode | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type CustomerReviewRelationshipsResponseDataType = "customerReviewResponses";
 export interface CustomerReviewRelationshipsResponseData {
@@ -326,8 +326,8 @@ export interface CustomerReviewRelationshipsResponseData {
   id: string;
 }
 export interface CustomerReviewRelationshipsResponse {
-  links?: RelationshipLinks | undefined;
-  data?: CustomerReviewRelationshipsResponseData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CustomerReviewRelationshipsResponseData | null | undefined;
 }
 export type CustomerReviewRelationshipsReviewTerritoryDataType = "territories";
 export interface CustomerReviewRelationshipsReviewTerritoryData {
@@ -335,28 +335,28 @@ export interface CustomerReviewRelationshipsReviewTerritoryData {
   id: string;
 }
 export interface CustomerReviewRelationshipsReviewTerritory {
-  data?: CustomerReviewRelationshipsReviewTerritoryData | undefined;
+  data?: CustomerReviewRelationshipsReviewTerritoryData | null | undefined;
 }
 export interface CustomerReviewRelationships {
-  response?: CustomerReviewRelationshipsResponse | undefined;
-  reviewTerritory?: CustomerReviewRelationshipsReviewTerritory | undefined;
+  response?: CustomerReviewRelationshipsResponse | null | undefined;
+  reviewTerritory?: CustomerReviewRelationshipsReviewTerritory | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface CustomerReview {
   type: CustomerReviewType;
   id: string;
-  attributes?: CustomerReviewAttributes | undefined;
-  relationships?: CustomerReviewRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CustomerReviewAttributes | null | undefined;
+  relationships?: CustomerReviewRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CustomerReviewResponseV1Type = "customerReviewResponses";
 export type CustomerReviewResponseV1AttributesState = "PUBLISHED" | "PENDING_PUBLISH";
 export interface CustomerReviewResponseV1Attributes {
-  responseBody?: string | undefined;
-  lastModifiedDate?: string | undefined;
-  state?: CustomerReviewResponseV1AttributesState | undefined;
+  responseBody?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
+  state?: CustomerReviewResponseV1AttributesState | null | undefined;
 }
 export type CustomerReviewResponseV1RelationshipsReviewDataType = "customerReviews";
 export interface CustomerReviewResponseV1RelationshipsReviewData {
@@ -364,27 +364,27 @@ export interface CustomerReviewResponseV1RelationshipsReviewData {
   id: string;
 }
 export interface CustomerReviewResponseV1RelationshipsReview {
-  data?: CustomerReviewResponseV1RelationshipsReviewData | undefined;
+  data?: CustomerReviewResponseV1RelationshipsReviewData | null | undefined;
 }
 export interface CustomerReviewResponseV1Relationships {
-  review?: CustomerReviewResponseV1RelationshipsReview | undefined;
+  review?: CustomerReviewResponseV1RelationshipsReview | null | undefined;
 }
 export interface CustomerReviewResponseV1 {
   type: CustomerReviewResponseV1Type;
   id: string;
-  attributes?: CustomerReviewResponseV1Attributes | undefined;
-  relationships?: CustomerReviewResponseV1Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CustomerReviewResponseV1Attributes | null | undefined;
+  relationships?: CustomerReviewResponseV1Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CustomerReviewResponseIncludedItem = CustomerReviewResponseV1 | Territory;
 export type CustomerReviewResponseIncludedList = Array<CustomerReviewResponseIncludedItem>;
@@ -393,7 +393,7 @@ export interface DocumentLinks {
 }
 export interface CustomerReviewResponse {
   data: CustomerReview;
-  included?: CustomerReviewResponseIncludedList | undefined;
+  included?: CustomerReviewResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetCustomerReviewResponseRequestFieldsCustomerReviewResponsesItem =
@@ -432,23 +432,23 @@ export interface GetCustomerReviewResponseRequest {
   /** comma-separated list of relationships to include */
   include?: GetCustomerReviewResponseRequestIncludeList | undefined;
 }
-export type CustomerReviewResponseV1ResponseIncludedList = Array<CustomerReview>;
-export interface CustomerReviewResponseV1Response {
-  data: CustomerReviewResponseV1;
-  included?: CustomerReviewResponseV1ResponseIncludedList | undefined;
+export type GetCustomerReviewResponseResponseIncludedList = Array<CustomerReview>;
+export interface GetCustomerReviewResponseResponse {
+  data: CustomerReviewResponseV1 | null;
+  included?: GetCustomerReviewResponseResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface GetCustomerReviewResponseLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type CustomerReviewResponseLinkageResponseDataType = "customerReviewResponses";
-export interface CustomerReviewResponseLinkageResponseData {
-  type: CustomerReviewResponseLinkageResponseDataType;
+export type GetCustomerReviewResponseLinkageResponseDataType = "customerReviewResponses";
+export interface GetCustomerReviewResponseLinkageResponseData {
+  type: GetCustomerReviewResponseLinkageResponseDataType;
   id: string;
 }
-export interface CustomerReviewResponseLinkageResponse {
-  data: CustomerReviewResponseLinkageResponseData;
+export interface GetCustomerReviewResponseLinkageResponse {
+  data: GetCustomerReviewResponseLinkageResponseData | null;
   links: DocumentLinks;
 }
 export type GetCustomerReviewError = AppStoreConnectOpError;
@@ -473,12 +473,12 @@ export type GetCustomerReviewResponseError = AppStoreConnectOpError;
 /** [GET /v1/customerReviews/{id}/response](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-customerreviews-_id_-response) */
 export const getCustomerReviewResponse: API.OperationMethod<
   GetCustomerReviewResponseRequest,
-  CustomerReviewResponseV1Response,
+  GetCustomerReviewResponseResponse,
   GetCustomerReviewResponseError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(27, __c3, 3) as any as S.Schema<GetCustomerReviewResponseRequest>,
-  output: __S(29, __c3, 5) as any as S.Schema<CustomerReviewResponseV1Response>,
+  output: __S(29, __c3, 5) as any as S.Schema<GetCustomerReviewResponseResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -491,12 +491,12 @@ export type GetCustomerReviewResponseLinkageError = AppStoreConnectOpError;
 /** [GET /v1/customerReviews/{id}/relationships/response](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-customerreviews-_id_-relationships-response) */
 export const getCustomerReviewResponseLinkage: API.OperationMethod<
   GetCustomerReviewResponseLinkageRequest,
-  CustomerReviewResponseLinkageResponse,
+  GetCustomerReviewResponseLinkageResponse,
   GetCustomerReviewResponseLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetCustomerReviewResponseLinkageRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<CustomerReviewResponseLinkageResponse>,
+  output: __S(33, __c4, 1) as any as S.Schema<GetCustomerReviewResponseLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -528,7 +528,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(15, __c1, 7),
-          included: S.optional(__S(1, __c0, 1)),
+          included: S.optional(S.NullOr(__S(1, __c0, 1))),
           links: __S(17, __c2, 1),
         }),
       ).annotate({ identifier: "CustomerReviewResponse" });
@@ -541,45 +541,45 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          rating: S.optional(S.Number),
-          title: S.optional(S.String),
-          body: S.optional(S.String),
-          reviewerNickname: S.optional(S.String),
-          createdDate: S.optional(S.String),
-          territory: S.optional(S.String),
+          rating: S.optional(S.NullOr(S.Number)),
+          title: S.optional(S.NullOr(S.String)),
+          body: S.optional(S.NullOr(S.String)),
+          reviewerNickname: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          territory: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CustomerReviewAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(10, __c1, 2)),
-          data: S.optional(__S(16, __c2, 0)),
+          links: S.optional(S.NullOr(__S(10, __c1, 2))),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationshipsResponse" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c2, 0)),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationshipsReviewTerritory" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          response: S.optional(__S(11, __c1, 3)),
-          reviewTerritory: S.optional(__S(12, __c1, 4)),
+          response: S.optional(S.NullOr(__S(11, __c1, 3))),
+          reviewTerritory: S.optional(S.NullOr(__S(12, __c1, 4))),
         }),
       ).annotate({ identifier: "CustomerReviewRelationships" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 7:
@@ -587,9 +587,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(9, __c1, 1)),
-          relationships: S.optional(__S(13, __c1, 5)),
-          links: S.optional(__S(14, __c1, 6)),
+          attributes: S.optional(S.NullOr(__S(9, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(13, __c1, 5))),
+          links: S.optional(S.NullOr(__S(14, __c1, 6))),
         }),
       ).annotate({ identifier: "CustomerReview" });
   }
@@ -616,15 +616,15 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          responseBody: S.optional(S.String),
-          lastModifiedDate: S.optional(S.String),
-          state: S.optional(S.String),
+          responseBody: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1Attributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          review: S.optional(__S(12, __c1, 4)),
+          review: S.optional(S.NullOr(__S(12, __c1, 4))),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1Relationships" });
     case 2:
@@ -632,9 +632,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(24, __c3, 0)),
-          relationships: S.optional(__S(25, __c3, 1)),
-          links: S.optional(__S(14, __c1, 6)),
+          attributes: S.optional(S.NullOr(__S(24, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(25, __c3, 1))),
+          links: S.optional(S.NullOr(__S(14, __c1, 6))),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1" });
     case 3:
@@ -655,11 +655,11 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(26, __c3, 2),
-          included: S.optional(__S(28, __c3, 4)),
+          data: S.NullOr(__S(26, __c3, 2)),
+          included: S.optional(S.NullOr(__S(28, __c3, 4))),
           links: __S(17, __c2, 1),
         }),
-      ).annotate({ identifier: "CustomerReviewResponseV1Response" });
+      ).annotate({ identifier: "GetCustomerReviewResponseResponse" });
   }
 }
 function __c4(j: number): any {
@@ -679,10 +679,10 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(16, __c2, 0),
+          data: S.NullOr(__S(16, __c2, 0)),
           links: __S(17, __c2, 1),
         }),
-      ).annotate({ identifier: "CustomerReviewResponseLinkageResponse" });
+      ).annotate({ identifier: "GetCustomerReviewResponseLinkageResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

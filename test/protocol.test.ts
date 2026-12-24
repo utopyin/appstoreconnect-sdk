@@ -1,10 +1,12 @@
 import { expect, test } from "bun:test";
+import * as ResponseValidation from "@distilled.cloud/core/response-validation";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import * as AppStoreConnect from "../src/index.ts";
 import * as Apps from "../src/services/apps.ts";
 import * as BetaGroups from "../src/services/betaGroups.ts";
+import * as Builds from "../src/services/builds.ts";
 import * as SalesReports from "../src/services/salesReports.ts";
 import * as Webhooks from "../src/services/webhooks.ts";
 import { failure, serve } from "./server.ts";
@@ -180,4 +182,21 @@ test("an identifier cannot address another resource", async () => {
   );
   expect(error._tag).toBe("InvalidInput");
   expect(server.requests).toHaveLength(0);
+});
+
+test("accepts a null attribute, and a related resource that does not exist", async () => {
+  await using server = await serve((_, url) =>
+    Response.json({
+      data: url.pathname.endsWith("/betaAppReviewSubmission")
+        ? null
+        : { type: "builds", id: "1", attributes: { version: "7", usesNonExemptEncryption: null } },
+      links: { self: url.href },
+    }),
+  );
+  const [build, submission] = await Effect.all([
+    Builds.getBuild({ id: "1" }),
+    Builds.getBuildBetaAppReviewSubmission({ id: "1" }),
+  ]).pipe(Effect.provide([server.layer, ResponseValidation.strict]), Effect.runPromise);
+  expect(build.data.attributes?.usesNonExemptEncryption).toBeNull();
+  expect(submission.data).toBeNull();
 });

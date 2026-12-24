@@ -62,67 +62,67 @@ export interface CreateBackgroundAssetUploadFileRequest {
 }
 export type BackgroundAssetUploadFileType = "backgroundAssetUploadFiles";
 export interface AppMediaStateError {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type AppMediaAssetStateErrorsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateWarningsList = Array<AppMediaStateError>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export type BackgroundAssetUploadFileAttributesAssetType = "ASSET" | "MANIFEST";
 export type ChecksumAlgorithm = "MD5" | "SHA_256";
 export interface ChecksumsFile {
-  hash?: string | undefined;
-  algorithm?: ChecksumAlgorithm | (string & {}) | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumAlgorithm | (string & {}) | null | undefined;
 }
 export type ChecksumsCompositeAlgorithm = "MD5";
 export interface ChecksumsComposite {
-  hash?: string | undefined;
-  algorithm?: ChecksumsCompositeAlgorithm | (string & {}) | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumsCompositeAlgorithm | (string & {}) | null | undefined;
 }
 export interface Checksums {
-  file?: ChecksumsFile | undefined;
-  composite?: ChecksumsComposite | undefined;
+  file?: ChecksumsFile | null | undefined;
+  composite?: ChecksumsComposite | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type DeliveryFileUploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface DeliveryFileUploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: DeliveryFileUploadOperationRequestHeadersList | undefined;
-  expiration?: string | undefined;
-  partNumber?: number | undefined;
-  entityTag?: string | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: DeliveryFileUploadOperationRequestHeadersList | null | undefined;
+  expiration?: string | null | undefined;
+  partNumber?: number | null | undefined;
+  entityTag?: string | null | undefined;
 }
 export type BackgroundAssetUploadFileAttributesUploadOperationsList =
   Array<DeliveryFileUploadOperation>;
 export interface BackgroundAssetUploadFileAttributes {
-  assetDeliveryState?: AppMediaAssetState | undefined;
-  assetToken?: string | undefined;
-  assetType?: BackgroundAssetUploadFileAttributesAssetType | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  sourceFileChecksum?: string | undefined;
-  sourceFileChecksums?: Checksums | undefined;
-  uploadOperations?: BackgroundAssetUploadFileAttributesUploadOperationsList | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
+  assetToken?: string | null | undefined;
+  assetType?: BackgroundAssetUploadFileAttributesAssetType | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  sourceFileChecksum?: string | null | undefined;
+  sourceFileChecksums?: Checksums | null | undefined;
+  uploadOperations?: BackgroundAssetUploadFileAttributesUploadOperationsList | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BackgroundAssetUploadFile {
   type: BackgroundAssetUploadFileType;
   id: string;
-  attributes?: BackgroundAssetUploadFileAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BackgroundAssetUploadFileAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -277,8 +277,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 1:
@@ -286,30 +286,30 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(17, __c1, 1)),
-          warnings: S.optional(__S(17, __c1, 1)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(17, __c1, 1))),
+          warnings: S.optional(S.NullOr(__S(17, __c1, 1))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hash: S.optional(S.String),
-          algorithm: S.optional(S.String),
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ChecksumsFile" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          file: S.optional(__S(19, __c1, 3)),
-          composite: S.optional(__S(19, __c1, 3)),
+          file: S.optional(S.NullOr(__S(19, __c1, 3))),
+          composite: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "Checksums" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 6:
@@ -317,14 +317,14 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(22, __c1, 6)),
-          expiration: S.optional(S.String),
-          partNumber: S.optional(S.Number),
-          entityTag: S.optional(S.String),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(22, __c1, 6))),
+          expiration: S.optional(S.NullOr(S.String)),
+          partNumber: S.optional(S.NullOr(S.Number)),
+          entityTag: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DeliveryFileUploadOperation" });
     case 8:
@@ -332,20 +332,20 @@ function __c1(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          assetDeliveryState: S.optional(__S(18, __c1, 2)),
-          assetToken: S.optional(S.String),
-          assetType: S.optional(S.String),
-          fileName: S.optional(S.String),
-          fileSize: S.optional(S.Number),
-          sourceFileChecksum: S.optional(S.String),
-          sourceFileChecksums: S.optional(__S(20, __c1, 4)),
-          uploadOperations: S.optional(__S(24, __c1, 8)),
+          assetDeliveryState: S.optional(S.NullOr(__S(18, __c1, 2))),
+          assetToken: S.optional(S.NullOr(S.String)),
+          assetType: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          sourceFileChecksum: S.optional(S.NullOr(S.String)),
+          sourceFileChecksums: S.optional(S.NullOr(__S(20, __c1, 4))),
+          uploadOperations: S.optional(S.NullOr(__S(24, __c1, 8))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFileAttributes" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 11:
@@ -353,8 +353,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(25, __c1, 9)),
-          links: S.optional(__S(26, __c1, 10)),
+          attributes: S.optional(S.NullOr(__S(25, __c1, 9))),
+          links: S.optional(S.NullOr(__S(26, __c1, 10))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFile" });
     case 12:

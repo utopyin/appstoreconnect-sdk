@@ -96,16 +96,16 @@ export interface CreateAppAvailabilityV2Request {
 }
 export type AppAvailabilityV2Type = "appAvailabilities";
 export interface AppAvailabilityV2Attributes {
-  availableInNewTerritories?: boolean | undefined;
+  availableInNewTerritories?: boolean | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -119,22 +119,25 @@ export interface AppAvailabilityV2RelationshipsTerritoryAvailabilitiesDataItem {
 export type AppAvailabilityV2RelationshipsTerritoryAvailabilitiesDataList =
   Array<AppAvailabilityV2RelationshipsTerritoryAvailabilitiesDataItem>;
 export interface AppAvailabilityV2RelationshipsTerritoryAvailabilities {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: AppAvailabilityV2RelationshipsTerritoryAvailabilitiesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: AppAvailabilityV2RelationshipsTerritoryAvailabilitiesDataList | null | undefined;
 }
 export interface AppAvailabilityV2Relationships {
-  territoryAvailabilities?: AppAvailabilityV2RelationshipsTerritoryAvailabilities | undefined;
+  territoryAvailabilities?:
+    | AppAvailabilityV2RelationshipsTerritoryAvailabilities
+    | null
+    | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppAvailabilityV2 {
   type: AppAvailabilityV2Type;
   id: string;
-  attributes?: AppAvailabilityV2Attributes | undefined;
-  relationships?: AppAvailabilityV2Relationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppAvailabilityV2Attributes | null | undefined;
+  relationships?: AppAvailabilityV2Relationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryAvailabilityType = "territoryAvailabilities";
 export type TerritoryAvailabilityAttributesContentStatusesItem =
@@ -189,11 +192,11 @@ export type TerritoryAvailabilityAttributesContentStatusesItem =
 export type TerritoryAvailabilityAttributesContentStatusesList =
   Array<TerritoryAvailabilityAttributesContentStatusesItem>;
 export interface TerritoryAvailabilityAttributes {
-  available?: boolean | undefined;
-  releaseDate?: string | undefined;
-  preOrderEnabled?: boolean | undefined;
-  preOrderPublishDate?: string | undefined;
-  contentStatuses?: TerritoryAvailabilityAttributesContentStatusesList | undefined;
+  available?: boolean | null | undefined;
+  releaseDate?: string | null | undefined;
+  preOrderEnabled?: boolean | null | undefined;
+  preOrderPublishDate?: string | null | undefined;
+  contentStatuses?: TerritoryAvailabilityAttributesContentStatusesList | null | undefined;
 }
 export type TerritoryAvailabilityRelationshipsTerritoryDataType = "territories";
 export interface TerritoryAvailabilityRelationshipsTerritoryData {
@@ -201,17 +204,17 @@ export interface TerritoryAvailabilityRelationshipsTerritoryData {
   id: string;
 }
 export interface TerritoryAvailabilityRelationshipsTerritory {
-  data?: TerritoryAvailabilityRelationshipsTerritoryData | undefined;
+  data?: TerritoryAvailabilityRelationshipsTerritoryData | null | undefined;
 }
 export interface TerritoryAvailabilityRelationships {
-  territory?: TerritoryAvailabilityRelationshipsTerritory | undefined;
+  territory?: TerritoryAvailabilityRelationshipsTerritory | null | undefined;
 }
 export interface TerritoryAvailability {
   type: TerritoryAvailabilityType;
   id: string;
-  attributes?: TerritoryAvailabilityAttributes | undefined;
-  relationships?: TerritoryAvailabilityRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAvailabilityAttributes | null | undefined;
+  relationships?: TerritoryAvailabilityRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type AppAvailabilityV2ResponseIncludedList = Array<TerritoryAvailability>;
 export interface DocumentLinks {
@@ -219,7 +222,7 @@ export interface DocumentLinks {
 }
 export interface AppAvailabilityV2Response {
   data: AppAvailabilityV2;
-  included?: AppAvailabilityV2ResponseIncludedList | undefined;
+  included?: AppAvailabilityV2ResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetAppAvailabilityV2RequestFieldsAppAvailabilitiesItem =
@@ -297,25 +300,25 @@ export interface ListAppAvailabilityV2TerritoryAvailabilitiesRequest {
 export type TerritoryAvailabilitiesResponseDataList = Array<TerritoryAvailability>;
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryAvailabilitiesResponseIncludedList = Array<Territory>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface TerritoryAvailabilitiesResponse {
   data: TerritoryAvailabilitiesResponseDataList;
-  included?: TerritoryAvailabilitiesResponseIncludedList | undefined;
+  included?: TerritoryAvailabilitiesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListAppAvailabilityV2TerritoryAvailabilityLinkagesRequest {
   /** the id of the requested resource */
@@ -336,7 +339,7 @@ export type AppAvailabilityV2TerritoryAvailabilitiesLinkagesResponseDataList =
 export interface AppAvailabilityV2TerritoryAvailabilitiesLinkagesResponse {
   data: AppAvailabilityV2TerritoryAvailabilitiesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type CreateAppAvailabilityV2Error = AppStoreConnectOpError;
 /** [POST /v2/appAvailabilities](https://developer.apple.com/documentation/appstoreconnectapi/post-v2-appavailabilities) */
@@ -346,7 +349,7 @@ export const createAppAvailabilityV2: API.OperationMethod<
   CreateAppAvailabilityV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c0, 8) as any as S.Schema<CreateAppAvailabilityV2Request>,
+  input: __S(10, __c0, 10) as any as S.Schema<CreateAppAvailabilityV2Request>,
   output: __S(22, __c1, 6) as any as S.Schema<AppAvailabilityV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -489,19 +492,31 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.optional(S.String),
-          attributes: S.optional(__S(5, __c0, 5)),
-          relationships: S.optional(__S(33, __c2, 1)),
+          data: S.optional(__S(48, __c3, 0)),
         }),
-      ).annotate({ identifier: "TerritoryAvailabilityInlineCreate" });
+      ).annotate({ identifier: "TerritoryAvailabilityInlineCreateRelationshipsTerritory" });
     case 7:
-      return S.Array(__S(6, __c0, 6));
+      return S.suspend(() =>
+        S.Struct({
+          territory: S.optional(__S(6, __c0, 6)),
+        }),
+      ).annotate({ identifier: "TerritoryAvailabilityInlineCreateRelationships" });
     case 8:
       return S.suspend(() =>
         S.Struct({
+          type: S.String,
+          id: S.optional(S.String),
+          attributes: S.optional(__S(5, __c0, 5)),
+          relationships: S.optional(__S(7, __c0, 7)),
+        }),
+      ).annotate({ identifier: "TerritoryAvailabilityInlineCreate" });
+    case 9:
+      return S.Array(__S(8, __c0, 8));
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(4, __c0, 4),
-          included: S.optional(__S(7, __c0, 7)),
+          included: S.optional(__S(9, __c0, 9)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/appAvailabilities", code: 200 })),
       ).annotate({ identifier: "CreateAppAvailabilityV2Request" });
   }
@@ -511,28 +526,28 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          availableInNewTerritories: S.optional(S.Boolean),
+          availableInNewTerritories: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "AppAvailabilityV2Attributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(17, __c1, 1)),
-          meta: S.optional(__S(50, __c3, 2)),
-          data: S.optional(__S(64, __c4, 0)),
+          links: S.optional(S.NullOr(__S(17, __c1, 1))),
+          meta: S.optional(S.NullOr(__S(50, __c3, 2))),
+          data: S.optional(S.NullOr(__S(64, __c4, 0))),
         }),
       ).annotate({ identifier: "AppAvailabilityV2RelationshipsTerritoryAvailabilities" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          territoryAvailabilities: S.optional(__S(18, __c1, 2)),
+          territoryAvailabilities: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "AppAvailabilityV2Relationships" });
     case 4:
@@ -540,9 +555,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(16, __c1, 0)),
-          relationships: S.optional(__S(19, __c1, 3)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(16, __c1, 0))),
+          relationships: S.optional(S.NullOr(__S(19, __c1, 3))),
+          links: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "AppAvailabilityV2" });
     case 5:
@@ -555,7 +570,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(20, __c1, 4),
-          included: S.optional(__S(38, __c2, 6)),
+          included: S.optional(S.NullOr(__S(38, __c2, 6))),
           links: __S(21, __c1, 5),
         }),
       ).annotate({ identifier: "AppAvailabilityV2Response" });
@@ -566,41 +581,41 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(48, __c3, 0)),
+          self: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "TerritoryAvailabilityInlineCreateRelationshipsTerritory" });
+      ).annotate({ identifier: "ResourceLinks" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          territory: S.optional(__S(32, __c2, 0)),
-        }),
-      ).annotate({ identifier: "TerritoryAvailabilityInlineCreateRelationships" });
+      return S.Array(S.String);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          available: S.optional(S.NullOr(S.Boolean)),
+          releaseDate: S.optional(S.NullOr(S.String)),
+          preOrderEnabled: S.optional(S.NullOr(S.Boolean)),
+          preOrderPublishDate: S.optional(S.NullOr(S.String)),
+          contentStatuses: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
-      ).annotate({ identifier: "ResourceLinks" });
+      ).annotate({ identifier: "TerritoryAvailabilityAttributes" });
     case 3:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          data: S.optional(S.NullOr(__S(48, __c3, 0))),
+        }),
+      ).annotate({ identifier: "TerritoryAvailabilityRelationshipsTerritory" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          available: S.optional(S.Boolean),
-          releaseDate: S.optional(S.String),
-          preOrderEnabled: S.optional(S.Boolean),
-          preOrderPublishDate: S.optional(S.String),
-          contentStatuses: S.optional(__S(35, __c2, 3)),
+          territory: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
-      ).annotate({ identifier: "TerritoryAvailabilityAttributes" });
+      ).annotate({ identifier: "TerritoryAvailabilityRelationships" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(36, __c2, 4)),
-          relationships: S.optional(__S(33, __c2, 1)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(34, __c2, 2))),
+          relationships: S.optional(S.NullOr(__S(36, __c2, 4))),
+          links: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "TerritoryAvailability" });
     case 6:
@@ -619,9 +634,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -645,12 +660,12 @@ function __c5(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appAvailabilities]": S.optional(
-            __S(35, __c2, 3).pipe(T.Query(), T.CommaDelimited()),
+            __S(33, __c2, 1).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[territoryAvailabilities]": S.optional(
-            __S(35, __c2, 3).pipe(T.Query(), T.CommaDelimited()),
+            __S(33, __c2, 1).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(35, __c2, 3).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(33, __c2, 1).pipe(T.Query(), T.CommaDelimited())),
           "limit[territoryAvailabilities]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/appAvailabilities/{id}", code: 200 })),
       ).annotate({ identifier: "GetAppAvailabilityV2Request" });
@@ -663,11 +678,11 @@ function __c6(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[territoryAvailabilities]": S.optional(
-            __S(35, __c2, 3).pipe(T.Query(), T.CommaDelimited()),
+            __S(33, __c2, 1).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(35, __c2, 3).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(33, __c2, 1).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(35, __c2, 3).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(33, __c2, 1).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -680,7 +695,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currency: S.optional(S.String),
+          currency: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "TerritoryAttributes" });
     case 2:
@@ -688,8 +703,8 @@ function __c6(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(97, __c6, 1)),
-          links: S.optional(__S(34, __c2, 2)),
+          attributes: S.optional(S.NullOr(__S(97, __c6, 1))),
+          links: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "Territory" });
     case 3:
@@ -698,9 +713,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(38, __c2, 6),
-          included: S.optional(__S(99, __c6, 3)),
+          included: S.optional(S.NullOr(__S(99, __c6, 3))),
           links: __S(112, __c7, 0),
-          meta: S.optional(__S(50, __c3, 2)),
+          meta: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "TerritoryAvailabilitiesResponse" });
   }
@@ -711,8 +726,8 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -738,7 +753,7 @@ function __c8(j: number): any {
         S.Struct({
           data: __S(64, __c4, 0),
           links: __S(112, __c7, 0),
-          meta: S.optional(__S(50, __c3, 2)),
+          meta: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "AppAvailabilityV2TerritoryAvailabilitiesLinkagesResponse" });
   }

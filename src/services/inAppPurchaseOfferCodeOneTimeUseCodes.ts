@@ -64,18 +64,18 @@ export interface CreateInAppPurchaseOfferCodeOneTimeUseCodeRequest {
 }
 export type InAppPurchaseOfferCodeOneTimeUseCodeType = "inAppPurchaseOfferCodeOneTimeUseCodes";
 export interface InAppPurchaseOfferCodeOneTimeUseCodeAttributes {
-  numberOfCodes?: number | undefined;
-  createdDate?: string | undefined;
-  expirationDate?: string | undefined;
-  active?: boolean | undefined;
-  environment?: OfferCodeEnvironment | undefined;
+  numberOfCodes?: number | null | undefined;
+  createdDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  active?: boolean | null | undefined;
+  environment?: OfferCodeEnvironment | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsValues {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActorDataType = "actors";
 export interface InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActorData {
@@ -83,7 +83,7 @@ export interface InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActor
   id: string;
 }
 export interface InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActor {
-  data?: InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActorData | undefined;
+  data?: InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActorData | null | undefined;
 }
 export type InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsDeactivatedByActorDataType = "actors";
 export interface InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsDeactivatedByActorData {
@@ -91,39 +91,43 @@ export interface InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsDeactivatedByA
   id: string;
 }
 export interface InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsDeactivatedByActor {
-  data?: InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsDeactivatedByActorData | undefined;
+  data?: InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsDeactivatedByActorData | null | undefined;
 }
 export interface InAppPurchaseOfferCodeOneTimeUseCodeRelationships {
-  values?: InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsValues | undefined;
-  createdByActor?: InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActor | undefined;
+  values?: InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsValues | null | undefined;
+  createdByActor?:
+    | InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActor
+    | null
+    | undefined;
   deactivatedByActor?:
     | InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsDeactivatedByActor
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface InAppPurchaseOfferCodeOneTimeUseCode {
   type: InAppPurchaseOfferCodeOneTimeUseCodeType;
   id: string;
-  attributes?: InAppPurchaseOfferCodeOneTimeUseCodeAttributes | undefined;
-  relationships?: InAppPurchaseOfferCodeOneTimeUseCodeRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: InAppPurchaseOfferCodeOneTimeUseCodeAttributes | null | undefined;
+  relationships?: InAppPurchaseOfferCodeOneTimeUseCodeRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ActorType = "actors";
 export type ActorAttributesActorType = "USER" | "API_KEY" | "XCODE_CLOUD" | "APPLE";
 export interface ActorAttributes {
-  actorType?: ActorAttributesActorType | undefined;
-  userFirstName?: string | undefined;
-  userLastName?: string | undefined;
-  userEmail?: string | undefined;
-  apiKeyId?: string | undefined;
+  actorType?: ActorAttributesActorType | null | undefined;
+  userFirstName?: string | null | undefined;
+  userLastName?: string | null | undefined;
+  userEmail?: string | null | undefined;
+  apiKeyId?: string | null | undefined;
 }
 export interface Actor {
   type: ActorType;
   id: string;
-  attributes?: ActorAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ActorAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchaseOfferCodeOneTimeUseCodeResponseIncludedList = Array<Actor>;
 export interface DocumentLinks {
@@ -131,7 +135,7 @@ export interface DocumentLinks {
 }
 export interface InAppPurchaseOfferCodeOneTimeUseCodeResponse {
   data: InAppPurchaseOfferCodeOneTimeUseCode;
-  included?: InAppPurchaseOfferCodeOneTimeUseCodeResponseIncludedList | undefined;
+  included?: InAppPurchaseOfferCodeOneTimeUseCodeResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type GetInAppPurchaseOfferCodeOneTimeUseCodeRequestFieldsInAppPurchaseOfferCodeOneTimeUseCodesItem =
@@ -335,44 +339,44 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          numberOfCodes: S.optional(S.Number),
-          createdDate: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          active: S.optional(S.Boolean),
-          environment: S.optional(S.String),
+          numberOfCodes: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          expirationDate: S.optional(S.NullOr(S.String)),
+          active: S.optional(S.NullOr(S.Boolean)),
+          environment: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(18, __c1, 2)),
+          links: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsValues" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(16, __c1, 0)),
+          data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeRelationshipsCreatedByActor" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(19, __c1, 3)),
-          createdByActor: S.optional(__S(20, __c1, 4)),
-          deactivatedByActor: S.optional(__S(20, __c1, 4)),
+          values: S.optional(S.NullOr(__S(19, __c1, 3))),
+          createdByActor: S.optional(S.NullOr(__S(20, __c1, 4))),
+          deactivatedByActor: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeRelationships" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 7:
@@ -380,19 +384,19 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(17, __c1, 1)),
-          relationships: S.optional(__S(21, __c1, 5)),
-          links: S.optional(__S(22, __c1, 6)),
+          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
+          links: S.optional(S.NullOr(__S(22, __c1, 6))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCode" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          actorType: S.optional(S.String),
-          userFirstName: S.optional(S.String),
-          userLastName: S.optional(S.String),
-          userEmail: S.optional(S.String),
-          apiKeyId: S.optional(S.String),
+          actorType: S.optional(S.NullOr(S.String)),
+          userFirstName: S.optional(S.NullOr(S.String)),
+          userLastName: S.optional(S.NullOr(S.String)),
+          userEmail: S.optional(S.NullOr(S.String)),
+          apiKeyId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ActorAttributes" });
     case 9:
@@ -400,8 +404,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(24, __c1, 8)),
-          links: S.optional(__S(22, __c1, 6)),
+          attributes: S.optional(S.NullOr(__S(24, __c1, 8))),
+          links: S.optional(S.NullOr(__S(22, __c1, 6))),
         }),
       ).annotate({ identifier: "Actor" });
     case 10:
@@ -416,7 +420,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(23, __c1, 7),
-          included: S.optional(__S(26, __c1, 10)),
+          included: S.optional(S.NullOr(__S(26, __c1, 10))),
           links: __S(27, __c1, 11),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCodeOneTimeUseCodeResponse" });

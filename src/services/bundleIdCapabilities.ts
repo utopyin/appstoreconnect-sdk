@@ -74,23 +74,23 @@ export type CapabilityOptionKey =
   | "PROTECTED_UNTIL_FIRST_USER_AUTH"
   | "PRIMARY_APP_CONSENT";
 export interface CapabilityOption {
-  key?: CapabilityOptionKey | (string & {}) | undefined;
-  name?: string | undefined;
-  description?: string | undefined;
-  enabledByDefault?: boolean | undefined;
-  enabled?: boolean | undefined;
-  supportsWildcard?: boolean | undefined;
+  key?: CapabilityOptionKey | (string & {}) | null | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
+  enabledByDefault?: boolean | null | undefined;
+  enabled?: boolean | null | undefined;
+  supportsWildcard?: boolean | null | undefined;
 }
 export type CapabilitySettingOptionsList = Array<CapabilityOption>;
 export interface CapabilitySetting {
-  key?: CapabilitySettingKey | (string & {}) | undefined;
-  name?: string | undefined;
-  description?: string | undefined;
-  enabledByDefault?: boolean | undefined;
-  visible?: boolean | undefined;
-  allowedInstances?: CapabilitySettingAllowedInstances | (string & {}) | undefined;
-  minInstances?: number | undefined;
-  options?: CapabilitySettingOptionsList | undefined;
+  key?: CapabilitySettingKey | (string & {}) | null | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
+  enabledByDefault?: boolean | null | undefined;
+  visible?: boolean | null | undefined;
+  allowedInstances?: CapabilitySettingAllowedInstances | (string & {}) | null | undefined;
+  minInstances?: number | null | undefined;
+  options?: CapabilitySettingOptionsList | null | undefined;
 }
 export type CreateBundleIdCapabilityRequestDataAttributesSettingsList = Array<CapabilitySetting>;
 export interface CreateBundleIdCapabilityRequestDataAttributes {
@@ -119,17 +119,17 @@ export interface CreateBundleIdCapabilityRequest {
 export type BundleIdCapabilityType = "bundleIdCapabilities";
 export type BundleIdCapabilityAttributesSettingsList = Array<CapabilitySetting>;
 export interface BundleIdCapabilityAttributes {
-  capabilityType?: CapabilityType | undefined;
-  settings?: BundleIdCapabilityAttributesSettingsList | undefined;
+  capabilityType?: CapabilityType | null | undefined;
+  settings?: BundleIdCapabilityAttributesSettingsList | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BundleIdCapability {
   type: BundleIdCapabilityType;
   id: string;
-  attributes?: BundleIdCapabilityAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BundleIdCapabilityAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -203,7 +203,7 @@ export const updateBundleIdCapability: API.OperationMethod<
   UpdateBundleIdCapabilityError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(50, __c3, 2) as any as S.Schema<UpdateBundleIdCapabilityRequest>,
+  input: __S(49, __c3, 1) as any as S.Schema<UpdateBundleIdCapabilityRequest>,
   output: __S(24, __c1, 8) as any as S.Schema<BundleIdCapabilityResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -263,12 +263,12 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          enabledByDefault: S.optional(S.Boolean),
-          enabled: S.optional(S.Boolean),
-          supportsWildcard: S.optional(S.Boolean),
+          key: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          enabledByDefault: S.optional(S.NullOr(S.Boolean)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          supportsWildcard: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CapabilityOption" });
     case 1:
@@ -276,14 +276,14 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          enabledByDefault: S.optional(S.Boolean),
-          visible: S.optional(S.Boolean),
-          allowedInstances: S.optional(S.String),
-          minInstances: S.optional(S.Number),
-          options: S.optional(__S(17, __c1, 1)),
+          key: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          enabledByDefault: S.optional(S.NullOr(S.Boolean)),
+          visible: S.optional(S.NullOr(S.Boolean)),
+          allowedInstances: S.optional(S.NullOr(S.String)),
+          minInstances: S.optional(S.NullOr(S.Number)),
+          options: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CapabilitySetting" });
     case 3:
@@ -291,14 +291,14 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          capabilityType: S.optional(S.String),
-          settings: S.optional(__S(19, __c1, 3)),
+          capabilityType: S.optional(S.NullOr(S.String)),
+          settings: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "BundleIdCapabilityAttributes" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 6:
@@ -306,8 +306,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(20, __c1, 4)),
-          links: S.optional(__S(21, __c1, 5)),
+          attributes: S.optional(S.NullOr(__S(20, __c1, 4))),
+          links: S.optional(S.NullOr(__S(21, __c1, 5))),
         }),
       ).annotate({ identifier: "BundleIdCapability" });
     case 7:
@@ -344,23 +344,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          capabilityType: S.optional(S.NullOr(S.String)),
-          settings: S.optional(S.NullOr(__S(19, __c1, 3))),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(__S(20, __c1, 4)),
         }),
-      ).annotate({ identifier: "UpdateBundleIdCapabilityRequestDataAttributes" });
+      ).annotate({ identifier: "UpdateBundleIdCapabilityRequestData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "UpdateBundleIdCapabilityRequestData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(49, __c3, 1),
+          data: __S(48, __c3, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/bundleIdCapabilities/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateBundleIdCapabilityRequest" });
   }

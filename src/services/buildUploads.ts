@@ -60,26 +60,26 @@ export interface CreateBuildUploadRequest {
 }
 export type BuildUploadType = "buildUploads";
 export interface StateDetail {
-  code?: string | undefined;
-  description?: string | undefined;
+  code?: string | null | undefined;
+  description?: string | null | undefined;
 }
 export type BuildUploadAttributesStateErrorsList = Array<StateDetail>;
 export type BuildUploadAttributesStateWarningsList = Array<StateDetail>;
 export type BuildUploadAttributesStateInfosList = Array<StateDetail>;
 export type BuildUploadState = "AWAITING_UPLOAD" | "PROCESSING" | "FAILED" | "COMPLETE";
 export interface BuildUploadAttributesState {
-  errors?: BuildUploadAttributesStateErrorsList | undefined;
-  warnings?: BuildUploadAttributesStateWarningsList | undefined;
-  infos?: BuildUploadAttributesStateInfosList | undefined;
-  state?: BuildUploadState | undefined;
+  errors?: BuildUploadAttributesStateErrorsList | null | undefined;
+  warnings?: BuildUploadAttributesStateWarningsList | null | undefined;
+  infos?: BuildUploadAttributesStateInfosList | null | undefined;
+  state?: BuildUploadState | null | undefined;
 }
 export interface BuildUploadAttributes {
-  cfBundleShortVersionString?: string | undefined;
-  cfBundleVersion?: string | undefined;
-  createdDate?: string | undefined;
-  state?: BuildUploadAttributesState | undefined;
-  platform?: Platform | undefined;
-  uploadedDate?: string | undefined;
+  cfBundleShortVersionString?: string | null | undefined;
+  cfBundleVersion?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  state?: BuildUploadAttributesState | null | undefined;
+  platform?: Platform | null | undefined;
+  uploadedDate?: string | null | undefined;
 }
 export type BuildUploadRelationshipsBuildDataType = "builds";
 export interface BuildUploadRelationshipsBuildData {
@@ -87,7 +87,7 @@ export interface BuildUploadRelationshipsBuildData {
   id: string;
 }
 export interface BuildUploadRelationshipsBuild {
-  data?: BuildUploadRelationshipsBuildData | undefined;
+  data?: BuildUploadRelationshipsBuildData | null | undefined;
 }
 export type BuildUploadRelationshipsAssetFileDataType = "buildUploadFiles";
 export interface BuildUploadRelationshipsAssetFileData {
@@ -95,7 +95,7 @@ export interface BuildUploadRelationshipsAssetFileData {
   id: string;
 }
 export interface BuildUploadRelationshipsAssetFile {
-  data?: BuildUploadRelationshipsAssetFileData | undefined;
+  data?: BuildUploadRelationshipsAssetFileData | null | undefined;
 }
 export type BuildUploadRelationshipsAssetDescriptionFileDataType = "buildUploadFiles";
 export interface BuildUploadRelationshipsAssetDescriptionFileData {
@@ -103,7 +103,7 @@ export interface BuildUploadRelationshipsAssetDescriptionFileData {
   id: string;
 }
 export interface BuildUploadRelationshipsAssetDescriptionFile {
-  data?: BuildUploadRelationshipsAssetDescriptionFileData | undefined;
+  data?: BuildUploadRelationshipsAssetDescriptionFileData | null | undefined;
 }
 export type BuildUploadRelationshipsAssetSpiFileDataType = "buildUploadFiles";
 export interface BuildUploadRelationshipsAssetSpiFileData {
@@ -111,31 +111,31 @@ export interface BuildUploadRelationshipsAssetSpiFileData {
   id: string;
 }
 export interface BuildUploadRelationshipsAssetSpiFile {
-  data?: BuildUploadRelationshipsAssetSpiFileData | undefined;
+  data?: BuildUploadRelationshipsAssetSpiFileData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface BuildUploadRelationshipsBuildUploadFiles {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface BuildUploadRelationships {
-  build?: BuildUploadRelationshipsBuild | undefined;
-  assetFile?: BuildUploadRelationshipsAssetFile | undefined;
-  assetDescriptionFile?: BuildUploadRelationshipsAssetDescriptionFile | undefined;
-  assetSpiFile?: BuildUploadRelationshipsAssetSpiFile | undefined;
-  buildUploadFiles?: BuildUploadRelationshipsBuildUploadFiles | undefined;
+  build?: BuildUploadRelationshipsBuild | null | undefined;
+  assetFile?: BuildUploadRelationshipsAssetFile | null | undefined;
+  assetDescriptionFile?: BuildUploadRelationshipsAssetDescriptionFile | null | undefined;
+  assetSpiFile?: BuildUploadRelationshipsAssetSpiFile | null | undefined;
+  buildUploadFiles?: BuildUploadRelationshipsBuildUploadFiles | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BuildUpload {
   type: BuildUploadType;
   id: string;
-  attributes?: BuildUploadAttributes | undefined;
-  relationships?: BuildUploadRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildUploadAttributes | null | undefined;
+  relationships?: BuildUploadRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildUploadFileType = "buildUploadFiles";
 export type AppMediaStateError = StateDetail;
@@ -143,39 +143,39 @@ export type AppMediaAssetStateErrorsList = Array<StateDetail>;
 export type AppMediaAssetStateWarningsList = Array<StateDetail>;
 export type AppMediaAssetStateState = "AWAITING_UPLOAD" | "UPLOAD_COMPLETE" | "COMPLETE" | "FAILED";
 export interface AppMediaAssetState {
-  errors?: AppMediaAssetStateErrorsList | undefined;
-  warnings?: AppMediaAssetStateWarningsList | undefined;
-  state?: AppMediaAssetStateState | undefined;
+  errors?: AppMediaAssetStateErrorsList | null | undefined;
+  warnings?: AppMediaAssetStateWarningsList | null | undefined;
+  state?: AppMediaAssetStateState | null | undefined;
 }
 export type BuildUploadFileAttributesAssetType = "ASSET" | "ASSET_DESCRIPTION" | "ASSET_SPI";
 export type ChecksumAlgorithm = "MD5" | "SHA_256";
 export interface ChecksumsFile {
-  hash?: string | undefined;
-  algorithm?: ChecksumAlgorithm | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumAlgorithm | null | undefined;
 }
 export type ChecksumsCompositeAlgorithm = "MD5";
 export interface ChecksumsComposite {
-  hash?: string | undefined;
-  algorithm?: ChecksumsCompositeAlgorithm | undefined;
+  hash?: string | null | undefined;
+  algorithm?: ChecksumsCompositeAlgorithm | null | undefined;
 }
 export interface Checksums {
-  file?: ChecksumsFile | undefined;
-  composite?: ChecksumsComposite | undefined;
+  file?: ChecksumsFile | null | undefined;
+  composite?: ChecksumsComposite | null | undefined;
 }
 export interface HttpHeader {
-  name?: string | undefined;
-  value?: string | undefined;
+  name?: string | null | undefined;
+  value?: string | null | undefined;
 }
 export type DeliveryFileUploadOperationRequestHeadersList = Array<HttpHeader>;
 export interface DeliveryFileUploadOperation {
-  method?: string | undefined;
-  url?: string | undefined;
-  length?: number | undefined;
-  offset?: number | undefined;
-  requestHeaders?: DeliveryFileUploadOperationRequestHeadersList | undefined;
-  expiration?: string | undefined;
-  partNumber?: number | undefined;
-  entityTag?: string | undefined;
+  method?: string | null | undefined;
+  url?: string | null | undefined;
+  length?: number | null | undefined;
+  offset?: number | null | undefined;
+  requestHeaders?: DeliveryFileUploadOperationRequestHeadersList | null | undefined;
+  expiration?: string | null | undefined;
+  partNumber?: number | null | undefined;
+  entityTag?: string | null | undefined;
 }
 export type BuildUploadFileAttributesUploadOperationsList = Array<DeliveryFileUploadOperation>;
 export type BuildUploadFileAttributesUti =
@@ -185,42 +185,42 @@ export type BuildUploadFileAttributesUti =
   | "com.apple.xml-property-list"
   | "com.pkware.zip-archive";
 export interface BuildUploadFileAttributes {
-  assetDeliveryState?: AppMediaAssetState | undefined;
-  assetToken?: string | undefined;
-  assetType?: BuildUploadFileAttributesAssetType | undefined;
-  fileName?: string | undefined;
-  fileSize?: number | undefined;
-  sourceFileChecksums?: Checksums | undefined;
-  uploadOperations?: BuildUploadFileAttributesUploadOperationsList | undefined;
-  uti?: BuildUploadFileAttributesUti | undefined;
+  assetDeliveryState?: AppMediaAssetState | null | undefined;
+  assetToken?: string | null | undefined;
+  assetType?: BuildUploadFileAttributesAssetType | null | undefined;
+  fileName?: string | null | undefined;
+  fileSize?: number | null | undefined;
+  sourceFileChecksums?: Checksums | null | undefined;
+  uploadOperations?: BuildUploadFileAttributesUploadOperationsList | null | undefined;
+  uti?: BuildUploadFileAttributesUti | null | undefined;
 }
 export interface BuildUploadFile {
   type: BuildUploadFileType;
   id: string;
-  attributes?: BuildUploadFileAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildUploadFileAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildType = "builds";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type BuildAttributesProcessingState = "PROCESSING" | "FAILED" | "INVALID" | "VALID";
 export type BuildAudienceType = "INTERNAL_ONLY" | "APP_STORE_ELIGIBLE";
 export interface BuildAttributes {
-  version?: string | undefined;
-  uploadedDate?: string | undefined;
-  expirationDate?: string | undefined;
-  expired?: boolean | undefined;
-  minOsVersion?: string | undefined;
-  lsMinimumSystemVersion?: string | undefined;
-  computedMinMacOsVersion?: string | undefined;
-  computedMinVisionOsVersion?: string | undefined;
-  iconAssetToken?: ImageAsset | undefined;
-  processingState?: BuildAttributesProcessingState | undefined;
-  buildAudienceType?: BuildAudienceType | undefined;
-  usesNonExemptEncryption?: boolean | undefined;
+  version?: string | null | undefined;
+  uploadedDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  expired?: boolean | null | undefined;
+  minOsVersion?: string | null | undefined;
+  lsMinimumSystemVersion?: string | null | undefined;
+  computedMinMacOsVersion?: string | null | undefined;
+  computedMinVisionOsVersion?: string | null | undefined;
+  iconAssetToken?: ImageAsset | null | undefined;
+  processingState?: BuildAttributesProcessingState | null | undefined;
+  buildAudienceType?: BuildAudienceType | null | undefined;
+  usesNonExemptEncryption?: boolean | null | undefined;
 }
 export type BuildRelationshipsPreReleaseVersionDataType = "preReleaseVersions";
 export interface BuildRelationshipsPreReleaseVersionData {
@@ -228,13 +228,13 @@ export interface BuildRelationshipsPreReleaseVersionData {
   id: string;
 }
 export interface BuildRelationshipsPreReleaseVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsPreReleaseVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsPreReleaseVersionData | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -247,9 +247,9 @@ export interface BuildRelationshipsIndividualTestersDataItem {
 export type BuildRelationshipsIndividualTestersDataList =
   Array<BuildRelationshipsIndividualTestersDataItem>;
 export interface BuildRelationshipsIndividualTesters {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIndividualTestersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIndividualTestersDataList | null | undefined;
 }
 export type BuildRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BuildRelationshipsBetaGroupsDataItem {
@@ -258,9 +258,9 @@ export interface BuildRelationshipsBetaGroupsDataItem {
 }
 export type BuildRelationshipsBetaGroupsDataList = Array<BuildRelationshipsBetaGroupsDataItem>;
 export interface BuildRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BuildRelationshipsBetaBuildLocalizationsDataItemType = "betaBuildLocalizations";
 export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
@@ -270,9 +270,9 @@ export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
 export type BuildRelationshipsBetaBuildLocalizationsDataList =
   Array<BuildRelationshipsBetaBuildLocalizationsDataItem>;
 export interface BuildRelationshipsBetaBuildLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaBuildLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaBuildLocalizationsDataList | null | undefined;
 }
 export type BuildRelationshipsAppEncryptionDeclarationDataType = "appEncryptionDeclarations";
 export interface BuildRelationshipsAppEncryptionDeclarationData {
@@ -280,8 +280,8 @@ export interface BuildRelationshipsAppEncryptionDeclarationData {
   id: string;
 }
 export interface BuildRelationshipsAppEncryptionDeclaration {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppEncryptionDeclarationData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppEncryptionDeclarationData | null | undefined;
 }
 export type BuildRelationshipsBetaAppReviewSubmissionDataType = "betaAppReviewSubmissions";
 export interface BuildRelationshipsBetaAppReviewSubmissionData {
@@ -289,8 +289,8 @@ export interface BuildRelationshipsBetaAppReviewSubmissionData {
   id: string;
 }
 export interface BuildRelationshipsBetaAppReviewSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBetaAppReviewSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBetaAppReviewSubmissionData | null | undefined;
 }
 export type BuildRelationshipsAppDataType = "apps";
 export interface BuildRelationshipsAppData {
@@ -298,8 +298,8 @@ export interface BuildRelationshipsAppData {
   id: string;
 }
 export interface BuildRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppData | null | undefined;
 }
 export type BuildRelationshipsBuildBetaDetailDataType = "buildBetaDetails";
 export interface BuildRelationshipsBuildBetaDetailData {
@@ -307,8 +307,8 @@ export interface BuildRelationshipsBuildBetaDetailData {
   id: string;
 }
 export interface BuildRelationshipsBuildBetaDetail {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBuildBetaDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBuildBetaDetailData | null | undefined;
 }
 export type BuildRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface BuildRelationshipsAppStoreVersionData {
@@ -316,8 +316,8 @@ export interface BuildRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface BuildRelationshipsAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppStoreVersionData | null | undefined;
 }
 export type BuildRelationshipsIconsDataItemType = "buildIcons";
 export interface BuildRelationshipsIconsDataItem {
@@ -326,9 +326,9 @@ export interface BuildRelationshipsIconsDataItem {
 }
 export type BuildRelationshipsIconsDataList = Array<BuildRelationshipsIconsDataItem>;
 export interface BuildRelationshipsIcons {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIconsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIconsDataList | null | undefined;
 }
 export type BuildRelationshipsBuildBundlesDataItemType = "buildBundles";
 export interface BuildRelationshipsBuildBundlesDataItem {
@@ -337,8 +337,8 @@ export interface BuildRelationshipsBuildBundlesDataItem {
 }
 export type BuildRelationshipsBuildBundlesDataList = Array<BuildRelationshipsBuildBundlesDataItem>;
 export interface BuildRelationshipsBuildBundles {
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBuildBundlesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBuildBundlesDataList | null | undefined;
 }
 export type BuildRelationshipsBuildUploadDataType = "buildUploads";
 export interface BuildRelationshipsBuildUploadData {
@@ -346,32 +346,32 @@ export interface BuildRelationshipsBuildUploadData {
   id: string;
 }
 export interface BuildRelationshipsBuildUpload {
-  data?: BuildRelationshipsBuildUploadData | undefined;
+  data?: BuildRelationshipsBuildUploadData | null | undefined;
 }
 export type BuildRelationshipsPerfPowerMetrics = BuildUploadRelationshipsBuildUploadFiles;
 export type BuildRelationshipsDiagnosticSignatures = BuildUploadRelationshipsBuildUploadFiles;
 export interface BuildRelationships {
-  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | undefined;
-  individualTesters?: BuildRelationshipsIndividualTesters | undefined;
-  betaGroups?: BuildRelationshipsBetaGroups | undefined;
-  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | undefined;
-  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | undefined;
-  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | undefined;
-  app?: BuildRelationshipsApp | undefined;
-  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | undefined;
-  appStoreVersion?: BuildRelationshipsAppStoreVersion | undefined;
-  icons?: BuildRelationshipsIcons | undefined;
-  buildBundles?: BuildRelationshipsBuildBundles | undefined;
-  buildUpload?: BuildRelationshipsBuildUpload | undefined;
-  perfPowerMetrics?: BuildUploadRelationshipsBuildUploadFiles | undefined;
-  diagnosticSignatures?: BuildUploadRelationshipsBuildUploadFiles | undefined;
+  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | null | undefined;
+  individualTesters?: BuildRelationshipsIndividualTesters | null | undefined;
+  betaGroups?: BuildRelationshipsBetaGroups | null | undefined;
+  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | null | undefined;
+  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | null | undefined;
+  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | null | undefined;
+  app?: BuildRelationshipsApp | null | undefined;
+  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | null | undefined;
+  appStoreVersion?: BuildRelationshipsAppStoreVersion | null | undefined;
+  icons?: BuildRelationshipsIcons | null | undefined;
+  buildBundles?: BuildRelationshipsBuildBundles | null | undefined;
+  buildUpload?: BuildRelationshipsBuildUpload | null | undefined;
+  perfPowerMetrics?: BuildUploadRelationshipsBuildUploadFiles | null | undefined;
+  diagnosticSignatures?: BuildUploadRelationshipsBuildUploadFiles | null | undefined;
 }
 export interface Build {
   type: BuildType;
   id: string;
-  attributes?: BuildAttributes | undefined;
-  relationships?: BuildRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildAttributes | null | undefined;
+  relationships?: BuildRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BuildUploadResponseIncludedItem = BuildUploadFile | Build;
 export type BuildUploadResponseIncludedList = Array<BuildUploadResponseIncludedItem>;
@@ -380,7 +380,7 @@ export interface DocumentLinks {
 }
 export interface BuildUploadResponse {
   data: BuildUpload;
-  included?: BuildUploadResponseIncludedList | undefined;
+  included?: BuildUploadResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteBuildUploadRequest {
@@ -482,13 +482,13 @@ export type BuildUploadBuildUploadFilesLinkagesResponseDataList =
   Array<BuildUploadBuildUploadFilesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface BuildUploadBuildUploadFilesLinkagesResponse {
   data: BuildUploadBuildUploadFilesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListBuildUploadBuildUploadFilesRequestFieldsBuildUploadFilesItem =
   | "assetDeliveryState"
@@ -518,7 +518,7 @@ export type BuildUploadFilesResponseDataList = Array<BuildUploadFile>;
 export interface BuildUploadFilesResponse {
   data: BuildUploadFilesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type CreateBuildUploadError = AppStoreConnectOpError;
 /** [POST /v1/buildUploads](https://developer.apple.com/documentation/appstoreconnectapi/post-v1-builduploads) */
@@ -676,50 +676,50 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(49, __c3, 1)),
-          warnings: S.optional(__S(49, __c3, 1)),
-          infos: S.optional(__S(49, __c3, 1)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(49, __c3, 1))),
+          warnings: S.optional(S.NullOr(__S(49, __c3, 1))),
+          infos: S.optional(S.NullOr(__S(49, __c3, 1))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BuildUploadAttributesState" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          cfBundleShortVersionString: S.optional(S.String),
-          cfBundleVersion: S.optional(S.String),
-          createdDate: S.optional(S.String),
-          state: S.optional(__S(16, __c1, 0)),
-          platform: S.optional(S.String),
-          uploadedDate: S.optional(S.String),
+          cfBundleShortVersionString: S.optional(S.NullOr(S.String)),
+          cfBundleVersion: S.optional(S.NullOr(S.String)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          state: S.optional(S.NullOr(__S(16, __c1, 0))),
+          platform: S.optional(S.NullOr(S.String)),
+          uploadedDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BuildUploadAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c2, 0)),
+          data: S.optional(S.NullOr(__S(32, __c2, 0))),
         }),
       ).annotate({ identifier: "BuildUploadRelationshipsBuild" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(19, __c1, 3)),
+          links: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "BuildUploadRelationshipsBuildUploadFiles" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          build: S.optional(__S(18, __c1, 2)),
-          assetFile: S.optional(__S(18, __c1, 2)),
-          assetDescriptionFile: S.optional(__S(18, __c1, 2)),
-          assetSpiFile: S.optional(__S(18, __c1, 2)),
-          buildUploadFiles: S.optional(__S(20, __c1, 4)),
+          build: S.optional(S.NullOr(__S(18, __c1, 2))),
+          assetFile: S.optional(S.NullOr(__S(18, __c1, 2))),
+          assetDescriptionFile: S.optional(S.NullOr(__S(18, __c1, 2))),
+          assetSpiFile: S.optional(S.NullOr(__S(18, __c1, 2))),
+          buildUploadFiles: S.optional(S.NullOr(__S(20, __c1, 4))),
         }),
       ).annotate({ identifier: "BuildUploadRelationships" });
     case 6:
@@ -727,9 +727,9 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(17, __c1, 1)),
-          relationships: S.optional(__S(21, __c1, 5)),
-          links: S.optional(__S(50, __c3, 2)),
+          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(21, __c1, 5))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "BuildUpload" });
     case 7:
@@ -744,7 +744,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(22, __c1, 6),
-          included: S.optional(__S(23, __c1, 7)),
+          included: S.optional(S.NullOr(__S(23, __c1, 7))),
           links: __S(24, __c1, 8),
         }),
       ).annotate({ identifier: "BuildUploadResponse" });
@@ -766,8 +766,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
-          description: S.optional(S.String),
+          code: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "StateDetail" });
     case 1:
@@ -775,7 +775,7 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -837,7 +837,7 @@ function __c7(j: number): any {
         S.Struct({
           data: __S(112, __c7, 0),
           links: __S(130, __c8, 2),
-          meta: S.optional(__S(129, __c8, 1)),
+          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
       ).annotate({ identifier: "BuildUploadBuildUploadFilesLinkagesResponse" });
   }
@@ -847,9 +847,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -862,8 +862,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -873,30 +873,30 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(49, __c3, 1)),
-          warnings: S.optional(__S(49, __c3, 1)),
-          state: S.optional(S.String),
+          errors: S.optional(S.NullOr(__S(49, __c3, 1))),
+          warnings: S.optional(S.NullOr(__S(49, __c3, 1))),
+          state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          hash: S.optional(S.String),
-          algorithm: S.optional(S.String),
+          hash: S.optional(S.NullOr(S.String)),
+          algorithm: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ChecksumsFile" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          file: S.optional(__S(145, __c9, 1)),
-          composite: S.optional(__S(145, __c9, 1)),
+          file: S.optional(S.NullOr(__S(145, __c9, 1))),
+          composite: S.optional(S.NullOr(__S(145, __c9, 1))),
         }),
       ).annotate({ identifier: "Checksums" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          value: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 4:
@@ -904,14 +904,14 @@ function __c9(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          method: S.optional(S.String),
-          url: S.optional(S.String),
-          length: S.optional(S.Number),
-          offset: S.optional(S.Number),
-          requestHeaders: S.optional(__S(148, __c9, 4)),
-          expiration: S.optional(S.String),
-          partNumber: S.optional(S.Number),
-          entityTag: S.optional(S.String),
+          method: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+          length: S.optional(S.NullOr(S.Number)),
+          offset: S.optional(S.NullOr(S.Number)),
+          requestHeaders: S.optional(S.NullOr(__S(148, __c9, 4))),
+          expiration: S.optional(S.NullOr(S.String)),
+          partNumber: S.optional(S.NullOr(S.Number)),
+          entityTag: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DeliveryFileUploadOperation" });
     case 6:
@@ -919,14 +919,14 @@ function __c9(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          assetDeliveryState: S.optional(__S(144, __c9, 0)),
-          assetToken: S.optional(S.String),
-          assetType: S.optional(S.String),
-          fileName: S.optional(S.String),
-          fileSize: S.optional(S.Number),
-          sourceFileChecksums: S.optional(__S(146, __c9, 2)),
-          uploadOperations: S.optional(__S(150, __c9, 6)),
-          uti: S.optional(S.String),
+          assetDeliveryState: S.optional(S.NullOr(__S(144, __c9, 0))),
+          assetToken: S.optional(S.NullOr(S.String)),
+          assetType: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
+          fileSize: S.optional(S.NullOr(S.Number)),
+          sourceFileChecksums: S.optional(S.NullOr(__S(146, __c9, 2))),
+          uploadOperations: S.optional(S.NullOr(__S(150, __c9, 6))),
+          uti: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BuildUploadFileAttributes" });
     case 8:
@@ -934,8 +934,8 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(151, __c9, 7)),
-          links: S.optional(__S(50, __c3, 2)),
+          attributes: S.optional(S.NullOr(__S(151, __c9, 7))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "BuildUploadFile" });
     case 9:
@@ -958,7 +958,7 @@ function __c9(j: number): any {
         S.Struct({
           data: __S(154, __c9, 10),
           links: __S(130, __c8, 2),
-          meta: S.optional(__S(129, __c8, 1)),
+          meta: S.optional(S.NullOr(__S(129, __c8, 1))),
         }),
       ).annotate({ identifier: "BuildUploadFilesResponse" });
   }

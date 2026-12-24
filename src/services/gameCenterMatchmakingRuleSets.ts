@@ -48,19 +48,19 @@ export interface CreateGameCenterMatchmakingRuleSetRequest {
 }
 export type GameCenterMatchmakingRuleSetType = "gameCenterMatchmakingRuleSets";
 export interface GameCenterMatchmakingRuleSetAttributes {
-  referenceName?: string | undefined;
-  ruleLanguageVersion?: number | undefined;
-  minPlayers?: number | undefined;
-  maxPlayers?: number | undefined;
+  referenceName?: string | null | undefined;
+  ruleLanguageVersion?: number | null | undefined;
+  minPlayers?: number | null | undefined;
+  maxPlayers?: number | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -74,9 +74,9 @@ export interface GameCenterMatchmakingRuleSetRelationshipsTeamsDataItem {
 export type GameCenterMatchmakingRuleSetRelationshipsTeamsDataList =
   Array<GameCenterMatchmakingRuleSetRelationshipsTeamsDataItem>;
 export interface GameCenterMatchmakingRuleSetRelationshipsTeams {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterMatchmakingRuleSetRelationshipsTeamsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterMatchmakingRuleSetRelationshipsTeamsDataList | null | undefined;
 }
 export type GameCenterMatchmakingRuleSetRelationshipsRulesDataItemType =
   "gameCenterMatchmakingRules";
@@ -87,9 +87,9 @@ export interface GameCenterMatchmakingRuleSetRelationshipsRulesDataItem {
 export type GameCenterMatchmakingRuleSetRelationshipsRulesDataList =
   Array<GameCenterMatchmakingRuleSetRelationshipsRulesDataItem>;
 export interface GameCenterMatchmakingRuleSetRelationshipsRules {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterMatchmakingRuleSetRelationshipsRulesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterMatchmakingRuleSetRelationshipsRulesDataList | null | undefined;
 }
 export type GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueuesDataItemType =
   "gameCenterMatchmakingQueues";
@@ -100,31 +100,32 @@ export interface GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueuesDataI
 export type GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueuesDataList =
   Array<GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueuesDataItem>;
 export interface GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueues {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueuesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueuesDataList | null | undefined;
 }
 export interface GameCenterMatchmakingRuleSetRelationships {
-  teams?: GameCenterMatchmakingRuleSetRelationshipsTeams | undefined;
-  rules?: GameCenterMatchmakingRuleSetRelationshipsRules | undefined;
-  matchmakingQueues?: GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueues | undefined;
+  teams?: GameCenterMatchmakingRuleSetRelationshipsTeams | null | undefined;
+  rules?: GameCenterMatchmakingRuleSetRelationshipsRules | null | undefined;
+  matchmakingQueues?: GameCenterMatchmakingRuleSetRelationshipsMatchmakingQueues | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface GameCenterMatchmakingRuleSet {
   type: GameCenterMatchmakingRuleSetType;
   id: string;
-  attributes?: GameCenterMatchmakingRuleSetAttributes | undefined;
-  relationships?: GameCenterMatchmakingRuleSetRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterMatchmakingRuleSetAttributes | null | undefined;
+  relationships?: GameCenterMatchmakingRuleSetRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterMatchmakingQueueType = "gameCenterMatchmakingQueues";
 export type GameCenterMatchmakingQueueAttributesClassicMatchmakingBundleIdsList = Array<string>;
 export interface GameCenterMatchmakingQueueAttributes {
-  referenceName?: string | undefined;
+  referenceName?: string | null | undefined;
   classicMatchmakingBundleIds?:
     | GameCenterMatchmakingQueueAttributesClassicMatchmakingBundleIdsList
+    | null
     | undefined;
 }
 export type GameCenterMatchmakingQueueRelationshipsRuleSetDataType =
@@ -134,7 +135,7 @@ export interface GameCenterMatchmakingQueueRelationshipsRuleSetData {
   id: string;
 }
 export interface GameCenterMatchmakingQueueRelationshipsRuleSet {
-  data?: GameCenterMatchmakingQueueRelationshipsRuleSetData | undefined;
+  data?: GameCenterMatchmakingQueueRelationshipsRuleSetData | null | undefined;
 }
 export type GameCenterMatchmakingQueueRelationshipsExperimentRuleSetDataType =
   "gameCenterMatchmakingRuleSets";
@@ -143,45 +144,45 @@ export interface GameCenterMatchmakingQueueRelationshipsExperimentRuleSetData {
   id: string;
 }
 export interface GameCenterMatchmakingQueueRelationshipsExperimentRuleSet {
-  data?: GameCenterMatchmakingQueueRelationshipsExperimentRuleSetData | undefined;
+  data?: GameCenterMatchmakingQueueRelationshipsExperimentRuleSetData | null | undefined;
 }
 export interface GameCenterMatchmakingQueueRelationships {
-  ruleSet?: GameCenterMatchmakingQueueRelationshipsRuleSet | undefined;
-  experimentRuleSet?: GameCenterMatchmakingQueueRelationshipsExperimentRuleSet | undefined;
+  ruleSet?: GameCenterMatchmakingQueueRelationshipsRuleSet | null | undefined;
+  experimentRuleSet?: GameCenterMatchmakingQueueRelationshipsExperimentRuleSet | null | undefined;
 }
 export interface GameCenterMatchmakingQueue {
   type: GameCenterMatchmakingQueueType;
   id: string;
-  attributes?: GameCenterMatchmakingQueueAttributes | undefined;
-  relationships?: GameCenterMatchmakingQueueRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterMatchmakingQueueAttributes | null | undefined;
+  relationships?: GameCenterMatchmakingQueueRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterMatchmakingRuleType = "gameCenterMatchmakingRules";
 export type GameCenterMatchmakingRuleAttributesType = "COMPATIBLE" | "DISTANCE" | "MATCH" | "TEAM";
 export interface GameCenterMatchmakingRuleAttributes {
-  referenceName?: string | undefined;
-  description?: string | undefined;
-  type?: GameCenterMatchmakingRuleAttributesType | undefined;
-  expression?: string | undefined;
-  weight?: number | undefined;
+  referenceName?: string | null | undefined;
+  description?: string | null | undefined;
+  type?: GameCenterMatchmakingRuleAttributesType | null | undefined;
+  expression?: string | null | undefined;
+  weight?: number | null | undefined;
 }
 export interface GameCenterMatchmakingRule {
   type: GameCenterMatchmakingRuleType;
   id: string;
-  attributes?: GameCenterMatchmakingRuleAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterMatchmakingRuleAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterMatchmakingTeamType = "gameCenterMatchmakingTeams";
 export interface GameCenterMatchmakingTeamAttributes {
-  referenceName?: string | undefined;
-  minPlayers?: number | undefined;
-  maxPlayers?: number | undefined;
+  referenceName?: string | null | undefined;
+  minPlayers?: number | null | undefined;
+  maxPlayers?: number | null | undefined;
 }
 export interface GameCenterMatchmakingTeam {
   type: GameCenterMatchmakingTeamType;
   id: string;
-  attributes?: GameCenterMatchmakingTeamAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: GameCenterMatchmakingTeamAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type GameCenterMatchmakingRuleSetResponseIncludedItem =
   | GameCenterMatchmakingQueue
@@ -194,7 +195,7 @@ export interface DocumentLinks {
 }
 export interface GameCenterMatchmakingRuleSetResponse {
   data: GameCenterMatchmakingRuleSet;
-  included?: GameCenterMatchmakingRuleSetResponseIncludedList | undefined;
+  included?: GameCenterMatchmakingRuleSetResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteGameCenterMatchmakingRuleSetRequest {
@@ -290,13 +291,13 @@ export type GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponseDataLis
   Array<GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponse {
   data: GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterMatchmakingRuleSetMatchmakingQueuesRequestFieldsGameCenterMatchmakingQueuesItem =
   | "referenceName"
@@ -349,9 +350,9 @@ export type GameCenterMatchmakingQueuesResponseDataList = Array<GameCenterMatchm
 export type GameCenterMatchmakingQueuesResponseIncludedList = Array<GameCenterMatchmakingRuleSet>;
 export interface GameCenterMatchmakingQueuesResponse {
   data: GameCenterMatchmakingQueuesResponseDataList;
-  included?: GameCenterMatchmakingQueuesResponseIncludedList | undefined;
+  included?: GameCenterMatchmakingQueuesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListGameCenterMatchmakingRuleSetRuleLinkagesRequest {
   /** the id of the requested resource */
@@ -372,7 +373,7 @@ export type GameCenterMatchmakingRuleSetRulesLinkagesResponseDataList =
 export interface GameCenterMatchmakingRuleSetRulesLinkagesResponse {
   data: GameCenterMatchmakingRuleSetRulesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterMatchmakingRuleSetRulesRequestFieldsGameCenterMatchmakingRulesItem =
   | "referenceName"
@@ -400,7 +401,7 @@ export type GameCenterMatchmakingRulesResponseDataList = Array<GameCenterMatchma
 export interface GameCenterMatchmakingRulesResponse {
   data: GameCenterMatchmakingRulesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterMatchmakingRuleSetsRequestFieldsGameCenterMatchmakingRuleSetsItem =
   | "referenceName"
@@ -483,9 +484,9 @@ export type GameCenterMatchmakingRuleSetsResponseIncludedList =
   Array<GameCenterMatchmakingRuleSetsResponseIncludedItem>;
 export interface GameCenterMatchmakingRuleSetsResponse {
   data: GameCenterMatchmakingRuleSetsResponseDataList;
-  included?: GameCenterMatchmakingRuleSetsResponseIncludedList | undefined;
+  included?: GameCenterMatchmakingRuleSetsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export interface ListGameCenterMatchmakingRuleSetTeamLinkagesRequest {
   /** the id of the requested resource */
@@ -506,7 +507,7 @@ export type GameCenterMatchmakingRuleSetTeamsLinkagesResponseDataList =
 export interface GameCenterMatchmakingRuleSetTeamsLinkagesResponse {
   data: GameCenterMatchmakingRuleSetTeamsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterMatchmakingRuleSetTeamsRequestFieldsGameCenterMatchmakingTeamsItem =
   | "referenceName"
@@ -532,7 +533,7 @@ export type GameCenterMatchmakingTeamsResponseDataList = Array<GameCenterMatchma
 export interface GameCenterMatchmakingTeamsResponse {
   data: GameCenterMatchmakingTeamsResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateGameCenterMatchmakingRuleSetRequestDataType = "gameCenterMatchmakingRuleSets";
 export interface UpdateGameCenterMatchmakingRuleSetRequestDataAttributes {
@@ -885,7 +886,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(44, __c5, 4),
-          included: S.optional(__S(8, __c1, 0)),
+          included: S.optional(S.NullOr(__S(8, __c1, 0))),
           links: __S(9, __c1, 1),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetResponse" });
@@ -896,9 +897,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -927,7 +928,7 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -937,33 +938,33 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          ruleLanguageVersion: S.optional(S.Number),
-          minPlayers: S.optional(S.Number),
-          maxPlayers: S.optional(S.Number),
+          referenceName: S.optional(S.NullOr(S.String)),
+          ruleLanguageVersion: S.optional(S.NullOr(S.Number)),
+          minPlayers: S.optional(S.NullOr(S.Number)),
+          maxPlayers: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(41, __c5, 1)),
-          meta: S.optional(__S(17, __c2, 1)),
-          data: S.optional(__S(25, __c3, 1)),
+          links: S.optional(S.NullOr(__S(41, __c5, 1))),
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
+          data: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetRelationshipsTeams" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          teams: S.optional(__S(42, __c5, 2)),
-          rules: S.optional(__S(42, __c5, 2)),
-          matchmakingQueues: S.optional(__S(42, __c5, 2)),
+          teams: S.optional(S.NullOr(__S(42, __c5, 2))),
+          rules: S.optional(S.NullOr(__S(42, __c5, 2))),
+          matchmakingQueues: S.optional(S.NullOr(__S(42, __c5, 2))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetRelationships" });
     case 4:
@@ -971,9 +972,9 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(40, __c5, 0)),
-          relationships: S.optional(__S(43, __c5, 3)),
-          links: S.optional(__S(32, __c4, 0)),
+          attributes: S.optional(S.NullOr(__S(40, __c5, 0))),
+          relationships: S.optional(S.NullOr(__S(43, __c5, 3))),
+          links: S.optional(S.NullOr(__S(32, __c4, 0))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSet" });
   }
@@ -1080,8 +1081,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -1093,7 +1094,7 @@ function __c12(j: number): any {
         S.Struct({
           data: __S(25, __c3, 1),
           links: __S(88, __c11, 0),
-          meta: S.optional(__S(17, __c2, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponse" });
   }
@@ -1105,21 +1106,21 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          classicMatchmakingBundleIds: S.optional(__S(104, __c13, 0)),
+          referenceName: S.optional(S.NullOr(S.String)),
+          classicMatchmakingBundleIds: S.optional(S.NullOr(__S(104, __c13, 0))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingQueueAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(24, __c3, 0)),
+          data: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingQueueRelationshipsRuleSet" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          ruleSet: S.optional(__S(106, __c13, 2)),
-          experimentRuleSet: S.optional(__S(106, __c13, 2)),
+          ruleSet: S.optional(S.NullOr(__S(106, __c13, 2))),
+          experimentRuleSet: S.optional(S.NullOr(__S(106, __c13, 2))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingQueueRelationships" });
     case 4:
@@ -1127,9 +1128,9 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(105, __c13, 1)),
-          relationships: S.optional(__S(107, __c13, 3)),
-          links: S.optional(__S(32, __c4, 0)),
+          attributes: S.optional(S.NullOr(__S(105, __c13, 1))),
+          relationships: S.optional(S.NullOr(__S(107, __c13, 3))),
+          links: S.optional(S.NullOr(__S(32, __c4, 0))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingQueue" });
     case 5:
@@ -1159,9 +1160,9 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(110, __c13, 6),
-          included: S.optional(__S(112, __c14, 0)),
+          included: S.optional(S.NullOr(__S(112, __c14, 0))),
           links: __S(88, __c11, 0),
-          meta: S.optional(__S(17, __c2, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingQueuesResponse" });
   }
@@ -1195,11 +1196,11 @@ function __c16(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          description: S.optional(S.String),
-          type: S.optional(S.String),
-          expression: S.optional(S.String),
-          weight: S.optional(S.Number),
+          referenceName: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          expression: S.optional(S.NullOr(S.String)),
+          weight: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleAttributes" });
     case 1:
@@ -1207,8 +1208,8 @@ function __c16(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(128, __c16, 0)),
-          links: S.optional(__S(32, __c4, 0)),
+          attributes: S.optional(S.NullOr(__S(128, __c16, 0))),
+          links: S.optional(S.NullOr(__S(32, __c4, 0))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRule" });
     case 2:
@@ -1231,7 +1232,7 @@ function __c16(j: number): any {
         S.Struct({
           data: __S(131, __c16, 3),
           links: __S(88, __c11, 0),
-          meta: S.optional(__S(17, __c2, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRulesResponse" });
   }
@@ -1267,9 +1268,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(112, __c14, 0),
-          included: S.optional(__S(137, __c17, 1)),
+          included: S.optional(S.NullOr(__S(137, __c17, 1))),
           links: __S(88, __c11, 0),
-          meta: S.optional(__S(17, __c2, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetsResponse" });
   }
@@ -1297,9 +1298,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          minPlayers: S.optional(S.Number),
-          maxPlayers: S.optional(S.Number),
+          referenceName: S.optional(S.NullOr(S.String)),
+          minPlayers: S.optional(S.NullOr(S.Number)),
+          maxPlayers: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingTeamAttributes" });
     case 1:
@@ -1307,8 +1308,8 @@ function __c19(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(152, __c19, 0)),
-          links: S.optional(__S(32, __c4, 0)),
+          attributes: S.optional(S.NullOr(__S(152, __c19, 0))),
+          links: S.optional(S.NullOr(__S(32, __c4, 0))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingTeam" });
     case 2:
@@ -1331,7 +1332,7 @@ function __c19(j: number): any {
         S.Struct({
           data: __S(155, __c19, 3),
           links: __S(88, __c11, 0),
-          meta: S.optional(__S(17, __c2, 1)),
+          meta: S.optional(S.NullOr(__S(17, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingTeamsResponse" });
   }

@@ -34,48 +34,48 @@ const TELEMETRY = {
 
 export type CreateCiWorkflowRequestDataType = "ciWorkflows";
 export interface CiBranchPatternsPatternsItem {
-  pattern?: string | undefined;
-  isPrefix?: boolean | undefined;
+  pattern?: string | null | undefined;
+  isPrefix?: boolean | null | undefined;
 }
 export type CiBranchPatternsPatternsList = Array<CiBranchPatternsPatternsItem>;
 export interface CiBranchPatterns {
-  isAllMatch?: boolean | undefined;
-  patterns?: CiBranchPatternsPatternsList | undefined;
+  isAllMatch?: boolean | null | undefined;
+  patterns?: CiBranchPatternsPatternsList | null | undefined;
 }
 export type CiFilesAndFoldersRuleMode =
   | "START_IF_ANY_FILE_MATCHES"
   | "DO_NOT_START_IF_ALL_FILES_MATCH";
 export interface CiStartConditionFileMatcher {
-  directory?: string | undefined;
-  fileExtension?: string | undefined;
-  fileName?: string | undefined;
+  directory?: string | null | undefined;
+  fileExtension?: string | null | undefined;
+  fileName?: string | null | undefined;
 }
 export type CiFilesAndFoldersRuleMatchersList = Array<CiStartConditionFileMatcher>;
 export interface CiFilesAndFoldersRule {
-  mode?: CiFilesAndFoldersRuleMode | (string & {}) | undefined;
-  matchers?: CiFilesAndFoldersRuleMatchersList | undefined;
+  mode?: CiFilesAndFoldersRuleMode | (string & {}) | null | undefined;
+  matchers?: CiFilesAndFoldersRuleMatchersList | null | undefined;
 }
 export interface CiBranchStartCondition {
-  source?: CiBranchPatterns | undefined;
-  filesAndFoldersRule?: CiFilesAndFoldersRule | undefined;
-  autoCancel?: boolean | undefined;
+  source?: CiBranchPatterns | null | undefined;
+  filesAndFoldersRule?: CiFilesAndFoldersRule | null | undefined;
+  autoCancel?: boolean | null | undefined;
 }
 export type CiTagPatternsPatternsItem = CiBranchPatternsPatternsItem;
 export type CiTagPatternsPatternsList = Array<CiBranchPatternsPatternsItem>;
 export interface CiTagPatterns {
-  isAllMatch?: boolean | undefined;
-  patterns?: CiTagPatternsPatternsList | undefined;
+  isAllMatch?: boolean | null | undefined;
+  patterns?: CiTagPatternsPatternsList | null | undefined;
 }
 export interface CiTagStartCondition {
-  source?: CiTagPatterns | undefined;
-  filesAndFoldersRule?: CiFilesAndFoldersRule | undefined;
-  autoCancel?: boolean | undefined;
+  source?: CiTagPatterns | null | undefined;
+  filesAndFoldersRule?: CiFilesAndFoldersRule | null | undefined;
+  autoCancel?: boolean | null | undefined;
 }
 export interface CiPullRequestStartCondition {
-  source?: CiBranchPatterns | undefined;
-  destination?: CiBranchPatterns | undefined;
-  filesAndFoldersRule?: CiFilesAndFoldersRule | undefined;
-  autoCancel?: boolean | undefined;
+  source?: CiBranchPatterns | null | undefined;
+  destination?: CiBranchPatterns | null | undefined;
+  filesAndFoldersRule?: CiFilesAndFoldersRule | null | undefined;
+  autoCancel?: boolean | null | undefined;
 }
 export type CiScheduledStartConditionScheduleFrequency = "WEEKLY" | "DAILY" | "HOURLY";
 export type CiScheduledStartConditionScheduleDaysItem =
@@ -90,25 +90,25 @@ export type CiScheduledStartConditionScheduleDaysList = Array<
   CiScheduledStartConditionScheduleDaysItem | (string & {})
 >;
 export interface CiScheduledStartConditionSchedule {
-  frequency?: CiScheduledStartConditionScheduleFrequency | (string & {}) | undefined;
-  days?: CiScheduledStartConditionScheduleDaysList | undefined;
-  hour?: number | undefined;
-  minute?: number | undefined;
-  timezone?: string | undefined;
+  frequency?: CiScheduledStartConditionScheduleFrequency | (string & {}) | null | undefined;
+  days?: CiScheduledStartConditionScheduleDaysList | null | undefined;
+  hour?: number | null | undefined;
+  minute?: number | null | undefined;
+  timezone?: string | null | undefined;
 }
 export interface CiScheduledStartCondition {
-  source?: CiBranchPatterns | undefined;
-  schedule?: CiScheduledStartConditionSchedule | undefined;
+  source?: CiBranchPatterns | null | undefined;
+  schedule?: CiScheduledStartConditionSchedule | null | undefined;
 }
 export interface CiManualBranchStartCondition {
-  source?: CiBranchPatterns | undefined;
+  source?: CiBranchPatterns | null | undefined;
 }
 export interface CiManualTagStartCondition {
-  source?: CiTagPatterns | undefined;
+  source?: CiTagPatterns | null | undefined;
 }
 export interface CiManualPullRequestStartCondition {
-  source?: CiBranchPatterns | undefined;
-  destination?: CiBranchPatterns | undefined;
+  source?: CiBranchPatterns | null | undefined;
+  destination?: CiBranchPatterns | null | undefined;
 }
 export type CiActionType = "BUILD" | "ANALYZE" | "TEST" | "ARCHIVE";
 export type CiActionDestination =
@@ -126,28 +126,28 @@ export type BuildAudienceType = "INTERNAL_ONLY" | "APP_STORE_ELIGIBLE";
 export type CiActionTestConfigurationKind = "USE_SCHEME_SETTINGS" | "SPECIFIC_TEST_PLANS";
 export type CiTestDestinationKind = "SIMULATOR" | "MAC";
 export interface CiTestDestination {
-  deviceTypeName?: string | undefined;
-  deviceTypeIdentifier?: string | undefined;
-  runtimeName?: string | undefined;
-  runtimeIdentifier?: string | undefined;
-  kind?: CiTestDestinationKind | (string & {}) | undefined;
+  deviceTypeName?: string | null | undefined;
+  deviceTypeIdentifier?: string | null | undefined;
+  runtimeName?: string | null | undefined;
+  runtimeIdentifier?: string | null | undefined;
+  kind?: CiTestDestinationKind | (string & {}) | null | undefined;
 }
 export type CiActionTestConfigurationTestDestinationsList = Array<CiTestDestination>;
 export interface CiActionTestConfiguration {
-  kind?: CiActionTestConfigurationKind | (string & {}) | undefined;
-  testPlanName?: string | undefined;
-  testDestinations?: CiActionTestConfigurationTestDestinationsList | undefined;
+  kind?: CiActionTestConfigurationKind | (string & {}) | null | undefined;
+  testPlanName?: string | null | undefined;
+  testDestinations?: CiActionTestConfigurationTestDestinationsList | null | undefined;
 }
 export type CiActionPlatform = "MACOS" | "IOS" | "TVOS" | "WATCHOS" | "VISIONOS";
 export interface CiAction {
-  name?: string | undefined;
-  actionType?: CiActionType | (string & {}) | undefined;
-  destination?: CiActionDestination | (string & {}) | undefined;
-  buildDistributionAudience?: BuildAudienceType | (string & {}) | undefined;
-  testConfiguration?: CiActionTestConfiguration | undefined;
-  scheme?: string | undefined;
-  platform?: CiActionPlatform | (string & {}) | undefined;
-  isRequiredToPass?: boolean | undefined;
+  name?: string | null | undefined;
+  actionType?: CiActionType | (string & {}) | null | undefined;
+  destination?: CiActionDestination | (string & {}) | null | undefined;
+  buildDistributionAudience?: BuildAudienceType | (string & {}) | null | undefined;
+  testConfiguration?: CiActionTestConfiguration | null | undefined;
+  scheme?: string | null | undefined;
+  platform?: CiActionPlatform | (string & {}) | null | undefined;
+  isRequiredToPass?: boolean | null | undefined;
 }
 export type CreateCiWorkflowRequestDataAttributesActionsList = Array<CiAction>;
 export interface CreateCiWorkflowRequestDataAttributes {
@@ -215,21 +215,21 @@ export interface CreateCiWorkflowRequest {
 export type CiWorkflowType = "ciWorkflows";
 export type CiWorkflowAttributesActionsList = Array<CiAction>;
 export interface CiWorkflowAttributes {
-  name?: string | undefined;
-  description?: string | undefined;
-  branchStartCondition?: CiBranchStartCondition | undefined;
-  tagStartCondition?: CiTagStartCondition | undefined;
-  pullRequestStartCondition?: CiPullRequestStartCondition | undefined;
-  scheduledStartCondition?: CiScheduledStartCondition | undefined;
-  manualBranchStartCondition?: CiManualBranchStartCondition | undefined;
-  manualTagStartCondition?: CiManualTagStartCondition | undefined;
-  manualPullRequestStartCondition?: CiManualPullRequestStartCondition | undefined;
-  actions?: CiWorkflowAttributesActionsList | undefined;
-  isEnabled?: boolean | undefined;
-  isLockedForEditing?: boolean | undefined;
-  clean?: boolean | undefined;
-  containerFilePath?: string | undefined;
-  lastModifiedDate?: string | undefined;
+  name?: string | null | undefined;
+  description?: string | null | undefined;
+  branchStartCondition?: CiBranchStartCondition | null | undefined;
+  tagStartCondition?: CiTagStartCondition | null | undefined;
+  pullRequestStartCondition?: CiPullRequestStartCondition | null | undefined;
+  scheduledStartCondition?: CiScheduledStartCondition | null | undefined;
+  manualBranchStartCondition?: CiManualBranchStartCondition | null | undefined;
+  manualTagStartCondition?: CiManualTagStartCondition | null | undefined;
+  manualPullRequestStartCondition?: CiManualPullRequestStartCondition | null | undefined;
+  actions?: CiWorkflowAttributesActionsList | null | undefined;
+  isEnabled?: boolean | null | undefined;
+  isLockedForEditing?: boolean | null | undefined;
+  clean?: boolean | null | undefined;
+  containerFilePath?: string | null | undefined;
+  lastModifiedDate?: string | null | undefined;
 }
 export type CiWorkflowRelationshipsProductDataType = "ciProducts";
 export interface CiWorkflowRelationshipsProductData {
@@ -237,11 +237,11 @@ export interface CiWorkflowRelationshipsProductData {
   id: string;
 }
 export interface CiWorkflowRelationshipsProduct {
-  data?: CiWorkflowRelationshipsProductData | undefined;
+  data?: CiWorkflowRelationshipsProductData | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export type CiWorkflowRelationshipsRepositoryDataType = "scmRepositories";
 export interface CiWorkflowRelationshipsRepositoryData {
@@ -249,8 +249,8 @@ export interface CiWorkflowRelationshipsRepositoryData {
   id: string;
 }
 export interface CiWorkflowRelationshipsRepository {
-  links?: RelationshipLinks | undefined;
-  data?: CiWorkflowRelationshipsRepositoryData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CiWorkflowRelationshipsRepositoryData | null | undefined;
 }
 export type CiWorkflowRelationshipsXcodeVersionDataType = "ciXcodeVersions";
 export interface CiWorkflowRelationshipsXcodeVersionData {
@@ -258,7 +258,7 @@ export interface CiWorkflowRelationshipsXcodeVersionData {
   id: string;
 }
 export interface CiWorkflowRelationshipsXcodeVersion {
-  data?: CiWorkflowRelationshipsXcodeVersionData | undefined;
+  data?: CiWorkflowRelationshipsXcodeVersionData | null | undefined;
 }
 export type CiWorkflowRelationshipsMacOsVersionDataType = "ciMacOsVersions";
 export interface CiWorkflowRelationshipsMacOsVersionData {
@@ -266,37 +266,37 @@ export interface CiWorkflowRelationshipsMacOsVersionData {
   id: string;
 }
 export interface CiWorkflowRelationshipsMacOsVersion {
-  data?: CiWorkflowRelationshipsMacOsVersionData | undefined;
+  data?: CiWorkflowRelationshipsMacOsVersionData | null | undefined;
 }
 export interface CiWorkflowRelationshipsBuildRuns {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export interface CiWorkflowRelationships {
-  product?: CiWorkflowRelationshipsProduct | undefined;
-  repository?: CiWorkflowRelationshipsRepository | undefined;
-  xcodeVersion?: CiWorkflowRelationshipsXcodeVersion | undefined;
-  macOsVersion?: CiWorkflowRelationshipsMacOsVersion | undefined;
-  buildRuns?: CiWorkflowRelationshipsBuildRuns | undefined;
+  product?: CiWorkflowRelationshipsProduct | null | undefined;
+  repository?: CiWorkflowRelationshipsRepository | null | undefined;
+  xcodeVersion?: CiWorkflowRelationshipsXcodeVersion | null | undefined;
+  macOsVersion?: CiWorkflowRelationshipsMacOsVersion | null | undefined;
+  buildRuns?: CiWorkflowRelationshipsBuildRuns | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface CiWorkflow {
   type: CiWorkflowType;
   id: string;
-  attributes?: CiWorkflowAttributes | undefined;
-  relationships?: CiWorkflowRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiWorkflowAttributes | null | undefined;
+  relationships?: CiWorkflowRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiMacOsVersionType = "ciMacOsVersions";
 export interface CiMacOsVersionAttributes {
-  version?: string | undefined;
-  name?: string | undefined;
+  version?: string | null | undefined;
+  name?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -309,26 +309,26 @@ export interface CiMacOsVersionRelationshipsXcodeVersionsDataItem {
 export type CiMacOsVersionRelationshipsXcodeVersionsDataList =
   Array<CiMacOsVersionRelationshipsXcodeVersionsDataItem>;
 export interface CiMacOsVersionRelationshipsXcodeVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: CiMacOsVersionRelationshipsXcodeVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: CiMacOsVersionRelationshipsXcodeVersionsDataList | null | undefined;
 }
 export interface CiMacOsVersionRelationships {
-  xcodeVersions?: CiMacOsVersionRelationshipsXcodeVersions | undefined;
+  xcodeVersions?: CiMacOsVersionRelationshipsXcodeVersions | null | undefined;
 }
 export interface CiMacOsVersion {
   type: CiMacOsVersionType;
   id: string;
-  attributes?: CiMacOsVersionAttributes | undefined;
-  relationships?: CiMacOsVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiMacOsVersionAttributes | null | undefined;
+  relationships?: CiMacOsVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiProductType = "ciProducts";
 export type CiProductAttributesProductType = "APP" | "FRAMEWORK";
 export interface CiProductAttributes {
-  name?: string | undefined;
-  createdDate?: string | undefined;
-  productType?: CiProductAttributesProductType | undefined;
+  name?: string | null | undefined;
+  createdDate?: string | null | undefined;
+  productType?: CiProductAttributesProductType | null | undefined;
 }
 export type CiProductRelationshipsAppDataType = "apps";
 export interface CiProductRelationshipsAppData {
@@ -336,8 +336,8 @@ export interface CiProductRelationshipsAppData {
   id: string;
 }
 export interface CiProductRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: CiProductRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: CiProductRelationshipsAppData | null | undefined;
 }
 export type CiProductRelationshipsBundleIdDataType = "bundleIds";
 export interface CiProductRelationshipsBundleIdData {
@@ -345,7 +345,7 @@ export interface CiProductRelationshipsBundleIdData {
   id: string;
 }
 export interface CiProductRelationshipsBundleId {
-  data?: CiProductRelationshipsBundleIdData | undefined;
+  data?: CiProductRelationshipsBundleIdData | null | undefined;
 }
 export type CiProductRelationshipsWorkflows = CiWorkflowRelationshipsBuildRuns;
 export type CiProductRelationshipsPrimaryRepositoriesDataItemType = "scmRepositories";
@@ -356,46 +356,49 @@ export interface CiProductRelationshipsPrimaryRepositoriesDataItem {
 export type CiProductRelationshipsPrimaryRepositoriesDataList =
   Array<CiProductRelationshipsPrimaryRepositoriesDataItem>;
 export interface CiProductRelationshipsPrimaryRepositories {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: CiProductRelationshipsPrimaryRepositoriesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: CiProductRelationshipsPrimaryRepositoriesDataList | null | undefined;
 }
 export type CiProductRelationshipsAdditionalRepositories = CiWorkflowRelationshipsBuildRuns;
 export type CiProductRelationshipsBuildRuns = CiWorkflowRelationshipsBuildRuns;
 export interface CiProductRelationships {
-  app?: CiProductRelationshipsApp | undefined;
-  bundleId?: CiProductRelationshipsBundleId | undefined;
-  workflows?: CiWorkflowRelationshipsBuildRuns | undefined;
-  primaryRepositories?: CiProductRelationshipsPrimaryRepositories | undefined;
-  additionalRepositories?: CiWorkflowRelationshipsBuildRuns | undefined;
-  buildRuns?: CiWorkflowRelationshipsBuildRuns | undefined;
+  app?: CiProductRelationshipsApp | null | undefined;
+  bundleId?: CiProductRelationshipsBundleId | null | undefined;
+  workflows?: CiWorkflowRelationshipsBuildRuns | null | undefined;
+  primaryRepositories?: CiProductRelationshipsPrimaryRepositories | null | undefined;
+  additionalRepositories?: CiWorkflowRelationshipsBuildRuns | null | undefined;
+  buildRuns?: CiWorkflowRelationshipsBuildRuns | null | undefined;
 }
 export interface CiProduct {
   type: CiProductType;
   id: string;
-  attributes?: CiProductAttributes | undefined;
-  relationships?: CiProductRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiProductAttributes | null | undefined;
+  relationships?: CiProductRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiXcodeVersionType = "ciXcodeVersions";
 export interface CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesItem {
-  runtimeName?: string | undefined;
-  runtimeIdentifier?: string | undefined;
+  runtimeName?: string | null | undefined;
+  runtimeIdentifier?: string | null | undefined;
 }
 export type CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesList =
   Array<CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesItem>;
 export interface CiXcodeVersionAttributesTestDestinationsItem {
-  deviceTypeName?: string | undefined;
-  deviceTypeIdentifier?: string | undefined;
-  availableRuntimes?: CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesList | undefined;
-  kind?: CiTestDestinationKind | undefined;
+  deviceTypeName?: string | null | undefined;
+  deviceTypeIdentifier?: string | null | undefined;
+  availableRuntimes?:
+    | CiXcodeVersionAttributesTestDestinationsItemAvailableRuntimesList
+    | null
+    | undefined;
+  kind?: CiTestDestinationKind | null | undefined;
 }
 export type CiXcodeVersionAttributesTestDestinationsList =
   Array<CiXcodeVersionAttributesTestDestinationsItem>;
 export interface CiXcodeVersionAttributes {
-  version?: string | undefined;
-  name?: string | undefined;
-  testDestinations?: CiXcodeVersionAttributesTestDestinationsList | undefined;
+  version?: string | null | undefined;
+  name?: string | null | undefined;
+  testDestinations?: CiXcodeVersionAttributesTestDestinationsList | null | undefined;
 }
 export type CiXcodeVersionRelationshipsMacOsVersionsDataItemType = "ciMacOsVersions";
 export interface CiXcodeVersionRelationshipsMacOsVersionsDataItem {
@@ -405,27 +408,27 @@ export interface CiXcodeVersionRelationshipsMacOsVersionsDataItem {
 export type CiXcodeVersionRelationshipsMacOsVersionsDataList =
   Array<CiXcodeVersionRelationshipsMacOsVersionsDataItem>;
 export interface CiXcodeVersionRelationshipsMacOsVersions {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: CiXcodeVersionRelationshipsMacOsVersionsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: CiXcodeVersionRelationshipsMacOsVersionsDataList | null | undefined;
 }
 export interface CiXcodeVersionRelationships {
-  macOsVersions?: CiXcodeVersionRelationshipsMacOsVersions | undefined;
+  macOsVersions?: CiXcodeVersionRelationshipsMacOsVersions | null | undefined;
 }
 export interface CiXcodeVersion {
   type: CiXcodeVersionType;
   id: string;
-  attributes?: CiXcodeVersionAttributes | undefined;
-  relationships?: CiXcodeVersionRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiXcodeVersionAttributes | null | undefined;
+  relationships?: CiXcodeVersionRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ScmRepositoryType = "scmRepositories";
 export interface ScmRepositoryAttributes {
-  lastAccessedDate?: string | undefined;
-  httpCloneUrl?: string | undefined;
-  sshCloneUrl?: string | undefined;
-  ownerName?: string | undefined;
-  repositoryName?: string | undefined;
+  lastAccessedDate?: string | null | undefined;
+  httpCloneUrl?: string | null | undefined;
+  sshCloneUrl?: string | null | undefined;
+  ownerName?: string | null | undefined;
+  repositoryName?: string | null | undefined;
 }
 export type ScmRepositoryRelationshipsScmProviderDataType = "scmProviders";
 export interface ScmRepositoryRelationshipsScmProviderData {
@@ -433,7 +436,7 @@ export interface ScmRepositoryRelationshipsScmProviderData {
   id: string;
 }
 export interface ScmRepositoryRelationshipsScmProvider {
-  data?: ScmRepositoryRelationshipsScmProviderData | undefined;
+  data?: ScmRepositoryRelationshipsScmProviderData | null | undefined;
 }
 export type ScmRepositoryRelationshipsDefaultBranchDataType = "scmGitReferences";
 export interface ScmRepositoryRelationshipsDefaultBranchData {
@@ -441,22 +444,22 @@ export interface ScmRepositoryRelationshipsDefaultBranchData {
   id: string;
 }
 export interface ScmRepositoryRelationshipsDefaultBranch {
-  data?: ScmRepositoryRelationshipsDefaultBranchData | undefined;
+  data?: ScmRepositoryRelationshipsDefaultBranchData | null | undefined;
 }
 export type ScmRepositoryRelationshipsGitReferences = CiWorkflowRelationshipsBuildRuns;
 export type ScmRepositoryRelationshipsPullRequests = CiWorkflowRelationshipsBuildRuns;
 export interface ScmRepositoryRelationships {
-  scmProvider?: ScmRepositoryRelationshipsScmProvider | undefined;
-  defaultBranch?: ScmRepositoryRelationshipsDefaultBranch | undefined;
-  gitReferences?: CiWorkflowRelationshipsBuildRuns | undefined;
-  pullRequests?: CiWorkflowRelationshipsBuildRuns | undefined;
+  scmProvider?: ScmRepositoryRelationshipsScmProvider | null | undefined;
+  defaultBranch?: ScmRepositoryRelationshipsDefaultBranch | null | undefined;
+  gitReferences?: CiWorkflowRelationshipsBuildRuns | null | undefined;
+  pullRequests?: CiWorkflowRelationshipsBuildRuns | null | undefined;
 }
 export interface ScmRepository {
   type: ScmRepositoryType;
   id: string;
-  attributes?: ScmRepositoryAttributes | undefined;
-  relationships?: ScmRepositoryRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ScmRepositoryAttributes | null | undefined;
+  relationships?: ScmRepositoryRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiWorkflowResponseIncludedItem =
   | CiMacOsVersion
@@ -469,7 +472,7 @@ export interface DocumentLinks {
 }
 export interface CiWorkflowResponse {
   data: CiWorkflow;
-  included?: CiWorkflowResponseIncludedList | undefined;
+  included?: CiWorkflowResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteCiWorkflowRequest {
@@ -611,10 +614,10 @@ export interface GetCiWorkflowRepositoryRequest {
 export type ScmGitReferenceType = "scmGitReferences";
 export type CiGitRefKind = "BRANCH" | "TAG";
 export interface ScmGitReferenceAttributes {
-  name?: string | undefined;
-  canonicalName?: string | undefined;
-  isDeleted?: boolean | undefined;
-  kind?: CiGitRefKind | undefined;
+  name?: string | null | undefined;
+  canonicalName?: string | null | undefined;
+  isDeleted?: boolean | null | undefined;
+  kind?: CiGitRefKind | null | undefined;
 }
 export type ScmGitReferenceRelationshipsRepositoryDataType = "scmRepositories";
 export interface ScmGitReferenceRelationshipsRepositoryData {
@@ -622,17 +625,17 @@ export interface ScmGitReferenceRelationshipsRepositoryData {
   id: string;
 }
 export interface ScmGitReferenceRelationshipsRepository {
-  data?: ScmGitReferenceRelationshipsRepositoryData | undefined;
+  data?: ScmGitReferenceRelationshipsRepositoryData | null | undefined;
 }
 export interface ScmGitReferenceRelationships {
-  repository?: ScmGitReferenceRelationshipsRepository | undefined;
+  repository?: ScmGitReferenceRelationshipsRepository | null | undefined;
 }
 export interface ScmGitReference {
   type: ScmGitReferenceType;
   id: string;
-  attributes?: ScmGitReferenceAttributes | undefined;
-  relationships?: ScmGitReferenceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ScmGitReferenceAttributes | null | undefined;
+  relationships?: ScmGitReferenceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ScmProviderType = "scmProviders";
 export type ScmProviderTypeKind =
@@ -643,43 +646,44 @@ export type ScmProviderTypeKind =
   | "GITLAB_CLOUD"
   | "GITLAB_SELF_MANAGED";
 export interface ScmProviderType2 {
-  kind?: ScmProviderTypeKind | undefined;
-  displayName?: string | undefined;
-  isOnPremise?: boolean | undefined;
+  kind?: ScmProviderTypeKind | null | undefined;
+  displayName?: string | null | undefined;
+  isOnPremise?: boolean | null | undefined;
 }
 export interface ScmProviderAttributes {
-  scmProviderType?: ScmProviderType2 | undefined;
-  url?: string | undefined;
+  scmProviderType?: ScmProviderType2 | null | undefined;
+  url?: string | null | undefined;
 }
 export type ScmProviderRelationshipsRepositories = CiWorkflowRelationshipsBuildRuns;
 export interface ScmProviderRelationships {
-  repositories?: CiWorkflowRelationshipsBuildRuns | undefined;
+  repositories?: CiWorkflowRelationshipsBuildRuns | null | undefined;
 }
 export interface ScmProvider {
   type: ScmProviderType;
   id: string;
-  attributes?: ScmProviderAttributes | undefined;
-  relationships?: ScmProviderRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ScmProviderAttributes | null | undefined;
+  relationships?: ScmProviderRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
-export type ScmRepositoryResponseIncludedItem = ScmGitReference | ScmProvider;
-export type ScmRepositoryResponseIncludedList = Array<ScmRepositoryResponseIncludedItem>;
-export interface ScmRepositoryResponse {
-  data: ScmRepository;
-  included?: ScmRepositoryResponseIncludedList | undefined;
+export type GetCiWorkflowRepositoryResponseIncludedItem = ScmGitReference | ScmProvider;
+export type GetCiWorkflowRepositoryResponseIncludedList =
+  Array<GetCiWorkflowRepositoryResponseIncludedItem>;
+export interface GetCiWorkflowRepositoryResponse {
+  data: ScmRepository | null;
+  included?: GetCiWorkflowRepositoryResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface GetCiWorkflowRepositoryLinkageRequest {
   /** the id of the requested resource */
   id: string;
 }
-export type CiWorkflowRepositoryLinkageResponseDataType = "scmRepositories";
-export interface CiWorkflowRepositoryLinkageResponseData {
-  type: CiWorkflowRepositoryLinkageResponseDataType;
+export type GetCiWorkflowRepositoryLinkageResponseDataType = "scmRepositories";
+export interface GetCiWorkflowRepositoryLinkageResponseData {
+  type: GetCiWorkflowRepositoryLinkageResponseDataType;
   id: string;
 }
-export interface CiWorkflowRepositoryLinkageResponse {
-  data: CiWorkflowRepositoryLinkageResponseData;
+export interface GetCiWorkflowRepositoryLinkageResponse {
+  data: GetCiWorkflowRepositoryLinkageResponseData | null;
   links: DocumentLinks;
 }
 export interface ListCiWorkflowBuildRunLinkagesRequest {
@@ -699,13 +703,13 @@ export type CiWorkflowBuildRunsLinkagesResponseDataList =
   Array<CiWorkflowBuildRunsLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface CiWorkflowBuildRunsLinkagesResponse {
   data: CiWorkflowBuildRunsLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListCiWorkflowBuildRunsRequestFilterBuildsList = Array<string>;
 export type ListCiWorkflowBuildRunsRequestSortItem = "number" | "-number";
@@ -867,22 +871,22 @@ export interface ListCiWorkflowBuildRunsRequest {
 }
 export type CiBuildRunType = "ciBuildRuns";
 export interface CiGitUser {
-  displayName?: string | undefined;
-  avatarUrl?: string | undefined;
+  displayName?: string | null | undefined;
+  avatarUrl?: string | null | undefined;
 }
 export interface CiBuildRunAttributesSourceCommit {
-  commitSha?: string | undefined;
-  message?: string | undefined;
-  author?: CiGitUser | undefined;
-  committer?: CiGitUser | undefined;
-  webUrl?: string | undefined;
+  commitSha?: string | null | undefined;
+  message?: string | null | undefined;
+  author?: CiGitUser | null | undefined;
+  committer?: CiGitUser | null | undefined;
+  webUrl?: string | null | undefined;
 }
 export type CiBuildRunAttributesDestinationCommit = CiBuildRunAttributesSourceCommit;
 export interface CiIssueCounts {
-  analyzerWarnings?: number | undefined;
-  errors?: number | undefined;
-  testFailures?: number | undefined;
-  warnings?: number | undefined;
+  analyzerWarnings?: number | null | undefined;
+  errors?: number | null | undefined;
+  testFailures?: number | null | undefined;
+  warnings?: number | null | undefined;
 }
 export type CiExecutionProgress = "PENDING" | "RUNNING" | "COMPLETE";
 export type CiCompletionStatus = "SUCCEEDED" | "FAILED" | "ERRORED" | "CANCELED" | "SKIPPED";
@@ -895,18 +899,18 @@ export type CiBuildRunAttributesStartReason =
   | "SCHEDULE";
 export type CiBuildRunAttributesCancelReason = "AUTOMATICALLY_BY_NEWER_BUILD" | "MANUALLY_BY_USER";
 export interface CiBuildRunAttributes {
-  number?: number | undefined;
-  createdDate?: string | undefined;
-  startedDate?: string | undefined;
-  finishedDate?: string | undefined;
-  sourceCommit?: CiBuildRunAttributesSourceCommit | undefined;
-  destinationCommit?: CiBuildRunAttributesSourceCommit | undefined;
-  isPullRequestBuild?: boolean | undefined;
-  issueCounts?: CiIssueCounts | undefined;
-  executionProgress?: CiExecutionProgress | undefined;
-  completionStatus?: CiCompletionStatus | undefined;
-  startReason?: CiBuildRunAttributesStartReason | undefined;
-  cancelReason?: CiBuildRunAttributesCancelReason | undefined;
+  number?: number | null | undefined;
+  createdDate?: string | null | undefined;
+  startedDate?: string | null | undefined;
+  finishedDate?: string | null | undefined;
+  sourceCommit?: CiBuildRunAttributesSourceCommit | null | undefined;
+  destinationCommit?: CiBuildRunAttributesSourceCommit | null | undefined;
+  isPullRequestBuild?: boolean | null | undefined;
+  issueCounts?: CiIssueCounts | null | undefined;
+  executionProgress?: CiExecutionProgress | null | undefined;
+  completionStatus?: CiCompletionStatus | null | undefined;
+  startReason?: CiBuildRunAttributesStartReason | null | undefined;
+  cancelReason?: CiBuildRunAttributesCancelReason | null | undefined;
 }
 export type CiBuildRunRelationshipsBuildsDataItemType = "builds";
 export interface CiBuildRunRelationshipsBuildsDataItem {
@@ -915,9 +919,9 @@ export interface CiBuildRunRelationshipsBuildsDataItem {
 }
 export type CiBuildRunRelationshipsBuildsDataList = Array<CiBuildRunRelationshipsBuildsDataItem>;
 export interface CiBuildRunRelationshipsBuilds {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: CiBuildRunRelationshipsBuildsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: CiBuildRunRelationshipsBuildsDataList | null | undefined;
 }
 export type CiBuildRunRelationshipsWorkflowDataType = "ciWorkflows";
 export interface CiBuildRunRelationshipsWorkflowData {
@@ -925,7 +929,7 @@ export interface CiBuildRunRelationshipsWorkflowData {
   id: string;
 }
 export interface CiBuildRunRelationshipsWorkflow {
-  data?: CiBuildRunRelationshipsWorkflowData | undefined;
+  data?: CiBuildRunRelationshipsWorkflowData | null | undefined;
 }
 export type CiBuildRunRelationshipsProductDataType = "ciProducts";
 export interface CiBuildRunRelationshipsProductData {
@@ -933,7 +937,7 @@ export interface CiBuildRunRelationshipsProductData {
   id: string;
 }
 export interface CiBuildRunRelationshipsProduct {
-  data?: CiBuildRunRelationshipsProductData | undefined;
+  data?: CiBuildRunRelationshipsProductData | null | undefined;
 }
 export type CiBuildRunRelationshipsSourceBranchOrTagDataType = "scmGitReferences";
 export interface CiBuildRunRelationshipsSourceBranchOrTagData {
@@ -941,7 +945,7 @@ export interface CiBuildRunRelationshipsSourceBranchOrTagData {
   id: string;
 }
 export interface CiBuildRunRelationshipsSourceBranchOrTag {
-  data?: CiBuildRunRelationshipsSourceBranchOrTagData | undefined;
+  data?: CiBuildRunRelationshipsSourceBranchOrTagData | null | undefined;
 }
 export type CiBuildRunRelationshipsDestinationBranchDataType = "scmGitReferences";
 export interface CiBuildRunRelationshipsDestinationBranchData {
@@ -949,7 +953,7 @@ export interface CiBuildRunRelationshipsDestinationBranchData {
   id: string;
 }
 export interface CiBuildRunRelationshipsDestinationBranch {
-  data?: CiBuildRunRelationshipsDestinationBranchData | undefined;
+  data?: CiBuildRunRelationshipsDestinationBranchData | null | undefined;
 }
 export type CiBuildRunRelationshipsActions = CiWorkflowRelationshipsBuildRuns;
 export type CiBuildRunRelationshipsPullRequestDataType = "scmPullRequests";
@@ -958,45 +962,45 @@ export interface CiBuildRunRelationshipsPullRequestData {
   id: string;
 }
 export interface CiBuildRunRelationshipsPullRequest {
-  data?: CiBuildRunRelationshipsPullRequestData | undefined;
+  data?: CiBuildRunRelationshipsPullRequestData | null | undefined;
 }
 export interface CiBuildRunRelationships {
-  builds?: CiBuildRunRelationshipsBuilds | undefined;
-  workflow?: CiBuildRunRelationshipsWorkflow | undefined;
-  product?: CiBuildRunRelationshipsProduct | undefined;
-  sourceBranchOrTag?: CiBuildRunRelationshipsSourceBranchOrTag | undefined;
-  destinationBranch?: CiBuildRunRelationshipsDestinationBranch | undefined;
-  actions?: CiWorkflowRelationshipsBuildRuns | undefined;
-  pullRequest?: CiBuildRunRelationshipsPullRequest | undefined;
+  builds?: CiBuildRunRelationshipsBuilds | null | undefined;
+  workflow?: CiBuildRunRelationshipsWorkflow | null | undefined;
+  product?: CiBuildRunRelationshipsProduct | null | undefined;
+  sourceBranchOrTag?: CiBuildRunRelationshipsSourceBranchOrTag | null | undefined;
+  destinationBranch?: CiBuildRunRelationshipsDestinationBranch | null | undefined;
+  actions?: CiWorkflowRelationshipsBuildRuns | null | undefined;
+  pullRequest?: CiBuildRunRelationshipsPullRequest | null | undefined;
 }
 export interface CiBuildRun {
   type: CiBuildRunType;
   id: string;
-  attributes?: CiBuildRunAttributes | undefined;
-  relationships?: CiBuildRunRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: CiBuildRunAttributes | null | undefined;
+  relationships?: CiBuildRunRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiBuildRunsResponseDataList = Array<CiBuildRun>;
 export type BuildType = "builds";
 export interface ImageAsset {
-  templateUrl?: string | undefined;
-  width?: number | undefined;
-  height?: number | undefined;
+  templateUrl?: string | null | undefined;
+  width?: number | null | undefined;
+  height?: number | null | undefined;
 }
 export type BuildAttributesProcessingState = "PROCESSING" | "FAILED" | "INVALID" | "VALID";
 export interface BuildAttributes {
-  version?: string | undefined;
-  uploadedDate?: string | undefined;
-  expirationDate?: string | undefined;
-  expired?: boolean | undefined;
-  minOsVersion?: string | undefined;
-  lsMinimumSystemVersion?: string | undefined;
-  computedMinMacOsVersion?: string | undefined;
-  computedMinVisionOsVersion?: string | undefined;
-  iconAssetToken?: ImageAsset | undefined;
-  processingState?: BuildAttributesProcessingState | undefined;
-  buildAudienceType?: BuildAudienceType | undefined;
-  usesNonExemptEncryption?: boolean | undefined;
+  version?: string | null | undefined;
+  uploadedDate?: string | null | undefined;
+  expirationDate?: string | null | undefined;
+  expired?: boolean | null | undefined;
+  minOsVersion?: string | null | undefined;
+  lsMinimumSystemVersion?: string | null | undefined;
+  computedMinMacOsVersion?: string | null | undefined;
+  computedMinVisionOsVersion?: string | null | undefined;
+  iconAssetToken?: ImageAsset | null | undefined;
+  processingState?: BuildAttributesProcessingState | null | undefined;
+  buildAudienceType?: BuildAudienceType | null | undefined;
+  usesNonExemptEncryption?: boolean | null | undefined;
 }
 export type BuildRelationshipsPreReleaseVersionDataType = "preReleaseVersions";
 export interface BuildRelationshipsPreReleaseVersionData {
@@ -1004,8 +1008,8 @@ export interface BuildRelationshipsPreReleaseVersionData {
   id: string;
 }
 export interface BuildRelationshipsPreReleaseVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsPreReleaseVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsPreReleaseVersionData | null | undefined;
 }
 export type BuildRelationshipsIndividualTestersDataItemType = "betaTesters";
 export interface BuildRelationshipsIndividualTestersDataItem {
@@ -1015,9 +1019,9 @@ export interface BuildRelationshipsIndividualTestersDataItem {
 export type BuildRelationshipsIndividualTestersDataList =
   Array<BuildRelationshipsIndividualTestersDataItem>;
 export interface BuildRelationshipsIndividualTesters {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIndividualTestersDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIndividualTestersDataList | null | undefined;
 }
 export type BuildRelationshipsBetaGroupsDataItemType = "betaGroups";
 export interface BuildRelationshipsBetaGroupsDataItem {
@@ -1026,9 +1030,9 @@ export interface BuildRelationshipsBetaGroupsDataItem {
 }
 export type BuildRelationshipsBetaGroupsDataList = Array<BuildRelationshipsBetaGroupsDataItem>;
 export interface BuildRelationshipsBetaGroups {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaGroupsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaGroupsDataList | null | undefined;
 }
 export type BuildRelationshipsBetaBuildLocalizationsDataItemType = "betaBuildLocalizations";
 export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
@@ -1038,9 +1042,9 @@ export interface BuildRelationshipsBetaBuildLocalizationsDataItem {
 export type BuildRelationshipsBetaBuildLocalizationsDataList =
   Array<BuildRelationshipsBetaBuildLocalizationsDataItem>;
 export interface BuildRelationshipsBetaBuildLocalizations {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBetaBuildLocalizationsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBetaBuildLocalizationsDataList | null | undefined;
 }
 export type BuildRelationshipsAppEncryptionDeclarationDataType = "appEncryptionDeclarations";
 export interface BuildRelationshipsAppEncryptionDeclarationData {
@@ -1048,8 +1052,8 @@ export interface BuildRelationshipsAppEncryptionDeclarationData {
   id: string;
 }
 export interface BuildRelationshipsAppEncryptionDeclaration {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppEncryptionDeclarationData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppEncryptionDeclarationData | null | undefined;
 }
 export type BuildRelationshipsBetaAppReviewSubmissionDataType = "betaAppReviewSubmissions";
 export interface BuildRelationshipsBetaAppReviewSubmissionData {
@@ -1057,8 +1061,8 @@ export interface BuildRelationshipsBetaAppReviewSubmissionData {
   id: string;
 }
 export interface BuildRelationshipsBetaAppReviewSubmission {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBetaAppReviewSubmissionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBetaAppReviewSubmissionData | null | undefined;
 }
 export type BuildRelationshipsAppDataType = "apps";
 export interface BuildRelationshipsAppData {
@@ -1066,8 +1070,8 @@ export interface BuildRelationshipsAppData {
   id: string;
 }
 export interface BuildRelationshipsApp {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppData | null | undefined;
 }
 export type BuildRelationshipsBuildBetaDetailDataType = "buildBetaDetails";
 export interface BuildRelationshipsBuildBetaDetailData {
@@ -1075,8 +1079,8 @@ export interface BuildRelationshipsBuildBetaDetailData {
   id: string;
 }
 export interface BuildRelationshipsBuildBetaDetail {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsBuildBetaDetailData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsBuildBetaDetailData | null | undefined;
 }
 export type BuildRelationshipsAppStoreVersionDataType = "appStoreVersions";
 export interface BuildRelationshipsAppStoreVersionData {
@@ -1084,8 +1088,8 @@ export interface BuildRelationshipsAppStoreVersionData {
   id: string;
 }
 export interface BuildRelationshipsAppStoreVersion {
-  links?: RelationshipLinks | undefined;
-  data?: BuildRelationshipsAppStoreVersionData | undefined;
+  links?: RelationshipLinks | null | undefined;
+  data?: BuildRelationshipsAppStoreVersionData | null | undefined;
 }
 export type BuildRelationshipsIconsDataItemType = "buildIcons";
 export interface BuildRelationshipsIconsDataItem {
@@ -1094,9 +1098,9 @@ export interface BuildRelationshipsIconsDataItem {
 }
 export type BuildRelationshipsIconsDataList = Array<BuildRelationshipsIconsDataItem>;
 export interface BuildRelationshipsIcons {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsIconsDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsIconsDataList | null | undefined;
 }
 export type BuildRelationshipsBuildBundlesDataItemType = "buildBundles";
 export interface BuildRelationshipsBuildBundlesDataItem {
@@ -1105,8 +1109,8 @@ export interface BuildRelationshipsBuildBundlesDataItem {
 }
 export type BuildRelationshipsBuildBundlesDataList = Array<BuildRelationshipsBuildBundlesDataItem>;
 export interface BuildRelationshipsBuildBundles {
-  meta?: PagingInformation | undefined;
-  data?: BuildRelationshipsBuildBundlesDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: BuildRelationshipsBuildBundlesDataList | null | undefined;
 }
 export type BuildRelationshipsBuildUploadDataType = "buildUploads";
 export interface BuildRelationshipsBuildUploadData {
@@ -1114,46 +1118,46 @@ export interface BuildRelationshipsBuildUploadData {
   id: string;
 }
 export interface BuildRelationshipsBuildUpload {
-  data?: BuildRelationshipsBuildUploadData | undefined;
+  data?: BuildRelationshipsBuildUploadData | null | undefined;
 }
 export type BuildRelationshipsPerfPowerMetrics = CiWorkflowRelationshipsBuildRuns;
 export type BuildRelationshipsDiagnosticSignatures = CiWorkflowRelationshipsBuildRuns;
 export interface BuildRelationships {
-  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | undefined;
-  individualTesters?: BuildRelationshipsIndividualTesters | undefined;
-  betaGroups?: BuildRelationshipsBetaGroups | undefined;
-  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | undefined;
-  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | undefined;
-  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | undefined;
-  app?: BuildRelationshipsApp | undefined;
-  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | undefined;
-  appStoreVersion?: BuildRelationshipsAppStoreVersion | undefined;
-  icons?: BuildRelationshipsIcons | undefined;
-  buildBundles?: BuildRelationshipsBuildBundles | undefined;
-  buildUpload?: BuildRelationshipsBuildUpload | undefined;
-  perfPowerMetrics?: CiWorkflowRelationshipsBuildRuns | undefined;
-  diagnosticSignatures?: CiWorkflowRelationshipsBuildRuns | undefined;
+  preReleaseVersion?: BuildRelationshipsPreReleaseVersion | null | undefined;
+  individualTesters?: BuildRelationshipsIndividualTesters | null | undefined;
+  betaGroups?: BuildRelationshipsBetaGroups | null | undefined;
+  betaBuildLocalizations?: BuildRelationshipsBetaBuildLocalizations | null | undefined;
+  appEncryptionDeclaration?: BuildRelationshipsAppEncryptionDeclaration | null | undefined;
+  betaAppReviewSubmission?: BuildRelationshipsBetaAppReviewSubmission | null | undefined;
+  app?: BuildRelationshipsApp | null | undefined;
+  buildBetaDetail?: BuildRelationshipsBuildBetaDetail | null | undefined;
+  appStoreVersion?: BuildRelationshipsAppStoreVersion | null | undefined;
+  icons?: BuildRelationshipsIcons | null | undefined;
+  buildBundles?: BuildRelationshipsBuildBundles | null | undefined;
+  buildUpload?: BuildRelationshipsBuildUpload | null | undefined;
+  perfPowerMetrics?: CiWorkflowRelationshipsBuildRuns | null | undefined;
+  diagnosticSignatures?: CiWorkflowRelationshipsBuildRuns | null | undefined;
 }
 export interface Build {
   type: BuildType;
   id: string;
-  attributes?: BuildAttributes | undefined;
-  relationships?: BuildRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BuildAttributes | null | undefined;
+  relationships?: BuildRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type ScmPullRequestType = "scmPullRequests";
 export interface ScmPullRequestAttributes {
-  title?: string | undefined;
-  number?: number | undefined;
-  webUrl?: string | undefined;
-  sourceRepositoryOwner?: string | undefined;
-  sourceRepositoryName?: string | undefined;
-  sourceBranchName?: string | undefined;
-  destinationRepositoryOwner?: string | undefined;
-  destinationRepositoryName?: string | undefined;
-  destinationBranchName?: string | undefined;
-  isClosed?: boolean | undefined;
-  isCrossRepository?: boolean | undefined;
+  title?: string | null | undefined;
+  number?: number | null | undefined;
+  webUrl?: string | null | undefined;
+  sourceRepositoryOwner?: string | null | undefined;
+  sourceRepositoryName?: string | null | undefined;
+  sourceBranchName?: string | null | undefined;
+  destinationRepositoryOwner?: string | null | undefined;
+  destinationRepositoryName?: string | null | undefined;
+  destinationBranchName?: string | null | undefined;
+  isClosed?: boolean | null | undefined;
+  isCrossRepository?: boolean | null | undefined;
 }
 export type ScmPullRequestRelationshipsRepositoryDataType = "scmRepositories";
 export interface ScmPullRequestRelationshipsRepositoryData {
@@ -1161,17 +1165,17 @@ export interface ScmPullRequestRelationshipsRepositoryData {
   id: string;
 }
 export interface ScmPullRequestRelationshipsRepository {
-  data?: ScmPullRequestRelationshipsRepositoryData | undefined;
+  data?: ScmPullRequestRelationshipsRepositoryData | null | undefined;
 }
 export interface ScmPullRequestRelationships {
-  repository?: ScmPullRequestRelationshipsRepository | undefined;
+  repository?: ScmPullRequestRelationshipsRepository | null | undefined;
 }
 export interface ScmPullRequest {
   type: ScmPullRequestType;
   id: string;
-  attributes?: ScmPullRequestAttributes | undefined;
-  relationships?: ScmPullRequestRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: ScmPullRequestAttributes | null | undefined;
+  relationships?: ScmPullRequestRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type CiBuildRunsResponseIncludedItem =
   | Build
@@ -1182,9 +1186,9 @@ export type CiBuildRunsResponseIncludedItem =
 export type CiBuildRunsResponseIncludedList = Array<CiBuildRunsResponseIncludedItem>;
 export interface CiBuildRunsResponse {
   data: CiBuildRunsResponseDataList;
-  included?: CiBuildRunsResponseIncludedList | undefined;
+  included?: CiBuildRunsResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateCiWorkflowRequestDataType = "ciWorkflows";
 export type UpdateCiWorkflowRequestDataAttributesActionsList = Array<CiAction>;
@@ -1293,12 +1297,12 @@ export type GetCiWorkflowRepositoryError = AppStoreConnectOpError;
 /** [GET /v1/ciWorkflows/{id}/repository](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-ciworkflows-_id_-repository) */
 export const getCiWorkflowRepository: API.OperationMethod<
   GetCiWorkflowRepositoryRequest,
-  ScmRepositoryResponse,
+  GetCiWorkflowRepositoryResponse,
   GetCiWorkflowRepositoryError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(227, __c7, 3) as any as S.Schema<GetCiWorkflowRepositoryRequest>,
-  output: __S(229, __c7, 5) as any as S.Schema<ScmRepositoryResponse>,
+  output: __S(229, __c7, 5) as any as S.Schema<GetCiWorkflowRepositoryResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1311,12 +1315,12 @@ export type GetCiWorkflowRepositoryLinkageError = AppStoreConnectOpError;
 /** [GET /v1/ciWorkflows/{id}/relationships/repository](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-ciworkflows-_id_-relationships-repository) */
 export const getCiWorkflowRepositoryLinkage: API.OperationMethod<
   GetCiWorkflowRepositoryLinkageRequest,
-  CiWorkflowRepositoryLinkageResponse,
+  GetCiWorkflowRepositoryLinkageResponse,
   GetCiWorkflowRepositoryLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(256, __c8, 0) as any as S.Schema<GetCiWorkflowRepositoryLinkageRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<CiWorkflowRepositoryLinkageResponse>,
+  output: __S(257, __c8, 1) as any as S.Schema<GetCiWorkflowRepositoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1391,7 +1395,7 @@ export const updateCiWorkflow: API.OperationMethod<
   UpdateCiWorkflowError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(387, __c12, 3) as any as S.Schema<UpdateCiWorkflowRequest>,
+  input: __S(388, __c12, 4) as any as S.Schema<UpdateCiWorkflowRequest>,
   output: __S(150, __c4, 22) as any as S.Schema<CiWorkflowResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1482,26 +1486,26 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(32, __c1, 0)),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "CiWorkflowRelationshipsProduct" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(98, __c3, 2)),
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
         }),
       ).annotate({ identifier: "CiWorkflowRelationshipsBuildRuns" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
   }
@@ -1511,8 +1515,8 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          pattern: S.optional(S.String),
-          isPrefix: S.optional(S.Boolean),
+          pattern: S.optional(S.NullOr(S.String)),
+          isPrefix: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CiBranchPatternsPatternsItem" });
     case 1:
@@ -1520,16 +1524,16 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          isAllMatch: S.optional(S.Boolean),
-          patterns: S.optional(__S(129, __c4, 1)),
+          isAllMatch: S.optional(S.NullOr(S.Boolean)),
+          patterns: S.optional(S.NullOr(__S(129, __c4, 1))),
         }),
       ).annotate({ identifier: "CiBranchPatterns" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          directory: S.optional(S.String),
-          fileExtension: S.optional(S.String),
-          fileName: S.optional(S.String),
+          directory: S.optional(S.NullOr(S.String)),
+          fileExtension: S.optional(S.NullOr(S.String)),
+          fileName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiStartConditionFileMatcher" });
     case 4:
@@ -1537,65 +1541,65 @@ function __c4(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          matchers: S.optional(__S(132, __c4, 4)),
+          mode: S.optional(S.NullOr(S.String)),
+          matchers: S.optional(S.NullOr(__S(132, __c4, 4))),
         }),
       ).annotate({ identifier: "CiFilesAndFoldersRule" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(130, __c4, 2)),
-          filesAndFoldersRule: S.optional(__S(133, __c4, 5)),
-          autoCancel: S.optional(S.Boolean),
+          source: S.optional(S.NullOr(__S(130, __c4, 2))),
+          filesAndFoldersRule: S.optional(S.NullOr(__S(133, __c4, 5))),
+          autoCancel: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CiBranchStartCondition" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(130, __c4, 2)),
-          destination: S.optional(__S(130, __c4, 2)),
-          filesAndFoldersRule: S.optional(__S(133, __c4, 5)),
-          autoCancel: S.optional(S.Boolean),
+          source: S.optional(S.NullOr(__S(130, __c4, 2))),
+          destination: S.optional(S.NullOr(__S(130, __c4, 2))),
+          filesAndFoldersRule: S.optional(S.NullOr(__S(133, __c4, 5))),
+          autoCancel: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CiPullRequestStartCondition" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          frequency: S.optional(S.String),
-          days: S.optional(__S(96, __c3, 0)),
-          hour: S.optional(S.Number),
-          minute: S.optional(S.Number),
-          timezone: S.optional(S.String),
+          frequency: S.optional(S.NullOr(S.String)),
+          days: S.optional(S.NullOr(__S(96, __c3, 0))),
+          hour: S.optional(S.NullOr(S.Number)),
+          minute: S.optional(S.NullOr(S.Number)),
+          timezone: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiScheduledStartConditionSchedule" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(130, __c4, 2)),
-          schedule: S.optional(__S(136, __c4, 8)),
+          source: S.optional(S.NullOr(__S(130, __c4, 2))),
+          schedule: S.optional(S.NullOr(__S(136, __c4, 8))),
         }),
       ).annotate({ identifier: "CiScheduledStartCondition" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(130, __c4, 2)),
+          source: S.optional(S.NullOr(__S(130, __c4, 2))),
         }),
       ).annotate({ identifier: "CiManualBranchStartCondition" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(130, __c4, 2)),
-          destination: S.optional(__S(130, __c4, 2)),
+          source: S.optional(S.NullOr(__S(130, __c4, 2))),
+          destination: S.optional(S.NullOr(__S(130, __c4, 2))),
         }),
       ).annotate({ identifier: "CiManualPullRequestStartCondition" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          deviceTypeName: S.optional(S.String),
-          deviceTypeIdentifier: S.optional(S.String),
-          runtimeName: S.optional(S.String),
-          runtimeIdentifier: S.optional(S.String),
-          kind: S.optional(S.String),
+          deviceTypeName: S.optional(S.NullOr(S.String)),
+          deviceTypeIdentifier: S.optional(S.NullOr(S.String)),
+          runtimeName: S.optional(S.NullOr(S.String)),
+          runtimeIdentifier: S.optional(S.NullOr(S.String)),
+          kind: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiTestDestination" });
     case 13:
@@ -1603,22 +1607,22 @@ function __c4(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          kind: S.optional(S.String),
-          testPlanName: S.optional(S.String),
-          testDestinations: S.optional(__S(141, __c4, 13)),
+          kind: S.optional(S.NullOr(S.String)),
+          testPlanName: S.optional(S.NullOr(S.String)),
+          testDestinations: S.optional(S.NullOr(__S(141, __c4, 13))),
         }),
       ).annotate({ identifier: "CiActionTestConfiguration" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          actionType: S.optional(S.String),
-          destination: S.optional(S.String),
-          buildDistributionAudience: S.optional(S.String),
-          testConfiguration: S.optional(__S(142, __c4, 14)),
-          scheme: S.optional(S.String),
-          platform: S.optional(S.String),
-          isRequiredToPass: S.optional(S.Boolean),
+          name: S.optional(S.NullOr(S.String)),
+          actionType: S.optional(S.NullOr(S.String)),
+          destination: S.optional(S.NullOr(S.String)),
+          buildDistributionAudience: S.optional(S.NullOr(S.String)),
+          testConfiguration: S.optional(S.NullOr(__S(142, __c4, 14))),
+          scheme: S.optional(S.NullOr(S.String)),
+          platform: S.optional(S.NullOr(S.String)),
+          isRequiredToPass: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CiAction" });
     case 16:
@@ -1626,38 +1630,38 @@ function __c4(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          branchStartCondition: S.optional(__S(134, __c4, 6)),
-          tagStartCondition: S.optional(__S(134, __c4, 6)),
-          pullRequestStartCondition: S.optional(__S(135, __c4, 7)),
-          scheduledStartCondition: S.optional(__S(137, __c4, 9)),
-          manualBranchStartCondition: S.optional(__S(138, __c4, 10)),
-          manualTagStartCondition: S.optional(__S(138, __c4, 10)),
-          manualPullRequestStartCondition: S.optional(__S(139, __c4, 11)),
-          actions: S.optional(__S(144, __c4, 16)),
-          isEnabled: S.optional(S.Boolean),
-          isLockedForEditing: S.optional(S.Boolean),
-          clean: S.optional(S.Boolean),
-          containerFilePath: S.optional(S.String),
-          lastModifiedDate: S.optional(S.String),
+          name: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          branchStartCondition: S.optional(S.NullOr(__S(134, __c4, 6))),
+          tagStartCondition: S.optional(S.NullOr(__S(134, __c4, 6))),
+          pullRequestStartCondition: S.optional(S.NullOr(__S(135, __c4, 7))),
+          scheduledStartCondition: S.optional(S.NullOr(__S(137, __c4, 9))),
+          manualBranchStartCondition: S.optional(S.NullOr(__S(138, __c4, 10))),
+          manualTagStartCondition: S.optional(S.NullOr(__S(138, __c4, 10))),
+          manualPullRequestStartCondition: S.optional(S.NullOr(__S(139, __c4, 11))),
+          actions: S.optional(S.NullOr(__S(144, __c4, 16))),
+          isEnabled: S.optional(S.NullOr(S.Boolean)),
+          isLockedForEditing: S.optional(S.NullOr(S.Boolean)),
+          clean: S.optional(S.NullOr(S.Boolean)),
+          containerFilePath: S.optional(S.NullOr(S.String)),
+          lastModifiedDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiWorkflowAttributes" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(98, __c3, 2)),
-          data: S.optional(__S(32, __c1, 0)),
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "CiWorkflowRelationshipsRepository" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          product: S.optional(__S(97, __c3, 1)),
-          repository: S.optional(__S(146, __c4, 18)),
-          xcodeVersion: S.optional(__S(97, __c3, 1)),
-          macOsVersion: S.optional(__S(97, __c3, 1)),
-          buildRuns: S.optional(__S(99, __c3, 3)),
+          product: S.optional(S.NullOr(__S(97, __c3, 1))),
+          repository: S.optional(S.NullOr(__S(146, __c4, 18))),
+          xcodeVersion: S.optional(S.NullOr(__S(97, __c3, 1))),
+          macOsVersion: S.optional(S.NullOr(__S(97, __c3, 1))),
+          buildRuns: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "CiWorkflowRelationships" });
     case 20:
@@ -1665,9 +1669,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(145, __c4, 17)),
-          relationships: S.optional(__S(147, __c4, 19)),
-          links: S.optional(__S(100, __c3, 4)),
+          attributes: S.optional(S.NullOr(__S(145, __c4, 17))),
+          relationships: S.optional(S.NullOr(__S(147, __c4, 19))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
         }),
       ).annotate({ identifier: "CiWorkflow" });
     case 21:
@@ -1676,7 +1680,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(148, __c4, 20),
-          included: S.optional(__S(149, __c4, 21)),
+          included: S.optional(S.NullOr(__S(149, __c4, 21))),
           links: __S(64, __c2, 0),
         }),
       ).annotate({ identifier: "CiWorkflowResponse" });
@@ -1721,20 +1725,20 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          lastAccessedDate: S.optional(S.String),
-          httpCloneUrl: S.optional(S.String),
-          sshCloneUrl: S.optional(S.String),
-          ownerName: S.optional(S.String),
-          repositoryName: S.optional(S.String),
+          lastAccessedDate: S.optional(S.NullOr(S.String)),
+          httpCloneUrl: S.optional(S.NullOr(S.String)),
+          sshCloneUrl: S.optional(S.NullOr(S.String)),
+          ownerName: S.optional(S.NullOr(S.String)),
+          repositoryName: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ScmRepositoryAttributes" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          scmProvider: S.optional(__S(97, __c3, 1)),
-          defaultBranch: S.optional(__S(97, __c3, 1)),
-          gitReferences: S.optional(__S(99, __c3, 3)),
-          pullRequests: S.optional(__S(99, __c3, 3)),
+          scmProvider: S.optional(S.NullOr(__S(97, __c3, 1))),
+          defaultBranch: S.optional(S.NullOr(__S(97, __c3, 1))),
+          gitReferences: S.optional(S.NullOr(__S(99, __c3, 3))),
+          pullRequests: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "ScmRepositoryRelationships" });
     case 2:
@@ -1742,9 +1746,9 @@ function __c7(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(224, __c7, 0)),
-          relationships: S.optional(__S(225, __c7, 1)),
-          links: S.optional(__S(100, __c3, 4)),
+          attributes: S.optional(S.NullOr(__S(224, __c7, 0))),
+          relationships: S.optional(S.NullOr(__S(225, __c7, 1))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
         }),
       ).annotate({ identifier: "ScmRepository" });
     case 3:
@@ -1766,11 +1770,11 @@ function __c7(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(226, __c7, 2),
-          included: S.optional(__S(228, __c7, 4)),
+          data: S.NullOr(__S(226, __c7, 2)),
+          included: S.optional(S.NullOr(__S(228, __c7, 4))),
           links: __S(64, __c2, 0),
         }),
-      ).annotate({ identifier: "ScmRepositoryResponse" });
+      ).annotate({ identifier: "GetCiWorkflowRepositoryResponse" });
   }
 }
 function __c8(j: number): any {
@@ -1790,10 +1794,10 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(32, __c1, 0),
+          data: S.NullOr(__S(32, __c1, 0)),
           links: __S(64, __c2, 0),
         }),
-      ).annotate({ identifier: "CiWorkflowRepositoryLinkageResponse" });
+      ).annotate({ identifier: "GetCiWorkflowRepositoryLinkageResponse" });
   }
 }
 function __c9(j: number): any {
@@ -1813,7 +1817,7 @@ function __c9(j: number): any {
         S.Struct({
           data: __S(322, __c10, 2),
           links: __S(323, __c10, 3),
-          meta: S.optional(__S(321, __c10, 1)),
+          meta: S.optional(S.NullOr(__S(321, __c10, 1))),
         }),
       ).annotate({ identifier: "CiWorkflowBuildRunsLinkagesResponse" });
   }
@@ -1823,9 +1827,9 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 1:
@@ -1840,8 +1844,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -1851,9 +1855,9 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(98, __c3, 2)),
-          meta: S.optional(__S(321, __c10, 1)),
-          data: S.optional(__S(322, __c10, 2)),
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+          meta: S.optional(S.NullOr(__S(321, __c10, 1))),
+          data: S.optional(S.NullOr(__S(322, __c10, 2))),
         }),
       ).annotate({ identifier: "CiMacOsVersionRelationshipsXcodeVersions" });
     case 1:
@@ -1883,56 +1887,56 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          avatarUrl: S.optional(S.String),
+          displayName: S.optional(S.NullOr(S.String)),
+          avatarUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiGitUser" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          commitSha: S.optional(S.String),
-          message: S.optional(S.String),
-          author: S.optional(__S(355, __c11, 3)),
-          committer: S.optional(__S(355, __c11, 3)),
-          webUrl: S.optional(S.String),
+          commitSha: S.optional(S.NullOr(S.String)),
+          message: S.optional(S.NullOr(S.String)),
+          author: S.optional(S.NullOr(__S(355, __c11, 3))),
+          committer: S.optional(S.NullOr(__S(355, __c11, 3))),
+          webUrl: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiBuildRunAttributesSourceCommit" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          analyzerWarnings: S.optional(S.Number),
-          errors: S.optional(S.Number),
-          testFailures: S.optional(S.Number),
-          warnings: S.optional(S.Number),
+          analyzerWarnings: S.optional(S.NullOr(S.Number)),
+          errors: S.optional(S.NullOr(S.Number)),
+          testFailures: S.optional(S.NullOr(S.Number)),
+          warnings: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "CiIssueCounts" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          number: S.optional(S.Number),
-          createdDate: S.optional(S.String),
-          startedDate: S.optional(S.String),
-          finishedDate: S.optional(S.String),
-          sourceCommit: S.optional(__S(356, __c11, 4)),
-          destinationCommit: S.optional(__S(356, __c11, 4)),
-          isPullRequestBuild: S.optional(S.Boolean),
-          issueCounts: S.optional(__S(357, __c11, 5)),
-          executionProgress: S.optional(S.String),
-          completionStatus: S.optional(S.String),
-          startReason: S.optional(S.String),
-          cancelReason: S.optional(S.String),
+          number: S.optional(S.NullOr(S.Number)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          startedDate: S.optional(S.NullOr(S.String)),
+          finishedDate: S.optional(S.NullOr(S.String)),
+          sourceCommit: S.optional(S.NullOr(__S(356, __c11, 4))),
+          destinationCommit: S.optional(S.NullOr(__S(356, __c11, 4))),
+          isPullRequestBuild: S.optional(S.NullOr(S.Boolean)),
+          issueCounts: S.optional(S.NullOr(__S(357, __c11, 5))),
+          executionProgress: S.optional(S.NullOr(S.String)),
+          completionStatus: S.optional(S.NullOr(S.String)),
+          startReason: S.optional(S.NullOr(S.String)),
+          cancelReason: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "CiBuildRunAttributes" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          builds: S.optional(__S(352, __c11, 0)),
-          workflow: S.optional(__S(97, __c3, 1)),
-          product: S.optional(__S(97, __c3, 1)),
-          sourceBranchOrTag: S.optional(__S(97, __c3, 1)),
-          destinationBranch: S.optional(__S(97, __c3, 1)),
-          actions: S.optional(__S(99, __c3, 3)),
-          pullRequest: S.optional(__S(97, __c3, 1)),
+          builds: S.optional(S.NullOr(__S(352, __c11, 0))),
+          workflow: S.optional(S.NullOr(__S(97, __c3, 1))),
+          product: S.optional(S.NullOr(__S(97, __c3, 1))),
+          sourceBranchOrTag: S.optional(S.NullOr(__S(97, __c3, 1))),
+          destinationBranch: S.optional(S.NullOr(__S(97, __c3, 1))),
+          actions: S.optional(S.NullOr(__S(99, __c3, 3))),
+          pullRequest: S.optional(S.NullOr(__S(97, __c3, 1))),
         }),
       ).annotate({ identifier: "CiBuildRunRelationships" });
     case 8:
@@ -1940,9 +1944,9 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(358, __c11, 6)),
-          relationships: S.optional(__S(359, __c11, 7)),
-          links: S.optional(__S(100, __c3, 4)),
+          attributes: S.optional(S.NullOr(__S(358, __c11, 6))),
+          relationships: S.optional(S.NullOr(__S(359, __c11, 7))),
+          links: S.optional(S.NullOr(__S(100, __c3, 4))),
         }),
       ).annotate({ identifier: "CiBuildRun" });
     case 9:
@@ -1953,9 +1957,9 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(361, __c11, 9),
-          included: S.optional(__S(362, __c11, 10)),
+          included: S.optional(S.NullOr(__S(362, __c11, 10))),
           links: __S(323, __c10, 3),
-          meta: S.optional(__S(321, __c10, 1)),
+          meta: S.optional(S.NullOr(__S(321, __c10, 1))),
         }),
       ).annotate({ identifier: "CiBuildRunsResponse" });
   }
@@ -1984,24 +1988,30 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          xcodeVersion: S.optional(__S(97, __c3, 1)),
-          macOsVersion: S.optional(__S(97, __c3, 1)),
+          data: S.optional(__S(32, __c1, 0)),
+        }),
+      ).annotate({ identifier: "UpdateCiWorkflowRequestDataRelationshipsXcodeVersion" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          xcodeVersion: S.optional(__S(385, __c12, 1)),
+          macOsVersion: S.optional(__S(385, __c12, 1)),
         }),
       ).annotate({ identifier: "UpdateCiWorkflowRequestDataRelationships" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
           attributes: S.optional(__S(384, __c12, 0)),
-          relationships: S.optional(__S(385, __c12, 1)),
+          relationships: S.optional(__S(386, __c12, 2)),
         }),
       ).annotate({ identifier: "UpdateCiWorkflowRequestData" });
-    case 3:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(386, __c12, 2),
+          data: __S(387, __c12, 3),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/ciWorkflows/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateCiWorkflowRequest" });
   }

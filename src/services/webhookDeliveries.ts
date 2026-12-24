@@ -52,20 +52,20 @@ export interface CreateWebhookDeliveryRequest {
 export type WebhookDeliveryType = "webhookDeliveries";
 export type WebhookDeliveryAttributesDeliveryState = "SUCCEEDED" | "FAILED" | "PENDING";
 export interface WebhookDeliveryAttributesRequest {
-  url?: string | undefined;
+  url?: string | null | undefined;
 }
 export interface WebhookDeliveryAttributesResponse {
-  httpStatusCode?: number | undefined;
-  body?: string | undefined;
+  httpStatusCode?: number | null | undefined;
+  body?: string | null | undefined;
 }
 export interface WebhookDeliveryAttributes {
-  createdDate?: string | undefined;
-  deliveryState?: WebhookDeliveryAttributesDeliveryState | undefined;
-  errorMessage?: string | undefined;
-  redelivery?: boolean | undefined;
-  sentDate?: string | undefined;
-  request?: WebhookDeliveryAttributesRequest | undefined;
-  response?: WebhookDeliveryAttributesResponse | undefined;
+  createdDate?: string | null | undefined;
+  deliveryState?: WebhookDeliveryAttributesDeliveryState | null | undefined;
+  errorMessage?: string | null | undefined;
+  redelivery?: boolean | null | undefined;
+  sentDate?: string | null | undefined;
+  request?: WebhookDeliveryAttributesRequest | null | undefined;
+  response?: WebhookDeliveryAttributesResponse | null | undefined;
 }
 export type WebhookDeliveryRelationshipsEventDataType = "webhookEvents";
 export interface WebhookDeliveryRelationshipsEventData {
@@ -73,20 +73,20 @@ export interface WebhookDeliveryRelationshipsEventData {
   id: string;
 }
 export interface WebhookDeliveryRelationshipsEvent {
-  data?: WebhookDeliveryRelationshipsEventData | undefined;
+  data?: WebhookDeliveryRelationshipsEventData | null | undefined;
 }
 export interface WebhookDeliveryRelationships {
-  event?: WebhookDeliveryRelationshipsEvent | undefined;
+  event?: WebhookDeliveryRelationshipsEvent | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface WebhookDelivery {
   type: WebhookDeliveryType;
   id: string;
-  attributes?: WebhookDeliveryAttributes | undefined;
-  relationships?: WebhookDeliveryRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: WebhookDeliveryAttributes | null | undefined;
+  relationships?: WebhookDeliveryRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WebhookEventType = "webhookEvents";
 export type WebhookEventType2 =
@@ -103,16 +103,16 @@ export type WebhookEventType2 =
   | "BUILD_BETA_DETAIL_EXTERNAL_BUILD_STATE_UPDATED"
   | "BUILD_UPLOAD_STATE_UPDATED";
 export interface WebhookEventAttributes {
-  eventType?: WebhookEventType2 | undefined;
-  payload?: string | undefined;
-  ping?: boolean | undefined;
-  createdDate?: string | undefined;
+  eventType?: WebhookEventType2 | null | undefined;
+  payload?: string | null | undefined;
+  ping?: boolean | null | undefined;
+  createdDate?: string | null | undefined;
 }
 export interface WebhookEvent {
   type: WebhookEventType;
   id: string;
-  attributes?: WebhookEventAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: WebhookEventAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WebhookDeliveryResponseIncludedList = Array<WebhookEvent>;
 export interface DocumentLinks {
@@ -120,7 +120,7 @@ export interface DocumentLinks {
 }
 export interface WebhookDeliveryResponse {
   data: WebhookDelivery;
-  included?: WebhookDeliveryResponseIncludedList | undefined;
+  included?: WebhookDeliveryResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export type CreateWebhookDeliveryError = AppStoreConnectOpError;
@@ -179,44 +179,44 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
+          url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebhookDeliveryAttributesRequest" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          httpStatusCode: S.optional(S.Number),
-          body: S.optional(S.String),
+          httpStatusCode: S.optional(S.NullOr(S.Number)),
+          body: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebhookDeliveryAttributesResponse" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          createdDate: S.optional(S.String),
-          deliveryState: S.optional(S.String),
-          errorMessage: S.optional(S.String),
-          redelivery: S.optional(S.Boolean),
-          sentDate: S.optional(S.String),
-          request: S.optional(__S(5, __c0, 5)),
-          response: S.optional(__S(6, __c0, 6)),
+          createdDate: S.optional(S.NullOr(S.String)),
+          deliveryState: S.optional(S.NullOr(S.String)),
+          errorMessage: S.optional(S.NullOr(S.String)),
+          redelivery: S.optional(S.NullOr(S.Boolean)),
+          sentDate: S.optional(S.NullOr(S.String)),
+          request: S.optional(S.NullOr(__S(5, __c0, 5))),
+          response: S.optional(S.NullOr(__S(6, __c0, 6))),
         }),
       ).annotate({ identifier: "WebhookDeliveryAttributes" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(0, __c0, 0)),
+          data: S.optional(S.NullOr(__S(0, __c0, 0))),
         }),
       ).annotate({ identifier: "WebhookDeliveryRelationshipsEvent" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          event: S.optional(__S(8, __c0, 8)),
+          event: S.optional(S.NullOr(__S(8, __c0, 8))),
         }),
       ).annotate({ identifier: "WebhookDeliveryRelationships" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 11:
@@ -224,18 +224,18 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(7, __c0, 7)),
-          relationships: S.optional(__S(9, __c0, 9)),
-          links: S.optional(__S(10, __c0, 10)),
+          attributes: S.optional(S.NullOr(__S(7, __c0, 7))),
+          relationships: S.optional(S.NullOr(__S(9, __c0, 9))),
+          links: S.optional(S.NullOr(__S(10, __c0, 10))),
         }),
       ).annotate({ identifier: "WebhookDelivery" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          eventType: S.optional(S.String),
-          payload: S.optional(S.String),
-          ping: S.optional(S.Boolean),
-          createdDate: S.optional(S.String),
+          eventType: S.optional(S.NullOr(S.String)),
+          payload: S.optional(S.NullOr(S.String)),
+          ping: S.optional(S.NullOr(S.Boolean)),
+          createdDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WebhookEventAttributes" });
     case 13:
@@ -243,8 +243,8 @@ function __c0(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(12, __c0, 12)),
-          links: S.optional(__S(10, __c0, 10)),
+          attributes: S.optional(S.NullOr(__S(12, __c0, 12))),
+          links: S.optional(S.NullOr(__S(10, __c0, 10))),
         }),
       ).annotate({ identifier: "WebhookEvent" });
     case 14:
@@ -259,7 +259,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(11, __c0, 11),
-          included: S.optional(__S(14, __c0, 14)),
+          included: S.optional(S.NullOr(__S(14, __c0, 14))),
           links: __S(15, __c0, 15),
         }),
       ).annotate({ identifier: "WebhookDeliveryResponse" });

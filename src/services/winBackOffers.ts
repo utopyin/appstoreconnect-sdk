@@ -44,8 +44,8 @@ export type SubscriptionOfferDuration =
   | "ONE_YEAR";
 export type SubscriptionOfferMode = "PAY_AS_YOU_GO" | "PAY_UP_FRONT" | "FREE_TRIAL";
 export interface IntegerRange {
-  minimum?: number | undefined;
-  maximum?: number | undefined;
+  minimum?: number | null | undefined;
+  maximum?: number | null | undefined;
 }
 export type CreateWinBackOfferRequestDataAttributesPriority = "HIGH" | "NORMAL";
 export type CreateWinBackOfferRequestDataAttributesPromotionIntent =
@@ -112,28 +112,28 @@ export type WinBackOfferType = "winBackOffers";
 export type WinBackOfferAttributesPriority = "HIGH" | "NORMAL";
 export type WinBackOfferAttributesPromotionIntent = "NOT_PROMOTED" | "USE_AUTO_GENERATED_ASSETS";
 export interface WinBackOfferAttributes {
-  referenceName?: string | undefined;
-  offerId?: string | undefined;
-  duration?: SubscriptionOfferDuration | undefined;
-  offerMode?: SubscriptionOfferMode | undefined;
-  periodCount?: number | undefined;
-  customerEligibilityPaidSubscriptionDurationInMonths?: number | undefined;
-  customerEligibilityTimeSinceLastSubscribedInMonths?: IntegerRange | undefined;
-  customerEligibilityWaitBetweenOffersInMonths?: number | undefined;
-  startDate?: string | undefined;
-  endDate?: string | undefined;
-  priority?: WinBackOfferAttributesPriority | undefined;
-  promotionIntent?: WinBackOfferAttributesPromotionIntent | undefined;
-  targetSubscriptionPlanType?: SubscriptionPlanType | undefined;
+  referenceName?: string | null | undefined;
+  offerId?: string | null | undefined;
+  duration?: SubscriptionOfferDuration | null | undefined;
+  offerMode?: SubscriptionOfferMode | null | undefined;
+  periodCount?: number | null | undefined;
+  customerEligibilityPaidSubscriptionDurationInMonths?: number | null | undefined;
+  customerEligibilityTimeSinceLastSubscribedInMonths?: IntegerRange | null | undefined;
+  customerEligibilityWaitBetweenOffersInMonths?: number | null | undefined;
+  startDate?: string | null | undefined;
+  endDate?: string | null | undefined;
+  priority?: WinBackOfferAttributesPriority | null | undefined;
+  promotionIntent?: WinBackOfferAttributesPromotionIntent | null | undefined;
+  targetSubscriptionPlanType?: SubscriptionPlanType | null | undefined;
 }
 export interface RelationshipLinks {
-  self?: string | undefined;
-  related?: string | undefined;
+  self?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -146,22 +146,22 @@ export interface WinBackOfferRelationshipsPricesDataItem {
 export type WinBackOfferRelationshipsPricesDataList =
   Array<WinBackOfferRelationshipsPricesDataItem>;
 export interface WinBackOfferRelationshipsPrices {
-  links?: RelationshipLinks | undefined;
-  meta?: PagingInformation | undefined;
-  data?: WinBackOfferRelationshipsPricesDataList | undefined;
+  links?: RelationshipLinks | null | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?: WinBackOfferRelationshipsPricesDataList | null | undefined;
 }
 export interface WinBackOfferRelationships {
-  prices?: WinBackOfferRelationshipsPrices | undefined;
+  prices?: WinBackOfferRelationshipsPrices | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface WinBackOffer {
   type: WinBackOfferType;
   id: string;
-  attributes?: WinBackOfferAttributes | undefined;
-  relationships?: WinBackOfferRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: WinBackOfferAttributes | null | undefined;
+  relationships?: WinBackOfferRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WinBackOfferPriceType = "winBackOfferPrices";
 export type WinBackOfferPriceRelationshipsTerritoryDataType = "territories";
@@ -170,7 +170,7 @@ export interface WinBackOfferPriceRelationshipsTerritoryData {
   id: string;
 }
 export interface WinBackOfferPriceRelationshipsTerritory {
-  data?: WinBackOfferPriceRelationshipsTerritoryData | undefined;
+  data?: WinBackOfferPriceRelationshipsTerritoryData | null | undefined;
 }
 export type WinBackOfferPriceRelationshipsSubscriptionPricePointDataType =
   "subscriptionPricePoints";
@@ -179,17 +179,17 @@ export interface WinBackOfferPriceRelationshipsSubscriptionPricePointData {
   id: string;
 }
 export interface WinBackOfferPriceRelationshipsSubscriptionPricePoint {
-  data?: WinBackOfferPriceRelationshipsSubscriptionPricePointData | undefined;
+  data?: WinBackOfferPriceRelationshipsSubscriptionPricePointData | null | undefined;
 }
 export interface WinBackOfferPriceRelationships {
-  territory?: WinBackOfferPriceRelationshipsTerritory | undefined;
-  subscriptionPricePoint?: WinBackOfferPriceRelationshipsSubscriptionPricePoint | undefined;
+  territory?: WinBackOfferPriceRelationshipsTerritory | null | undefined;
+  subscriptionPricePoint?: WinBackOfferPriceRelationshipsSubscriptionPricePoint | null | undefined;
 }
 export interface WinBackOfferPrice {
   type: WinBackOfferPriceType;
   id: string;
-  relationships?: WinBackOfferPriceRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  relationships?: WinBackOfferPriceRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WinBackOfferResponseIncludedList = Array<WinBackOfferPrice>;
 export interface DocumentLinks {
@@ -197,7 +197,7 @@ export interface DocumentLinks {
 }
 export interface WinBackOfferResponse {
   data: WinBackOffer;
-  included?: WinBackOfferResponseIncludedList | undefined;
+  included?: WinBackOfferResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteWinBackOfferRequest {
@@ -262,13 +262,13 @@ export type WinBackOfferPricesLinkagesResponseDataList =
   Array<WinBackOfferPricesLinkagesResponseDataItem>;
 export interface PagedDocumentLinks {
   self: string;
-  first?: string | undefined;
-  next?: string | undefined;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
 }
 export interface WinBackOfferPricesLinkagesResponse {
   data: WinBackOfferPricesLinkagesResponseDataList;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type ListWinBackOfferPricesRequestFilterTerritoryList = Array<string>;
 export type ListWinBackOfferPricesRequestFieldsWinBackOfferPricesItem =
@@ -320,9 +320,9 @@ export interface ListWinBackOfferPricesRequest {
 export type WinBackOfferPricesResponseDataList = Array<WinBackOfferPrice>;
 export type SubscriptionPricePointType = "subscriptionPricePoints";
 export interface SubscriptionPricePointAttributes {
-  customerPrice?: string | undefined;
-  proceeds?: string | undefined;
-  proceedsYear2?: string | undefined;
+  customerPrice?: string | null | undefined;
+  proceeds?: string | null | undefined;
+  proceedsYear2?: string | null | undefined;
 }
 export type SubscriptionPricePointRelationshipsTerritoryDataType = "territories";
 export interface SubscriptionPricePointRelationshipsTerritoryData {
@@ -330,42 +330,42 @@ export interface SubscriptionPricePointRelationshipsTerritoryData {
   id: string;
 }
 export interface SubscriptionPricePointRelationshipsTerritory {
-  data?: SubscriptionPricePointRelationshipsTerritoryData | undefined;
+  data?: SubscriptionPricePointRelationshipsTerritoryData | null | undefined;
 }
 export interface SubscriptionPricePointRelationshipsEqualizations {
-  links?: RelationshipLinks | undefined;
+  links?: RelationshipLinks | null | undefined;
 }
 export type SubscriptionPricePointRelationshipsAdjustedEqualizations =
   SubscriptionPricePointRelationshipsEqualizations;
 export interface SubscriptionPricePointRelationships {
-  territory?: SubscriptionPricePointRelationshipsTerritory | undefined;
-  equalizations?: SubscriptionPricePointRelationshipsEqualizations | undefined;
-  adjustedEqualizations?: SubscriptionPricePointRelationshipsEqualizations | undefined;
+  territory?: SubscriptionPricePointRelationshipsTerritory | null | undefined;
+  equalizations?: SubscriptionPricePointRelationshipsEqualizations | null | undefined;
+  adjustedEqualizations?: SubscriptionPricePointRelationshipsEqualizations | null | undefined;
 }
 export interface SubscriptionPricePoint {
   type: SubscriptionPricePointType;
   id: string;
-  attributes?: SubscriptionPricePointAttributes | undefined;
-  relationships?: SubscriptionPricePointRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: SubscriptionPricePointAttributes | null | undefined;
+  relationships?: SubscriptionPricePointRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type TerritoryType = "territories";
 export interface TerritoryAttributes {
-  currency?: string | undefined;
+  currency?: string | null | undefined;
 }
 export interface Territory {
   type: TerritoryType;
   id: string;
-  attributes?: TerritoryAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: TerritoryAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type WinBackOfferPricesResponseIncludedItem = SubscriptionPricePoint | Territory;
 export type WinBackOfferPricesResponseIncludedList = Array<WinBackOfferPricesResponseIncludedItem>;
 export interface WinBackOfferPricesResponse {
   data: WinBackOfferPricesResponseDataList;
-  included?: WinBackOfferPricesResponseIncludedList | undefined;
+  included?: WinBackOfferPricesResponseIncludedList | null | undefined;
   links: PagedDocumentLinks;
-  meta?: PagingInformation | undefined;
+  meta?: PagingInformation | null | undefined;
 }
 export type UpdateWinBackOfferRequestDataType = "winBackOffers";
 export type UpdateWinBackOfferRequestDataAttributesPriority = "HIGH" | "NORMAL";
@@ -603,9 +603,9 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 2:
@@ -627,20 +627,20 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(8, __c1, 0)),
+          data: S.optional(S.NullOr(__S(8, __c1, 0))),
         }),
       ).annotate({ identifier: "WinBackOfferPriceRelationshipsTerritory" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          territory: S.optional(__S(25, __c3, 1)),
-          subscriptionPricePoint: S.optional(__S(25, __c3, 1)),
+          territory: S.optional(S.NullOr(__S(25, __c3, 1))),
+          subscriptionPricePoint: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "WinBackOfferPriceRelationships" });
     case 3:
@@ -648,8 +648,8 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(__S(26, __c3, 2)),
-          links: S.optional(__S(24, __c3, 0)),
+          relationships: S.optional(S.NullOr(__S(26, __c3, 2))),
+          links: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "WinBackOfferPrice" });
     case 4:
@@ -661,47 +661,49 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          minimum: S.optional(S.Number),
-          maximum: S.optional(S.Number),
+          minimum: S.optional(S.NullOr(S.Number)),
+          maximum: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "IntegerRange" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          referenceName: S.optional(S.String),
-          offerId: S.optional(S.String),
-          duration: S.optional(S.String),
-          offerMode: S.optional(S.String),
-          periodCount: S.optional(S.Number),
-          customerEligibilityPaidSubscriptionDurationInMonths: S.optional(S.Number),
-          customerEligibilityTimeSinceLastSubscribedInMonths: S.optional(__S(32, __c4, 0)),
-          customerEligibilityWaitBetweenOffersInMonths: S.optional(S.Number),
-          startDate: S.optional(S.String),
-          endDate: S.optional(S.String),
-          priority: S.optional(S.String),
-          promotionIntent: S.optional(S.String),
-          targetSubscriptionPlanType: S.optional(S.String),
+          referenceName: S.optional(S.NullOr(S.String)),
+          offerId: S.optional(S.NullOr(S.String)),
+          duration: S.optional(S.NullOr(S.String)),
+          offerMode: S.optional(S.NullOr(S.String)),
+          periodCount: S.optional(S.NullOr(S.Number)),
+          customerEligibilityPaidSubscriptionDurationInMonths: S.optional(S.NullOr(S.Number)),
+          customerEligibilityTimeSinceLastSubscribedInMonths: S.optional(
+            S.NullOr(__S(32, __c4, 0)),
+          ),
+          customerEligibilityWaitBetweenOffersInMonths: S.optional(S.NullOr(S.Number)),
+          startDate: S.optional(S.NullOr(S.String)),
+          endDate: S.optional(S.NullOr(S.String)),
+          priority: S.optional(S.NullOr(S.String)),
+          promotionIntent: S.optional(S.NullOr(S.String)),
+          targetSubscriptionPlanType: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "WinBackOfferAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
-          related: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "RelationshipLinks" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(__S(34, __c4, 2)),
-          meta: S.optional(__S(10, __c1, 2)),
-          data: S.optional(__S(16, __c2, 0)),
+          links: S.optional(S.NullOr(__S(34, __c4, 2))),
+          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
+          data: S.optional(S.NullOr(__S(16, __c2, 0))),
         }),
       ).annotate({ identifier: "WinBackOfferRelationshipsPrices" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          prices: S.optional(__S(35, __c4, 3)),
+          prices: S.optional(S.NullOr(__S(35, __c4, 3))),
         }),
       ).annotate({ identifier: "WinBackOfferRelationships" });
     case 5:
@@ -709,9 +711,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(33, __c4, 1)),
-          relationships: S.optional(__S(36, __c4, 4)),
-          links: S.optional(__S(24, __c3, 0)),
+          attributes: S.optional(S.NullOr(__S(33, __c4, 1))),
+          relationships: S.optional(S.NullOr(__S(36, __c4, 4))),
+          links: S.optional(S.NullOr(__S(24, __c3, 0))),
         }),
       ).annotate({ identifier: "WinBackOffer" });
     case 6:
@@ -724,7 +726,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(37, __c4, 5),
-          included: S.optional(__S(28, __c3, 4)),
+          included: S.optional(S.NullOr(__S(28, __c3, 4))),
           links: __S(38, __c4, 6),
         }),
       ).annotate({ identifier: "WinBackOfferResponse" });
@@ -781,7 +783,7 @@ function __c8(j: number): any {
         S.Struct({
           data: __S(16, __c2, 0),
           links: __S(72, __c9, 0),
-          meta: S.optional(__S(10, __c1, 2)),
+          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "WinBackOfferPricesLinkagesResponse" });
   }
@@ -792,8 +794,8 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           self: S.String,
-          first: S.optional(S.String),
-          next: S.optional(S.String),
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
   }
@@ -825,9 +827,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(28, __c3, 4),
-          included: S.optional(__S(82, __c10, 2)),
+          included: S.optional(S.NullOr(__S(82, __c10, 2))),
           links: __S(72, __c9, 0),
-          meta: S.optional(__S(10, __c1, 2)),
+          meta: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "WinBackOfferPricesResponse" });
   }

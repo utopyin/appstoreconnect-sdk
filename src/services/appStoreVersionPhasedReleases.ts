@@ -60,19 +60,19 @@ export interface CreateAppStoreVersionPhasedReleaseRequest {
 }
 export type AppStoreVersionPhasedReleaseType = "appStoreVersionPhasedReleases";
 export interface AppStoreVersionPhasedReleaseAttributes {
-  phasedReleaseState?: PhasedReleaseState | undefined;
-  startDate?: string | undefined;
-  totalPauseDuration?: number | undefined;
-  currentDayNumber?: number | undefined;
+  phasedReleaseState?: PhasedReleaseState | null | undefined;
+  startDate?: string | null | undefined;
+  totalPauseDuration?: number | null | undefined;
+  currentDayNumber?: number | null | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface AppStoreVersionPhasedRelease {
   type: AppStoreVersionPhasedReleaseType;
   id: string;
-  attributes?: AppStoreVersionPhasedReleaseAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: AppStoreVersionPhasedReleaseAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export interface DocumentLinks {
   self: string;
@@ -206,16 +206,16 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          phasedReleaseState: S.optional(S.String),
-          startDate: S.optional(S.String),
-          totalPauseDuration: S.optional(S.Number),
-          currentDayNumber: S.optional(S.Number),
+          phasedReleaseState: S.optional(S.NullOr(S.String)),
+          startDate: S.optional(S.NullOr(S.String)),
+          totalPauseDuration: S.optional(S.NullOr(S.Number)),
+          currentDayNumber: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "AppStoreVersionPhasedReleaseAttributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 3:
@@ -223,8 +223,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(9, __c1, 1)),
-          links: S.optional(__S(10, __c1, 2)),
+          attributes: S.optional(S.NullOr(__S(9, __c1, 1))),
+          links: S.optional(S.NullOr(__S(10, __c1, 2))),
         }),
       ).annotate({ identifier: "AppStoreVersionPhasedRelease" });
     case 4:

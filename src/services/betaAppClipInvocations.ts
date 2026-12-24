@@ -103,12 +103,12 @@ export interface CreateBetaAppClipInvocationRequest {
 }
 export type BetaAppClipInvocationType = "betaAppClipInvocations";
 export interface BetaAppClipInvocationAttributes {
-  url?: string | undefined;
+  url?: string | null | undefined;
 }
 export interface PagingInformationPaging {
-  total?: number | undefined;
+  total?: number | null | undefined;
   limit: number;
-  nextCursor?: string | undefined;
+  nextCursor?: string | null | undefined;
 }
 export interface PagingInformation {
   paging: PagingInformationPaging;
@@ -122,34 +122,38 @@ export interface BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocaliza
 export type BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataList =
   Array<BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataItem>;
 export interface BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizations {
-  meta?: PagingInformation | undefined;
-  data?: BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataList | undefined;
+  meta?: PagingInformation | null | undefined;
+  data?:
+    | BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizationsDataList
+    | null
+    | undefined;
 }
 export interface BetaAppClipInvocationRelationships {
   betaAppClipInvocationLocalizations?:
     | BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizations
+    | null
     | undefined;
 }
 export interface ResourceLinks {
-  self?: string | undefined;
+  self?: string | null | undefined;
 }
 export interface BetaAppClipInvocation {
   type: BetaAppClipInvocationType;
   id: string;
-  attributes?: BetaAppClipInvocationAttributes | undefined;
-  relationships?: BetaAppClipInvocationRelationships | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaAppClipInvocationAttributes | null | undefined;
+  relationships?: BetaAppClipInvocationRelationships | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaAppClipInvocationLocalizationType = "betaAppClipInvocationLocalizations";
 export interface BetaAppClipInvocationLocalizationAttributes {
-  title?: string | undefined;
-  locale?: string | undefined;
+  title?: string | null | undefined;
+  locale?: string | null | undefined;
 }
 export interface BetaAppClipInvocationLocalization {
   type: BetaAppClipInvocationLocalizationType;
   id: string;
-  attributes?: BetaAppClipInvocationLocalizationAttributes | undefined;
-  links?: ResourceLinks | undefined;
+  attributes?: BetaAppClipInvocationLocalizationAttributes | null | undefined;
+  links?: ResourceLinks | null | undefined;
 }
 export type BetaAppClipInvocationResponseIncludedList = Array<BetaAppClipInvocationLocalization>;
 export interface DocumentLinks {
@@ -157,7 +161,7 @@ export interface DocumentLinks {
 }
 export interface BetaAppClipInvocationResponse {
   data: BetaAppClipInvocation;
-  included?: BetaAppClipInvocationResponseIncludedList | undefined;
+  included?: BetaAppClipInvocationResponseIncludedList | null | undefined;
   links: DocumentLinks;
 }
 export interface DeleteBetaAppClipInvocationRequest {
@@ -198,13 +202,11 @@ export interface GetBetaAppClipInvocationRequest {
   "limit[betaAppClipInvocationLocalizations]"?: number | undefined;
 }
 export type UpdateBetaAppClipInvocationRequestDataType = "betaAppClipInvocations";
-export interface UpdateBetaAppClipInvocationRequestDataAttributes {
-  url?: string | null | undefined;
-}
+export type UpdateBetaAppClipInvocationRequestDataAttributes = BetaAppClipInvocationAttributes;
 export interface UpdateBetaAppClipInvocationRequestData {
   type: UpdateBetaAppClipInvocationRequestDataType | (string & {});
   id: string;
-  attributes?: UpdateBetaAppClipInvocationRequestDataAttributes | undefined;
+  attributes?: BetaAppClipInvocationAttributes | undefined;
 }
 export interface UpdateBetaAppClipInvocationRequest {
   /** the id of the requested resource */
@@ -273,7 +275,7 @@ export const updateBetaAppClipInvocation: API.OperationMethod<
   UpdateBetaAppClipInvocationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(66, __c4, 2) as any as S.Schema<UpdateBetaAppClipInvocationRequest>,
+  input: __S(65, __c4, 1) as any as S.Schema<UpdateBetaAppClipInvocationRequest>,
   output: __S(29, __c1, 13) as any as S.Schema<BetaAppClipInvocationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -380,15 +382,15 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
+          url: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationAttributes" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.Number),
+          total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
-          nextCursor: S.optional(S.String),
+          nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
     case 4:
@@ -400,8 +402,8 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(__S(20, __c1, 4)),
-          data: S.optional(__S(17, __c1, 1)),
+          meta: S.optional(S.NullOr(__S(20, __c1, 4))),
+          data: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({
         identifier: "BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizations",
@@ -409,13 +411,13 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          betaAppClipInvocationLocalizations: S.optional(__S(21, __c1, 5)),
+          betaAppClipInvocationLocalizations: S.optional(S.NullOr(__S(21, __c1, 5))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationRelationships" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.String),
+          self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
     case 8:
@@ -423,16 +425,16 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(18, __c1, 2)),
-          relationships: S.optional(__S(22, __c1, 6)),
-          links: S.optional(__S(23, __c1, 7)),
+          attributes: S.optional(S.NullOr(__S(18, __c1, 2))),
+          relationships: S.optional(S.NullOr(__S(22, __c1, 6))),
+          links: S.optional(S.NullOr(__S(23, __c1, 7))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocation" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          locale: S.optional(S.String),
+          title: S.optional(S.NullOr(S.String)),
+          locale: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationLocalizationAttributes" });
     case 10:
@@ -440,8 +442,8 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(25, __c1, 9)),
-          links: S.optional(__S(23, __c1, 7)),
+          attributes: S.optional(S.NullOr(__S(25, __c1, 9))),
+          links: S.optional(S.NullOr(__S(23, __c1, 7))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationLocalization" });
     case 11:
@@ -456,7 +458,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(24, __c1, 8),
-          included: S.optional(__S(27, __c1, 11)),
+          included: S.optional(S.NullOr(__S(27, __c1, 11))),
           links: __S(28, __c1, 12),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationResponse" });
@@ -501,22 +503,16 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.NullOr(S.String)),
+          type: S.String,
+          id: S.String,
+          attributes: S.optional(__S(18, __c1, 2)),
         }),
-      ).annotate({ identifier: "UpdateBetaAppClipInvocationRequestDataAttributes" });
+      ).annotate({ identifier: "UpdateBetaAppClipInvocationRequestData" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
-          attributes: S.optional(__S(64, __c4, 0)),
-        }),
-      ).annotate({ identifier: "UpdateBetaAppClipInvocationRequestData" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(65, __c4, 1),
+          data: __S(64, __c4, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/betaAppClipInvocations/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateBetaAppClipInvocationRequest" });
   }
