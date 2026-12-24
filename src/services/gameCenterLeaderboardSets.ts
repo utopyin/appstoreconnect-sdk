@@ -999,14 +999,15 @@ export interface GameCenterLeaderboardSetV2GameCenterLeaderboardsLinkagesRespons
 }
 export type GameCenterLeaderboardSetV2GameCenterLeaderboardsLinkagesResponseDataList =
   Array<GameCenterLeaderboardSetV2GameCenterLeaderboardsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface GameCenterLeaderboardSetV2GameCenterLeaderboardsLinkagesResponse {
   data: GameCenterLeaderboardSetV2GameCenterLeaderboardsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterLeaderboardSetV2GameCenterLeaderboardsRequestFilterReferenceNameList =
@@ -1427,6 +1428,11 @@ export type GameCenterLeaderboardsV2ResponseIncludedItem =
   | GameCenterLeaderboardVersionV2;
 export type GameCenterLeaderboardsV2ResponseIncludedList =
   Array<GameCenterLeaderboardsV2ResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface GameCenterLeaderboardsV2Response {
   data: GameCenterLeaderboardsV2ResponseDataList;
   included?: GameCenterLeaderboardsV2ResponseIncludedList | null | undefined;
@@ -1451,7 +1457,7 @@ export type GameCenterLeaderboardSetV2VersionsLinkagesResponseDataList =
   Array<GameCenterLeaderboardSetV2VersionsLinkagesResponseDataItem>;
 export interface GameCenterLeaderboardSetV2VersionsLinkagesResponse {
   data: GameCenterLeaderboardSetV2VersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterLeaderboardSetV2VersionsRequestFieldsGameCenterLeaderboardSetVersionsItem =
@@ -1700,9 +1706,9 @@ export const listGameCenterLeaderboardSetV2GameCenterLeaderboardLinkages: API.Pa
       0,
     ) as any as S.Schema<ListGameCenterLeaderboardSetV2GameCenterLeaderboardLinkagesRequest>,
     output: __S(
-      240,
-      __c15,
-      0,
+      225,
+      __c14,
+      1,
     ) as any as S.Schema<GameCenterLeaderboardSetV2GameCenterLeaderboardsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1732,11 +1738,11 @@ export const listGameCenterLeaderboardSetV2GameCenterLeaderboards: API.Paginated
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      257,
-      __c16,
+      241,
+      __c15,
       1,
     ) as any as S.Schema<ListGameCenterLeaderboardSetV2GameCenterLeaderboardsRequest>,
-    output: __S(269, __c16, 13) as any as S.Schema<GameCenterLeaderboardsV2Response>,
+    output: __S(253, __c15, 13) as any as S.Schema<GameCenterLeaderboardsV2Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1770,9 +1776,9 @@ export const listGameCenterLeaderboardSetV2VersionLinkages: API.PaginatedOperati
       0,
     ) as any as S.Schema<ListGameCenterLeaderboardSetV2VersionLinkagesRequest>,
     output: __S(
-      240,
-      __c15,
-      0,
+      225,
+      __c14,
+      1,
     ) as any as S.Schema<GameCenterLeaderboardSetV2VersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -2363,13 +2369,10 @@ function __c14(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(17, __c1, 1),
@@ -2381,7 +2384,7 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -2390,10 +2393,10 @@ function __c16(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "filter[referenceName]": S.optional(
-            __S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "filter[archived]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[id]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[archived]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[id]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[gameCenterLeaderboards]": S.optional(
             __S(192, __c12, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
@@ -2460,8 +2463,8 @@ function __c16(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(259, __c16, 3))),
-          relationships: S.optional(S.NullOr(__S(260, __c16, 4))),
+          attributes: S.optional(S.NullOr(__S(243, __c15, 3))),
+          relationships: S.optional(S.NullOr(__S(244, __c15, 4))),
           links: S.optional(S.NullOr(__S(117, __c7, 5))),
         }),
       ).annotate({ identifier: "GameCenterActivity" });
@@ -2490,8 +2493,8 @@ function __c16(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(262, __c16, 6))),
-          relationships: S.optional(S.NullOr(__S(263, __c16, 7))),
+          attributes: S.optional(S.NullOr(__S(246, __c15, 6))),
+          relationships: S.optional(S.NullOr(__S(247, __c15, 7))),
           links: S.optional(S.NullOr(__S(117, __c7, 5))),
         }),
       ).annotate({ identifier: "GameCenterChallenge" });
@@ -2508,30 +2511,42 @@ function __c16(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(120, __c7, 8))),
-          relationships: S.optional(S.NullOr(__S(265, __c16, 9))),
+          relationships: S.optional(S.NullOr(__S(249, __c15, 9))),
           links: S.optional(S.NullOr(__S(117, __c7, 5))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardVersionV2" });
     case 11:
       return S.Union([
-        __S(261, __c16, 5),
-        __S(264, __c16, 8),
+        __S(245, __c15, 5),
+        __S(248, __c15, 8),
         __S(99, __c6, 3),
         __S(102, __c6, 6),
         __S(118, __c7, 6),
-        __S(266, __c16, 10),
+        __S(250, __c15, 10),
       ]);
     case 12:
-      return S.Array(__S(267, __c16, 11));
+      return S.Array(__S(251, __c15, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          data: __S(258, __c16, 2),
-          included: S.optional(S.NullOr(__S(268, __c16, 12))),
-          links: __S(224, __c14, 0),
+          data: __S(242, __c15, 2),
+          included: S.optional(S.NullOr(__S(252, __c15, 12))),
+          links: __S(256, __c16, 0),
           meta: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardsV2Response" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c17(j: number): any {
@@ -2610,7 +2625,7 @@ function __c18(j: number): any {
         S.Struct({
           data: __S(289, __c18, 1),
           included: S.optional(S.NullOr(__S(294, __c18, 6))),
-          links: __S(224, __c14, 0),
+          links: __S(256, __c16, 0),
           meta: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardSetVersionsV2Response" });

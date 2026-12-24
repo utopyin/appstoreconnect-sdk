@@ -388,9 +388,13 @@ export interface GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkag
   type: GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse {
   data: GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type UpdateAppClipDefaultExperienceLocalizationRequestDataType =
   "appClipDefaultExperienceLocalizations";
@@ -502,9 +506,9 @@ export const getAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkage: A
     0,
   ) as any as S.Schema<GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageRequest>,
   output: __S(
-    257,
+    258,
     __c8,
-    1,
+    2,
   ) as any as S.Schema<GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -589,12 +593,6 @@ function __c1(j: number): any {
         identifier:
           "CreateAppClipDefaultExperienceLocalizationRequestDataRelationshipsAppClipDefaultExperienceData",
       });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c2(j: number): any {
@@ -726,6 +724,12 @@ function __c2(j: number): any {
           links: S.optional(S.NullOr(__S(69, __c2, 5))),
         }),
       ).annotate({ identifier: "AppClipHeaderImage" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c3(j: number): any {
@@ -790,7 +794,7 @@ function __c3(j: number): any {
         S.Struct({
           data: __S(70, __c2, 6),
           included: S.optional(S.NullOr(__S(104, __c3, 8))),
-          links: __S(33, __c1, 1),
+          links: __S(82, __c2, 18),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceLocalizationResponse" });
   }
@@ -877,7 +881,7 @@ function __c7(j: number): any {
         S.Struct({
           data: S.NullOr(__S(81, __c2, 17)),
           included: S.optional(S.NullOr(__S(225, __c7, 1))),
-          links: __S(33, __c1, 1),
+          links: __S(82, __c2, 18),
         }),
       ).annotate({
         identifier: "GetAppClipDefaultExperienceLocalizationAppClipHeaderImageResponse",
@@ -903,8 +907,15 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(32, __c1, 0)),
-          links: __S(33, __c1, 1),
+          links: __S(257, __c8, 1),
         }),
       ).annotate({
         identifier: "GetAppClipDefaultExperienceLocalizationAppClipHeaderImageLinkageResponse",

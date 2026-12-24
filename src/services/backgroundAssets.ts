@@ -455,6 +455,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  BackgroundAssetRelationshipsVersions;
 export interface AppRelationships {
   accessibilityDeclarations?: BackgroundAssetRelationshipsVersions | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -502,6 +504,7 @@ export interface AppRelationships {
   searchKeywords?: BackgroundAssetRelationshipsVersions | null | undefined;
   webhooks?: BackgroundAssetRelationshipsVersions | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?: BackgroundAssetRelationshipsVersions | null | undefined;
 }
 export interface App {
   type: AppType;
@@ -743,14 +746,15 @@ export interface BackgroundAssetVersionsLinkagesResponseDataItem {
 }
 export type BackgroundAssetVersionsLinkagesResponseDataList =
   Array<BackgroundAssetVersionsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface BackgroundAssetVersionsLinkagesResponse {
   data: BackgroundAssetVersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBackgroundAssetVersionsRequestFilterLocaleList = Array<string>;
@@ -1114,6 +1118,11 @@ export type BackgroundAssetVersionsResponseIncludedItem =
   | BackgroundAsset;
 export type BackgroundAssetVersionsResponseIncludedList =
   Array<BackgroundAssetVersionsResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface BackgroundAssetVersionsResponse {
   data: BackgroundAssetVersionsResponseDataList;
   included?: BackgroundAssetVersionsResponseIncludedList | null | undefined;
@@ -1181,7 +1190,7 @@ export const listBackgroundAssetVersionLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(192, __c6, 0) as any as S.Schema<ListBackgroundAssetVersionLinkagesRequest>,
-    output: __S(193, __c6, 1) as any as S.Schema<BackgroundAssetVersionsLinkagesResponse>,
+    output: __S(194, __c6, 2) as any as S.Schema<BackgroundAssetVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1209,8 +1218,8 @@ export const listBackgroundAssetVersions: API.PaginatedOperationMethod<
   BackgroundAssetVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(257, __c8, 1) as any as S.Schema<ListBackgroundAssetVersionsRequest>,
-    output: __S(273, __c8, 17) as any as S.Schema<BackgroundAssetVersionsResponse>,
+    input: __S(225, __c7, 1) as any as S.Schema<ListBackgroundAssetVersionsRequest>,
+    output: __S(242, __c7, 18) as any as S.Schema<BackgroundAssetVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1236,7 +1245,7 @@ export const updateBackgroundAsset: API.OperationMethod<
   UpdateBackgroundAssetError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(290, __c9, 2) as any as S.Schema<UpdateBackgroundAssetRequest>,
+  input: __S(258, __c8, 2) as any as S.Schema<UpdateBackgroundAssetRequest>,
   output: __S(136, __c4, 8) as any as S.Schema<BackgroundAssetResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1508,6 +1517,7 @@ function __c4(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(99, __c3, 3))),
           webhooks: S.optional(S.NullOr(__S(99, __c3, 3))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(129, __c4, 1))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 4:
@@ -1577,8 +1587,17 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(64, __c2, 0),
-          links: __S(224, __c7, 0),
+          links: __S(193, __c6, 1),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionsLinkagesResponse" });
@@ -1587,27 +1606,15 @@ function __c6(j: number): any {
 function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[locale]": S.optional(__S(256, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[locale]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[platforms]": S.optional(__S(103, __c3, 7).pipe(T.Query(), T.CommaDelimited())),
           "filter[state]": S.optional(__S(103, __c3, 7).pipe(T.Query(), T.CommaDelimited())),
-          "filter[version]": S.optional(__S(256, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[version]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[internalBetaRelease.state]": S.optional(
             __S(103, __c3, 7).pipe(T.Query(), T.CommaDelimited()),
           ),
@@ -1661,8 +1668,8 @@ function __c8(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          file: S.optional(S.NullOr(__S(260, __c8, 4))),
-          composite: S.optional(S.NullOr(__S(260, __c8, 4))),
+          file: S.optional(S.NullOr(__S(228, __c7, 4))),
+          composite: S.optional(S.NullOr(__S(228, __c7, 4))),
         }),
       ).annotate({ identifier: "Checksums" });
     case 6:
@@ -1673,7 +1680,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 7:
-      return S.Array(__S(262, __c8, 6));
+      return S.Array(__S(230, __c7, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -1681,25 +1688,25 @@ function __c8(j: number): any {
           url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           length: S.optional(S.NullOr(S.Number)),
           offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(263, __c8, 7))),
+          requestHeaders: S.optional(S.NullOr(__S(231, __c7, 7))),
           expiration: S.optional(S.NullOr(S.String)),
           partNumber: S.optional(S.NullOr(S.Number)),
           entityTag: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "DeliveryFileUploadOperation" });
     case 9:
-      return S.Array(__S(264, __c8, 8));
+      return S.Array(__S(232, __c7, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          assetDeliveryState: S.optional(S.NullOr(__S(259, __c8, 3))),
+          assetDeliveryState: S.optional(S.NullOr(__S(227, __c7, 3))),
           assetToken: S.optional(S.NullOr(S.String)),
           assetType: S.optional(S.NullOr(S.String)),
           fileName: S.optional(S.NullOr(S.String)),
           fileSize: S.optional(S.NullOr(S.Number)),
           sourceFileChecksum: S.optional(S.NullOr(S.String)),
-          sourceFileChecksums: S.optional(S.NullOr(__S(261, __c8, 5))),
-          uploadOperations: S.optional(S.NullOr(__S(265, __c8, 9))),
+          sourceFileChecksums: S.optional(S.NullOr(__S(229, __c7, 5))),
+          uploadOperations: S.optional(S.NullOr(__S(233, __c7, 9))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFileAttributes" });
     case 11:
@@ -1707,7 +1714,7 @@ function __c8(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(266, __c8, 10))),
+          attributes: S.optional(S.NullOr(__S(234, __c7, 10))),
           links: S.optional(S.NullOr(__S(101, __c3, 5))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFile" });
@@ -1728,33 +1735,41 @@ function __c8(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(268, __c8, 12))),
-          relationships: S.optional(S.NullOr(__S(269, __c8, 13))),
+          attributes: S.optional(S.NullOr(__S(236, __c7, 12))),
+          relationships: S.optional(S.NullOr(__S(237, __c7, 13))),
           links: S.optional(S.NullOr(__S(101, __c3, 5))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionAppStoreRelease" });
     case 15:
       return S.Union([
-        __S(267, __c8, 11),
-        __S(270, __c8, 14),
-        __S(270, __c8, 14),
-        __S(270, __c8, 14),
+        __S(235, __c7, 11),
+        __S(238, __c7, 14),
+        __S(238, __c7, 14),
+        __S(238, __c7, 14),
         __S(102, __c3, 6),
       ]);
     case 16:
-      return S.Array(__S(271, __c8, 15));
+      return S.Array(__S(239, __c7, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
-          data: __S(258, __c8, 2),
-          included: S.optional(S.NullOr(__S(272, __c8, 16))),
-          links: __S(224, __c7, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(226, __c7, 2),
+          included: S.optional(S.NullOr(__S(240, __c7, 16))),
+          links: __S(241, __c7, 17),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersionsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1767,14 +1782,14 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(288, __c9, 0)),
+          attributes: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "UpdateBackgroundAssetRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(289, __c9, 1),
+          data: __S(257, __c8, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/backgroundAssets/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateBackgroundAssetRequest" });
   }

@@ -518,10 +518,11 @@ export interface BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesRespons
 }
 export type BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponseDataList =
   Array<BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
   total?: number | null | undefined;
@@ -533,7 +534,7 @@ export interface PagingInformation {
 }
 export interface BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponse {
   data: BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBackgroundAssetVersionBackgroundAssetUploadFilesRequestFieldsBackgroundAssetUploadFilesItem =
@@ -563,6 +564,11 @@ export interface ListBackgroundAssetVersionBackgroundAssetUploadFilesRequest {
   cursor?: string | undefined;
 }
 export type BackgroundAssetUploadFilesResponseDataList = Array<BackgroundAssetUploadFile>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface BackgroundAssetUploadFilesResponse {
   data: BackgroundAssetUploadFilesResponseDataList;
   links: PagedDocumentLinks;
@@ -621,9 +627,9 @@ export const listBackgroundAssetVersionBackgroundAssetUploadFileLinkages: API.Pa
       0,
     ) as any as S.Schema<ListBackgroundAssetVersionBackgroundAssetUploadFileLinkagesRequest>,
     output: __S(
-      162,
+      163,
       __c5,
-      2,
+      3,
     ) as any as S.Schema<BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -657,7 +663,7 @@ export const listBackgroundAssetVersionBackgroundAssetUploadFiles: API.Paginated
       __c7,
       0,
     ) as any as S.Schema<ListBackgroundAssetVersionBackgroundAssetUploadFilesRequest>,
-    output: __S(226, __c7, 2) as any as S.Schema<BackgroundAssetUploadFilesResponse>,
+    output: __S(227, __c7, 3) as any as S.Schema<BackgroundAssetUploadFilesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1000,9 +1006,18 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(161, __c5, 1),
-          links: __S(192, __c6, 0),
-          meta: S.optional(S.NullOr(__S(194, __c6, 2))),
+          links: __S(162, __c5, 2),
+          meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({
         identifier: "BackgroundAssetVersionBackgroundAssetUploadFilesLinkagesResponse",
@@ -1014,23 +1029,15 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(193, __c6, 1),
+          paging: __S(192, __c6, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -1059,9 +1066,17 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(225, __c7, 1),
-          links: __S(192, __c6, 0),
-          meta: S.optional(S.NullOr(__S(194, __c6, 2))),
+          links: __S(226, __c7, 2),
+          meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "BackgroundAssetUploadFilesResponse" });
   }

@@ -49,10 +49,11 @@ export interface InAppPurchasePricePointEqualizationsLinkagesResponseDataItem {
 }
 export type InAppPurchasePricePointEqualizationsLinkagesResponseDataList =
   Array<InAppPurchasePricePointEqualizationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
   total?: number | null | undefined;
@@ -64,7 +65,7 @@ export interface PagingInformation {
 }
 export interface InAppPurchasePricePointEqualizationsLinkagesResponse {
   data: InAppPurchasePricePointEqualizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchasePricePointEqualizationsRequestFilterTerritoryList = Array<string>;
@@ -160,6 +161,11 @@ export interface Territory {
   links?: ResourceLinks | null | undefined;
 }
 export type InAppPurchasePricePointsResponseIncludedList = Array<Territory>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface InAppPurchasePricePointsResponse {
   data: InAppPurchasePricePointsResponseDataList;
   included?: InAppPurchasePricePointsResponseIncludedList | null | undefined;
@@ -182,9 +188,9 @@ export const listInAppPurchasePricePointEqualizationLinkages: API.PaginatedOpera
       0,
     ) as any as S.Schema<ListInAppPurchasePricePointEqualizationLinkagesRequest>,
     output: __S(
-      2,
+      3,
       __c0,
-      2,
+      3,
     ) as any as S.Schema<InAppPurchasePricePointEqualizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -214,7 +220,7 @@ export const listInAppPurchasePricePointEqualizations: API.PaginatedOperationMet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(34, __c2, 2) as any as S.Schema<ListInAppPurchasePricePointEqualizationsRequest>,
-    output: __S(46, __c2, 14) as any as S.Schema<InAppPurchasePricePointsResponse>,
+    output: __S(47, __c2, 15) as any as S.Schema<InAppPurchasePricePointsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -254,9 +260,18 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(1, __c0, 1),
-          links: __S(17, __c1, 1),
-          meta: S.optional(S.NullOr(__S(19, __c1, 3))),
+          links: __S(2, __c0, 2),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointEqualizationsLinkagesResponse" });
   }
@@ -273,23 +288,15 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
           total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(18, __c1, 2),
+          paging: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -394,10 +401,18 @@ function __c2(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(42, __c2, 10),
           included: S.optional(S.NullOr(__S(45, __c2, 13))),
-          links: __S(17, __c1, 1),
-          meta: S.optional(S.NullOr(__S(19, __c1, 3))),
+          links: __S(46, __c2, 14),
+          meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointsResponse" });
   }

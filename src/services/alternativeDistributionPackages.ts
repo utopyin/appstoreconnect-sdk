@@ -241,14 +241,15 @@ export interface AlternativeDistributionPackageVersionsLinkagesResponseDataItem 
 }
 export type AlternativeDistributionPackageVersionsLinkagesResponseDataList =
   Array<AlternativeDistributionPackageVersionsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AlternativeDistributionPackageVersionsLinkagesResponse {
   data: AlternativeDistributionPackageVersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAlternativeDistributionPackageVersionsRequestFilterStateItem =
@@ -368,6 +369,11 @@ export type AlternativeDistributionPackageVersionsResponseIncludedItem =
   | AlternativeDistributionPackage;
 export type AlternativeDistributionPackageVersionsResponseIncludedList =
   Array<AlternativeDistributionPackageVersionsResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AlternativeDistributionPackageVersionsResponse {
   data: AlternativeDistributionPackageVersionsResponseDataList;
   included?: AlternativeDistributionPackageVersionsResponseIncludedList | null | undefined;
@@ -426,9 +432,9 @@ export const listAlternativeDistributionPackageVersionLinkages: API.PaginatedOpe
       0,
     ) as any as S.Schema<ListAlternativeDistributionPackageVersionLinkagesRequest>,
     output: __S(
-      97,
+      98,
       __c6,
-      1,
+      2,
     ) as any as S.Schema<AlternativeDistributionPackageVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -457,8 +463,8 @@ export const listAlternativeDistributionPackageVersions: API.PaginatedOperationM
   AlternativeDistributionPackageVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListAlternativeDistributionPackageVersionsRequest>,
-    output: __S(133, __c8, 5) as any as S.Schema<AlternativeDistributionPackageVersionsResponse>,
+    input: __S(112, __c7, 0) as any as S.Schema<ListAlternativeDistributionPackageVersionsRequest>,
+    output: __S(118, __c7, 6) as any as S.Schema<AlternativeDistributionPackageVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -701,26 +707,23 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(35, __c2, 3),
-          links: __S(112, __c7, 0),
+          links: __S(97, __c6, 1),
           meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionsLinkagesResponse" });
   }
 }
 function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -766,20 +769,28 @@ function __c8(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(129, __c8, 1))),
+          attributes: S.optional(S.NullOr(__S(113, __c7, 1))),
           links: S.optional(S.NullOr(__S(54, __c3, 6))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageDelta" });
     case 3:
-      return S.Union([__S(130, __c8, 2), __S(130, __c8, 2), __S(55, __c3, 7)]);
+      return S.Union([__S(114, __c7, 2), __S(114, __c7, 2), __S(55, __c3, 7)]);
     case 4:
-      return S.Array(__S(131, __c8, 3));
+      return S.Array(__S(115, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(60, __c3, 12),
-          included: S.optional(S.NullOr(__S(132, __c8, 4))),
-          links: __S(112, __c7, 0),
+          included: S.optional(S.NullOr(__S(116, __c7, 4))),
+          links: __S(117, __c7, 5),
           meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageVersionsResponse" });

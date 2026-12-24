@@ -290,14 +290,15 @@ export interface GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponseDa
 }
 export type GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponseDataList =
   Array<GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponse {
   data: GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterMatchmakingRuleSetMatchmakingQueuesRequestFieldsGameCenterMatchmakingQueuesItem =
@@ -349,6 +350,11 @@ export interface ListGameCenterMatchmakingRuleSetMatchmakingQueuesRequest {
 }
 export type GameCenterMatchmakingQueuesResponseDataList = Array<GameCenterMatchmakingQueue>;
 export type GameCenterMatchmakingQueuesResponseIncludedList = Array<GameCenterMatchmakingRuleSet>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface GameCenterMatchmakingQueuesResponse {
   data: GameCenterMatchmakingQueuesResponseDataList;
   included?: GameCenterMatchmakingQueuesResponseIncludedList | null | undefined;
@@ -373,7 +379,7 @@ export type GameCenterMatchmakingRuleSetRulesLinkagesResponseDataList =
   Array<GameCenterMatchmakingRuleSetRulesLinkagesResponseDataItem>;
 export interface GameCenterMatchmakingRuleSetRulesLinkagesResponse {
   data: GameCenterMatchmakingRuleSetRulesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterMatchmakingRuleSetRulesRequestFieldsGameCenterMatchmakingRulesItem =
@@ -507,7 +513,7 @@ export type GameCenterMatchmakingRuleSetTeamsLinkagesResponseDataList =
   Array<GameCenterMatchmakingRuleSetTeamsLinkagesResponseDataItem>;
 export interface GameCenterMatchmakingRuleSetTeamsLinkagesResponse {
   data: GameCenterMatchmakingRuleSetTeamsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterMatchmakingRuleSetTeamsRequestFieldsGameCenterMatchmakingTeamsItem =
@@ -621,9 +627,9 @@ export const listGameCenterMatchmakingRuleSetMatchmakingQueueLinkages: API.Pagin
       0,
     ) as any as S.Schema<ListGameCenterMatchmakingRuleSetMatchmakingQueueLinkagesRequest>,
     output: __S(
-      240,
-      __c15,
-      0,
+      225,
+      __c14,
+      1,
     ) as any as S.Schema<GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -653,11 +659,11 @@ export const listGameCenterMatchmakingRuleSetMatchmakingQueues: API.PaginatedOpe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      256,
-      __c16,
+      240,
+      __c15,
       0,
     ) as any as S.Schema<ListGameCenterMatchmakingRuleSetMatchmakingQueuesRequest>,
-    output: __S(258, __c16, 2) as any as S.Schema<GameCenterMatchmakingQueuesResponse>,
+    output: __S(242, __c15, 2) as any as S.Schema<GameCenterMatchmakingQueuesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -691,9 +697,9 @@ export const listGameCenterMatchmakingRuleSetRuleLinkages: API.PaginatedOperatio
       0,
     ) as any as S.Schema<ListGameCenterMatchmakingRuleSetRuleLinkagesRequest>,
     output: __S(
-      240,
-      __c15,
-      0,
+      225,
+      __c14,
+      1,
     ) as any as S.Schema<GameCenterMatchmakingRuleSetRulesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -786,9 +792,9 @@ export const listGameCenterMatchmakingRuleSetTeamLinkages: API.PaginatedOperatio
       0,
     ) as any as S.Schema<ListGameCenterMatchmakingRuleSetTeamLinkagesRequest>,
     output: __S(
-      240,
-      __c15,
-      0,
+      225,
+      __c14,
+      1,
     ) as any as S.Schema<GameCenterMatchmakingRuleSetTeamsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1174,13 +1180,10 @@ function __c14(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(49, __c3, 1),
@@ -1190,7 +1193,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetMatchmakingQueuesLinkagesResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1218,12 +1221,24 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(257, __c16, 1),
+          data: __S(241, __c15, 1),
           included: S.optional(S.NullOr(__S(272, __c17, 0))),
-          links: __S(224, __c14, 0),
+          links: __S(256, __c16, 0),
           meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingQueuesResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c17(j: number): any {
@@ -1271,7 +1286,7 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(305, __c19, 1),
-          links: __S(224, __c14, 0),
+          links: __S(256, __c16, 0),
           meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRulesResponse" });
@@ -1307,7 +1322,7 @@ function __c20(j: number): any {
         S.Struct({
           data: __S(272, __c17, 0),
           included: S.optional(S.NullOr(__S(113, __c7, 1))),
-          links: __S(224, __c14, 0),
+          links: __S(256, __c16, 0),
           meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingRuleSetsResponse" });
@@ -1352,7 +1367,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(353, __c22, 1),
-          links: __S(224, __c14, 0),
+          links: __S(256, __c16, 0),
           meta: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterMatchmakingTeamsResponse" });

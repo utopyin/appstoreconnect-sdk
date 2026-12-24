@@ -498,14 +498,15 @@ export interface AppStoreReviewDetailAppStoreReviewAttachmentsLinkagesResponseDa
 }
 export type AppStoreReviewDetailAppStoreReviewAttachmentsLinkagesResponseDataList =
   Array<AppStoreReviewDetailAppStoreReviewAttachmentsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppStoreReviewDetailAppStoreReviewAttachmentsLinkagesResponse {
   data: AppStoreReviewDetailAppStoreReviewAttachmentsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppStoreReviewDetailAppStoreReviewAttachmentsRequestFieldsAppStoreReviewAttachmentsItem =
@@ -561,6 +562,11 @@ export interface ListAppStoreReviewDetailAppStoreReviewAttachmentsRequest {
 }
 export type AppStoreReviewAttachmentsResponseDataList = Array<AppStoreReviewAttachment>;
 export type AppStoreReviewAttachmentsResponseIncludedList = Array<AppStoreReviewDetail>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppStoreReviewAttachmentsResponse {
   data: AppStoreReviewAttachmentsResponseDataList;
   included?: AppStoreReviewAttachmentsResponseIncludedList | null | undefined;
@@ -632,9 +638,9 @@ export const listAppStoreReviewDetailAppStoreReviewAttachmentLinkages: API.Pagin
       0,
     ) as any as S.Schema<ListAppStoreReviewDetailAppStoreReviewAttachmentLinkagesRequest>,
     output: __S(
-      193,
+      194,
       __c6,
-      1,
+      2,
     ) as any as S.Schema<AppStoreReviewDetailAppStoreReviewAttachmentsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -664,11 +670,11 @@ export const listAppStoreReviewDetailAppStoreReviewAttachments: API.PaginatedOpe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      256,
-      __c8,
+      224,
+      __c7,
       0,
     ) as any as S.Schema<ListAppStoreReviewDetailAppStoreReviewAttachmentsRequest>,
-    output: __S(259, __c8, 3) as any as S.Schema<AppStoreReviewAttachmentsResponse>,
+    output: __S(228, __c7, 4) as any as S.Schema<AppStoreReviewAttachmentsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -694,7 +700,7 @@ export const updateAppStoreReviewDetail: API.OperationMethod<
   UpdateAppStoreReviewDetailError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(289, __c9, 1) as any as S.Schema<UpdateAppStoreReviewDetailRequest>,
+  input: __S(257, __c8, 1) as any as S.Schema<UpdateAppStoreReviewDetailRequest>,
   output: __S(104, __c3, 8) as any as S.Schema<AppStoreReviewDetailResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1016,26 +1022,23 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(35, __c1, 3),
-          links: __S(224, __c7, 0),
+          links: __S(193, __c6, 1),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "AppStoreReviewDetailAppStoreReviewAttachmentsLinkagesResponse" });
   }
 }
 function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1065,15 +1068,23 @@ function __c8(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(257, __c8, 1),
-          included: S.optional(S.NullOr(__S(258, __c8, 2))),
-          links: __S(224, __c7, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(225, __c7, 1),
+          included: S.optional(S.NullOr(__S(226, __c7, 2))),
+          links: __S(227, __c7, 3),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "AppStoreReviewAttachmentsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1087,7 +1098,7 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(288, __c9, 0),
+          data: __S(256, __c8, 0),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appStoreReviewDetails/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppStoreReviewDetailRequest" });
   }

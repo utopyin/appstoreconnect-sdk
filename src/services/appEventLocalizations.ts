@@ -704,14 +704,15 @@ export interface AppEventLocalizationAppEventScreenshotsLinkagesResponseDataItem
 }
 export type AppEventLocalizationAppEventScreenshotsLinkagesResponseDataList =
   Array<AppEventLocalizationAppEventScreenshotsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppEventLocalizationAppEventScreenshotsLinkagesResponse {
   data: AppEventLocalizationAppEventScreenshotsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppEventLocalizationAppEventScreenshotsRequestFieldsAppEventScreenshotsItem =
@@ -764,6 +765,11 @@ export interface ListAppEventLocalizationAppEventScreenshotsRequest {
 }
 export type AppEventScreenshotsResponseDataList = Array<AppEventScreenshot>;
 export type AppEventScreenshotsResponseIncludedList = Array<AppEventLocalization>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppEventScreenshotsResponse {
   data: AppEventScreenshotsResponseDataList;
   included?: AppEventScreenshotsResponseIncludedList | null | undefined;
@@ -788,7 +794,7 @@ export type AppEventLocalizationAppEventVideoClipsLinkagesResponseDataList =
   Array<AppEventLocalizationAppEventVideoClipsLinkagesResponseDataItem>;
 export interface AppEventLocalizationAppEventVideoClipsLinkagesResponse {
   data: AppEventLocalizationAppEventVideoClipsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppEventLocalizationAppEventVideoClipsRequestFieldsAppEventVideoClipsItem =
@@ -867,7 +873,7 @@ export type AppEventLocalizationPlacementsLinkagesResponseDataList =
   Array<AppEventLocalizationPlacementsLinkagesResponseDataItem>;
 export interface AppEventLocalizationPlacementsLinkagesResponse {
   data: AppEventLocalizationPlacementsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppEventLocalizationPlacementsRequestFilterPlacementTypeItem =
@@ -1948,9 +1954,9 @@ export const listAppEventLocalizationAppEventScreenshotLinkages: API.PaginatedOp
       0,
     ) as any as S.Schema<ListAppEventLocalizationAppEventScreenshotLinkagesRequest>,
     output: __S(
-      448,
-      __c14,
-      0,
+      417,
+      __c13,
+      1,
     ) as any as S.Schema<AppEventLocalizationAppEventScreenshotsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1980,11 +1986,11 @@ export const listAppEventLocalizationAppEventScreenshots: API.PaginatedOperation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      480,
-      __c15,
+      448,
+      __c14,
       0,
     ) as any as S.Schema<ListAppEventLocalizationAppEventScreenshotsRequest>,
-    output: __S(482, __c15, 2) as any as S.Schema<AppEventScreenshotsResponse>,
+    output: __S(450, __c14, 2) as any as S.Schema<AppEventScreenshotsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2018,9 +2024,9 @@ export const listAppEventLocalizationAppEventVideoClipLinkages: API.PaginatedOpe
       0,
     ) as any as S.Schema<ListAppEventLocalizationAppEventVideoClipLinkagesRequest>,
     output: __S(
-      448,
-      __c14,
-      0,
+      417,
+      __c13,
+      1,
     ) as any as S.Schema<AppEventLocalizationAppEventVideoClipsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -2079,7 +2085,7 @@ export const listAppEventLocalizationPlacementLinkages: API.PaginatedOperationMe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(608, __c19, 0) as any as S.Schema<ListAppEventLocalizationPlacementLinkagesRequest>,
-    output: __S(448, __c14, 0) as any as S.Schema<AppEventLocalizationPlacementsLinkagesResponse>,
+    output: __S(417, __c13, 1) as any as S.Schema<AppEventLocalizationPlacementsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2588,13 +2594,10 @@ function __c13(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(33, __c1, 1),
@@ -2604,7 +2607,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "AppEventLocalizationAppEventScreenshotsLinkagesResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2632,18 +2635,30 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(481, __c15, 1),
-          included: S.optional(S.NullOr(__S(512, __c16, 0))),
-          links: __S(416, __c13, 0),
+          data: __S(449, __c14, 1),
+          included: S.optional(S.NullOr(__S(480, __c15, 0))),
+          links: __S(512, __c16, 0),
           meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "AppEventScreenshotsResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(70, __c2, 6));
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c17(j: number): any {
@@ -2693,8 +2708,8 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(577, __c18, 1),
-          included: S.optional(S.NullOr(__S(512, __c16, 0))),
-          links: __S(416, __c13, 0),
+          included: S.optional(S.NullOr(__S(480, __c15, 0))),
+          links: __S(512, __c16, 0),
           meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "AppEventVideoClipsResponse" });
@@ -3029,7 +3044,7 @@ function __c20(j: number): any {
         S.Struct({
           data: __S(641, __c20, 1),
           included: S.optional(S.NullOr(__S(665, __c20, 25))),
-          links: __S(416, __c13, 0),
+          links: __S(512, __c16, 0),
           meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "AppAssetLibraryPlacementsResponse" });

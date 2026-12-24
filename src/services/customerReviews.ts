@@ -448,9 +448,13 @@ export interface GetCustomerReviewResponseLinkageResponseData {
   type: GetCustomerReviewResponseLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetCustomerReviewResponseLinkageResponse {
   data: GetCustomerReviewResponseLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetCustomerReviewError = AppStoreConnectOpError;
 /** [GET /v1/customerReviews/{id}](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-customerreviews-_id_) */
@@ -497,7 +501,7 @@ export const getCustomerReviewResponseLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c4, 0) as any as S.Schema<GetCustomerReviewResponseLinkageRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<GetCustomerReviewResponseLinkageResponse>,
+  output: __S(66, __c4, 2) as any as S.Schema<GetCustomerReviewResponseLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -547,7 +551,7 @@ function __c0(j: number): any {
         S.Struct({
           data: __S(23, __c1, 7),
           included: S.optional(S.NullOr(__S(4, __c0, 4))),
-          links: __S(33, __c2, 1),
+          links: __S(27, __c1, 11),
         }),
       ).annotate({ identifier: "CustomerReviewResponse" });
   }
@@ -634,6 +638,12 @@ function __c1(j: number): any {
           links: S.optional(S.NullOr(__S(22, __c1, 6))),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c2(j: number): any {
@@ -645,12 +655,6 @@ function __c2(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "CustomerReviewRelationshipsResponseData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c3(j: number): any {
@@ -675,7 +679,7 @@ function __c3(j: number): any {
         S.Struct({
           data: S.NullOr(__S(26, __c1, 10)),
           included: S.optional(S.NullOr(__S(49, __c3, 1))),
-          links: __S(33, __c2, 1),
+          links: __S(27, __c1, 11),
         }),
       ).annotate({ identifier: "GetCustomerReviewResponseResponse" });
   }
@@ -697,8 +701,15 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(32, __c2, 0)),
-          links: __S(33, __c2, 1),
+          links: __S(65, __c4, 1),
         }),
       ).annotate({ identifier: "GetCustomerReviewResponseLinkageResponse" });
   }

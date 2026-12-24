@@ -729,6 +729,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -776,6 +778,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -922,14 +928,15 @@ export interface AppCustomProductPageAppCustomProductPageVersionsLinkagesRespons
 }
 export type AppCustomProductPageAppCustomProductPageVersionsLinkagesResponseDataList =
   Array<AppCustomProductPageAppCustomProductPageVersionsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppCustomProductPageAppCustomProductPageVersionsLinkagesResponse {
   data: AppCustomProductPageAppCustomProductPageVersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppCustomProductPageAppCustomProductPageVersionsRequestFilterStateItem =
@@ -1019,6 +1026,11 @@ export type AppCustomProductPageVersionsResponseIncludedItem =
   | AppCustomProductPage;
 export type AppCustomProductPageVersionsResponseIncludedList =
   Array<AppCustomProductPageVersionsResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppCustomProductPageVersionsResponse {
   data: AppCustomProductPageVersionsResponseDataList;
   included?: AppCustomProductPageVersionsResponseIncludedList | null | undefined;
@@ -1111,9 +1123,9 @@ export const listAppCustomProductPageAppCustomProductPageVersionLinkages: API.Pa
       0,
     ) as any as S.Schema<ListAppCustomProductPageAppCustomProductPageVersionLinkagesRequest>,
     output: __S(
-      113,
+      114,
       __c7,
-      1,
+      2,
     ) as any as S.Schema<AppCustomProductPageAppCustomProductPageVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1143,11 +1155,11 @@ export const listAppCustomProductPageAppCustomProductPageVersions: API.Paginated
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      144,
-      __c9,
+      128,
+      __c8,
       0,
     ) as any as S.Schema<ListAppCustomProductPageAppCustomProductPageVersionsRequest>,
-    output: __S(148, __c9, 4) as any as S.Schema<AppCustomProductPageVersionsResponse>,
+    output: __S(133, __c8, 5) as any as S.Schema<AppCustomProductPageVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1173,7 +1185,7 @@ export const updateAppCustomProductPage: API.OperationMethod<
   UpdateAppCustomProductPageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(162, __c10, 2) as any as S.Schema<UpdateAppCustomProductPageRequest>,
+  input: __S(146, __c9, 2) as any as S.Schema<UpdateAppCustomProductPageRequest>,
   output: __S(56, __c3, 8) as any as S.Schema<AppCustomProductPageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1507,6 +1519,7 @@ function __c3(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(49, __c3, 1))),
           webhooks: S.optional(S.NullOr(__S(49, __c3, 1))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(35, __c2, 3))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 4:
@@ -1599,8 +1612,17 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(17, __c1, 1),
-          links: __S(128, __c8, 0),
+          links: __S(113, __c7, 1),
           meta: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({
@@ -1609,18 +1631,6 @@ function __c7(j: number): any {
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1653,19 +1663,27 @@ function __c9(j: number): any {
     case 2:
       return S.Union([__S(41, __c2, 9), __S(38, __c2, 6)]);
     case 3:
-      return S.Array(__S(146, __c9, 2));
+      return S.Array(__S(130, __c8, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(145, __c9, 1),
-          included: S.optional(S.NullOr(__S(147, __c9, 3))),
-          links: __S(128, __c8, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(129, __c8, 1),
+          included: S.optional(S.NullOr(__S(131, __c8, 3))),
+          links: __S(132, __c8, 4),
           meta: S.optional(S.NullOr(__S(19, __c1, 3))),
         }),
       ).annotate({ identifier: "AppCustomProductPageVersionsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1679,14 +1697,14 @@ function __c10(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(160, __c10, 0)),
+          attributes: S.optional(__S(144, __c9, 0)),
         }),
       ).annotate({ identifier: "UpdateAppCustomProductPageRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(161, __c10, 1),
+          data: __S(145, __c9, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appCustomProductPages/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppCustomProductPageRequest" });
   }

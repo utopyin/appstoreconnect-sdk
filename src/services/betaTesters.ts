@@ -511,6 +511,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -558,6 +560,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -1038,9 +1044,15 @@ export interface BetaTesterAppsLinkagesResponseDataItem {
   id: string;
 }
 export type BetaTesterAppsLinkagesResponseDataList = Array<BetaTesterAppsLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface BetaTesterAppsLinkagesResponse {
   data: BetaTesterAppsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBetaTesterAppsRequestFieldsAppsItem =
@@ -1139,7 +1151,7 @@ export type BetaTesterBetaGroupsLinkagesResponseDataList =
   Array<BetaTesterBetaGroupsLinkagesResponseDataItem>;
 export interface BetaTesterBetaGroupsLinkagesResponse {
   data: BetaTesterBetaGroupsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBetaTesterBetaGroupsRequestFieldsBetaGroupsItem =
@@ -1196,7 +1208,7 @@ export type BetaTesterBuildsLinkagesResponseDataList =
   Array<BetaTesterBuildsLinkagesResponseDataItem>;
 export interface BetaTesterBuildsLinkagesResponse {
   data: BetaTesterBuildsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBetaTesterBuildsRequestFieldsBuildsItem =
@@ -1615,7 +1627,7 @@ export const listBetaTesterAppLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(384, __c24, 0) as any as S.Schema<ListBetaTesterAppLinkagesRequest>,
-    output: __S(400, __c25, 0) as any as S.Schema<BetaTesterAppsLinkagesResponse>,
+    output: __S(401, __c25, 1) as any as S.Schema<BetaTesterAppsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1673,7 +1685,7 @@ export const listBetaTesterBetaGroupLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(432, __c27, 0) as any as S.Schema<ListBetaTesterBetaGroupLinkagesRequest>,
-    output: __S(400, __c25, 0) as any as S.Schema<BetaTesterBetaGroupsLinkagesResponse>,
+    output: __S(401, __c25, 1) as any as S.Schema<BetaTesterBetaGroupsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1731,7 +1743,7 @@ export const listBetaTesterBuildLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(64, __c4, 0) as any as S.Schema<ListBetaTesterBuildLinkagesRequest>,
-    output: __S(400, __c25, 0) as any as S.Schema<BetaTesterBuildsLinkagesResponse>,
+    output: __S(401, __c25, 1) as any as S.Schema<BetaTesterBuildsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2301,6 +2313,7 @@ function __c16(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(275, __c17, 3))),
           webhooks: S.optional(S.NullOr(__S(275, __c17, 3))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(273, __c17, 1))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(275, __c17, 3))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 2:
@@ -2534,8 +2547,17 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(17, __c1, 1),
-          links: __S(368, __c23, 0),
+          links: __S(400, __c25, 0),
           meta: S.optional(S.NullOr(__S(225, __c14, 1))),
         }),
       ).annotate({ identifier: "BetaTesterAppsLinkagesResponse" });

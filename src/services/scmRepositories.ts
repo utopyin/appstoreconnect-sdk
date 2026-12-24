@@ -277,9 +277,15 @@ export interface ScmRepositoryGitReferencesLinkagesResponseDataItem {
 }
 export type ScmRepositoryGitReferencesLinkagesResponseDataList =
   Array<ScmRepositoryGitReferencesLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface ScmRepositoryGitReferencesLinkagesResponse {
   data: ScmRepositoryGitReferencesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListScmRepositoryGitReferencesRequestFieldsScmGitReferencesItem =
@@ -351,7 +357,7 @@ export type ScmRepositoryPullRequestsLinkagesResponseDataList =
   Array<ScmRepositoryPullRequestsLinkagesResponseDataItem>;
 export interface ScmRepositoryPullRequestsLinkagesResponse {
   data: ScmRepositoryPullRequestsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListScmRepositoryPullRequestsRequestFieldsScmPullRequestsItem =
@@ -503,7 +509,7 @@ export const listScmRepositoryGitReferenceLinkages: API.PaginatedOperationMethod
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(128, __c8, 0) as any as S.Schema<ListScmRepositoryGitReferenceLinkagesRequest>,
-    output: __S(145, __c9, 1) as any as S.Schema<ScmRepositoryGitReferencesLinkagesResponse>,
+    output: __S(146, __c9, 2) as any as S.Schema<ScmRepositoryGitReferencesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -561,7 +567,7 @@ export const listScmRepositoryPullRequestLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(176, __c11, 0) as any as S.Schema<ListScmRepositoryPullRequestLinkagesRequest>,
-    output: __S(145, __c9, 1) as any as S.Schema<ScmRepositoryPullRequestsLinkagesResponse>,
+    output: __S(146, __c9, 2) as any as S.Schema<ScmRepositoryPullRequestsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -805,8 +811,8 @@ function __c5(j: number): any {
         S.Struct({
           data: __S(112, __c7, 0),
           included: S.optional(S.NullOr(__S(21, __c1, 5))),
-          links: __S(96, __c6, 0),
-          meta: S.optional(S.NullOr(__S(98, __c6, 2))),
+          links: __S(113, __c7, 1),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "ScmRepositoriesResponse" });
   }
@@ -816,23 +822,15 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(97, __c6, 1),
+          paging: __S(96, __c6, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -841,6 +839,14 @@ function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(71, __c4, 7));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c8(j: number): any {
@@ -868,9 +874,18 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(144, __c9, 0),
-          links: __S(96, __c6, 0),
-          meta: S.optional(S.NullOr(__S(98, __c6, 2))),
+          links: __S(145, __c9, 1),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "ScmRepositoryGitReferencesLinkagesResponse" });
   }
@@ -901,8 +916,8 @@ function __c10(j: number): any {
         S.Struct({
           data: __S(161, __c10, 1),
           included: S.optional(S.NullOr(__S(112, __c7, 0))),
-          links: __S(96, __c6, 0),
-          meta: S.optional(S.NullOr(__S(98, __c6, 2))),
+          links: __S(113, __c7, 1),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "ScmGitReferencesResponse" });
   }
@@ -975,8 +990,8 @@ function __c12(j: number): any {
         S.Struct({
           data: __S(195, __c12, 3),
           included: S.optional(S.NullOr(__S(112, __c7, 0))),
-          links: __S(96, __c6, 0),
-          meta: S.optional(S.NullOr(__S(98, __c6, 2))),
+          links: __S(113, __c7, 1),
+          meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "ScmPullRequestsResponse" });
   }

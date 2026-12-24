@@ -554,6 +554,7 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions = CiProductRelationshipsWorkflows;
 export interface AppRelationships {
   accessibilityDeclarations?: CiProductRelationshipsWorkflows | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -601,6 +602,7 @@ export interface AppRelationships {
   searchKeywords?: CiProductRelationshipsWorkflows | null | undefined;
   webhooks?: CiProductRelationshipsWorkflows | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?: CiProductRelationshipsWorkflows | null | undefined;
 }
 export interface App {
   type: AppType;
@@ -3040,9 +3042,13 @@ export interface GetCiProductAppLinkageResponseData {
   type: GetCiProductAppLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetCiProductAppLinkageResponse {
   data: GetCiProductAppLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type ListCiProductAdditionalRepositoriesRequestFilterIdList = Array<string>;
 export type ListCiProductAdditionalRepositoriesRequestFieldsScmRepositoriesItem =
@@ -3185,9 +3191,15 @@ export interface CiProductAdditionalRepositoriesLinkagesResponseDataItem {
 }
 export type CiProductAdditionalRepositoriesLinkagesResponseDataList =
   Array<CiProductAdditionalRepositoriesLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface CiProductAdditionalRepositoriesLinkagesResponse {
   data: CiProductAdditionalRepositoriesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export interface ListCiProductBuildRunLinkagesRequest {
@@ -3207,7 +3219,7 @@ export type CiProductBuildRunsLinkagesResponseDataList =
   Array<CiProductBuildRunsLinkagesResponseDataItem>;
 export interface CiProductBuildRunsLinkagesResponse {
   data: CiProductBuildRunsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListCiProductBuildRunsRequestFilterBuildsList = Array<string>;
@@ -3781,7 +3793,7 @@ export type CiProductPrimaryRepositoriesLinkagesResponseDataList =
   Array<CiProductPrimaryRepositoriesLinkagesResponseDataItem>;
 export interface CiProductPrimaryRepositoriesLinkagesResponse {
   data: CiProductPrimaryRepositoriesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListCiProductsRequestFilterProductTypeItem = "APP" | "FRAMEWORK";
@@ -3941,7 +3953,7 @@ export type CiProductWorkflowsLinkagesResponseDataList =
   Array<CiProductWorkflowsLinkagesResponseDataItem>;
 export interface CiProductWorkflowsLinkagesResponse {
   data: CiProductWorkflowsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListCiProductWorkflowsRequestFieldsCiWorkflowsItem =
@@ -4185,7 +4197,7 @@ export const getCiProductAppLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c19, 0) as any as S.Schema<GetCiProductAppLinkageRequest>,
-  output: __S(609, __c19, 1) as any as S.Schema<GetCiProductAppLinkageResponse>,
+  output: __S(610, __c19, 2) as any as S.Schema<GetCiProductAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -4234,7 +4246,7 @@ export const listCiProductAdditionalRepositoryLinkages: API.PaginatedOperationMe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(768, __c24, 0) as any as S.Schema<ListCiProductAdditionalRepositoryLinkagesRequest>,
-    output: __S(800, __c25, 0) as any as S.Schema<CiProductAdditionalRepositoriesLinkagesResponse>,
+    output: __S(801, __c25, 1) as any as S.Schema<CiProductAdditionalRepositoriesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4263,7 +4275,7 @@ export const listCiProductBuildRunLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(832, __c26, 0) as any as S.Schema<ListCiProductBuildRunLinkagesRequest>,
-    output: __S(800, __c25, 0) as any as S.Schema<CiProductBuildRunsLinkagesResponse>,
+    output: __S(801, __c25, 1) as any as S.Schema<CiProductBuildRunsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4350,7 +4362,7 @@ export const listCiProductPrimaryRepositoryLinkages: API.PaginatedOperationMetho
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(960, __c30, 0) as any as S.Schema<ListCiProductPrimaryRepositoryLinkagesRequest>,
-    output: __S(800, __c25, 0) as any as S.Schema<CiProductPrimaryRepositoriesLinkagesResponse>,
+    output: __S(801, __c25, 1) as any as S.Schema<CiProductPrimaryRepositoriesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4408,7 +4420,7 @@ export const listCiProductWorkflowLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(384, __c12, 0) as any as S.Schema<ListCiProductWorkflowLinkagesRequest>,
-    output: __S(800, __c25, 0) as any as S.Schema<CiProductWorkflowsLinkagesResponse>,
+    output: __S(801, __c25, 1) as any as S.Schema<CiProductWorkflowsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4489,7 +4501,7 @@ function __c1(j: number): any {
         S.Struct({
           data: __S(292, __c9, 4),
           included: S.optional(S.NullOr(__S(68, __c2, 4))),
-          links: __S(128, __c4, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "CiProductResponse" });
   }
@@ -4524,12 +4536,22 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "BundleId" });
     case 3:
-      return S.Union([__S(98, __c3, 2), __S(66, __c2, 2), __S(322, __c10, 2)]);
+      return S.Union([__S(130, __c4, 2), __S(66, __c2, 2), __S(322, __c10, 2)]);
     case 4:
       return S.Array(__S(67, __c2, 3));
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
+  }
+}
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4598,6 +4620,7 @@ function __c3(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(227, __c7, 3))),
           webhooks: S.optional(S.NullOr(__S(227, __c7, 3))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(290, __c9, 2))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(227, __c7, 3))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 2:
@@ -4605,21 +4628,11 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(96, __c3, 0))),
-          relationships: S.optional(S.NullOr(__S(97, __c3, 1))),
+          attributes: S.optional(S.NullOr(__S(128, __c4, 0))),
+          relationships: S.optional(S.NullOr(__S(129, __c4, 1))),
           links: S.optional(S.NullOr(__S(228, __c7, 4))),
         }),
       ).annotate({ identifier: "App" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c5(j: number): any {
@@ -4795,7 +4808,7 @@ function __c11(j: number): any {
         S.Struct({
           data: __S(353, __c11, 1),
           included: S.optional(S.NullOr(__S(68, __c2, 4))),
-          links: __S(672, __c21, 0),
+          links: __S(704, __c22, 0),
           meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "CiProductsResponse" });
@@ -4922,7 +4935,7 @@ function __c13(j: number): any {
         S.Struct({
           data: __S(417, __c13, 1),
           included: S.optional(S.NullOr(__S(429, __c13, 13))),
-          links: __S(672, __c21, 0),
+          links: __S(704, __c22, 0),
           meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "CiWorkflowsResponse" });
@@ -5686,9 +5699,9 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(98, __c3, 2)),
+          data: S.NullOr(__S(130, __c4, 2)),
           included: S.optional(S.NullOr(__S(514, __c16, 2))),
-          links: __S(128, __c4, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetCiProductAppResponse" });
   }
@@ -5775,8 +5788,15 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(160, __c5, 0)),
-          links: __S(128, __c4, 0),
+          links: __S(609, __c19, 1),
         }),
       ).annotate({ identifier: "GetCiProductAppLinkageResponse" });
   }
@@ -5809,18 +5829,6 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           name: S.optional(S.NullOr(S.String)),
           canonicalName: S.optional(S.NullOr(S.String)),
           isDeleted: S.optional(S.NullOr(S.Boolean)),
@@ -5838,11 +5846,23 @@ function __c22(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(704, __c22, 0))),
-          relationships: S.optional(S.NullOr(__S(705, __c22, 1))),
+          attributes: S.optional(S.NullOr(__S(672, __c21, 0))),
+          relationships: S.optional(S.NullOr(__S(673, __c21, 1))),
           links: S.optional(S.NullOr(__S(228, __c7, 4))),
         }),
       ).annotate({ identifier: "ScmGitReference" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c23(j: number): any {
@@ -5881,7 +5901,7 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "ScmProvider" });
     case 5:
-      return S.Union([__S(706, __c22, 2), __S(740, __c23, 4)]);
+      return S.Union([__S(674, __c21, 2), __S(740, __c23, 4)]);
     case 6:
       return S.Array(__S(741, __c23, 5));
     case 7:
@@ -5889,7 +5909,7 @@ function __c23(j: number): any {
         S.Struct({
           data: __S(736, __c23, 0),
           included: S.optional(S.NullOr(__S(742, __c23, 6))),
-          links: __S(672, __c21, 0),
+          links: __S(704, __c22, 0),
           meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "ScmRepositoriesResponse" });
@@ -5918,8 +5938,17 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(256, __c8, 0),
-          links: __S(672, __c21, 0),
+          links: __S(800, __c25, 0),
           meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "CiProductAdditionalRepositoriesLinkagesResponse" });
@@ -6052,7 +6081,7 @@ function __c27(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(872, __c27, 8))),
-          relationships: S.optional(S.NullOr(__S(705, __c22, 1))),
+          relationships: S.optional(S.NullOr(__S(673, __c21, 1))),
           links: S.optional(S.NullOr(__S(228, __c7, 4))),
         }),
       ).annotate({ identifier: "ScmPullRequest" });
@@ -6061,7 +6090,7 @@ function __c27(j: number): any {
         __S(580, __c18, 4),
         __S(292, __c9, 4),
         __S(915, __c28, 19),
-        __S(706, __c22, 2),
+        __S(674, __c21, 2),
         __S(873, __c27, 9),
       ]);
     case 11:
@@ -6071,7 +6100,7 @@ function __c27(j: number): any {
         S.Struct({
           data: __S(871, __c27, 7),
           included: S.optional(S.NullOr(__S(875, __c27, 11))),
-          links: __S(672, __c21, 0),
+          links: __S(704, __c22, 0),
           meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "CiBuildRunsResponse" });

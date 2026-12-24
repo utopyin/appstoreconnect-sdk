@@ -139,9 +139,13 @@ export interface GetAppCategoryParentLinkageResponseData {
   type: GetAppCategoryParentLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetAppCategoryParentLinkageResponse {
   data: GetAppCategoryParentLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type ListAppCategoriesRequestFilterPlatformsItem = "IOS" | "MAC_OS" | "TV_OS" | "VISION_OS";
 export type ListAppCategoriesRequestFilterPlatformsList = Array<
@@ -225,9 +229,15 @@ export interface AppCategorySubcategoriesLinkagesResponseDataItem {
 }
 export type AppCategorySubcategoriesLinkagesResponseDataList =
   Array<AppCategorySubcategoriesLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface AppCategorySubcategoriesLinkagesResponse {
   data: AppCategorySubcategoriesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type GetAppCategoryError = AppStoreConnectOpError;
@@ -275,7 +285,7 @@ export const getAppCategoryParentLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(56, __c7, 0) as any as S.Schema<GetAppCategoryParentLinkageRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<GetAppCategoryParentLinkageResponse>,
+  output: __S(58, __c7, 2) as any as S.Schema<GetAppCategoryParentLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -353,7 +363,7 @@ export const listAppCategorySubcategoryLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(88, __c11, 0) as any as S.Schema<ListAppCategorySubcategoryLinkagesRequest>,
-    output: __S(89, __c11, 1) as any as S.Schema<AppCategorySubcategoriesLinkagesResponse>,
+    output: __S(90, __c11, 2) as any as S.Schema<AppCategorySubcategoriesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -528,8 +538,15 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(16, __c2, 0)),
-          links: __S(8, __c1, 0),
+          links: __S(57, __c7, 1),
         }),
       ).annotate({ identifier: "GetAppCategoryParentLinkageResponse" });
   }
@@ -611,8 +628,17 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(34, __c4, 2),
-          links: __S(72, __c9, 0),
+          links: __S(89, __c11, 1),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "AppCategorySubcategoriesLinkagesResponse" });

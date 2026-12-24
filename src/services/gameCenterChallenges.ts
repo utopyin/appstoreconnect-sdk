@@ -1032,14 +1032,15 @@ export interface GameCenterChallengeVersionsLinkagesResponseDataItem {
 }
 export type GameCenterChallengeVersionsLinkagesResponseDataList =
   Array<GameCenterChallengeVersionsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface GameCenterChallengeVersionsLinkagesResponse {
   data: GameCenterChallengeVersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterChallengeVersionsRequestFieldsGameCenterChallengeVersionsItem =
@@ -1240,6 +1241,11 @@ export type GameCenterChallengeVersionsResponseIncludedItem =
   | GameCenterChallenge;
 export type GameCenterChallengeVersionsResponseIncludedList =
   Array<GameCenterChallengeVersionsResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface GameCenterChallengeVersionsResponse {
   data: GameCenterChallengeVersionsResponseDataList;
   included?: GameCenterChallengeVersionsResponseIncludedList | null | undefined;
@@ -1361,7 +1367,7 @@ export const listGameCenterChallengeVersionLinkages: API.PaginatedOperationMetho
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(320, __c10, 0) as any as S.Schema<ListGameCenterChallengeVersionLinkagesRequest>,
-    output: __S(321, __c10, 1) as any as S.Schema<GameCenterChallengeVersionsLinkagesResponse>,
+    output: __S(322, __c10, 2) as any as S.Schema<GameCenterChallengeVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1389,8 +1395,8 @@ export const listGameCenterChallengeVersions: API.PaginatedOperationMethod<
   GameCenterChallengeVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListGameCenterChallengeVersionsRequest>,
-    output: __S(403, __c12, 19) as any as S.Schema<GameCenterChallengeVersionsResponse>,
+    input: __S(352, __c11, 0) as any as S.Schema<ListGameCenterChallengeVersionsRequest>,
+    output: __S(372, __c11, 20) as any as S.Schema<GameCenterChallengeVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1416,7 +1422,7 @@ export const setGameCenterChallengeLeaderboardV2: API.OperationMethod<
   SetGameCenterChallengeLeaderboardV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<SetGameCenterChallengeLeaderboardV2Request>,
+  input: __S(384, __c12, 0) as any as S.Schema<SetGameCenterChallengeLeaderboardV2Request>,
   output: __S(224, __c7, 0) as any as S.Schema<SetGameCenterChallengeLeaderboardV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1434,7 +1440,7 @@ export const updateGameCenterChallenge: API.OperationMethod<
   UpdateGameCenterChallengeError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(451, __c14, 3) as any as S.Schema<UpdateGameCenterChallengeRequest>,
+  input: __S(419, __c13, 3) as any as S.Schema<UpdateGameCenterChallengeRequest>,
   output: __S(142, __c4, 14) as any as S.Schema<GameCenterChallengeResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1871,26 +1877,23 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(64, __c2, 0),
-          links: __S(352, __c11, 0),
+          links: __S(321, __c10, 1),
           meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionsLinkagesResponse" });
   }
 }
 function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1938,7 +1941,7 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 4:
-      return S.Array(__S(387, __c12, 3));
+      return S.Array(__S(355, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1946,11 +1949,11 @@ function __c12(j: number): any {
           url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           length: S.optional(S.NullOr(S.Number)),
           offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(388, __c12, 4))),
+          requestHeaders: S.optional(S.NullOr(__S(356, __c11, 4))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 6:
-      return S.Array(__S(389, __c12, 5));
+      return S.Array(__S(357, __c11, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -1959,12 +1962,12 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 8:
-      return S.Array(__S(391, __c12, 7));
+      return S.Array(__S(359, __c11, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(392, __c12, 8))),
-          warnings: S.optional(S.NullOr(__S(392, __c12, 8))),
+          errors: S.optional(S.NullOr(__S(360, __c11, 8))),
+          warnings: S.optional(S.NullOr(__S(360, __c11, 8))),
           state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
@@ -1973,9 +1976,9 @@ function __c12(j: number): any {
         S.Struct({
           fileSize: S.optional(S.NullOr(S.Number)),
           fileName: S.optional(S.NullOr(S.String)),
-          imageAsset: S.optional(S.NullOr(__S(386, __c12, 2))),
-          uploadOperations: S.optional(S.NullOr(__S(390, __c12, 6))),
-          assetDeliveryState: S.optional(S.NullOr(__S(393, __c12, 9))),
+          imageAsset: S.optional(S.NullOr(__S(354, __c11, 2))),
+          uploadOperations: S.optional(S.NullOr(__S(358, __c11, 6))),
+          assetDeliveryState: S.optional(S.NullOr(__S(361, __c11, 9))),
         }),
       ).annotate({ identifier: "GameCenterChallengeImageAttributes" });
     case 11:
@@ -1983,7 +1986,7 @@ function __c12(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(394, __c12, 10))),
+          attributes: S.optional(S.NullOr(__S(362, __c11, 10))),
           links: S.optional(S.NullOr(__S(102, __c3, 6))),
         }),
       ).annotate({ identifier: "GameCenterChallengeImage" });
@@ -2007,8 +2010,8 @@ function __c12(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(396, __c12, 12))),
-          relationships: S.optional(S.NullOr(__S(397, __c12, 13))),
+          attributes: S.optional(S.NullOr(__S(364, __c11, 12))),
+          relationships: S.optional(S.NullOr(__S(365, __c11, 13))),
           links: S.optional(S.NullOr(__S(102, __c3, 6))),
         }),
       ).annotate({ identifier: "GameCenterChallengeLocalization" });
@@ -2023,31 +2026,39 @@ function __c12(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          relationships: S.optional(S.NullOr(__S(399, __c12, 15))),
+          relationships: S.optional(S.NullOr(__S(367, __c11, 15))),
           links: S.optional(S.NullOr(__S(102, __c3, 6))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionRelease" });
     case 17:
       return S.Union([
-        __S(395, __c12, 11),
-        __S(398, __c12, 14),
-        __S(400, __c12, 16),
+        __S(363, __c11, 11),
+        __S(366, __c11, 14),
+        __S(368, __c11, 16),
         __S(103, __c3, 7),
       ]);
     case 18:
-      return S.Array(__S(401, __c12, 17));
+      return S.Array(__S(369, __c11, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          data: __S(385, __c12, 1),
-          included: S.optional(S.NullOr(__S(402, __c12, 18))),
-          links: __S(352, __c11, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(353, __c11, 1),
+          included: S.optional(S.NullOr(__S(370, __c11, 18))),
+          links: __S(371, __c11, 19),
           meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2064,7 +2075,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "SetGameCenterChallengeLeaderboardV2Request" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2086,15 +2097,15 @@ function __c14(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(448, __c14, 0)),
-          relationships: S.optional(__S(449, __c14, 1)),
+          attributes: S.optional(__S(416, __c13, 0)),
+          relationships: S.optional(__S(417, __c13, 1)),
         }),
       ).annotate({ identifier: "UpdateGameCenterChallengeRequestData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(450, __c14, 2),
+          data: __S(418, __c13, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/gameCenterChallenges/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateGameCenterChallengeRequest" });
   }

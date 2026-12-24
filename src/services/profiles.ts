@@ -421,9 +421,13 @@ export interface GetProfileBundleIdLinkageResponseData {
   type: GetProfileBundleIdLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetProfileBundleIdLinkageResponse {
   data: GetProfileBundleIdLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListProfileCertificateLinkagesRequest {
   /** the id of the requested resource */
@@ -440,14 +444,15 @@ export interface ProfileCertificatesLinkagesResponseDataItem {
 }
 export type ProfileCertificatesLinkagesResponseDataList =
   Array<ProfileCertificatesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface ProfileCertificatesLinkagesResponse {
   data: ProfileCertificatesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListProfileCertificatesRequestFieldsCertificatesItem =
@@ -474,6 +479,11 @@ export interface ListProfileCertificatesRequest {
   cursor?: string | undefined;
 }
 export type CertificatesWithoutIncludesResponseDataList = Array<Certificate>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface CertificatesWithoutIncludesResponse {
   data: CertificatesWithoutIncludesResponseDataList;
   links: PagedDocumentLinks;
@@ -495,7 +505,7 @@ export interface ProfileDevicesLinkagesResponseDataItem {
 export type ProfileDevicesLinkagesResponseDataList = Array<ProfileDevicesLinkagesResponseDataItem>;
 export interface ProfileDevicesLinkagesResponse {
   data: ProfileDevicesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListProfileDevicesRequestFieldsDevicesItem =
@@ -731,7 +741,7 @@ export const getProfileBundleIdLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c16, 0) as any as S.Schema<GetProfileBundleIdLinkageRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<GetProfileBundleIdLinkageResponse>,
+  output: __S(130, __c16, 2) as any as S.Schema<GetProfileBundleIdLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -751,7 +761,7 @@ export const listProfileCertificateLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(136, __c17, 0) as any as S.Schema<ListProfileCertificateLinkagesRequest>,
-    output: __S(152, __c19, 0) as any as S.Schema<ProfileCertificatesLinkagesResponse>,
+    output: __S(145, __c18, 1) as any as S.Schema<ProfileCertificatesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -779,8 +789,8 @@ export const listProfileCertificates: API.PaginatedOperationMethod<
   Certificate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c20, 0) as any as S.Schema<ListProfileCertificatesRequest>,
-    output: __S(162, __c20, 2) as any as S.Schema<CertificatesWithoutIncludesResponse>,
+    input: __S(152, __c19, 0) as any as S.Schema<ListProfileCertificatesRequest>,
+    output: __S(154, __c19, 2) as any as S.Schema<CertificatesWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -809,7 +819,7 @@ export const listProfileDeviceLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(168, __c21, 0) as any as S.Schema<ListProfileDeviceLinkagesRequest>,
-    output: __S(152, __c19, 0) as any as S.Schema<ProfileDevicesLinkagesResponse>,
+    output: __S(145, __c18, 1) as any as S.Schema<ProfileDevicesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1226,8 +1236,15 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(24, __c3, 0)),
-          links: __S(16, __c2, 0),
+          links: __S(129, __c16, 1),
         }),
       ).annotate({ identifier: "GetProfileBundleIdLinkageResponse" });
   }
@@ -1254,13 +1271,10 @@ function __c18(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(40, __c5, 0),
@@ -1270,7 +1284,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "ProfileCertificatesLinkagesResponse" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1288,11 +1302,23 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(161, __c20, 1),
-          links: __S(144, __c18, 0),
+          data: __S(153, __c19, 1),
+          links: __S(160, __c20, 0),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "CertificatesWithoutIncludesResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c21(j: number): any {
@@ -1326,7 +1352,7 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(177, __c22, 1),
-          links: __S(144, __c18, 0),
+          links: __S(160, __c20, 0),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "DevicesWithoutIncludesResponse" });
@@ -1366,7 +1392,7 @@ function __c23(j: number): any {
         S.Struct({
           data: __S(186, __c23, 2),
           included: S.optional(S.NullOr(__S(92, __c11, 4))),
-          links: __S(144, __c18, 0),
+          links: __S(160, __c20, 0),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "ProfilesResponse" });

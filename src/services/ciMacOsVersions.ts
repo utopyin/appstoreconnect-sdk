@@ -222,9 +222,15 @@ export interface CiMacOsVersionXcodeVersionsLinkagesResponseDataItem {
 }
 export type CiMacOsVersionXcodeVersionsLinkagesResponseDataList =
   Array<CiMacOsVersionXcodeVersionsLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface CiMacOsVersionXcodeVersionsLinkagesResponse {
   data: CiMacOsVersionXcodeVersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListCiMacOsVersionXcodeVersionsRequestFieldsCiXcodeVersionsItem =
@@ -331,8 +337,8 @@ export const listCiMacOsVersionXcodeVersionLinkages: API.PaginatedOperationMetho
   CiMacOsVersionXcodeVersionsLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c6, 0) as any as S.Schema<ListCiMacOsVersionXcodeVersionLinkagesRequest>,
-    output: __S(97, __c6, 1) as any as S.Schema<CiMacOsVersionXcodeVersionsLinkagesResponse>,
+    input: __S(80, __c5, 0) as any as S.Schema<ListCiMacOsVersionXcodeVersionLinkagesRequest>,
+    output: __S(82, __c5, 2) as any as S.Schema<CiMacOsVersionXcodeVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -360,8 +366,8 @@ export const listCiMacOsVersionXcodeVersions: API.PaginatedOperationMethod<
   CiXcodeVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c7, 0) as any as S.Schema<ListCiMacOsVersionXcodeVersionsRequest>,
-    output: __S(113, __c7, 1) as any as S.Schema<CiXcodeVersionsResponse>,
+    input: __S(96, __c6, 0) as any as S.Schema<ListCiMacOsVersionXcodeVersionsRequest>,
+    output: __S(97, __c6, 1) as any as S.Schema<CiXcodeVersionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -557,9 +563,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(80, __c5, 0),
+          data: __S(64, __c4, 0),
           included: S.optional(S.NullOr(__S(46, __c2, 14))),
-          links: __S(64, __c4, 0),
+          links: __S(65, __c4, 1),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CiMacOsVersionsResponse" });
@@ -568,6 +574,8 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(38, __c2, 6));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
@@ -578,12 +586,6 @@ function __c4(j: number): any {
   }
 }
 function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(38, __c2, 6));
-  }
-}
-function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -602,14 +604,23 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(19, __c1, 3),
-          links: __S(64, __c4, 0),
+          links: __S(81, __c5, 1),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CiMacOsVersionXcodeVersionsLinkagesResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -633,8 +644,8 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(46, __c2, 14),
-          included: S.optional(S.NullOr(__S(80, __c5, 0))),
-          links: __S(64, __c4, 0),
+          included: S.optional(S.NullOr(__S(64, __c4, 0))),
+          links: __S(65, __c4, 1),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CiXcodeVersionsResponse" });

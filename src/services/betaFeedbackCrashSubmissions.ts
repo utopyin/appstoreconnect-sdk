@@ -479,9 +479,13 @@ export interface GetBetaFeedbackCrashSubmissionCrashLogLinkageResponseData {
   type: GetBetaFeedbackCrashSubmissionCrashLogLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse {
   data: GetBetaFeedbackCrashSubmissionCrashLogLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type DeleteBetaFeedbackCrashSubmissionError = AppStoreConnectOpError;
 /** [DELETE /v1/betaFeedbackCrashSubmissions/{id}](https://developer.apple.com/documentation/appstoreconnectapi/delete-v1-betafeedbackcrashsubmissions-_id_) */
@@ -527,8 +531,8 @@ export const getBetaFeedbackCrashSubmissionCrashLog: API.OperationMethod<
   GetBetaFeedbackCrashSubmissionCrashLogError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogRequest>,
-  output: __S(163, __c5, 3) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogRequest>,
+  output: __S(131, __c4, 3) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -545,11 +549,11 @@ export const getBetaFeedbackCrashSubmissionCrashLogLinkage: API.OperationMethod<
   GetBetaFeedbackCrashSubmissionCrashLogLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogLinkageRequest>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogLinkageRequest>,
   output: __S(
-    193,
-    __c6,
-    1,
+    162,
+    __c5,
+    2,
   ) as any as S.Schema<GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -631,7 +635,7 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(128, __c4, 0))),
+          data: S.optional(S.NullOr(__S(96, __c3, 0))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionRelationshipsBuild" });
     case 5:
@@ -689,7 +693,7 @@ function __c1(j: number): any {
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 12:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(96, __c3, 0));
     case 13:
       return S.suspend(() =>
         S.Struct({
@@ -745,7 +749,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           links: S.optional(S.NullOr(__S(34, __c1, 2))),
-          data: S.optional(S.NullOr(__S(128, __c4, 0))),
+          data: S.optional(S.NullOr(__S(96, __c3, 0))),
         }),
       ).annotate({ identifier: "BuildRelationshipsPreReleaseVersion" });
     case 19:
@@ -793,7 +797,7 @@ function __c1(j: number): any {
         S.Struct({
           data: __S(38, __c1, 6),
           included: S.optional(S.NullOr(__S(55, __c1, 23))),
-          links: __S(96, __c3, 0),
+          links: __S(66, __c2, 2),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionResponse" });
   }
@@ -808,11 +812,7 @@ function __c2(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           self: S.String,
@@ -820,7 +820,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "DocumentLinks" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -831,7 +831,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "BetaFeedbackCrashSubmissionRelationshipsBuildData" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -857,20 +857,20 @@ function __c5(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(161, __c5, 1))),
+          attributes: S.optional(S.NullOr(__S(129, __c4, 1))),
           links: S.optional(S.NullOr(__S(65, __c2, 1))),
         }),
       ).annotate({ identifier: "BetaCrashLog" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(162, __c5, 2)),
-          links: __S(96, __c3, 0),
+          data: S.NullOr(__S(130, __c4, 2)),
+          links: __S(66, __c2, 2),
         }),
       ).annotate({ identifier: "GetBetaFeedbackCrashSubmissionCrashLogResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -887,8 +887,15 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(128, __c4, 0)),
-          links: __S(96, __c3, 0),
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(96, __c3, 0)),
+          links: __S(161, __c5, 1),
         }),
       ).annotate({ identifier: "GetBetaFeedbackCrashSubmissionCrashLogLinkageResponse" });
   }

@@ -903,6 +903,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -950,6 +952,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface ResourceLinks {
   self?: string | null | undefined;
@@ -2832,9 +2838,13 @@ export interface GetAppAlternativeDistributionKeyLinkageResponseData {
   type: GetAppAlternativeDistributionKeyLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetAppAlternativeDistributionKeyLinkageResponse {
   data: GetAppAlternativeDistributionKeyLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppAppAvailabilityV2RequestFieldsAppAvailabilitiesItem =
   | "availableInNewTerritories"
@@ -2996,7 +3006,7 @@ export interface GetAppAppAvailabilityV2LinkageResponseData {
 }
 export interface GetAppAppAvailabilityV2LinkageResponse {
   data: GetAppAppAvailabilityV2LinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppAppPriceScheduleRequestFieldsAppPriceSchedulesItem =
   | "app"
@@ -3226,7 +3236,7 @@ export interface GetAppAppPriceScheduleLinkageResponseData {
 }
 export interface GetAppAppPriceScheduleLinkageResponse {
   data: GetAppAppPriceScheduleLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppAssetLibraryRequestFieldsAppAssetLibrariesItem = "images" | "videos";
 export type GetAppAssetLibraryRequestFieldsAppAssetLibrariesList = Array<
@@ -3266,7 +3276,7 @@ export interface GetAppAssetLibraryLinkageResponseData {
 }
 export interface GetAppAssetLibraryLinkageResponse {
   data: GetAppAssetLibraryLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppBetaAppReviewDetailRequestFieldsBetaAppReviewDetailsItem =
   | "contactFirstName"
@@ -3304,7 +3314,7 @@ export interface GetAppBetaAppReviewDetailLinkageResponseData {
 }
 export interface GetAppBetaAppReviewDetailLinkageResponse {
   data: GetAppBetaAppReviewDetailLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppBetaLicenseAgreementRequestFieldsBetaLicenseAgreementsItem =
   | "agreementText"
@@ -3335,7 +3345,7 @@ export interface GetAppBetaLicenseAgreementLinkageResponseData {
 }
 export interface GetAppBetaLicenseAgreementLinkageResponse {
   data: GetAppBetaLicenseAgreementLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppBetaTesterUsagesMetricsRequestPeriod = "P7D" | "P30D" | "P90D" | "P365D";
 export type GetAppBetaTesterUsagesMetricsRequestGroupByItem = "betaTesters";
@@ -3699,7 +3709,7 @@ export interface GetAppCiProductLinkageResponseData {
 }
 export interface GetAppCiProductLinkageResponse {
   data: GetAppCiProductLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppEndUserLicenseAgreementRequestFieldsEndUserLicenseAgreementsItem =
   | "agreementText"
@@ -3731,7 +3741,7 @@ export interface GetAppEndUserLicenseAgreementLinkageResponseData {
 }
 export interface GetAppEndUserLicenseAgreementLinkageResponse {
   data: GetAppEndUserLicenseAgreementLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppGameCenterDetailRequestFieldsGameCenterDetailsItem =
   | "arcadeEnabled"
@@ -4956,7 +4966,7 @@ export interface GetAppGameCenterDetailLinkageResponseData {
 }
 export interface GetAppGameCenterDetailLinkageResponse {
   data: GetAppGameCenterDetailLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppMarketplaceSearchDetailRequestFieldsMarketplaceSearchDetailsItem = "catalogUrl";
 export type GetAppMarketplaceSearchDetailRequestFieldsMarketplaceSearchDetailsList = Array<
@@ -4995,7 +5005,7 @@ export interface GetAppMarketplaceSearchDetailLinkageResponseData {
 }
 export interface GetAppMarketplaceSearchDetailLinkageResponse {
   data: GetAppMarketplaceSearchDetailLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppSubscriptionGracePeriodRequestFieldsSubscriptionGracePeriodsItem =
   | "optIn"
@@ -5028,7 +5038,7 @@ export interface GetAppSubscriptionGracePeriodLinkageResponseData {
 }
 export interface GetAppSubscriptionGracePeriodLinkageResponse {
   data: GetAppSubscriptionGracePeriodLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListAppAccessibilityDeclarationLinkagesRequest {
   /** the id of the requested resource */
@@ -5045,9 +5055,15 @@ export interface AppAccessibilityDeclarationsLinkagesResponseDataItem {
 }
 export type AppAccessibilityDeclarationsLinkagesResponseDataList =
   Array<AppAccessibilityDeclarationsLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface AppAccessibilityDeclarationsLinkagesResponse {
   data: AppAccessibilityDeclarationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAccessibilityDeclarationsRequestFilterDeviceFamilyItem =
@@ -5145,7 +5161,7 @@ export type AppAnalyticsReportRequestsLinkagesResponseDataList =
   Array<AppAnalyticsReportRequestsLinkagesResponseDataItem>;
 export interface AppAnalyticsReportRequestsLinkagesResponse {
   data: AppAnalyticsReportRequestsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAnalyticsReportRequestsRequestFilterAccessTypeItem =
@@ -5270,7 +5286,7 @@ export type AppAndroidToIosAppMappingDetailsLinkagesResponseDataList =
   Array<AppAndroidToIosAppMappingDetailsLinkagesResponseDataItem>;
 export interface AppAndroidToIosAppMappingDetailsLinkagesResponse {
   data: AppAndroidToIosAppMappingDetailsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAndroidToIosAppMappingDetailsRequestFieldsAndroidToIosAppMappingDetailsItem =
@@ -5315,7 +5331,7 @@ export interface AppAppClipsLinkagesResponseDataItem {
 export type AppAppClipsLinkagesResponseDataList = Array<AppAppClipsLinkagesResponseDataItem>;
 export interface AppAppClipsLinkagesResponse {
   data: AppAppClipsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAppClipsRequestFilterBundleIdList = Array<string>;
@@ -5522,7 +5538,7 @@ export type AppAppCustomProductPagesLinkagesResponseDataList =
   Array<AppAppCustomProductPagesLinkagesResponseDataItem>;
 export interface AppAppCustomProductPagesLinkagesResponse {
   data: AppAppCustomProductPagesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAppCustomProductPagesRequestFilterVisibleList = Array<string>;
@@ -5810,7 +5826,7 @@ export type AppAppEncryptionDeclarationsLinkagesResponseDataList =
   Array<AppAppEncryptionDeclarationsLinkagesResponseDataItem>;
 export interface AppAppEncryptionDeclarationsLinkagesResponse {
   data: AppAppEncryptionDeclarationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAppEncryptionDeclarationsRequestFilterPlatformItem =
@@ -6057,7 +6073,7 @@ export interface AppAppEventsLinkagesResponseDataItem {
 export type AppAppEventsLinkagesResponseDataList = Array<AppAppEventsLinkagesResponseDataItem>;
 export interface AppAppEventsLinkagesResponse {
   data: AppAppEventsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAppEventsRequestFilterEventStateItem =
@@ -6217,7 +6233,7 @@ export interface AppAppInfosLinkagesResponseDataItem {
 export type AppAppInfosLinkagesResponseDataList = Array<AppAppInfosLinkagesResponseDataItem>;
 export interface AppAppInfosLinkagesResponse {
   data: AppAppInfosLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAppInfosRequestFieldsAppInfosItem =
@@ -6648,7 +6664,7 @@ export type AppAppPricePointsLinkagesResponseDataList =
   Array<AppAppPricePointsLinkagesResponseDataItem>;
 export interface AppAppPricePointsLinkagesResponse {
   data: AppAppPricePointsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAppPricePointsRequestFilterTerritoryList = Array<string>;
@@ -7062,7 +7078,7 @@ export type AppAppStoreVersionExperimentsV2LinkagesResponseDataList =
   Array<AppAppStoreVersionExperimentsV2LinkagesResponseDataItem>;
 export interface AppAppStoreVersionExperimentsV2LinkagesResponse {
   data: AppAppStoreVersionExperimentsV2LinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export interface ListAppAppStoreVersionLinkagesRequest {
@@ -7082,7 +7098,7 @@ export type AppAppStoreVersionsLinkagesResponseDataList =
   Array<AppAppStoreVersionsLinkagesResponseDataItem>;
 export interface AppAppStoreVersionsLinkagesResponse {
   data: AppAppStoreVersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAppStoreVersionsRequestFilterPlatformItem =
@@ -7745,7 +7761,7 @@ export interface AppAppTagsLinkagesResponseDataItem {
 export type AppAppTagsLinkagesResponseDataList = Array<AppAppTagsLinkagesResponseDataItem>;
 export interface AppAppTagsLinkagesResponse {
   data: AppAppTagsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAppTagsRequestFilterVisibleInAppStoreList = Array<string>;
@@ -7834,7 +7850,7 @@ export type AppBackgroundAssetsLinkagesResponseDataList =
   Array<AppBackgroundAssetsLinkagesResponseDataItem>;
 export interface AppBackgroundAssetsLinkagesResponse {
   data: AppBackgroundAssetsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppBackgroundAssetsRequestFilterArchivedList = Array<string>;
@@ -8158,7 +8174,7 @@ export type AppBetaAppLocalizationsLinkagesResponseDataList =
   Array<AppBetaAppLocalizationsLinkagesResponseDataItem>;
 export interface AppBetaAppLocalizationsLinkagesResponse {
   data: AppBetaAppLocalizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppBetaAppLocalizationsRequestFieldsBetaAppLocalizationsItem =
@@ -8208,7 +8224,7 @@ export type AppBetaFeedbackCrashSubmissionsLinkagesResponseDataList =
   Array<AppBetaFeedbackCrashSubmissionsLinkagesResponseDataItem>;
 export interface AppBetaFeedbackCrashSubmissionsLinkagesResponse {
   data: AppBetaFeedbackCrashSubmissionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppBetaFeedbackCrashSubmissionsRequestFilterDeviceModelList = Array<string>;
@@ -8438,7 +8454,7 @@ export type AppBetaFeedbackScreenshotSubmissionsLinkagesResponseDataList =
   Array<AppBetaFeedbackScreenshotSubmissionsLinkagesResponseDataItem>;
 export interface AppBetaFeedbackScreenshotSubmissionsLinkagesResponse {
   data: AppBetaFeedbackScreenshotSubmissionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppBetaFeedbackScreenshotSubmissionsRequestFilterDeviceModelList = Array<string>;
@@ -8677,7 +8693,7 @@ export interface AppBetaGroupsLinkagesResponseDataItem {
 export type AppBetaGroupsLinkagesResponseDataList = Array<AppBetaGroupsLinkagesResponseDataItem>;
 export interface AppBetaGroupsLinkagesResponse {
   data: AppBetaGroupsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppBetaGroupsRequestFieldsBetaGroupsItem =
@@ -8733,7 +8749,7 @@ export interface AppBuildsLinkagesResponseDataItem {
 export type AppBuildsLinkagesResponseDataList = Array<AppBuildsLinkagesResponseDataItem>;
 export interface AppBuildsLinkagesResponse {
   data: AppBuildsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppBuildsRequestFieldsBuildsItem =
@@ -8799,7 +8815,7 @@ export type AppBuildUploadsLinkagesResponseDataList =
   Array<AppBuildUploadsLinkagesResponseDataItem>;
 export interface AppBuildUploadsLinkagesResponse {
   data: AppBuildUploadsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppBuildUploadsRequestFilterCfBundleShortVersionStringList = Array<string>;
@@ -9038,7 +9054,7 @@ export type AppCustomerReviewsLinkagesResponseDataList =
   Array<AppCustomerReviewsLinkagesResponseDataItem>;
 export interface AppCustomerReviewsLinkagesResponse {
   data: AppCustomerReviewsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppCustomerReviewsRequestFilterTerritoryItem =
@@ -10512,7 +10528,7 @@ export type AppInAppPurchasesV2LinkagesResponseDataList =
   Array<AppInAppPurchasesV2LinkagesResponseDataItem>;
 export interface AppInAppPurchasesV2LinkagesResponse {
   data: AppInAppPurchasesV2LinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppPerformanceOverviewsRequestFilterDeviceTypeList = Array<string>;
@@ -10782,7 +10798,7 @@ export type AppPreReleaseVersionsLinkagesResponseDataList =
   Array<AppPreReleaseVersionsLinkagesResponseDataItem>;
 export interface AppPreReleaseVersionsLinkagesResponse {
   data: AppPreReleaseVersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppPreReleaseVersionsRequestFieldsPreReleaseVersionsItem =
@@ -10828,7 +10844,7 @@ export type AppPromotedPurchasesLinkagesResponseDataList =
   Array<AppPromotedPurchasesLinkagesResponseDataItem>;
 export interface AppPromotedPurchasesLinkagesResponse {
   data: AppPromotedPurchasesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppPromotedPurchasesRequestFieldsPromotedPurchasesItem =
@@ -11185,7 +11201,7 @@ export type AppRetentionMessagesLinkagesResponseDataList =
   Array<AppRetentionMessagesLinkagesResponseDataItem>;
 export interface AppRetentionMessagesLinkagesResponse {
   data: AppRetentionMessagesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppRetentionMessagesRequestFieldsRetentionMessagesItem =
@@ -11342,7 +11358,7 @@ export type AppReviewSubmissionsLinkagesResponseDataList =
   Array<AppReviewSubmissionsLinkagesResponseDataItem>;
 export interface AppReviewSubmissionsLinkagesResponse {
   data: AppReviewSubmissionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppReviewSubmissionsRequestFilterPlatformItem =
@@ -12477,7 +12493,7 @@ export type AppSearchKeywordsLinkagesResponseDataList =
   Array<AppSearchKeywordsLinkagesResponseDataItem>;
 export interface AppSearchKeywordsLinkagesResponse {
   data: AppSearchKeywordsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppSearchKeywordsRequestFilterPlatformList = Array<string>;
@@ -12526,7 +12542,7 @@ export type AppSubscriptionGroupsLinkagesResponseDataList =
   Array<AppSubscriptionGroupsLinkagesResponseDataItem>;
 export interface AppSubscriptionGroupsLinkagesResponse {
   data: AppSubscriptionGroupsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppSubscriptionGroupsRequestFilterReferenceNameList = Array<string>;
@@ -12757,7 +12773,7 @@ export interface AppWebhooksLinkagesResponseDataItem {
 export type AppWebhooksLinkagesResponseDataList = Array<AppWebhooksLinkagesResponseDataItem>;
 export interface AppWebhooksLinkagesResponse {
   data: AppWebhooksLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppWebhooksRequestFieldsWebhooksItem =
@@ -13011,7 +13027,7 @@ export const getAppAlternativeDistributionKeyLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<GetAppAlternativeDistributionKeyLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppAlternativeDistributionKeyLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppAlternativeDistributionKeyLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13047,7 +13063,7 @@ export const getAppAppAvailabilityV2Linkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2816, __c88, 0) as any as S.Schema<GetAppAppAvailabilityV2LinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppAppAvailabilityV2LinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppAppAvailabilityV2LinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13083,7 +13099,7 @@ export const getAppAppPriceScheduleLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3680, __c115, 0) as any as S.Schema<GetAppAppPriceScheduleLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppAppPriceScheduleLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppAppPriceScheduleLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13119,7 +13135,7 @@ export const getAppAssetLibraryLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4576, __c143, 0) as any as S.Schema<GetAppAssetLibraryLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppAssetLibraryLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppAssetLibraryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13155,7 +13171,7 @@ export const getAppBetaAppReviewDetailLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1440, __c45, 0) as any as S.Schema<GetAppBetaAppReviewDetailLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppBetaAppReviewDetailLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppBetaAppReviewDetailLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13191,7 +13207,7 @@ export const getAppBetaLicenseAgreementLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<GetAppBetaLicenseAgreementLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppBetaLicenseAgreementLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppBetaLicenseAgreementLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13256,7 +13272,7 @@ export const getAppCiProductLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1664, __c52, 0) as any as S.Schema<GetAppCiProductLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppCiProductLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppCiProductLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13292,7 +13308,7 @@ export const getAppEndUserLicenseAgreementLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1728, __c54, 0) as any as S.Schema<GetAppEndUserLicenseAgreementLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppEndUserLicenseAgreementLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppEndUserLicenseAgreementLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13328,7 +13344,7 @@ export const getAppGameCenterDetailLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<GetAppGameCenterDetailLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppGameCenterDetailLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppGameCenterDetailLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13364,7 +13380,7 @@ export const getAppMarketplaceSearchDetailLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<GetAppMarketplaceSearchDetailLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppMarketplaceSearchDetailLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppMarketplaceSearchDetailLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13400,7 +13416,7 @@ export const getAppSubscriptionGracePeriodLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<GetAppSubscriptionGracePeriodLinkageRequest>,
-  output: __S(1888, __c59, 0) as any as S.Schema<GetAppSubscriptionGracePeriodLinkageResponse>,
+  output: __S(1889, __c59, 1) as any as S.Schema<GetAppSubscriptionGracePeriodLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -13420,7 +13436,7 @@ export const listAppAccessibilityDeclarationLinkages: API.PaginatedOperationMeth
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2048, __c64, 0) as any as S.Schema<ListAppAccessibilityDeclarationLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAccessibilityDeclarationsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAccessibilityDeclarationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -13478,7 +13494,7 @@ export const listAppAnalyticsReportRequestLinkages: API.PaginatedOperationMethod
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2144, __c67, 0) as any as S.Schema<ListAppAnalyticsReportRequestLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAnalyticsReportRequestsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAnalyticsReportRequestsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -13541,9 +13557,9 @@ export const listAppAndroidToIosAppMappingDetailLinkages: API.PaginatedOperation
       0,
     ) as any as S.Schema<ListAppAndroidToIosAppMappingDetailLinkagesRequest>,
     output: __S(
-      2080,
+      2081,
       __c65,
-      0,
+      1,
     ) as any as S.Schema<AppAndroidToIosAppMappingDetailsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -13602,7 +13618,7 @@ export const listAppAppClipLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2368, __c74, 0) as any as S.Schema<ListAppAppClipLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppClipsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppClipsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -13660,7 +13676,7 @@ export const listAppAppCustomProductPageLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2464, __c77, 0) as any as S.Schema<ListAppAppCustomProductPageLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppCustomProductPagesLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppCustomProductPagesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -13718,7 +13734,7 @@ export const listAppAppEncryptionDeclarationLinkages: API.PaginatedOperationMeth
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2528, __c79, 0) as any as S.Schema<ListAppAppEncryptionDeclarationLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppEncryptionDeclarationsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppEncryptionDeclarationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -13776,7 +13792,7 @@ export const listAppAppEventLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2688, __c84, 0) as any as S.Schema<ListAppAppEventLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppEventsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppEventsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -13834,7 +13850,7 @@ export const listAppAppInfoLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2752, __c86, 0) as any as S.Schema<ListAppAppInfoLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppInfosLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppInfosLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -13892,7 +13908,7 @@ export const listAppAppPricePointLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(2848, __c89, 0) as any as S.Schema<ListAppAppPricePointLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppPricePointsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppPricePointsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -13983,7 +13999,7 @@ export const listAppAppStoreVersionExperimentV2Linkages: API.PaginatedOperationM
       __c93,
       0,
     ) as any as S.Schema<ListAppAppStoreVersionExperimentV2LinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppStoreVersionExperimentsV2LinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppStoreVersionExperimentsV2LinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14012,7 +14028,7 @@ export const listAppAppStoreVersionLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3008, __c94, 0) as any as S.Schema<ListAppAppStoreVersionLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppStoreVersionsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppStoreVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14070,7 +14086,7 @@ export const listAppAppTagLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3104, __c97, 0) as any as S.Schema<ListAppAppTagLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppAppTagsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppAppTagsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14128,7 +14144,7 @@ export const listAppBackgroundAssetLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3200, __c100, 0) as any as S.Schema<ListAppBackgroundAssetLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppBackgroundAssetsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppBackgroundAssetsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14186,7 +14202,7 @@ export const listAppBetaAppLocalizationLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3328, __c104, 0) as any as S.Schema<ListAppBetaAppLocalizationLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppBetaAppLocalizationsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppBetaAppLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14248,7 +14264,7 @@ export const listAppBetaFeedbackCrashSubmissionLinkages: API.PaginatedOperationM
       __c106,
       0,
     ) as any as S.Schema<ListAppBetaFeedbackCrashSubmissionLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppBetaFeedbackCrashSubmissionsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppBetaFeedbackCrashSubmissionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14311,9 +14327,9 @@ export const listAppBetaFeedbackScreenshotSubmissionLinkages: API.PaginatedOpera
       0,
     ) as any as S.Schema<ListAppBetaFeedbackScreenshotSubmissionLinkagesRequest>,
     output: __S(
-      2080,
+      2081,
       __c65,
-      0,
+      1,
     ) as any as S.Schema<AppBetaFeedbackScreenshotSubmissionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -14372,7 +14388,7 @@ export const listAppBetaGroupLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3552, __c111, 0) as any as S.Schema<ListAppBetaGroupLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppBetaGroupsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppBetaGroupsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14430,7 +14446,7 @@ export const listAppBuildLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3616, __c113, 0) as any as S.Schema<ListAppBuildLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppBuildsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppBuildsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14488,7 +14504,7 @@ export const listAppBuildUploadLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3712, __c116, 0) as any as S.Schema<ListAppBuildUploadLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppBuildUploadsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppBuildUploadsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14546,7 +14562,7 @@ export const listAppCustomerReviewLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3776, __c118, 0) as any as S.Schema<ListAppCustomerReviewLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppCustomerReviewsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppCustomerReviewsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14662,7 +14678,7 @@ export const listAppInAppPurchaseV2Linkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(3968, __c124, 0) as any as S.Schema<ListAppInAppPurchaseV2LinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppInAppPurchasesV2LinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppInAppPurchasesV2LinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14727,7 +14743,7 @@ export const listAppPreReleaseVersionLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(4096, __c128, 0) as any as S.Schema<ListAppPreReleaseVersionLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppPreReleaseVersionsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppPreReleaseVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14785,7 +14801,7 @@ export const listAppPromotedPurchaseLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(4192, __c131, 0) as any as S.Schema<ListAppPromotedPurchaseLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppPromotedPurchasesLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppPromotedPurchasesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14843,7 +14859,7 @@ export const listAppRetentionMessageLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(4288, __c134, 0) as any as S.Schema<ListAppRetentionMessageLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppRetentionMessagesLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppRetentionMessagesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14901,7 +14917,7 @@ export const listAppReviewSubmissionLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(4384, __c137, 0) as any as S.Schema<ListAppReviewSubmissionLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppReviewSubmissionsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppReviewSubmissionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -14988,7 +15004,7 @@ export const listAppSearchKeywordLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(4512, __c141, 0) as any as S.Schema<ListAppSearchKeywordLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppSearchKeywordsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppSearchKeywordsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -15046,7 +15062,7 @@ export const listAppSubscriptionGroupLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(4608, __c144, 0) as any as S.Schema<ListAppSubscriptionGroupLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppSubscriptionGroupsLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppSubscriptionGroupsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -15104,7 +15120,7 @@ export const listAppWebhookLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(4672, __c146, 0) as any as S.Schema<ListAppWebhookLinkagesRequest>,
-    output: __S(2080, __c65, 0) as any as S.Schema<AppWebhooksLinkagesResponse>,
+    output: __S(2081, __c65, 1) as any as S.Schema<AppWebhooksLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -15212,69 +15228,69 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEncryptionDeclarations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[buildIcons]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[ciProducts]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[betaGroups]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[buildIcons]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[ciProducts]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaGroups]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[preReleaseVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[betaAppLocalizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[betaLicenseAgreements]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[betaAppReviewDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appInfos]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[appClips]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appInfos]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appClips]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[endUserLicenseAgreements]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionGroups]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[retentionMessages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterEnabledVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appCustomProductPages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[promotedPurchases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appEvents]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appEvents]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[reviewSubmissions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionGracePeriods]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[androidToIosAppMappingDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[androidToIosAppMappingDetails]": S.optional(S.Number.pipe(T.Query())),
           "limit[appClips]": S.optional(S.Number.pipe(T.Query())),
           "limit[appCustomProductPages]": S.optional(S.Number.pipe(T.Query())),
@@ -15301,20 +15317,10 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15322,6 +15328,16 @@ function __c3(j: number): any {
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c4(j: number): any {
@@ -15343,7 +15359,7 @@ function __c5(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(128, __c4, 0))),
           relationships: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BetaLicenseAgreement" });
   }
@@ -15376,7 +15392,7 @@ function __c6(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(192, __c6, 0))),
           relationships: S.optional(S.NullOr(__S(193, __c6, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "CiProduct" });
   }
@@ -15397,7 +15413,7 @@ function __c7(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(128, __c4, 0))),
           relationships: S.optional(S.NullOr(__S(224, __c7, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "EndUserLicenseAgreement" });
   }
@@ -15456,7 +15472,7 @@ function __c9(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(288, __c9, 0))),
           relationships: S.optional(S.NullOr(__S(289, __c9, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersion" });
   }
@@ -15514,7 +15530,7 @@ function __c11(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(352, __c11, 0))),
           relationships: S.optional(S.NullOr(__S(353, __c11, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterDetail" });
   }
@@ -15547,7 +15563,7 @@ function __c13(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(416, __c13, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "SubscriptionGracePeriod" });
   }
@@ -15575,7 +15591,7 @@ function __c15(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(480, __c15, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AndroidToIosAppMappingDetail" });
   }
@@ -15660,7 +15676,7 @@ function __c21(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(672, __c21, 0))),
           relationships: S.optional(S.NullOr(__S(673, __c21, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppClip" });
   }
@@ -15689,7 +15705,7 @@ function __c22(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(704, __c22, 0))),
           relationships: S.optional(S.NullOr(__S(705, __c22, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppCustomProductPage" });
   }
@@ -15751,7 +15767,7 @@ function __c24(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(768, __c24, 0))),
           relationships: S.optional(S.NullOr(__S(769, __c24, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "Build" });
   }
@@ -15792,7 +15808,7 @@ function __c25(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(800, __c25, 0))),
           relationships: S.optional(S.NullOr(__S(801, __c25, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclaration" });
   }
@@ -15838,7 +15854,7 @@ function __c26(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(834, __c26, 2))),
           relationships: S.optional(S.NullOr(__S(835, __c26, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppEvent" });
   }
@@ -15880,7 +15896,7 @@ function __c27(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(864, __c27, 0))),
           relationships: S.optional(S.NullOr(__S(865, __c27, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppInfo" });
   }
@@ -15915,7 +15931,7 @@ function __c28(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(896, __c28, 0))),
           relationships: S.optional(S.NullOr(__S(897, __c28, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentV2" });
   }
@@ -15989,6 +16005,7 @@ function __c29(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(960, __c30, 0))),
           webhooks: S.optional(S.NullOr(__S(960, __c30, 0))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(576, __c18, 0))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 2:
@@ -15998,7 +16015,7 @@ function __c29(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(928, __c29, 0))),
           relationships: S.optional(S.NullOr(__S(929, __c29, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "App" });
   }
@@ -16044,7 +16061,7 @@ function __c32(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1024, __c32, 0))),
           relationships: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BetaAppLocalization" });
   }
@@ -16085,7 +16102,7 @@ function __c33(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1056, __c33, 0))),
           relationships: S.optional(S.NullOr(__S(1057, __c33, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BetaGroup" });
   }
@@ -16114,7 +16131,7 @@ function __c34(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1088, __c34, 0))),
           relationships: S.optional(S.NullOr(__S(1089, __c34, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "PromotedPurchase" });
   }
@@ -16142,7 +16159,7 @@ function __c35(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1120, __c35, 0))),
           relationships: S.optional(S.NullOr(__S(1121, __c35, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "PrereleaseVersion" });
   }
@@ -16163,7 +16180,7 @@ function __c36(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(320, __c10, 0))),
           relationships: S.optional(S.NullOr(__S(1152, __c36, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "RetentionMessage" });
   }
@@ -16195,7 +16212,7 @@ function __c37(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1184, __c37, 0))),
           relationships: S.optional(S.NullOr(__S(1185, __c37, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "ReviewSubmission" });
   }
@@ -16217,7 +16234,7 @@ function __c38(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(320, __c10, 0))),
           relationships: S.optional(S.NullOr(__S(1216, __c38, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "SubscriptionGroup" });
   }
@@ -16239,7 +16256,7 @@ function __c39(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1248, __c39, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BuildIcon" });
     case 2:
@@ -16264,7 +16281,7 @@ function __c39(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1250, __c39, 2))),
           relationships: S.optional(S.NullOr(__S(1251, __c39, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterEnabledVersion" });
     case 5:
@@ -16289,7 +16306,7 @@ function __c39(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1253, __c39, 5))),
           relationships: S.optional(S.NullOr(__S(1254, __c39, 6))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchase" });
     case 8:
@@ -16331,7 +16348,7 @@ function __c40(j: number): any {
         S.Struct({
           data: __S(930, __c29, 2),
           included: S.optional(S.NullOr(__S(1257, __c39, 9))),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "AppResponse" });
   }
@@ -16372,7 +16389,7 @@ function __c43(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1344, __c42, 0))),
           relationships: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BetaAppReviewDetail" });
   }
@@ -16384,7 +16401,7 @@ function __c44(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[alternativeDistributionKeys]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/apps/{id}/alternativeDistributionKey", code: 200 }),
@@ -16402,14 +16419,14 @@ function __c44(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1409, __c44, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AlternativeDistributionKey" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(1410, __c44, 2)),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppAlternativeDistributionKeyResponse" });
   }
@@ -16437,7 +16454,7 @@ function __c46(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaLicenseAgreements]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/betaLicenseAgreement", code: 200 })),
       ).annotate({ identifier: "GetAppBetaLicenseAgreementRequest" });
@@ -16445,7 +16462,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(160, __c5, 0)),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppBetaLicenseAgreementResponse" });
   }
@@ -16473,7 +16490,7 @@ function __c48(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           period: S.optional(S.String.pipe(T.Query())),
-          groupBy: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          groupBy: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[betaTesters]": S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -16598,7 +16615,7 @@ function __c50(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1602, __c50, 2))),
           relationships: S.optional(S.NullOr(__S(1603, __c50, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BetaTester" });
   }
@@ -16609,13 +16626,13 @@ function __c51(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[ciProducts]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[bundleIds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[ciProducts]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[bundleIds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[scmRepositories]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[primaryRepositories]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/ciProduct", code: 200 })),
       ).annotate({ identifier: "GetAppCiProductRequest" });
@@ -16643,7 +16660,7 @@ function __c51(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1633, __c51, 1))),
           relationships: S.optional(S.NullOr(__S(1634, __c51, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BundleId" });
     case 4:
@@ -16672,7 +16689,7 @@ function __c51(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1636, __c51, 4))),
           relationships: S.optional(S.NullOr(__S(1637, __c51, 5))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "ScmRepository" });
     case 7:
@@ -16684,7 +16701,7 @@ function __c51(j: number): any {
         S.Struct({
           data: S.NullOr(__S(194, __c6, 2)),
           included: S.optional(S.NullOr(__S(1640, __c51, 8))),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppCiProductResponse" });
   }
@@ -16706,7 +16723,7 @@ function __c53(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[endUserLicenseAgreements]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/endUserLicenseAgreement", code: 200 })),
       ).annotate({ identifier: "GetAppEndUserLicenseAgreementRequest" });
@@ -16714,7 +16731,7 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(225, __c7, 1)),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppEndUserLicenseAgreementResponse" });
   }
@@ -16742,49 +16759,49 @@ function __c55(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[gameCenterAppVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterGroups]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterLeaderboards]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterLeaderboardSets]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAchievements]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterActivities]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterChallenges]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAchievementReleases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterActivityVersionReleases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterChallengeVersionReleases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterLeaderboardReleases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterLeaderboardSetReleases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[gameCenterAppVersions]": S.optional(S.Number.pipe(T.Query())),
           "limit[gameCenterLeaderboards]": S.optional(S.Number.pipe(T.Query())),
           "limit[gameCenterLeaderboardsV2]": S.optional(S.Number.pipe(T.Query())),
@@ -16822,7 +16839,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1761, __c55, 1))),
           relationships: S.optional(S.NullOr(__S(1762, __c55, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterAchievementRelease" });
     case 4:
@@ -16857,7 +16874,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1765, __c55, 5))),
           relationships: S.optional(S.NullOr(__S(1766, __c55, 6))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterAchievement" });
     case 8:
@@ -16892,7 +16909,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1768, __c55, 8))),
           relationships: S.optional(S.NullOr(__S(1769, __c55, 9))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterActivity" });
     case 11:
@@ -16907,7 +16924,7 @@ function __c55(j: number): any {
           type: S.String,
           id: S.String,
           relationships: S.optional(S.NullOr(__S(1771, __c55, 11))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterActivityVersionRelease" });
     case 13:
@@ -16937,7 +16954,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1773, __c55, 13))),
           relationships: S.optional(S.NullOr(__S(1774, __c55, 14))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterChallenge" });
     case 16:
@@ -16961,7 +16978,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(320, __c10, 0))),
           relationships: S.optional(S.NullOr(__S(1776, __c55, 16))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterGroup" });
     case 18:
@@ -16978,7 +16995,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1761, __c55, 1))),
           relationships: S.optional(S.NullOr(__S(1778, __c55, 18))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardRelease" });
     case 20:
@@ -16995,7 +17012,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1761, __c55, 1))),
           relationships: S.optional(S.NullOr(__S(1780, __c55, 20))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardSetRelease" });
     case 22:
@@ -17023,7 +17040,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1782, __c55, 22))),
           relationships: S.optional(S.NullOr(__S(1783, __c55, 23))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardSet" });
     case 25:
@@ -17064,7 +17081,7 @@ function __c55(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1785, __c55, 25))),
           relationships: S.optional(S.NullOr(__S(1786, __c55, 26))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboard" });
     case 28:
@@ -17091,7 +17108,7 @@ function __c55(j: number): any {
         S.Struct({
           data: S.NullOr(__S(354, __c11, 2)),
           included: S.optional(S.NullOr(__S(1789, __c55, 29))),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppGameCenterDetailResponse" });
   }
@@ -17118,7 +17135,7 @@ function __c56(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1792, __c56, 0))),
           relationships: S.optional(S.NullOr(__S(1793, __c56, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterAppVersion" });
   }
@@ -17156,8 +17173,15 @@ function __c59(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(384, __c12, 0)),
-          links: __S(32, __c1, 0),
+          links: __S(1888, __c59, 0),
         }),
       ).annotate({ identifier: "GetAppAlternativeDistributionKeyLinkageResponse" });
   }
@@ -17169,7 +17193,7 @@ function __c60(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[marketplaceSearchDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/marketplaceSearchDetail", code: 200 })),
       ).annotate({ identifier: "GetAppMarketplaceSearchDetailRequest" });
@@ -17185,14 +17209,14 @@ function __c60(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1921, __c60, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "MarketplaceSearchDetail" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(1922, __c60, 2)),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppMarketplaceSearchDetailResponse" });
   }
@@ -17220,7 +17244,7 @@ function __c62(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[subscriptionGracePeriods]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/subscriptionGracePeriod", code: 200 })),
       ).annotate({ identifier: "GetAppSubscriptionGracePeriodRequest" });
@@ -17228,7 +17252,7 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(417, __c13, 1)),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppSubscriptionGracePeriodResponse" });
   }
@@ -17272,8 +17296,17 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(544, __c17, 0),
-          links: __S(1568, __c49, 0),
+          links: __S(2080, __c65, 0),
           meta: S.optional(S.NullOr(__S(513, __c16, 1))),
         }),
       ).annotate({ identifier: "AppAccessibilityDeclarationsLinkagesResponse" });
@@ -17285,10 +17318,10 @@ function __c66(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[deviceFamily]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[state]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[deviceFamily]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[state]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[accessibilityDeclarations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -17318,7 +17351,7 @@ function __c66(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2113, __c66, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AccessibilityDeclaration" });
     case 3:
@@ -17357,15 +17390,15 @@ function __c68(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[accessType]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[accessType]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[analyticsReportRequests]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[analyticsReports]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[reports]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/analyticsReportRequests", code: 200 })),
@@ -17390,7 +17423,7 @@ function __c68(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2177, __c68, 1))),
           relationships: S.optional(S.NullOr(__S(2178, __c68, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AnalyticsReportRequest" });
     case 4:
@@ -17415,7 +17448,7 @@ function __c68(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2181, __c68, 5))),
           relationships: S.optional(S.NullOr(__S(2182, __c68, 6))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AnalyticsReport" });
     case 8:
@@ -17456,7 +17489,7 @@ function __c70(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[androidToIosAppMappingDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -17483,12 +17516,12 @@ function __c71(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appAvailabilities]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[territoryAvailabilities]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[territoryAvailabilities]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/appAvailabilityV2", code: 200 })),
       ).annotate({ identifier: "GetAppAppAvailabilityV2Request" });
@@ -17505,7 +17538,7 @@ function __c71(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2336, __c73, 0))),
           relationships: S.optional(S.NullOr(__S(2273, __c71, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppAvailabilityV2" });
     case 3:
@@ -17515,7 +17548,7 @@ function __c71(j: number): any {
           releaseDate: S.optional(S.NullOr(S.String)),
           preOrderEnabled: S.optional(S.NullOr(S.Boolean)),
           preOrderPublishDate: S.optional(S.NullOr(S.String)),
-          contentStatuses: S.optional(S.NullOr(__S(64, __c2, 0))),
+          contentStatuses: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "TerritoryAvailabilityAttributes" });
     case 4:
@@ -17525,7 +17558,7 @@ function __c71(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2275, __c71, 3))),
           relationships: S.optional(S.NullOr(__S(2304, __c72, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "TerritoryAvailability" });
     case 5:
@@ -17535,7 +17568,7 @@ function __c71(j: number): any {
         S.Struct({
           data: S.NullOr(__S(2274, __c71, 2)),
           included: S.optional(S.NullOr(__S(2277, __c71, 5))),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppAppAvailabilityV2Response" });
   }
@@ -17579,13 +17612,13 @@ function __c75(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "filter[bundleId]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[appClips]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appClips]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appClipDefaultExperiences]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appClipDefaultExperiences]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/appClips", code: 200 })),
@@ -17631,7 +17664,7 @@ function __c76(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2432, __c76, 0))),
           relationships: S.optional(S.NullOr(__S(2433, __c76, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperience" });
   }
@@ -17662,14 +17695,14 @@ function __c78(j: number): any {
           id: S.String.pipe(T.Label()),
           "filter[visible]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appCustomProductPages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appCustomProductPageVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appCustomProductPageVersions]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/appCustomProductPages", code: 200 })),
@@ -17700,7 +17733,7 @@ function __c78(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2498, __c78, 2))),
           relationships: S.optional(S.NullOr(__S(2499, __c78, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppCustomProductPageLocalization" });
     case 5:
@@ -17725,7 +17758,7 @@ function __c78(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2501, __c78, 5))),
           relationships: S.optional(S.NullOr(__S(2502, __c78, 6))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppCustomProductPageVersion" });
     case 8:
@@ -17767,18 +17800,18 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[platform]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[platform]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[builds]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEncryptionDeclarations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEncryptionDeclarationDocuments]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[builds]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -17805,7 +17838,7 @@ function __c80(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2562, __c80, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationDocument" });
     case 4:
@@ -17891,14 +17924,14 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[eventState]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[eventState]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[id]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[appEvents]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appEvents]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEventLocalizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/appEvents", code: 200 })),
@@ -17930,7 +17963,7 @@ function __c85(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2722, __c85, 2))),
           relationships: S.optional(S.NullOr(__S(2723, __c85, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppEventLocalization" });
     case 5:
@@ -17964,17 +17997,17 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[appInfos]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appInfos]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[ageRatingDeclarations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appInfoLocalizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appCategories]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appCategories]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appInfoLocalizations]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/appInfos", code: 200 })),
@@ -18024,13 +18057,13 @@ function __c87(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2786, __c87, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AgeRatingDeclaration" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          platforms: S.optional(S.NullOr(__S(64, __c2, 0))),
+          platforms: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "AppCategoryAttributes" });
     case 5:
@@ -18047,7 +18080,7 @@ function __c87(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2788, __c87, 4))),
           relationships: S.optional(S.NullOr(__S(2789, __c87, 5))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppCategory" });
     case 7:
@@ -18074,7 +18107,7 @@ function __c87(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2791, __c87, 7))),
           relationships: S.optional(S.NullOr(__S(2792, __c87, 8))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppInfoLocalization" });
     case 10:
@@ -18135,12 +18168,12 @@ function __c90(j: number): any {
           id: S.String.pipe(T.Label()),
           "filter[territory]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appPricePoints]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[territories]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/appPricePoints", code: 200 })),
       ).annotate({ identifier: "ListAppAppPricePointsRequest" });
@@ -18159,7 +18192,7 @@ function __c90(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2912, __c91, 0))),
           relationships: S.optional(S.NullOr(__S(2881, __c90, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppPricePointV3" });
     case 3:
@@ -18196,19 +18229,19 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[state]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[state]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperimentTreatments]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[controlVersions]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperimentTreatments]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -18242,7 +18275,7 @@ function __c92(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2946, __c92, 2))),
           relationships: S.optional(S.NullOr(__S(2947, __c92, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentTreatment" });
     case 5:
@@ -18298,49 +18331,49 @@ function __c95(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[platform]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[platform]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[versionString]": S.optional(
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "filter[appStoreState]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[appStoreState]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[appVersionState]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[id]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionLocalizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionPhasedReleases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAppVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[routingAppCoverages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreReviewDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionSubmissions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appClipDefaultExperiences]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appStoreVersionLocalizations]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperiments]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperimentsV2]": S.optional(S.Number.pipe(T.Query())),
@@ -18368,7 +18401,7 @@ function __c95(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3042, __c95, 2))),
           relationships: S.optional(S.NullOr(__S(3043, __c95, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackage" });
     case 5:
@@ -18385,7 +18418,7 @@ function __c95(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1344, __c42, 0))),
           relationships: S.optional(S.NullOr(__S(3045, __c95, 5))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppStoreReviewDetail" });
     case 7:
@@ -18413,7 +18446,7 @@ function __c95(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3047, __c95, 7))),
           relationships: S.optional(S.NullOr(__S(3048, __c95, 8))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperiment" });
     case 10:
@@ -18445,7 +18478,7 @@ function __c95(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3050, __c95, 10))),
           relationships: S.optional(S.NullOr(__S(3051, __c95, 11))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionLocalization" });
     case 13:
@@ -18463,7 +18496,7 @@ function __c95(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3053, __c95, 13))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionPhasedRelease" });
     case 15:
@@ -18478,7 +18511,7 @@ function __c95(j: number): any {
           type: S.String,
           id: S.String,
           relationships: S.optional(S.NullOr(__S(3055, __c95, 15))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionSubmission" });
     case 17:
@@ -18498,7 +18531,7 @@ function __c95(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3057, __c95, 17))),
           relationships: S.optional(S.NullOr(__S(3055, __c95, 15))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "RoutingAppCoverage" });
     case 19:
@@ -18567,11 +18600,11 @@ function __c98(j: number): any {
           "filter[visibleInAppStore]": S.optional(
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[appTags]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[territories]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appTags]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[territories]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/appTags", code: 200 })),
@@ -18596,7 +18629,7 @@ function __c98(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3137, __c98, 1))),
           relationships: S.optional(S.NullOr(__S(3138, __c98, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppTag" });
     case 4:
@@ -18646,18 +18679,18 @@ function __c101(j: number): any {
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[versions.platforms]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[backgroundAssets]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[backgroundAssetVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/backgroundAssets", code: 200 })),
       ).annotate({ identifier: "ListAppBackgroundAssetsRequest" });
@@ -18687,7 +18720,7 @@ function __c101(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3233, __c101, 1))),
           relationships: S.optional(S.NullOr(__S(3234, __c101, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BackgroundAsset" });
     case 4:
@@ -18704,7 +18737,7 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdDate: S.optional(S.NullOr(S.String)),
-          platforms: S.optional(S.NullOr(__S(64, __c2, 0))),
+          platforms: S.optional(S.NullOr(__S(32, __c1, 0))),
           state: S.optional(S.NullOr(S.String)),
           stateDetails: S.optional(S.NullOr(__S(3237, __c101, 5))),
           version: S.optional(S.NullOr(S.String)),
@@ -18730,7 +18763,7 @@ function __c101(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3238, __c101, 6))),
           relationships: S.optional(S.NullOr(__S(3239, __c101, 7))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BackgroundAssetVersion" });
     case 9:
@@ -18755,12 +18788,12 @@ function __c102(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appPriceSchedules]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[territories]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[appPrices]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appPrices]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[manualPrices]": S.optional(S.Number.pipe(T.Query())),
           "limit[automaticPrices]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/appPriceSchedule", code: 200 })),
@@ -18780,7 +18813,7 @@ function __c102(j: number): any {
           type: S.String,
           id: S.String,
           relationships: S.optional(S.NullOr(__S(3265, __c102, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppPriceSchedule" });
     case 3:
@@ -18805,7 +18838,7 @@ function __c102(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3267, __c102, 3))),
           relationships: S.optional(S.NullOr(__S(3268, __c102, 4))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppPriceV2" });
     case 6:
@@ -18817,7 +18850,7 @@ function __c102(j: number): any {
         S.Struct({
           data: S.NullOr(__S(3266, __c102, 2)),
           included: S.optional(S.NullOr(__S(3271, __c102, 7))),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppAppPriceScheduleResponse" });
   }
@@ -18836,7 +18869,7 @@ function __c103(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3296, __c103, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "Territory" });
   }
@@ -18866,7 +18899,7 @@ function __c105(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaAppLocalizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -18910,23 +18943,23 @@ function __c107(j: number): any {
           id: S.String.pipe(T.Label()),
           "filter[deviceModel]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[osVersion]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[appPlatform]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[appPlatform]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[devicePlatform]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[build]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[build.preReleaseVersion]": S.optional(
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[tester]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[betaFeedbackCrashSubmissions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[betaTesters]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaTesters]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/apps/{id}/betaFeedbackCrashSubmissions", code: 200 }),
@@ -18972,7 +19005,7 @@ function __c107(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3425, __c107, 1))),
           relationships: S.optional(S.NullOr(__S(3426, __c107, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BetaFeedbackCrashSubmission" });
     case 4:
@@ -19022,23 +19055,23 @@ function __c110(j: number): any {
           id: S.String.pipe(T.Label()),
           "filter[deviceModel]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[osVersion]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[appPlatform]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[appPlatform]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[devicePlatform]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[build]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[build.preReleaseVersion]": S.optional(
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[tester]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[betaFeedbackScreenshotSubmissions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[betaTesters]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaTesters]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -19099,7 +19132,7 @@ function __c110(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3523, __c110, 3))),
           relationships: S.optional(S.NullOr(__S(3524, __c110, 4))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BetaFeedbackScreenshotSubmission" });
     case 6:
@@ -19135,7 +19168,7 @@ function __c112(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[betaGroups]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaGroups]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/betaGroups", code: 200 })),
@@ -19170,7 +19203,7 @@ function __c114(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/builds", code: 200 })),
@@ -19225,16 +19258,16 @@ function __c117(j: number): any {
           "filter[cfBundleVersion]": S.optional(
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "filter[platform]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[platform]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[state]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[buildUploads]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[buildUploads]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[buildUploadFiles]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/buildUploads", code: 200 })),
       ).annotate({ identifier: "ListAppBuildUploadsRequest" });
@@ -19275,7 +19308,7 @@ function __c117(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3746, __c117, 2))),
           relationships: S.optional(S.NullOr(__S(3747, __c117, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BuildUpload" });
     case 5:
@@ -19314,7 +19347,7 @@ function __c117(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3752, __c117, 8))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BuildUploadFile" });
     case 10:
@@ -19352,22 +19385,22 @@ function __c119(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[rating]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[reviewTerritory]": S.optional(
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "exists[publishedResponse]": S.optional(S.Boolean.pipe(T.Query())),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[customerReviews]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[customerReviewResponses]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/customerReviews", code: 200 })),
       ).annotate({ identifier: "ListAppCustomerReviewsRequest" });
@@ -19396,7 +19429,7 @@ function __c119(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3809, __c119, 1))),
           relationships: S.optional(S.NullOr(__S(3810, __c119, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "CustomerReview" });
     case 4:
@@ -19422,7 +19455,7 @@ function __c119(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3813, __c119, 5))),
           relationships: S.optional(S.NullOr(__S(3814, __c119, 6))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewResponseV1" });
     case 8:
@@ -19446,14 +19479,14 @@ function __c120(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[platform]": __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+          "filter[platform]": __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           "filter[territory]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[customerReviewSummarizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[territories]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[territories]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/apps/{id}/customerReviewSummarizations", code: 200 }),
@@ -19475,7 +19508,7 @@ function __c120(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3841, __c120, 1))),
           relationships: S.optional(S.NullOr(__S(2304, __c72, 0))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "CustomerReviewSummarization" });
     case 3:
@@ -19499,43 +19532,43 @@ function __c121(j: number): any {
           id: S.String.pipe(T.Label()),
           "filter[productId]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[name]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[state]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[state]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[inAppPurchaseType]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[inAppPurchases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchaseLocalizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchaseContents]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchaseAppStoreReviewScreenshots]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[promotedPurchases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchasePriceSchedules]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchaseAvailabilities]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchaseImages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchaseOfferCodes]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchaseVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[inAppPurchaseLocalizations]": S.optional(S.Number.pipe(T.Query())),
           "limit[images]": S.optional(S.Number.pipe(T.Query())),
           "limit[offerCodes]": S.optional(S.Number.pipe(T.Query())),
@@ -19571,7 +19604,7 @@ function __c121(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3874, __c121, 2))),
           relationships: S.optional(S.NullOr(__S(3875, __c121, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseAppStoreReviewScreenshot" });
     case 5:
@@ -19587,7 +19620,7 @@ function __c121(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2336, __c73, 0))),
           relationships: S.optional(S.NullOr(__S(3877, __c121, 5))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseAvailability" });
     case 7:
@@ -19606,7 +19639,7 @@ function __c121(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3879, __c121, 7))),
           relationships: S.optional(S.NullOr(__S(3875, __c121, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseContent" });
     case 9:
@@ -19634,7 +19667,7 @@ function __c121(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3881, __c121, 9))),
           relationships: S.optional(S.NullOr(__S(3882, __c121, 10))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseImage" });
     case 12:
@@ -19653,14 +19686,14 @@ function __c121(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3884, __c121, 12))),
           relationships: S.optional(S.NullOr(__S(3875, __c121, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseLocalization" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.NullOr(S.String)),
-          customerEligibilities: S.optional(S.NullOr(__S(64, __c2, 0))),
+          customerEligibilities: S.optional(S.NullOr(__S(32, __c1, 0))),
           productionCodeCount: S.optional(S.NullOr(S.Number)),
           sandboxCodeCount: S.optional(S.NullOr(S.Number)),
           active: S.optional(S.NullOr(S.Boolean)),
@@ -19681,7 +19714,7 @@ function __c121(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3886, __c121, 14))),
           relationships: S.optional(S.NullOr(__S(3887, __c121, 15))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseOfferCode" });
     case 17:
@@ -19698,7 +19731,7 @@ function __c121(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(2912, __c91, 0))),
           relationships: S.optional(S.NullOr(__S(3889, __c121, 17))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePoint" });
     case 19:
@@ -19715,7 +19748,7 @@ function __c121(j: number): any {
           type: S.String,
           id: S.String,
           relationships: S.optional(S.NullOr(__S(3891, __c121, 19))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePriceSchedule" });
     case 21:
@@ -19734,7 +19767,7 @@ function __c121(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3936, __c123, 0))),
           relationships: S.optional(S.NullOr(__S(3893, __c121, 21))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseVersion" });
     case 23:
@@ -19799,7 +19832,7 @@ function __c122(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3904, __c122, 0))),
           relationships: S.optional(S.NullOr(__S(3905, __c122, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "InAppPurchaseV2" });
   }
@@ -20031,8 +20064,8 @@ function __c127(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[platform]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[metricType]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[platform]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[metricType]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[deviceType]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
@@ -20155,7 +20188,7 @@ function __c129(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appAssetLibraries]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/assetLibrary", code: 200 })),
       ).annotate({ identifier: "GetAppAssetLibraryRequest" });
@@ -20172,14 +20205,14 @@ function __c129(j: number): any {
           type: S.String,
           id: S.String,
           relationships: S.optional(S.NullOr(__S(4129, __c129, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppAssetLibrary" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(4130, __c129, 2)),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppAssetLibraryResponse" });
   }
@@ -20191,7 +20224,7 @@ function __c130(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[preReleaseVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -20234,14 +20267,14 @@ function __c132(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[promotedPurchases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[subscriptions]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptions]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/promotedPurchases", code: 200 })),
       ).annotate({ identifier: "ListAppPromotedPurchasesRequest" });
@@ -20275,7 +20308,7 @@ function __c133(j: number): any {
           reviewNote: S.optional(S.NullOr(S.String)),
           groupLevel: S.optional(S.NullOr(S.Number)),
           multiSeatStatus: S.optional(S.NullOr(S.String)),
-          marketSettings: S.optional(S.NullOr(__S(64, __c2, 0))),
+          marketSettings: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "SubscriptionAttributes" });
     case 1:
@@ -20307,7 +20340,7 @@ function __c133(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(4256, __c133, 0))),
           relationships: S.optional(S.NullOr(__S(4257, __c133, 1))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -20337,14 +20370,14 @@ function __c135(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[retentionMessages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[retentionMessageVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[subscriptions]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptions]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[versions]": S.optional(S.Number.pipe(T.Query())),
           "limit[subscriptions]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -20367,7 +20400,7 @@ function __c135(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(4352, __c136, 0))),
           relationships: S.optional(S.NullOr(__S(4322, __c135, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "RetentionMessageVersion" });
     case 4:
@@ -20419,21 +20452,21 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[platform]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[state]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[platform]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[state]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[reviewSubmissions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[reviewSubmissionItems]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[actors]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[actors]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[items]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/reviewSubmissions", code: 200 })),
@@ -20456,7 +20489,7 @@ function __c138(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(4418, __c138, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "Actor" });
     case 4:
@@ -20488,7 +20521,7 @@ function __c138(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(4352, __c136, 0))),
           relationships: S.optional(S.NullOr(__S(4420, __c138, 4))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "ReviewSubmissionItem" });
     case 6:
@@ -20520,90 +20553,90 @@ function __c139(j: number): any {
           "filter[bundleId]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[sku]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[appStoreVersions.appStoreState]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[appStoreVersions.platform]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[appStoreVersions.appVersionState]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[reviewSubmissions.state]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[reviewSubmissions.platform]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[appStoreVersions]": S.optional(
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[id]": S.optional(__S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited())),
           "exists[gameCenterEnabledVersions]": S.optional(S.Boolean.pipe(T.Query())),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appEncryptionDeclarations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[buildIcons]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[ciProducts]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[betaGroups]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[buildIcons]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[ciProducts]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaGroups]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[preReleaseVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[betaAppLocalizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[betaLicenseAgreements]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[betaAppReviewDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appInfos]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[appClips]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appInfos]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appClips]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[endUserLicenseAgreements]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[inAppPurchases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionGroups]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[retentionMessages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterEnabledVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appCustomProductPages]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[promotedPurchases]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appEvents]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appEvents]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[reviewSubmissions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionGracePeriods]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[androidToIosAppMappingDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[androidToIosAppMappingDetails]": S.optional(S.Number.pipe(T.Query())),
           "limit[appClips]": S.optional(S.Number.pipe(T.Query())),
           "limit[appCustomProductPages]": S.optional(S.Number.pipe(T.Query())),
@@ -20675,7 +20708,7 @@ function __c142(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "AppKeyword" });
     case 2:
@@ -20730,21 +20763,21 @@ function __c145(j: number): any {
             __S(448, __c14, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[subscriptions.state]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          sort: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[subscriptionGroups]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[subscriptions]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[subscriptions]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[subscriptionGroupLocalizations]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionGroupVersions]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[subscriptions]": S.optional(S.Number.pipe(T.Query())),
           "limit[subscriptionGroupLocalizations]": S.optional(S.Number.pipe(T.Query())),
           "limit[versions]": S.optional(S.Number.pipe(T.Query())),
@@ -20775,7 +20808,7 @@ function __c145(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(4642, __c145, 2))),
           relationships: S.optional(S.NullOr(__S(4643, __c145, 3))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalization" });
     case 5:
@@ -20792,7 +20825,7 @@ function __c145(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(3936, __c123, 0))),
           relationships: S.optional(S.NullOr(__S(4645, __c145, 5))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersion" });
     case 7:
@@ -20828,10 +20861,10 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[webhooks]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[apps]": S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[webhooks]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/webhooks", code: 200 })),
       ).annotate({ identifier: "ListAppWebhooksRequest" });
@@ -20839,7 +20872,7 @@ function __c147(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.NullOr(S.Boolean)),
-          eventTypes: S.optional(S.NullOr(__S(64, __c2, 0))),
+          eventTypes: S.optional(S.NullOr(__S(32, __c1, 0))),
           name: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
         }),
@@ -20858,7 +20891,7 @@ function __c147(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(4705, __c147, 1))),
           relationships: S.optional(S.NullOr(__S(4706, __c147, 2))),
-          links: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "Webhook" });
     case 4:
@@ -20951,7 +20984,7 @@ function __c152(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaAppReviewDetails]": S.optional(
-            __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/v1/apps/{id}/betaAppReviewDetail", code: 200 })),
       ).annotate({ identifier: "GetAppBetaAppReviewDetailRequest" });
@@ -20959,7 +20992,7 @@ function __c152(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(1376, __c43, 0)),
-          links: __S(32, __c1, 0),
+          links: __S(96, __c3, 0),
         }),
       ).annotate({ identifier: "GetAppBetaAppReviewDetailResponse" });
   }

@@ -327,9 +327,13 @@ export interface GetGameCenterActivityLocalizationImageLinkageResponseData {
   type: GetGameCenterActivityLocalizationImageLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetGameCenterActivityLocalizationImageLinkageResponse {
   data: GetGameCenterActivityLocalizationImageLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type UpdateGameCenterActivityLocalizationRequestDataType = "gameCenterActivityLocalizations";
 export interface UpdateGameCenterActivityLocalizationRequestDataAttributes {
@@ -355,7 +359,7 @@ export const createGameCenterActivityLocalization: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c0, 4) as any as S.Schema<CreateGameCenterActivityLocalizationRequest>,
-  output: __S(144, __c4, 16) as any as S.Schema<GameCenterActivityLocalizationResponse>,
+  output: __S(112, __c3, 16) as any as S.Schema<GameCenterActivityLocalizationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -372,8 +376,8 @@ export const deleteGameCenterActivityLocalization: API.OperationMethod<
   DeleteGameCenterActivityLocalizationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<DeleteGameCenterActivityLocalizationRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<DeleteGameCenterActivityLocalizationResponse>,
+  input: __S(128, __c4, 0) as any as S.Schema<DeleteGameCenterActivityLocalizationRequest>,
+  output: __S(129, __c4, 1) as any as S.Schema<DeleteGameCenterActivityLocalizationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -390,8 +394,8 @@ export const getGameCenterActivityLocalization: API.OperationMethod<
   GetGameCenterActivityLocalizationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c6, 0) as any as S.Schema<GetGameCenterActivityLocalizationRequest>,
-  output: __S(144, __c4, 16) as any as S.Schema<GameCenterActivityLocalizationResponse>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetGameCenterActivityLocalizationRequest>,
+  output: __S(112, __c3, 16) as any as S.Schema<GameCenterActivityLocalizationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -408,8 +412,8 @@ export const getGameCenterActivityLocalizationImage: API.OperationMethod<
   GetGameCenterActivityLocalizationImageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetGameCenterActivityLocalizationImageRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<GetGameCenterActivityLocalizationImageResponse>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetGameCenterActivityLocalizationImageRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<GetGameCenterActivityLocalizationImageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -426,11 +430,11 @@ export const getGameCenterActivityLocalizationImageLinkage: API.OperationMethod<
   GetGameCenterActivityLocalizationImageLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetGameCenterActivityLocalizationImageLinkageRequest>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetGameCenterActivityLocalizationImageLinkageRequest>,
   output: __S(
-    289,
-    __c9,
-    1,
+    258,
+    __c8,
+    2,
   ) as any as S.Schema<GetGameCenterActivityLocalizationImageLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -448,8 +452,8 @@ export const updateGameCenterActivityLocalization: API.OperationMethod<
   UpdateGameCenterActivityLocalizationError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(322, __c10, 2) as any as S.Schema<UpdateGameCenterActivityLocalizationRequest>,
-  output: __S(144, __c4, 16) as any as S.Schema<GameCenterActivityLocalizationResponse>,
+  input: __S(290, __c9, 2) as any as S.Schema<UpdateGameCenterActivityLocalizationRequest>,
+  output: __S(112, __c3, 16) as any as S.Schema<GameCenterActivityLocalizationResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -472,7 +476,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(96, __c3, 0),
+          data: __S(64, __c2, 0),
         }),
       ).annotate({
         identifier: "CreateGameCenterActivityLocalizationRequestDataRelationshipsVersion",
@@ -504,16 +508,6 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           self: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ResourceLinks" });
@@ -533,7 +527,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 3:
-      return S.Array(__S(66, __c2, 2));
+      return S.Array(__S(34, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -541,11 +535,11 @@ function __c2(j: number): any {
           url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           length: S.optional(S.NullOr(S.Number)),
           offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(67, __c2, 3))),
+          requestHeaders: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 5:
-      return S.Array(__S(68, __c2, 4));
+      return S.Array(__S(36, __c1, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -554,12 +548,12 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 7:
-      return S.Array(__S(70, __c2, 6));
+      return S.Array(__S(38, __c1, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(71, __c2, 7))),
-          warnings: S.optional(S.NullOr(__S(71, __c2, 7))),
+          errors: S.optional(S.NullOr(__S(39, __c1, 7))),
+          warnings: S.optional(S.NullOr(__S(39, __c1, 7))),
           state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
@@ -568,9 +562,9 @@ function __c2(j: number): any {
         S.Struct({
           fileSize: S.optional(S.NullOr(S.Number)),
           fileName: S.optional(S.NullOr(S.String)),
-          imageAsset: S.optional(S.NullOr(__S(65, __c2, 1))),
-          uploadOperations: S.optional(S.NullOr(__S(69, __c2, 5))),
-          assetDeliveryState: S.optional(S.NullOr(__S(72, __c2, 8))),
+          imageAsset: S.optional(S.NullOr(__S(33, __c1, 1))),
+          uploadOperations: S.optional(S.NullOr(__S(37, __c1, 5))),
+          assetDeliveryState: S.optional(S.NullOr(__S(40, __c1, 8))),
         }),
       ).annotate({ identifier: "GameCenterActivityImageAttributes" });
     case 10:
@@ -578,13 +572,19 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(73, __c2, 9))),
-          links: S.optional(S.NullOr(__S(64, __c2, 0))),
+          attributes: S.optional(S.NullOr(__S(41, __c1, 9))),
+          links: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "GameCenterActivityImage" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -597,7 +597,7 @@ function __c3(j: number): any {
       });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -610,7 +610,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(96, __c3, 0))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterActivityLocalizationRelationshipsVersion" });
     case 2:
@@ -623,15 +623,15 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(130, __c4, 2))),
-          data: S.optional(S.NullOr(__S(96, __c3, 0))),
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterActivityLocalizationRelationshipsImage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.NullOr(__S(129, __c4, 1))),
-          image: S.optional(S.NullOr(__S(131, __c4, 3))),
+          version: S.optional(S.NullOr(__S(97, __c3, 1))),
+          image: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "GameCenterActivityLocalizationRelationships" });
     case 5:
@@ -639,9 +639,9 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(128, __c4, 0))),
-          relationships: S.optional(S.NullOr(__S(132, __c4, 4))),
-          links: S.optional(S.NullOr(__S(64, __c2, 0))),
+          attributes: S.optional(S.NullOr(__S(96, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(100, __c3, 4))),
+          links: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "GameCenterActivityLocalization" });
     case 6:
@@ -663,33 +663,33 @@ function __c4(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(135, __c4, 7),
+          paging: __S(103, __c3, 7),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 9:
-      return S.Array(__S(96, __c3, 0));
+      return S.Array(__S(64, __c2, 0));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(130, __c4, 2))),
-          meta: S.optional(S.NullOr(__S(136, __c4, 8))),
-          data: S.optional(S.NullOr(__S(137, __c4, 9))),
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+          meta: S.optional(S.NullOr(__S(104, __c3, 8))),
+          data: S.optional(S.NullOr(__S(105, __c3, 9))),
         }),
       ).annotate({ identifier: "GameCenterActivityVersionRelationshipsLocalizations" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(S.NullOr(__S(136, __c4, 8))),
-          data: S.optional(S.NullOr(__S(137, __c4, 9))),
+          meta: S.optional(S.NullOr(__S(104, __c3, 8))),
+          data: S.optional(S.NullOr(__S(105, __c3, 9))),
         }),
       ).annotate({ identifier: "GameCenterActivityVersionRelationshipsReleases" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          activity: S.optional(S.NullOr(__S(129, __c4, 1))),
-          localizations: S.optional(S.NullOr(__S(138, __c4, 10))),
-          defaultImage: S.optional(S.NullOr(__S(131, __c4, 3))),
-          releases: S.optional(S.NullOr(__S(139, __c4, 11))),
+          activity: S.optional(S.NullOr(__S(97, __c3, 1))),
+          localizations: S.optional(S.NullOr(__S(106, __c3, 10))),
+          defaultImage: S.optional(S.NullOr(__S(99, __c3, 3))),
+          releases: S.optional(S.NullOr(__S(107, __c3, 11))),
         }),
       ).annotate({ identifier: "GameCenterActivityVersionRelationships" });
     case 13:
@@ -697,26 +697,26 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(134, __c4, 6))),
-          relationships: S.optional(S.NullOr(__S(140, __c4, 12))),
-          links: S.optional(S.NullOr(__S(64, __c2, 0))),
+          attributes: S.optional(S.NullOr(__S(102, __c3, 6))),
+          relationships: S.optional(S.NullOr(__S(108, __c3, 12))),
+          links: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "GameCenterActivityVersion" });
     case 14:
-      return S.Union([__S(74, __c2, 10), __S(141, __c4, 13)]);
+      return S.Union([__S(42, __c1, 10), __S(109, __c3, 13)]);
     case 15:
-      return S.Array(__S(142, __c4, 14));
+      return S.Array(__S(110, __c3, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
-          data: __S(133, __c4, 5),
-          included: S.optional(S.NullOr(__S(143, __c4, 15))),
-          links: __S(32, __c1, 0),
+          data: __S(101, __c3, 5),
+          included: S.optional(S.NullOr(__S(111, __c3, 15))),
+          links: __S(43, __c1, 11),
         }),
       ).annotate({ identifier: "GameCenterActivityLocalizationResponse" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -732,42 +732,42 @@ function __c5(j: number): any {
       });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterActivityLocalizations]": S.optional(
-            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterActivityVersions]": S.optional(
-            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterActivityImages]": S.optional(
-            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/gameCenterActivityLocalizations/{id}", code: 200 }),
         ),
       ).annotate({ identifier: "GetGameCenterActivityLocalizationRequest" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterActivityImages]": S.optional(
-            __S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({
@@ -780,13 +780,13 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(74, __c2, 10)),
-          links: __S(32, __c1, 0),
+          data: S.NullOr(__S(42, __c1, 10)),
+          links: __S(43, __c1, 11),
         }),
       ).annotate({ identifier: "GetGameCenterActivityLocalizationImageResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -803,13 +803,20 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(96, __c3, 0)),
-          links: __S(32, __c1, 0),
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(64, __c2, 0)),
+          links: __S(257, __c8, 1),
         }),
       ).annotate({ identifier: "GetGameCenterActivityLocalizationImageLinkageResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -823,14 +830,14 @@ function __c10(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(320, __c10, 0)),
+          attributes: S.optional(__S(288, __c9, 0)),
         }),
       ).annotate({ identifier: "UpdateGameCenterActivityLocalizationRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(321, __c10, 1),
+          data: __S(289, __c9, 1),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/gameCenterActivityLocalizations/{id}", code: 200 }),
         ),

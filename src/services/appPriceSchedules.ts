@@ -538,6 +538,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -585,6 +587,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -746,9 +752,13 @@ export interface GetAppPriceScheduleBaseTerritoryLinkageResponseData {
   type: GetAppPriceScheduleBaseTerritoryLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetAppPriceScheduleBaseTerritoryLinkageResponse {
   data: GetAppPriceScheduleBaseTerritoryLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListAppPriceScheduleAutomaticPriceLinkagesRequest {
   /** the id of the requested resource */
@@ -765,14 +775,15 @@ export interface AppPriceScheduleAutomaticPricesLinkagesResponseDataItem {
 }
 export type AppPriceScheduleAutomaticPricesLinkagesResponseDataList =
   Array<AppPriceScheduleAutomaticPricesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppPriceScheduleAutomaticPricesLinkagesResponse {
   data: AppPriceScheduleAutomaticPricesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppPriceScheduleAutomaticPricesRequestFilterStartDateList = Array<string>;
@@ -867,6 +878,11 @@ export interface AppPricePointV3 {
 }
 export type AppPricesV2ResponseIncludedItem = AppPricePointV3 | Territory;
 export type AppPricesV2ResponseIncludedList = Array<AppPricesV2ResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppPricesV2Response {
   data: AppPricesV2ResponseDataList;
   included?: AppPricesV2ResponseIncludedList | null | undefined;
@@ -890,7 +906,7 @@ export type AppPriceScheduleManualPricesLinkagesResponseDataList =
   Array<AppPriceScheduleManualPricesLinkagesResponseDataItem>;
 export interface AppPriceScheduleManualPricesLinkagesResponse {
   data: AppPriceScheduleManualPricesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppPriceScheduleManualPricesRequestFilterStartDateList = Array<string>;
@@ -1009,7 +1025,7 @@ export const getAppPriceScheduleBaseTerritoryLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<GetAppPriceScheduleBaseTerritoryLinkageRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<GetAppPriceScheduleBaseTerritoryLinkageResponse>,
+  output: __S(178, __c11, 2) as any as S.Schema<GetAppPriceScheduleBaseTerritoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1029,7 +1045,7 @@ export const listAppPriceScheduleAutomaticPriceLinkages: API.PaginatedOperationM
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(192, __c12, 0) as any as S.Schema<ListAppPriceScheduleAutomaticPriceLinkagesRequest>,
-    output: __S(224, __c14, 0) as any as S.Schema<AppPriceScheduleAutomaticPricesLinkagesResponse>,
+    output: __S(209, __c13, 1) as any as S.Schema<AppPriceScheduleAutomaticPricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1057,8 +1073,8 @@ export const listAppPriceScheduleAutomaticPrices: API.PaginatedOperationMethod<
   AppPriceV2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c15, 0) as any as S.Schema<ListAppPriceScheduleAutomaticPricesRequest>,
-    output: __S(263, __c16, 7) as any as S.Schema<AppPricesV2Response>,
+    input: __S(224, __c14, 0) as any as S.Schema<ListAppPriceScheduleAutomaticPricesRequest>,
+    output: __S(248, __c15, 8) as any as S.Schema<AppPricesV2Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1086,8 +1102,8 @@ export const listAppPriceScheduleManualPriceLinkages: API.PaginatedOperationMeth
   AppPriceScheduleManualPricesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c17, 0) as any as S.Schema<ListAppPriceScheduleManualPriceLinkagesRequest>,
-    output: __S(224, __c14, 0) as any as S.Schema<AppPriceScheduleManualPricesLinkagesResponse>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListAppPriceScheduleManualPriceLinkagesRequest>,
+    output: __S(209, __c13, 1) as any as S.Schema<AppPriceScheduleManualPricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1115,8 +1131,8 @@ export const listAppPriceScheduleManualPrices: API.PaginatedOperationMethod<
   AppPriceV2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c18, 0) as any as S.Schema<ListAppPriceScheduleManualPricesRequest>,
-    output: __S(263, __c16, 7) as any as S.Schema<AppPricesV2Response>,
+    input: __S(272, __c17, 0) as any as S.Schema<ListAppPriceScheduleManualPricesRequest>,
+    output: __S(248, __c15, 8) as any as S.Schema<AppPricesV2Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1314,6 +1330,7 @@ function __c1(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(117, __c7, 5))),
           webhooks: S.optional(S.NullOr(__S(117, __c7, 5))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(17, __c1, 1))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(117, __c7, 5))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 6:
@@ -1520,8 +1537,15 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(64, __c4, 0)),
-          links: __S(32, __c2, 0),
+          links: __S(177, __c11, 1),
         }),
       ).annotate({ identifier: "GetAppPriceScheduleBaseTerritoryLinkageResponse" });
   }
@@ -1552,13 +1576,10 @@ function __c13(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(96, __c6, 0),
@@ -1568,15 +1589,15 @@ function __c14(j: number): any {
       ).annotate({ identifier: "AppPriceScheduleAutomaticPricesLinkagesResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[startDate]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[endDate]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[territory]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[startDate]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[endDate]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appPrices]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appPricePoints]": S.optional(
             __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
@@ -1591,7 +1612,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListAppPriceScheduleAutomaticPricesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1617,27 +1638,35 @@ function __c16(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(258, __c16, 2))),
-          relationships: S.optional(S.NullOr(__S(259, __c16, 3))),
+          attributes: S.optional(S.NullOr(__S(242, __c15, 2))),
+          relationships: S.optional(S.NullOr(__S(243, __c15, 3))),
           links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "AppPricePointV3" });
     case 5:
-      return S.Union([__S(260, __c16, 4), __S(50, __c3, 2)]);
+      return S.Union([__S(244, __c15, 4), __S(50, __c3, 2)]);
     case 6:
-      return S.Array(__S(261, __c16, 5));
+      return S.Array(__S(245, __c15, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(257, __c16, 1),
-          included: S.optional(S.NullOr(__S(262, __c16, 6))),
-          links: __S(208, __c13, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(241, __c15, 1),
+          included: S.optional(S.NullOr(__S(246, __c15, 6))),
+          links: __S(247, __c15, 7),
           meta: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "AppPricesV2Response" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1655,15 +1684,15 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListAppPriceScheduleManualPriceLinkagesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[startDate]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[endDate]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[territory]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[startDate]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[endDate]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appPrices]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appPricePoints]": S.optional(
             __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),

@@ -286,14 +286,15 @@ export interface SubscriptionPriceAdditionalPriceTiersLinkagesResponseDataItem {
 }
 export type SubscriptionPriceAdditionalPriceTiersLinkagesResponseDataList =
   Array<SubscriptionPriceAdditionalPriceTiersLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface SubscriptionPriceAdditionalPriceTiersLinkagesResponse {
   data: SubscriptionPriceAdditionalPriceTiersLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionPriceAdditionalPriceTiersRequestFilterSubscriptionList = Array<string>;
@@ -349,6 +350,11 @@ export interface ListSubscriptionPriceAdditionalPriceTiersRequest {
 }
 export type SubscriptionPriceTiersResponseDataList = Array<SubscriptionPriceTier>;
 export type SubscriptionPriceTiersResponseIncludedList = Array<SubscriptionPricePoint>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface SubscriptionPriceTiersResponse {
   data: SubscriptionPriceTiersResponseDataList;
   included?: SubscriptionPriceTiersResponseIncludedList | null | undefined;
@@ -407,9 +413,9 @@ export const listSubscriptionPriceAdditionalPriceTierLinkages: API.PaginatedOper
       0,
     ) as any as S.Schema<ListSubscriptionPriceAdditionalPriceTierLinkagesRequest>,
     output: __S(
-      161,
+      162,
       __c5,
-      1,
+      2,
     ) as any as S.Schema<SubscriptionPriceAdditionalPriceTiersLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -438,8 +444,8 @@ export const listSubscriptionPriceAdditionalPriceTiers: API.PaginatedOperationMe
   SubscriptionPriceTier
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(226, __c7, 2) as any as S.Schema<ListSubscriptionPriceAdditionalPriceTiersRequest>,
-    output: __S(229, __c7, 5) as any as S.Schema<SubscriptionPriceTiersResponse>,
+    input: __S(194, __c6, 2) as any as S.Schema<ListSubscriptionPriceAdditionalPriceTiersRequest>,
+    output: __S(198, __c6, 6) as any as S.Schema<SubscriptionPriceTiersResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -739,26 +745,23 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(32, __c1, 0),
-          links: __S(192, __c6, 0),
+          links: __S(161, __c5, 1),
           meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionPriceAdditionalPriceTiersLinkagesResponse" });
   }
 }
 function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -768,16 +771,16 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[subscription]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[territory]": S.optional(__S(224, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[subscription]": S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[subscriptionPriceTiers]": S.optional(
-            __S(225, __c7, 1).pipe(T.Query(), T.CommaDelimited()),
+            __S(193, __c6, 1).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[subscriptionPricePoints]": S.optional(
-            __S(225, __c7, 1).pipe(T.Query(), T.CommaDelimited()),
+            __S(193, __c6, 1).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(225, __c7, 1).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(193, __c6, 1).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -794,9 +797,17 @@ function __c7(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(227, __c7, 3),
-          included: S.optional(S.NullOr(__S(228, __c7, 4))),
-          links: __S(192, __c6, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(195, __c6, 3),
+          included: S.optional(S.NullOr(__S(196, __c6, 4))),
+          links: __S(197, __c6, 5),
           meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "SubscriptionPriceTiersResponse" });

@@ -94,9 +94,15 @@ export interface AppTagTerritoriesLinkagesResponseDataItem {
 }
 export type AppTagTerritoriesLinkagesResponseDataList =
   Array<AppTagTerritoriesLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface AppTagTerritoriesLinkagesResponse {
   data: AppTagTerritoriesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type UpdateAppTagRequestDataType = "appTags";
@@ -163,7 +169,7 @@ export const listAppTagTerritories: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1, __c0, 1) as any as S.Schema<ListAppTagTerritoriesRequest>,
-    output: __S(2, __c0, 2) as any as S.Schema<TerritoriesResponse>,
+    output: __S(3, __c0, 3) as any as S.Schema<TerritoriesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -191,8 +197,8 @@ export const listAppTagTerritoryLinkages: API.PaginatedOperationMethod<
   AppTagTerritoriesLinkagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(64, __c4, 0) as any as S.Schema<ListAppTagTerritoryLinkagesRequest>,
-    output: __S(65, __c4, 1) as any as S.Schema<AppTagTerritoriesLinkagesResponse>,
+    input: __S(48, __c3, 0) as any as S.Schema<ListAppTagTerritoryLinkagesRequest>,
+    output: __S(50, __c3, 2) as any as S.Schema<AppTagTerritoriesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -218,8 +224,8 @@ export const updateAppTag: API.OperationMethod<
   UpdateAppTagError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(98, __c6, 2) as any as S.Schema<UpdateAppTagRequest>,
-  output: __S(105, __c6, 9) as any as S.Schema<AppTagResponse>,
+  input: __S(82, __c5, 2) as any as S.Schema<UpdateAppTagRequest>,
+  output: __S(89, __c5, 9) as any as S.Schema<AppTagResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -245,26 +251,22 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(51, __c3, 3),
-          links: __S(16, __c1, 0),
-          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
-        }),
-      ).annotate({ identifier: "TerritoriesResponse" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(35, __c2, 3),
+          links: __S(2, __c0, 2),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
+        }),
+      ).annotate({ identifier: "TerritoriesResponse" });
   }
 }
-function __c2(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -277,12 +279,12 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(32, __c2, 0),
+          paging: __S(16, __c1, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -301,15 +303,15 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(48, __c3, 0))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          attributes: S.optional(S.NullOr(__S(32, __c2, 0))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "Territory" });
     case 3:
-      return S.Array(__S(50, __c3, 2));
+      return S.Array(__S(34, __c2, 2));
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -324,14 +326,23 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(81, __c5, 1),
-          links: __S(16, __c1, 0),
-          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(65, __c4, 1),
+          links: __S(49, __c3, 1),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "AppTagTerritoriesLinkagesResponse" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -341,10 +352,10 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "AppTagTerritoriesLinkagesResponseDataItem" });
     case 1:
-      return S.Array(__S(80, __c5, 0));
+      return S.Array(__S(64, __c4, 0));
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -357,14 +368,14 @@ function __c6(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(96, __c6, 0)),
+          attributes: S.optional(__S(80, __c5, 0)),
         }),
       ).annotate({ identifier: "UpdateAppTagRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(97, __c6, 1),
+          data: __S(81, __c5, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/appTags/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppTagRequest" });
     case 3:
@@ -384,15 +395,15 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(100, __c6, 4))),
-          meta: S.optional(S.NullOr(__S(33, __c2, 1))),
-          data: S.optional(S.NullOr(__S(81, __c5, 1))),
+          links: S.optional(S.NullOr(__S(84, __c5, 4))),
+          meta: S.optional(S.NullOr(__S(17, __c1, 1))),
+          data: S.optional(S.NullOr(__S(65, __c4, 1))),
         }),
       ).annotate({ identifier: "AppTagRelationshipsTerritories" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          territories: S.optional(S.NullOr(__S(101, __c6, 5))),
+          territories: S.optional(S.NullOr(__S(85, __c5, 5))),
         }),
       ).annotate({ identifier: "AppTagRelationships" });
     case 7:
@@ -400,9 +411,9 @@ function __c6(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(99, __c6, 3))),
-          relationships: S.optional(S.NullOr(__S(102, __c6, 6))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          attributes: S.optional(S.NullOr(__S(83, __c5, 3))),
+          relationships: S.optional(S.NullOr(__S(86, __c5, 6))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "AppTag" });
     case 8:
@@ -414,9 +425,9 @@ function __c6(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(103, __c6, 7),
-          included: S.optional(S.NullOr(__S(51, __c3, 3))),
-          links: __S(104, __c6, 8),
+          data: __S(87, __c5, 7),
+          included: S.optional(S.NullOr(__S(35, __c2, 3))),
+          links: __S(88, __c5, 8),
         }),
       ).annotate({ identifier: "AppTagResponse" });
   }

@@ -88,10 +88,11 @@ export interface AppAssetLibraryImagesLinkagesResponseDataItem {
 }
 export type AppAssetLibraryImagesLinkagesResponseDataList =
   Array<AppAssetLibraryImagesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
   total?: number | null | undefined;
@@ -103,7 +104,7 @@ export interface PagingInformation {
 }
 export interface AppAssetLibraryImagesLinkagesResponse {
   data: AppAssetLibraryImagesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAssetLibraryImagesRequestFilterCategoryItem =
@@ -651,6 +652,11 @@ export interface AppAssetLibraryPlacement {
   links?: ResourceLinks | null | undefined;
 }
 export type AppAssetLibraryImagesResponseIncludedList = Array<AppAssetLibraryPlacement>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppAssetLibraryImagesResponse {
   data: AppAssetLibraryImagesResponseDataList;
   included?: AppAssetLibraryImagesResponseIncludedList | null | undefined;
@@ -674,7 +680,7 @@ export type AppAssetLibraryVideosLinkagesResponseDataList =
   Array<AppAssetLibraryVideosLinkagesResponseDataItem>;
 export interface AppAssetLibraryVideosLinkagesResponse {
   data: AppAssetLibraryVideosLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppAssetLibraryVideosRequestFilterCategoryItem =
@@ -1048,7 +1054,7 @@ export const listAppAssetLibraryImageLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(64, __c2, 0) as any as S.Schema<ListAppAssetLibraryImageLinkagesRequest>,
-    output: __S(128, __c4, 0) as any as S.Schema<AppAssetLibraryImagesLinkagesResponse>,
+    output: __S(129, __c4, 1) as any as S.Schema<AppAssetLibraryImagesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1106,7 +1112,7 @@ export const listAppAssetLibraryVideoLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(224, __c7, 0) as any as S.Schema<ListAppAssetLibraryVideoLinkagesRequest>,
-    output: __S(128, __c4, 0) as any as S.Schema<AppAssetLibraryVideosLinkagesResponse>,
+    output: __S(129, __c4, 1) as any as S.Schema<AppAssetLibraryVideosLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1253,23 +1259,15 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(99, __c3, 3),
+          paging: __S(98, __c3, 2),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -1279,9 +1277,18 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(97, __c3, 1),
-          links: __S(98, __c3, 2),
-          meta: S.optional(S.NullOr(__S(100, __c3, 4))),
+          links: __S(128, __c4, 0),
+          meta: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "AppAssetLibraryImagesLinkagesResponse" });
   }
@@ -1374,8 +1381,8 @@ function __c5(j: number): any {
         S.Struct({
           data: __S(165, __c5, 5),
           included: S.optional(S.NullOr(__S(208, __c6, 16))),
-          links: __S(98, __c3, 2),
-          meta: S.optional(S.NullOr(__S(100, __c3, 4))),
+          links: __S(209, __c6, 17),
+          meta: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "AppAssetLibraryImagesResponse" });
   }
@@ -1426,7 +1433,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           links: S.optional(S.NullOr(__S(33, __c1, 1))),
-          meta: S.optional(S.NullOr(__S(100, __c3, 4))),
+          meta: S.optional(S.NullOr(__S(99, __c3, 3))),
           data: S.optional(S.NullOr(__S(97, __c3, 1))),
         }),
       ).annotate({ identifier: "AppAssetLibraryImageRelationshipsPlacements" });
@@ -1490,6 +1497,14 @@ function __c6(j: number): any {
       ).annotate({ identifier: "AppAssetLibraryPlacement" });
     case 16:
       return S.Array(__S(207, __c6, 15));
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c7(j: number): any {
@@ -1617,8 +1632,8 @@ function __c8(j: number): any {
         S.Struct({
           data: __S(263, __c8, 7),
           included: S.optional(S.NullOr(__S(208, __c6, 16))),
-          links: __S(98, __c3, 2),
-          meta: S.optional(S.NullOr(__S(100, __c3, 4))),
+          links: __S(209, __c6, 17),
+          meta: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "AppAssetLibraryVideosResponse" });
   }

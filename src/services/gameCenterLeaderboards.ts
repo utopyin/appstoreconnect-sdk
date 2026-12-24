@@ -1224,14 +1224,15 @@ export interface GameCenterLeaderboardV2GameCenterScoreModerationsLinkagesRespon
 }
 export type GameCenterLeaderboardV2GameCenterScoreModerationsLinkagesResponseDataList =
   Array<GameCenterLeaderboardV2GameCenterScoreModerationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface GameCenterLeaderboardV2GameCenterScoreModerationsLinkagesResponse {
   data: GameCenterLeaderboardV2GameCenterScoreModerationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterLeaderboardV2GameCenterScoreModerationsRequestFieldsGameCenterScoreModerationsItem =
@@ -1324,6 +1325,11 @@ export interface GameCenterDetailPlayer {
   links?: ResourceLinks | null | undefined;
 }
 export type GameCenterScoreModerationsResponseIncludedList = Array<GameCenterDetailPlayer>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface GameCenterScoreModerationsResponse {
   data: GameCenterScoreModerationsResponseDataList;
   included?: GameCenterScoreModerationsResponseIncludedList | null | undefined;
@@ -1348,7 +1354,7 @@ export type GameCenterLeaderboardV2VersionsLinkagesResponseDataList =
   Array<GameCenterLeaderboardV2VersionsLinkagesResponseDataItem>;
 export interface GameCenterLeaderboardV2VersionsLinkagesResponse {
   data: GameCenterLeaderboardV2VersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterLeaderboardV2VersionsRequestFieldsGameCenterLeaderboardVersionsItem =
@@ -1615,9 +1621,9 @@ export const listGameCenterLeaderboardV2GameCenterScoreModerationLinkages: API.P
       0,
     ) as any as S.Schema<ListGameCenterLeaderboardV2GameCenterScoreModerationLinkagesRequest>,
     output: __S(
-      416,
-      __c13,
-      0,
+      385,
+      __c12,
+      1,
     ) as any as S.Schema<GameCenterLeaderboardV2GameCenterScoreModerationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1647,11 +1653,11 @@ export const listGameCenterLeaderboardV2GameCenterScoreModerations: API.Paginate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      448,
-      __c14,
+      416,
+      __c13,
       0,
     ) as any as S.Schema<ListGameCenterLeaderboardV2GameCenterScoreModerationsRequest>,
-    output: __S(457, __c14, 9) as any as S.Schema<GameCenterScoreModerationsResponse>,
+    output: __S(425, __c13, 9) as any as S.Schema<GameCenterScoreModerationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1680,7 +1686,7 @@ export const listGameCenterLeaderboardV2VersionLinkages: API.PaginatedOperationM
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(480, __c15, 0) as any as S.Schema<ListGameCenterLeaderboardV2VersionLinkagesRequest>,
-    output: __S(416, __c13, 0) as any as S.Schema<GameCenterLeaderboardV2VersionsLinkagesResponse>,
+    output: __S(385, __c12, 1) as any as S.Schema<GameCenterLeaderboardV2VersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2304,13 +2310,10 @@ function __c12(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(96, __c3, 0),
@@ -2322,7 +2325,7 @@ function __c13(j: number): any {
       });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2357,7 +2360,7 @@ function __c14(j: number): any {
           blocked: S.optional(S.NullOr(S.Boolean)),
           preReleased: S.optional(S.NullOr(S.Boolean)),
           context: S.optional(S.NullOr(S.String)),
-          challengeIds: S.optional(S.NullOr(__S(449, __c14, 1))),
+          challengeIds: S.optional(S.NullOr(__S(417, __c13, 1))),
         }),
       ).annotate({ identifier: "GameCenterScoreModerationAttributes" });
     case 3:
@@ -2371,13 +2374,13 @@ function __c14(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(450, __c14, 2))),
-          relationships: S.optional(S.NullOr(__S(451, __c14, 3))),
+          attributes: S.optional(S.NullOr(__S(418, __c13, 2))),
+          relationships: S.optional(S.NullOr(__S(419, __c13, 3))),
           links: S.optional(S.NullOr(__S(129, __c4, 1))),
         }),
       ).annotate({ identifier: "GameCenterScoreModeration" });
     case 5:
-      return S.Array(__S(452, __c14, 4));
+      return S.Array(__S(420, __c13, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2391,21 +2394,33 @@ function __c14(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(454, __c14, 6))),
+          attributes: S.optional(S.NullOr(__S(422, __c13, 6))),
           links: S.optional(S.NullOr(__S(129, __c4, 1))),
         }),
       ).annotate({ identifier: "GameCenterDetailPlayer" });
     case 8:
-      return S.Array(__S(455, __c14, 7));
+      return S.Array(__S(423, __c13, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(453, __c14, 5),
-          included: S.optional(S.NullOr(__S(456, __c14, 8))),
-          links: __S(384, __c12, 0),
+          data: __S(421, __c13, 5),
+          included: S.optional(S.NullOr(__S(424, __c13, 8))),
+          links: __S(448, __c14, 0),
           meta: S.optional(S.NullOr(__S(65, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterScoreModerationsResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c15(j: number): any {
@@ -2488,7 +2503,7 @@ function __c16(j: number): any {
         S.Struct({
           data: __S(513, __c16, 1),
           included: S.optional(S.NullOr(__S(518, __c16, 6))),
-          links: __S(384, __c12, 0),
+          links: __S(448, __c14, 0),
           meta: S.optional(S.NullOr(__S(65, __c2, 1))),
         }),
       ).annotate({ identifier: "GameCenterLeaderboardVersionsV2Response" });

@@ -254,9 +254,13 @@ export interface GetCertificatePassTypeIdLinkageResponseData {
   type: GetCertificatePassTypeIdLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetCertificatePassTypeIdLinkageResponse {
   data: GetCertificatePassTypeIdLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type ListCertificatesRequestFilterDisplayNameList = Array<string>;
 export type ListCertificatesRequestFilterCertificateTypeItem =
@@ -446,7 +450,7 @@ export const getCertificatePassTypeIdLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(176, __c11, 0) as any as S.Schema<GetCertificatePassTypeIdLinkageRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<GetCertificatePassTypeIdLinkageResponse>,
+  output: __S(178, __c11, 2) as any as S.Schema<GetCertificatePassTypeIdLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -557,16 +561,6 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           name: S.optional(S.NullOr(S.String)),
           certificateType: S.optional(S.NullOr(S.String)),
           displayName: S.optional(S.NullOr(S.String)),
@@ -587,14 +581,14 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
           data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "CertificateRelationshipsPassTypeId" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          passTypeId: S.optional(S.NullOr(__S(50, __c3, 2))),
+          passTypeId: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "CertificateRelationships" });
     case 4:
@@ -608,9 +602,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(48, __c3, 0))),
-          relationships: S.optional(S.NullOr(__S(51, __c3, 3))),
-          links: S.optional(S.NullOr(__S(52, __c3, 4))),
+          attributes: S.optional(S.NullOr(__S(32, __c2, 0))),
+          relationships: S.optional(S.NullOr(__S(35, __c2, 3))),
+          links: S.optional(S.NullOr(__S(36, __c2, 4))),
         }),
       ).annotate({ identifier: "Certificate" });
     case 6:
@@ -631,7 +625,7 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(55, __c3, 7),
+          paging: __S(39, __c2, 7),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 9:
@@ -639,15 +633,15 @@ function __c3(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
-          meta: S.optional(S.NullOr(__S(56, __c3, 8))),
-          data: S.optional(S.NullOr(__S(57, __c3, 9))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
+          meta: S.optional(S.NullOr(__S(40, __c2, 8))),
+          data: S.optional(S.NullOr(__S(41, __c2, 9))),
         }),
       ).annotate({ identifier: "PassTypeIdRelationshipsCertificates" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          certificates: S.optional(S.NullOr(__S(58, __c3, 10))),
+          certificates: S.optional(S.NullOr(__S(42, __c2, 10))),
         }),
       ).annotate({ identifier: "PassTypeIdRelationships" });
     case 12:
@@ -655,17 +649,27 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(54, __c3, 6))),
-          relationships: S.optional(S.NullOr(__S(59, __c3, 11))),
-          links: S.optional(S.NullOr(__S(52, __c3, 4))),
+          attributes: S.optional(S.NullOr(__S(38, __c2, 6))),
+          relationships: S.optional(S.NullOr(__S(43, __c2, 11))),
+          links: S.optional(S.NullOr(__S(36, __c2, 4))),
         }),
       ).annotate({ identifier: "PassTypeId" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(60, __c3, 12));
+      return S.Array(__S(44, __c2, 12));
   }
 }
 function __c5(j: number): any {
@@ -673,9 +677,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(53, __c3, 5),
+          data: __S(37, __c2, 5),
           included: S.optional(S.NullOr(__S(64, __c4, 0))),
-          links: __S(32, __c2, 0),
+          links: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "CertificateResponse" });
   }
@@ -726,9 +730,9 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(60, __c3, 12)),
+          data: S.NullOr(__S(44, __c2, 12)),
           included: S.optional(S.NullOr(__S(160, __c10, 0))),
-          links: __S(32, __c2, 0),
+          links: __S(48, __c3, 0),
         }),
       ).annotate({ identifier: "GetCertificatePassTypeIdResponse" });
   }
@@ -736,7 +740,7 @@ function __c9(j: number): any {
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(53, __c3, 5));
+      return S.Array(__S(37, __c2, 5));
   }
 }
 function __c11(j: number): any {
@@ -756,8 +760,15 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(16, __c1, 0)),
-          links: __S(32, __c2, 0),
+          links: __S(177, __c11, 1),
         }),
       ).annotate({ identifier: "GetCertificatePassTypeIdLinkageResponse" });
   }
@@ -799,7 +810,7 @@ function __c12(j: number): any {
           data: __S(160, __c10, 0),
           included: S.optional(S.NullOr(__S(64, __c4, 0))),
           links: __S(194, __c12, 2),
-          meta: S.optional(S.NullOr(__S(56, __c3, 8))),
+          meta: S.optional(S.NullOr(__S(40, __c2, 8))),
         }),
       ).annotate({ identifier: "CertificatesResponse" });
   }

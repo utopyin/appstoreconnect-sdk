@@ -442,9 +442,13 @@ export interface GetGameCenterChallengeVersionDefaultImageLinkageResponseData {
   type: GetGameCenterChallengeVersionDefaultImageLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetGameCenterChallengeVersionDefaultImageLinkageResponse {
   data: GetGameCenterChallengeVersionDefaultImageLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListGameCenterChallengeVersionLocalizationLinkagesRequest {
   /** the id of the requested resource */
@@ -462,14 +466,15 @@ export interface GameCenterChallengeVersionLocalizationsLinkagesResponseDataItem
 }
 export type GameCenterChallengeVersionLocalizationsLinkagesResponseDataList =
   Array<GameCenterChallengeVersionLocalizationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface GameCenterChallengeVersionLocalizationsLinkagesResponse {
   data: GameCenterChallengeVersionLocalizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterChallengeVersionLocalizationsRequestFieldsGameCenterChallengeLocalizationsItem =
@@ -539,6 +544,11 @@ export type GameCenterChallengeLocalizationsResponseIncludedItem =
   | GameCenterChallengeVersion;
 export type GameCenterChallengeLocalizationsResponseIncludedList =
   Array<GameCenterChallengeLocalizationsResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface GameCenterChallengeLocalizationsResponse {
   data: GameCenterChallengeLocalizationsResponseDataList;
   included?: GameCenterChallengeLocalizationsResponseIncludedList | null | undefined;
@@ -613,9 +623,9 @@ export const getGameCenterChallengeVersionDefaultImageLinkage: API.OperationMeth
     0,
   ) as any as S.Schema<GetGameCenterChallengeVersionDefaultImageLinkageRequest>,
   output: __S(
-    161,
+    162,
     __c10,
-    1,
+    2,
   ) as any as S.Schema<GetGameCenterChallengeVersionDefaultImageLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -641,9 +651,9 @@ export const listGameCenterChallengeVersionLocalizationLinkages: API.PaginatedOp
       0,
     ) as any as S.Schema<ListGameCenterChallengeVersionLocalizationLinkagesRequest>,
     output: __S(
-      177,
+      178,
       __c11,
-      1,
+      2,
     ) as any as S.Schema<GameCenterChallengeVersionLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -673,11 +683,11 @@ export const listGameCenterChallengeVersionLocalizations: API.PaginatedOperation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      208,
-      __c13,
+      192,
+      __c12,
       0,
     ) as any as S.Schema<ListGameCenterChallengeVersionLocalizationsRequest>,
-    output: __S(212, __c13, 4) as any as S.Schema<GameCenterChallengeLocalizationsResponse>,
+    output: __S(197, __c12, 5) as any as S.Schema<GameCenterChallengeLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1073,8 +1083,15 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(64, __c4, 0)),
-          links: __S(32, __c2, 0),
+          links: __S(161, __c10, 1),
         }),
       ).annotate({ identifier: "GetGameCenterChallengeVersionDefaultImageLinkageResponse" });
   }
@@ -1098,26 +1115,23 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(82, __c5, 2),
-          links: __S(192, __c12, 0),
+          links: __S(177, __c11, 1),
           meta: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "GameCenterChallengeVersionLocalizationsLinkagesResponse" });
   }
 }
 function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1148,13 +1162,21 @@ function __c13(j: number): any {
     case 2:
       return S.Union([__S(58, __c3, 10), __S(103, __c6, 7)]);
     case 3:
-      return S.Array(__S(210, __c13, 2));
+      return S.Array(__S(194, __c12, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(209, __c13, 1),
-          included: S.optional(S.NullOr(__S(211, __c13, 3))),
-          links: __S(192, __c12, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(193, __c12, 1),
+          included: S.optional(S.NullOr(__S(195, __c12, 3))),
+          links: __S(196, __c12, 4),
           meta: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "GameCenterChallengeLocalizationsResponse" });

@@ -656,14 +656,15 @@ export interface AppScreenshotSetAppScreenshotsLinkagesResponseDataItem {
 }
 export type AppScreenshotSetAppScreenshotsLinkagesResponseDataList =
   Array<AppScreenshotSetAppScreenshotsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppScreenshotSetAppScreenshotsLinkagesResponse {
   data: AppScreenshotSetAppScreenshotsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppScreenshotSetAppScreenshotsRequestFieldsAppScreenshotsItem =
@@ -712,6 +713,11 @@ export interface ListAppScreenshotSetAppScreenshotsRequest {
 }
 export type AppScreenshotsResponseDataList = Array<AppScreenshot>;
 export type AppScreenshotsResponseIncludedList = Array<AppScreenshotSet>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppScreenshotsResponse {
   data: AppScreenshotsResponseDataList;
   included?: AppScreenshotsResponseIncludedList | null | undefined;
@@ -796,7 +802,7 @@ export const listAppScreenshotSetAppScreenshotLinkages: API.PaginatedOperationMe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(288, __c9, 0) as any as S.Schema<ListAppScreenshotSetAppScreenshotLinkagesRequest>,
-    output: __S(289, __c9, 1) as any as S.Schema<AppScreenshotSetAppScreenshotsLinkagesResponse>,
+    output: __S(290, __c9, 2) as any as S.Schema<AppScreenshotSetAppScreenshotsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -824,8 +830,8 @@ export const listAppScreenshotSetAppScreenshots: API.PaginatedOperationMethod<
   AppScreenshot
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<ListAppScreenshotSetAppScreenshotsRequest>,
-    output: __S(355, __c11, 3) as any as S.Schema<AppScreenshotsResponse>,
+    input: __S(320, __c10, 0) as any as S.Schema<ListAppScreenshotSetAppScreenshotsRequest>,
+    output: __S(324, __c10, 4) as any as S.Schema<AppScreenshotsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -851,7 +857,7 @@ export const replaceAppScreenshotSetAppScreenshots: API.OperationMethod<
   ReplaceAppScreenshotSetAppScreenshotsError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c12, 0) as any as S.Schema<ReplaceAppScreenshotSetAppScreenshotsRequest>,
+  input: __S(352, __c11, 0) as any as S.Schema<ReplaceAppScreenshotSetAppScreenshotsRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<ReplaceAppScreenshotSetAppScreenshotsResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1242,26 +1248,23 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(97, __c3, 1),
-          links: __S(320, __c10, 0),
+          links: __S(289, __c9, 1),
           meta: S.optional(S.NullOr(__S(65, __c2, 1))),
         }),
       ).annotate({ identifier: "AppScreenshotSetAppScreenshotsLinkagesResponse" });
   }
 }
 function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1287,15 +1290,23 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(353, __c11, 1),
-          included: S.optional(S.NullOr(__S(354, __c11, 2))),
-          links: __S(320, __c10, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(321, __c10, 1),
+          included: S.optional(S.NullOr(__S(322, __c10, 2))),
+          links: __S(323, __c10, 3),
           meta: S.optional(S.NullOr(__S(65, __c2, 1))),
         }),
       ).annotate({ identifier: "AppScreenshotsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

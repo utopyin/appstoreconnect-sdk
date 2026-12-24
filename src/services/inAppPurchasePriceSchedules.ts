@@ -317,9 +317,13 @@ export interface GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponseData {
   type: GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse {
   data: GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListInAppPurchasePriceScheduleAutomaticPriceLinkagesRequest {
   /** the id of the requested resource */
@@ -337,14 +341,15 @@ export interface InAppPurchasePriceScheduleAutomaticPricesLinkagesResponseDataIt
 }
 export type InAppPurchasePriceScheduleAutomaticPricesLinkagesResponseDataList =
   Array<InAppPurchasePriceScheduleAutomaticPricesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface InAppPurchasePriceScheduleAutomaticPricesLinkagesResponse {
   data: InAppPurchasePriceScheduleAutomaticPricesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchasePriceScheduleAutomaticPricesRequestFilterTerritoryList = Array<string>;
@@ -436,6 +441,11 @@ export interface InAppPurchasePricePoint {
 export type InAppPurchasePricesResponseIncludedItem = InAppPurchasePricePoint | Territory;
 export type InAppPurchasePricesResponseIncludedList =
   Array<InAppPurchasePricesResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface InAppPurchasePricesResponse {
   data: InAppPurchasePricesResponseDataList;
   included?: InAppPurchasePricesResponseIncludedList | null | undefined;
@@ -460,7 +470,7 @@ export type InAppPurchasePriceScheduleManualPricesLinkagesResponseDataList =
   Array<InAppPurchasePriceScheduleManualPricesLinkagesResponseDataItem>;
 export interface InAppPurchasePriceScheduleManualPricesLinkagesResponse {
   data: InAppPurchasePriceScheduleManualPricesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchasePriceScheduleManualPricesRequestFilterTerritoryList = Array<string>;
@@ -587,9 +597,9 @@ export const getInAppPurchasePriceScheduleBaseTerritoryLinkage: API.OperationMet
     0,
   ) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryLinkageRequest>,
   output: __S(
-    177,
+    178,
     __c11,
-    1,
+    2,
   ) as any as S.Schema<GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -615,9 +625,9 @@ export const listInAppPurchasePriceScheduleAutomaticPriceLinkages: API.Paginated
       0,
     ) as any as S.Schema<ListInAppPurchasePriceScheduleAutomaticPriceLinkagesRequest>,
     output: __S(
-      224,
-      __c14,
-      0,
+      209,
+      __c13,
+      1,
     ) as any as S.Schema<InAppPurchasePriceScheduleAutomaticPricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -647,11 +657,11 @@ export const listInAppPurchasePriceScheduleAutomaticPrices: API.PaginatedOperati
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      240,
-      __c15,
+      224,
+      __c14,
       0,
     ) as any as S.Schema<ListInAppPurchasePriceScheduleAutomaticPricesRequest>,
-    output: __S(264, __c16, 8) as any as S.Schema<InAppPurchasePricesResponse>,
+    output: __S(249, __c15, 9) as any as S.Schema<InAppPurchasePricesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -680,14 +690,14 @@ export const listInAppPurchasePriceScheduleManualPriceLinkages: API.PaginatedOpe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      272,
-      __c17,
+      256,
+      __c16,
       0,
     ) as any as S.Schema<ListInAppPurchasePriceScheduleManualPriceLinkagesRequest>,
     output: __S(
-      224,
-      __c14,
-      0,
+      209,
+      __c13,
+      1,
     ) as any as S.Schema<InAppPurchasePriceScheduleManualPricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -716,8 +726,8 @@ export const listInAppPurchasePriceScheduleManualPrices: API.PaginatedOperationM
   InAppPurchasePrice
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c18, 0) as any as S.Schema<ListInAppPurchasePriceScheduleManualPricesRequest>,
-    output: __S(264, __c16, 8) as any as S.Schema<InAppPurchasePricesResponse>,
+    input: __S(272, __c17, 0) as any as S.Schema<ListInAppPurchasePriceScheduleManualPricesRequest>,
+    output: __S(249, __c15, 9) as any as S.Schema<InAppPurchasePricesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1047,8 +1057,15 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(64, __c4, 0)),
-          links: __S(32, __c2, 0),
+          links: __S(177, __c11, 1),
         }),
       ).annotate({ identifier: "GetInAppPurchasePriceScheduleBaseTerritoryLinkageResponse" });
   }
@@ -1079,13 +1096,10 @@ function __c13(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(96, __c6, 0),
@@ -1095,13 +1109,13 @@ function __c14(j: number): any {
       ).annotate({ identifier: "InAppPurchasePriceScheduleAutomaticPricesLinkagesResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[inAppPurchasePrices]": S.optional(
             __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
@@ -1122,7 +1136,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "ListInAppPurchasePriceScheduleAutomaticPricesRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -1145,7 +1159,7 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           territory: S.optional(S.NullOr(__S(114, __c7, 2))),
-          equalizations: S.optional(S.NullOr(__S(259, __c16, 3))),
+          equalizations: S.optional(S.NullOr(__S(243, __c15, 3))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePointRelationships" });
     case 5:
@@ -1153,27 +1167,35 @@ function __c16(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(258, __c16, 2))),
-          relationships: S.optional(S.NullOr(__S(260, __c16, 4))),
+          attributes: S.optional(S.NullOr(__S(242, __c15, 2))),
+          relationships: S.optional(S.NullOr(__S(244, __c15, 4))),
           links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "InAppPurchasePricePoint" });
     case 6:
-      return S.Union([__S(261, __c16, 5), __S(50, __c3, 2)]);
+      return S.Union([__S(245, __c15, 5), __S(50, __c3, 2)]);
     case 7:
-      return S.Array(__S(262, __c16, 6));
+      return S.Array(__S(246, __c15, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          data: __S(257, __c16, 1),
-          included: S.optional(S.NullOr(__S(263, __c16, 7))),
-          links: __S(208, __c13, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(241, __c15, 1),
+          included: S.optional(S.NullOr(__S(247, __c15, 7))),
+          links: __S(248, __c15, 8),
           meta: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "InAppPurchasePricesResponse" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1191,13 +1213,13 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ListInAppPurchasePriceScheduleManualPriceLinkagesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(256, __c16, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(240, __c15, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[inAppPurchasePrices]": S.optional(
             __S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited()),
           ),

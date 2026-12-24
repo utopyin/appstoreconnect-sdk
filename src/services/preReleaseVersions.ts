@@ -538,6 +538,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -585,6 +587,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -850,9 +856,13 @@ export interface GetPreReleaseVersionAppLinkageResponseData {
   type: GetPreReleaseVersionAppLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetPreReleaseVersionAppLinkageResponse {
   data: GetPreReleaseVersionAppLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListPreReleaseVersionBuildLinkagesRequest {
   /** the id of the requested resource */
@@ -869,14 +879,15 @@ export interface PrereleaseVersionBuildsLinkagesResponseDataItem {
 }
 export type PrereleaseVersionBuildsLinkagesResponseDataList =
   Array<PrereleaseVersionBuildsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PrereleaseVersionBuildsLinkagesResponse {
   data: PrereleaseVersionBuildsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListPreReleaseVersionBuildsRequestFieldsBuildsItem =
@@ -920,6 +931,11 @@ export interface ListPreReleaseVersionBuildsRequest {
   cursor?: string | undefined;
 }
 export type BuildsWithoutIncludesResponseDataList = Array<Build>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface BuildsWithoutIncludesResponse {
   data: BuildsWithoutIncludesResponseDataList;
   links: PagedDocumentLinks;
@@ -1155,7 +1171,7 @@ export const getPreReleaseVersionAppLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<GetPreReleaseVersionAppLinkageRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<GetPreReleaseVersionAppLinkageResponse>,
+  output: __S(74, __c9, 2) as any as S.Schema<GetPreReleaseVersionAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1175,7 +1191,7 @@ export const listPreReleaseVersionBuildLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(80, __c10, 0) as any as S.Schema<ListPreReleaseVersionBuildLinkagesRequest>,
-    output: __S(81, __c10, 1) as any as S.Schema<PrereleaseVersionBuildsLinkagesResponse>,
+    output: __S(82, __c10, 2) as any as S.Schema<PrereleaseVersionBuildsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1203,8 +1219,8 @@ export const listPreReleaseVersionBuilds: API.PaginatedOperationMethod<
   Build
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(96, __c12, 0) as any as S.Schema<ListPreReleaseVersionBuildsRequest>,
-    output: __S(98, __c12, 2) as any as S.Schema<BuildsWithoutIncludesResponse>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListPreReleaseVersionBuildsRequest>,
+    output: __S(90, __c11, 2) as any as S.Schema<BuildsWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1433,6 +1449,7 @@ function __c5(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(37, __c4, 5))),
           webhooks: S.optional(S.NullOr(__S(37, __c4, 5))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(34, __c4, 2))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(37, __c4, 5))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 2:
@@ -1579,8 +1596,15 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(16, __c2, 0)),
-          links: __S(8, __c1, 0),
+          links: __S(73, __c9, 1),
         }),
       ).annotate({ identifier: "GetPreReleaseVersionAppLinkageResponse" });
   }
@@ -1604,26 +1628,23 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(26, __c3, 2),
-          links: __S(88, __c11, 0),
+          links: __S(81, __c10, 1),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "PrereleaseVersionBuildsLinkagesResponse" });
   }
 }
 function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1639,11 +1660,23 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(97, __c12, 1),
-          links: __S(88, __c11, 0),
+          data: __S(89, __c11, 1),
+          links: __S(96, __c12, 0),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "BuildsWithoutIncludesResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c13(j: number): any {
@@ -1688,7 +1721,7 @@ function __c13(j: number): any {
         S.Struct({
           data: __S(106, __c13, 2),
           included: S.optional(S.NullOr(__S(60, __c7, 4))),
-          links: __S(88, __c11, 0),
+          links: __S(96, __c12, 0),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "PreReleaseVersionsResponse" });

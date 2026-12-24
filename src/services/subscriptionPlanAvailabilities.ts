@@ -214,9 +214,15 @@ export interface SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesRespons
 }
 export type SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponseDataList =
   Array<SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponse {
   data: SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ReplaceSubscriptionPlanAvailabilityAvailableTerritoriesRequestDataItemType =
@@ -319,7 +325,7 @@ export const listSubscriptionPlanAvailabilityAvailableTerritories: API.Paginated
       __c7,
       0,
     ) as any as S.Schema<ListSubscriptionPlanAvailabilityAvailableTerritoriesRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<TerritoriesResponse>,
+    output: __S(58, __c7, 2) as any as S.Schema<TerritoriesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -349,14 +355,14 @@ export const listSubscriptionPlanAvailabilityAvailableTerritoryLinkages: API.Pag
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      72,
-      __c9,
+      64,
+      __c8,
       0,
     ) as any as S.Schema<ListSubscriptionPlanAvailabilityAvailableTerritoryLinkagesRequest>,
     output: __S(
-      73,
-      __c9,
-      1,
+      66,
+      __c8,
+      2,
     ) as any as S.Schema<SubscriptionPlanAvailabilityAvailableTerritoriesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -384,13 +390,13 @@ export const replaceSubscriptionPlanAvailabilityAvailableTerritories: API.Operat
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    80,
-    __c10,
+    72,
+    __c9,
     0,
   ) as any as S.Schema<ReplaceSubscriptionPlanAvailabilityAvailableTerritoriesRequest>,
   output: __S(
-    81,
-    __c10,
+    73,
+    __c9,
     1,
   ) as any as S.Schema<ReplaceSubscriptionPlanAvailabilityAvailableTerritoriesResponse>,
   errors: [],
@@ -409,7 +415,7 @@ export const updateSubscriptionPlanAvailability: API.OperationMethod<
   UpdateSubscriptionPlanAvailabilityError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c11, 4) as any as S.Schema<UpdateSubscriptionPlanAvailabilityRequest>,
+  input: __S(84, __c10, 4) as any as S.Schema<UpdateSubscriptionPlanAvailabilityRequest>,
   output: __S(38, __c4, 6) as any as S.Schema<SubscriptionPlanAvailabilityResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -630,26 +636,22 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(19, __c2, 3),
-          links: __S(64, __c8, 0),
+          links: __S(57, __c7, 1),
           meta: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({ identifier: "TerritoriesResponse" });
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -670,8 +672,17 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(25, __c3, 1),
-          links: __S(64, __c8, 0),
+          links: __S(65, __c8, 1),
           meta: S.optional(S.NullOr(__S(9, __c1, 1))),
         }),
       ).annotate({
@@ -679,7 +690,7 @@ function __c9(j: number): any {
       });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -700,7 +711,7 @@ function __c10(j: number): any {
       });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -720,7 +731,7 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          availableTerritories: S.optional(__S(89, __c11, 1)),
+          availableTerritories: S.optional(__S(81, __c10, 1)),
         }),
       ).annotate({ identifier: "UpdateSubscriptionPlanAvailabilityRequestDataRelationships" });
     case 3:
@@ -728,15 +739,15 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(88, __c11, 0)),
-          relationships: S.optional(__S(90, __c11, 2)),
+          attributes: S.optional(__S(80, __c10, 0)),
+          relationships: S.optional(__S(82, __c10, 2)),
         }),
       ).annotate({ identifier: "UpdateSubscriptionPlanAvailabilityRequestData" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(91, __c11, 3),
+          data: __S(83, __c10, 3),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/subscriptionPlanAvailabilities/{id}", code: 200 }),
         ),

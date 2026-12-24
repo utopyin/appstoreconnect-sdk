@@ -445,6 +445,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -492,6 +494,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -853,9 +859,13 @@ export interface GetBundleIdAppLinkageResponseData {
   type: GetBundleIdAppLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetBundleIdAppLinkageResponse {
   data: GetBundleIdAppLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type ListBundleIdBundleIdCapabilitiesRequestFieldsBundleIdCapabilitiesItem =
   | "capabilityType"
@@ -901,9 +911,15 @@ export interface BundleIdBundleIdCapabilitiesLinkagesResponseDataItem {
 }
 export type BundleIdBundleIdCapabilitiesLinkagesResponseDataList =
   Array<BundleIdBundleIdCapabilitiesLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface BundleIdBundleIdCapabilitiesLinkagesResponse {
   data: BundleIdBundleIdCapabilitiesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export interface ListBundleIdProfileLinkagesRequest {
@@ -923,7 +939,7 @@ export type BundleIdProfilesLinkagesResponseDataList =
   Array<BundleIdProfilesLinkagesResponseDataItem>;
 export interface BundleIdProfilesLinkagesResponse {
   data: BundleIdProfilesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBundleIdProfilesRequestFieldsProfilesItem =
@@ -1210,7 +1226,7 @@ export const getBundleIdAppLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(136, __c17, 0) as any as S.Schema<GetBundleIdAppLinkageRequest>,
-  output: __S(137, __c17, 1) as any as S.Schema<GetBundleIdAppLinkageResponse>,
+  output: __S(138, __c17, 2) as any as S.Schema<GetBundleIdAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1259,7 +1275,7 @@ export const listBundleIdBundleIdCapabilityLinkages: API.PaginatedOperationMetho
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(160, __c20, 0) as any as S.Schema<ListBundleIdBundleIdCapabilityLinkagesRequest>,
-    output: __S(168, __c21, 0) as any as S.Schema<BundleIdBundleIdCapabilitiesLinkagesResponse>,
+    output: __S(169, __c21, 1) as any as S.Schema<BundleIdBundleIdCapabilitiesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1288,7 +1304,7 @@ export const listBundleIdProfileLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(176, __c22, 0) as any as S.Schema<ListBundleIdProfileLinkagesRequest>,
-    output: __S(168, __c21, 0) as any as S.Schema<BundleIdProfilesLinkagesResponse>,
+    output: __S(169, __c21, 1) as any as S.Schema<BundleIdProfilesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1583,6 +1599,7 @@ function __c8(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(65, __c8, 1))),
           webhooks: S.optional(S.NullOr(__S(65, __c8, 1))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(57, __c7, 1))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(65, __c8, 1))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 4:
@@ -1806,8 +1823,15 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(24, __c3, 0)),
-          links: __S(16, __c2, 0),
+          links: __S(137, __c17, 1),
         }),
       ).annotate({ identifier: "GetBundleIdAppLinkageResponse" });
   }
@@ -1874,8 +1898,17 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(48, __c6, 0),
-          links: __S(152, __c19, 0),
+          links: __S(168, __c21, 0),
           meta: S.optional(S.NullOr(__S(33, __c4, 1))),
         }),
       ).annotate({ identifier: "BundleIdBundleIdCapabilitiesLinkagesResponse" });

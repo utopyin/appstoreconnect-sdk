@@ -189,14 +189,15 @@ export interface AnalyticsReportRequestReportsLinkagesResponseDataItem {
 }
 export type AnalyticsReportRequestReportsLinkagesResponseDataList =
   Array<AnalyticsReportRequestReportsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AnalyticsReportRequestReportsLinkagesResponse {
   data: AnalyticsReportRequestReportsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAnalyticsReportRequestReportsRequestFilterNameList = Array<string>;
@@ -233,6 +234,11 @@ export interface ListAnalyticsReportRequestReportsRequest {
   cursor?: string | undefined;
 }
 export type AnalyticsReportsResponseDataList = Array<AnalyticsReport>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AnalyticsReportsResponse {
   data: AnalyticsReportsResponseDataList;
   links: PagedDocumentLinks;
@@ -303,7 +309,7 @@ export const listAnalyticsReportRequestReportLinkages: API.PaginatedOperationMet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(64, __c8, 0) as any as S.Schema<ListAnalyticsReportRequestReportLinkagesRequest>,
-    output: __S(65, __c8, 1) as any as S.Schema<AnalyticsReportRequestReportsLinkagesResponse>,
+    output: __S(66, __c8, 2) as any as S.Schema<AnalyticsReportRequestReportsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -331,8 +337,8 @@ export const listAnalyticsReportRequestReports: API.PaginatedOperationMethod<
   AnalyticsReport
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(81, __c10, 1) as any as S.Schema<ListAnalyticsReportRequestReportsRequest>,
-    output: __S(82, __c10, 2) as any as S.Schema<AnalyticsReportsResponse>,
+    input: __S(73, __c9, 1) as any as S.Schema<ListAnalyticsReportRequestReportsRequest>,
+    output: __S(75, __c9, 3) as any as S.Schema<AnalyticsReportsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -572,8 +578,17 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(17, __c2, 1),
-          links: __S(72, __c9, 0),
+          links: __S(65, __c8, 1),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "AnalyticsReportRequestReportsLinkagesResponse" });
@@ -582,24 +597,12 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[name]": S.optional(__S(80, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[name]": S.optional(__S(72, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[category]": S.optional(__S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[analyticsReports]": S.optional(
             __S(56, __c7, 0).pipe(T.Query(), T.CommaDelimited()),
@@ -613,8 +616,16 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(38, __c4, 6),
-          links: __S(72, __c9, 0),
+          links: __S(74, __c9, 2),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "AnalyticsReportsResponse" });

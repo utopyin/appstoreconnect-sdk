@@ -1486,9 +1486,15 @@ export interface GameCenterGroupGameCenterAchievementsV2LinkagesResponseDataItem
 }
 export type GameCenterGroupGameCenterAchievementsV2LinkagesResponseDataList =
   Array<GameCenterGroupGameCenterAchievementsV2LinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface GameCenterGroupGameCenterAchievementsV2LinkagesResponse {
   data: GameCenterGroupGameCenterAchievementsV2LinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterGroupGameCenterActivitiesRequestFieldsGameCenterActivitiesItem =
@@ -1759,7 +1765,7 @@ export type GameCenterGroupGameCenterActivitiesLinkagesResponseDataList =
   Array<GameCenterGroupGameCenterActivitiesLinkagesResponseDataItem>;
 export interface GameCenterGroupGameCenterActivitiesLinkagesResponse {
   data: GameCenterGroupGameCenterActivitiesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export interface ListGameCenterGroupGameCenterChallengeLinkagesRequest {
@@ -1780,7 +1786,7 @@ export type GameCenterGroupGameCenterChallengesLinkagesResponseDataList =
   Array<GameCenterGroupGameCenterChallengesLinkagesResponseDataItem>;
 export interface GameCenterGroupGameCenterChallengesLinkagesResponse {
   data: GameCenterGroupGameCenterChallengesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterGroupGameCenterChallengesRequestFilterReferenceNameList = Array<string>;
@@ -2019,7 +2025,7 @@ export type GameCenterGroupGameCenterDetailsLinkagesResponseDataList =
   Array<GameCenterGroupGameCenterDetailsLinkagesResponseDataItem>;
 export interface GameCenterGroupGameCenterDetailsLinkagesResponse {
   data: GameCenterGroupGameCenterDetailsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterGroupGameCenterDetailsRequestFilterGameCenterAppVersionsEnabledList =
@@ -2976,6 +2982,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  GameCenterDetailRelationshipsBlockedPlayers;
 export interface AppRelationships {
   accessibilityDeclarations?: GameCenterDetailRelationshipsBlockedPlayers | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -3026,6 +3034,10 @@ export interface AppRelationships {
   searchKeywords?: GameCenterDetailRelationshipsBlockedPlayers | null | undefined;
   webhooks?: GameCenterDetailRelationshipsBlockedPlayers | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | GameCenterDetailRelationshipsBlockedPlayers
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -3607,7 +3619,7 @@ export type GameCenterGroupGameCenterLeaderboardSetsV2LinkagesResponseDataList =
   Array<GameCenterGroupGameCenterLeaderboardSetsV2LinkagesResponseDataItem>;
 export interface GameCenterGroupGameCenterLeaderboardSetsV2LinkagesResponse {
   data: GameCenterGroupGameCenterLeaderboardSetsV2LinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterGroupGameCenterLeaderboardsV2RequestFilterReferenceNameList =
@@ -3870,7 +3882,7 @@ export type GameCenterGroupGameCenterLeaderboardsV2LinkagesResponseDataList =
   Array<GameCenterGroupGameCenterLeaderboardsV2LinkagesResponseDataItem>;
 export interface GameCenterGroupGameCenterLeaderboardsV2LinkagesResponse {
   data: GameCenterGroupGameCenterLeaderboardsV2LinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterGroupsRequestFilterGameCenterDetailsList = Array<string>;
@@ -4244,9 +4256,9 @@ export const listGameCenterGroupGameCenterAchievementV2Linkages: API.PaginatedOp
       0,
     ) as any as S.Schema<ListGameCenterGroupGameCenterAchievementV2LinkagesRequest>,
     output: __S(
-      1088,
+      1089,
       __c34,
-      0,
+      1,
     ) as any as S.Schema<GameCenterGroupGameCenterAchievementsV2LinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -4310,9 +4322,9 @@ export const listGameCenterGroupGameCenterActivityLinkages: API.PaginatedOperati
       0,
     ) as any as S.Schema<ListGameCenterGroupGameCenterActivityLinkagesRequest>,
     output: __S(
-      1088,
+      1089,
       __c34,
-      0,
+      1,
     ) as any as S.Schema<GameCenterGroupGameCenterActivitiesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -4347,9 +4359,9 @@ export const listGameCenterGroupGameCenterChallengeLinkages: API.PaginatedOperat
       0,
     ) as any as S.Schema<ListGameCenterGroupGameCenterChallengeLinkagesRequest>,
     output: __S(
-      1088,
+      1089,
       __c34,
-      0,
+      1,
     ) as any as S.Schema<GameCenterGroupGameCenterChallengesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -4413,9 +4425,9 @@ export const listGameCenterGroupGameCenterDetailLinkages: API.PaginatedOperation
       0,
     ) as any as S.Schema<ListGameCenterGroupGameCenterDetailLinkagesRequest>,
     output: __S(
-      1088,
+      1089,
       __c34,
-      0,
+      1,
     ) as any as S.Schema<GameCenterGroupGameCenterDetailsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -4512,9 +4524,9 @@ export const listGameCenterGroupGameCenterLeaderboardSetV2Linkages: API.Paginate
       0,
     ) as any as S.Schema<ListGameCenterGroupGameCenterLeaderboardSetV2LinkagesRequest>,
     output: __S(
-      1088,
+      1089,
       __c34,
-      0,
+      1,
     ) as any as S.Schema<GameCenterGroupGameCenterLeaderboardSetsV2LinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -4582,9 +4594,9 @@ export const listGameCenterGroupGameCenterLeaderboardV2Linkages: API.PaginatedOp
       0,
     ) as any as S.Schema<ListGameCenterGroupGameCenterLeaderboardV2LinkagesRequest>,
     output: __S(
-      1088,
+      1089,
       __c34,
-      0,
+      1,
     ) as any as S.Schema<GameCenterGroupGameCenterLeaderboardsV2LinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -5341,6 +5353,7 @@ function __c16(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(298, __c9, 10))),
           webhooks: S.optional(S.NullOr(__S(298, __c9, 10))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(290, __c9, 2))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(298, __c9, 10))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 7:
@@ -6043,8 +6056,17 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(161, __c5, 1),
-          links: __S(960, __c30, 0),
+          links: __S(1088, __c34, 0),
           meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "GameCenterGroupGameCenterAchievementsV2LinkagesResponse" });

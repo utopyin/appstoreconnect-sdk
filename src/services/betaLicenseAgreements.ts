@@ -485,6 +485,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -532,6 +534,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -631,9 +637,13 @@ export interface GetBetaLicenseAgreementAppLinkageResponseData {
   type: GetBetaLicenseAgreementAppLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetBetaLicenseAgreementAppLinkageResponse {
   data: GetBetaLicenseAgreementAppLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type ListBetaLicenseAgreementsRequestFilterAppList = Array<string>;
 export type ListBetaLicenseAgreementsRequestFieldsBetaLicenseAgreementsItem =
@@ -795,7 +805,7 @@ export const getBetaLicenseAgreementAppLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c8, 0) as any as S.Schema<GetBetaLicenseAgreementAppLinkageRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<GetBetaLicenseAgreementAppLinkageResponse>,
+  output: __S(130, __c8, 2) as any as S.Schema<GetBetaLicenseAgreementAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -859,10 +869,10 @@ function __c0(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaLicenseAgreements]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/betaLicenseAgreements/{id}", code: 200 })),
       ).annotate({ identifier: "GetBetaLicenseAgreementRequest" });
   }
@@ -881,20 +891,10 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -906,7 +906,7 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(64, __c4, 0))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
           data: S.optional(S.NullOr(__S(16, __c1, 0))),
         }),
       ).annotate({ identifier: "BetaLicenseAgreementRelationshipsApp" });
@@ -937,7 +937,7 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(64, __c4, 0))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
         }),
       ).annotate({ identifier: "AppRelationshipsAccessibilityDeclarations" });
     case 5:
@@ -951,7 +951,7 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(69, __c4, 5),
+          paging: __S(53, __c3, 5),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 7:
@@ -959,9 +959,9 @@ function __c4(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(64, __c4, 0))),
-          meta: S.optional(S.NullOr(__S(70, __c4, 6))),
-          data: S.optional(S.NullOr(__S(71, __c4, 7))),
+          links: S.optional(S.NullOr(__S(48, __c3, 0))),
+          meta: S.optional(S.NullOr(__S(54, __c3, 6))),
+          data: S.optional(S.NullOr(__S(55, __c3, 7))),
         }),
       ).annotate({ identifier: "AppRelationshipsAppEncryptionDeclarations" });
     case 9:
@@ -973,52 +973,53 @@ function __c4(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          accessibilityDeclarations: S.optional(S.NullOr(__S(68, __c4, 4))),
-          appEncryptionDeclarations: S.optional(S.NullOr(__S(72, __c4, 8))),
-          appStoreIcon: S.optional(S.NullOr(__S(73, __c4, 9))),
-          ciProduct: S.optional(S.NullOr(__S(65, __c4, 1))),
-          betaTesters: S.optional(S.NullOr(__S(68, __c4, 4))),
-          betaGroups: S.optional(S.NullOr(__S(72, __c4, 8))),
-          appStoreVersions: S.optional(S.NullOr(__S(72, __c4, 8))),
-          appTags: S.optional(S.NullOr(__S(68, __c4, 4))),
-          preReleaseVersions: S.optional(S.NullOr(__S(72, __c4, 8))),
-          betaAppLocalizations: S.optional(S.NullOr(__S(72, __c4, 8))),
-          builds: S.optional(S.NullOr(__S(72, __c4, 8))),
-          betaLicenseAgreement: S.optional(S.NullOr(__S(65, __c4, 1))),
-          betaAppReviewDetail: S.optional(S.NullOr(__S(65, __c4, 1))),
-          appInfos: S.optional(S.NullOr(__S(72, __c4, 8))),
-          appClips: S.optional(S.NullOr(__S(72, __c4, 8))),
-          appPricePoints: S.optional(S.NullOr(__S(68, __c4, 4))),
-          endUserLicenseAgreement: S.optional(S.NullOr(__S(65, __c4, 1))),
-          appPriceSchedule: S.optional(S.NullOr(__S(68, __c4, 4))),
-          appAvailabilityV2: S.optional(S.NullOr(__S(68, __c4, 4))),
-          inAppPurchases: S.optional(S.NullOr(__S(72, __c4, 8))),
-          subscriptionGroups: S.optional(S.NullOr(__S(72, __c4, 8))),
-          retentionMessages: S.optional(S.NullOr(__S(72, __c4, 8))),
-          gameCenterEnabledVersions: S.optional(S.NullOr(__S(72, __c4, 8))),
-          performanceOverviews: S.optional(S.NullOr(__S(68, __c4, 4))),
-          perfPowerMetrics: S.optional(S.NullOr(__S(68, __c4, 4))),
-          appCustomProductPages: S.optional(S.NullOr(__S(72, __c4, 8))),
-          inAppPurchasesV2: S.optional(S.NullOr(__S(72, __c4, 8))),
-          promotedPurchases: S.optional(S.NullOr(__S(72, __c4, 8))),
-          appEvents: S.optional(S.NullOr(__S(72, __c4, 8))),
-          reviewSubmissions: S.optional(S.NullOr(__S(72, __c4, 8))),
-          subscriptionGracePeriod: S.optional(S.NullOr(__S(65, __c4, 1))),
-          customerReviews: S.optional(S.NullOr(__S(68, __c4, 4))),
-          customerReviewSummarizations: S.optional(S.NullOr(__S(68, __c4, 4))),
-          gameCenterDetail: S.optional(S.NullOr(__S(65, __c4, 1))),
-          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(72, __c4, 8))),
-          alternativeDistributionKey: S.optional(S.NullOr(__S(68, __c4, 4))),
-          analyticsReportRequests: S.optional(S.NullOr(__S(68, __c4, 4))),
-          marketplaceSearchDetail: S.optional(S.NullOr(__S(68, __c4, 4))),
-          buildUploads: S.optional(S.NullOr(__S(68, __c4, 4))),
-          backgroundAssets: S.optional(S.NullOr(__S(68, __c4, 4))),
-          assetLibrary: S.optional(S.NullOr(__S(68, __c4, 4))),
-          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(68, __c4, 4))),
-          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(68, __c4, 4))),
-          searchKeywords: S.optional(S.NullOr(__S(68, __c4, 4))),
-          webhooks: S.optional(S.NullOr(__S(68, __c4, 4))),
-          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(72, __c4, 8))),
+          accessibilityDeclarations: S.optional(S.NullOr(__S(52, __c3, 4))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(56, __c3, 8))),
+          appStoreIcon: S.optional(S.NullOr(__S(57, __c3, 9))),
+          ciProduct: S.optional(S.NullOr(__S(49, __c3, 1))),
+          betaTesters: S.optional(S.NullOr(__S(52, __c3, 4))),
+          betaGroups: S.optional(S.NullOr(__S(56, __c3, 8))),
+          appStoreVersions: S.optional(S.NullOr(__S(56, __c3, 8))),
+          appTags: S.optional(S.NullOr(__S(52, __c3, 4))),
+          preReleaseVersions: S.optional(S.NullOr(__S(56, __c3, 8))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(56, __c3, 8))),
+          builds: S.optional(S.NullOr(__S(56, __c3, 8))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(49, __c3, 1))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(49, __c3, 1))),
+          appInfos: S.optional(S.NullOr(__S(56, __c3, 8))),
+          appClips: S.optional(S.NullOr(__S(56, __c3, 8))),
+          appPricePoints: S.optional(S.NullOr(__S(52, __c3, 4))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(49, __c3, 1))),
+          appPriceSchedule: S.optional(S.NullOr(__S(52, __c3, 4))),
+          appAvailabilityV2: S.optional(S.NullOr(__S(52, __c3, 4))),
+          inAppPurchases: S.optional(S.NullOr(__S(56, __c3, 8))),
+          subscriptionGroups: S.optional(S.NullOr(__S(56, __c3, 8))),
+          retentionMessages: S.optional(S.NullOr(__S(56, __c3, 8))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(56, __c3, 8))),
+          performanceOverviews: S.optional(S.NullOr(__S(52, __c3, 4))),
+          perfPowerMetrics: S.optional(S.NullOr(__S(52, __c3, 4))),
+          appCustomProductPages: S.optional(S.NullOr(__S(56, __c3, 8))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(56, __c3, 8))),
+          promotedPurchases: S.optional(S.NullOr(__S(56, __c3, 8))),
+          appEvents: S.optional(S.NullOr(__S(56, __c3, 8))),
+          reviewSubmissions: S.optional(S.NullOr(__S(56, __c3, 8))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(49, __c3, 1))),
+          customerReviews: S.optional(S.NullOr(__S(52, __c3, 4))),
+          customerReviewSummarizations: S.optional(S.NullOr(__S(52, __c3, 4))),
+          gameCenterDetail: S.optional(S.NullOr(__S(49, __c3, 1))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(56, __c3, 8))),
+          alternativeDistributionKey: S.optional(S.NullOr(__S(52, __c3, 4))),
+          analyticsReportRequests: S.optional(S.NullOr(__S(52, __c3, 4))),
+          marketplaceSearchDetail: S.optional(S.NullOr(__S(52, __c3, 4))),
+          buildUploads: S.optional(S.NullOr(__S(52, __c3, 4))),
+          backgroundAssets: S.optional(S.NullOr(__S(52, __c3, 4))),
+          assetLibrary: S.optional(S.NullOr(__S(52, __c3, 4))),
+          betaFeedbackScreenshotSubmissions: S.optional(S.NullOr(__S(52, __c3, 4))),
+          betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(52, __c3, 4))),
+          searchKeywords: S.optional(S.NullOr(__S(52, __c3, 4))),
+          webhooks: S.optional(S.NullOr(__S(52, __c3, 4))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(56, __c3, 8))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(52, __c3, 4))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 11:
@@ -1026,11 +1027,21 @@ function __c4(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(67, __c4, 3))),
-          relationships: S.optional(S.NullOr(__S(74, __c4, 10))),
-          links: S.optional(S.NullOr(__S(66, __c4, 2))),
+          attributes: S.optional(S.NullOr(__S(51, __c3, 3))),
+          relationships: S.optional(S.NullOr(__S(58, __c3, 10))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "App" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c5(j: number): any {
@@ -1044,7 +1055,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.NullOr(__S(65, __c4, 1))),
+          app: S.optional(S.NullOr(__S(49, __c3, 1))),
         }),
       ).annotate({ identifier: "BetaLicenseAgreementRelationships" });
     case 2:
@@ -1054,11 +1065,11 @@ function __c5(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(80, __c5, 0))),
           relationships: S.optional(S.NullOr(__S(81, __c5, 1))),
-          links: S.optional(S.NullOr(__S(66, __c4, 2))),
+          links: S.optional(S.NullOr(__S(50, __c3, 2))),
         }),
       ).annotate({ identifier: "BetaLicenseAgreement" });
     case 3:
-      return S.Array(__S(75, __c4, 11));
+      return S.Array(__S(59, __c3, 11));
   }
 }
 function __c6(j: number): any {
@@ -1068,7 +1079,7 @@ function __c6(j: number): any {
         S.Struct({
           data: __S(82, __c5, 2),
           included: S.optional(S.NullOr(__S(83, __c5, 3))),
-          links: __S(32, __c2, 0),
+          links: __S(64, __c4, 0),
         }),
       ).annotate({ identifier: "BetaLicenseAgreementResponse" });
   }
@@ -1079,14 +1090,14 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[apps]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/betaLicenseAgreements/{id}/app", code: 200 })),
       ).annotate({ identifier: "GetBetaLicenseAgreementAppRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(75, __c4, 11)),
-          links: __S(32, __c2, 0),
+          data: S.NullOr(__S(59, __c3, 11)),
+          links: __S(64, __c4, 0),
         }),
       ).annotate({ identifier: "GetBetaLicenseAgreementAppResponse" });
   }
@@ -1108,8 +1119,15 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(16, __c1, 0)),
-          links: __S(32, __c2, 0),
+          links: __S(129, __c8, 1),
         }),
       ).annotate({ identifier: "GetBetaLicenseAgreementAppLinkageResponse" });
   }
@@ -1123,11 +1141,11 @@ function __c9(j: number): any {
         S.Struct({
           "filter[app]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[betaLicenseAgreements]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/betaLicenseAgreements", code: 200 })),
       ).annotate({ identifier: "ListBetaLicenseAgreementsRequest" });
@@ -1147,7 +1165,7 @@ function __c9(j: number): any {
           data: __S(146, __c9, 2),
           included: S.optional(S.NullOr(__S(83, __c5, 3))),
           links: __S(147, __c9, 3),
-          meta: S.optional(S.NullOr(__S(70, __c4, 6))),
+          meta: S.optional(S.NullOr(__S(54, __c3, 6))),
         }),
       ).annotate({ identifier: "BetaLicenseAgreementsResponse" });
   }

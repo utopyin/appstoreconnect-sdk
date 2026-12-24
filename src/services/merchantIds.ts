@@ -199,14 +199,15 @@ export interface MerchantIdCertificatesLinkagesResponseDataItem {
 }
 export type MerchantIdCertificatesLinkagesResponseDataList =
   Array<MerchantIdCertificatesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface MerchantIdCertificatesLinkagesResponse {
   data: MerchantIdCertificatesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListMerchantIdCertificatesRequestFilterDisplayNameList = Array<string>;
@@ -322,6 +323,11 @@ export interface PassTypeId {
   links?: ResourceLinks | null | undefined;
 }
 export type CertificatesResponseIncludedList = Array<PassTypeId>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface CertificatesResponse {
   data: CertificatesResponseDataList;
   included?: CertificatesResponseIncludedList | null | undefined;
@@ -460,7 +466,7 @@ export const listMerchantIdCertificateLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(112, __c7, 0) as any as S.Schema<ListMerchantIdCertificateLinkagesRequest>,
-    output: __S(113, __c7, 1) as any as S.Schema<MerchantIdCertificatesLinkagesResponse>,
+    output: __S(114, __c7, 2) as any as S.Schema<MerchantIdCertificatesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -488,8 +494,8 @@ export const listMerchantIdCertificates: API.PaginatedOperationMethod<
   Certificate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(144, __c9, 0) as any as S.Schema<ListMerchantIdCertificatesRequest>,
-    output: __S(145, __c9, 1) as any as S.Schema<CertificatesResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListMerchantIdCertificatesRequest>,
+    output: __S(129, __c8, 1) as any as S.Schema<CertificatesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -517,8 +523,8 @@ export const listMerchantIds: API.PaginatedOperationMethod<
   MerchantId
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListMerchantIdsRequest>,
-    output: __S(177, __c11, 1) as any as S.Schema<MerchantIdsResponse>,
+    input: __S(160, __c10, 0) as any as S.Schema<ListMerchantIdsRequest>,
+    output: __S(161, __c10, 1) as any as S.Schema<MerchantIdsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -544,7 +550,7 @@ export const updateMerchantId: API.OperationMethod<
   UpdateMerchantIdError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(194, __c12, 2) as any as S.Schema<UpdateMerchantIdRequest>,
+  input: __S(178, __c11, 2) as any as S.Schema<UpdateMerchantIdRequest>,
   output: __S(49, __c3, 1) as any as S.Schema<MerchantIdResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -761,8 +767,17 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(19, __c1, 3),
-          links: __S(128, __c8, 0),
+          links: __S(113, __c7, 1),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "MerchantIdCertificatesLinkagesResponse" });
@@ -773,27 +788,13 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[displayName]": S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[displayName]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[certificateType]": S.optional(
             __S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "filter[serialNumber]": S.optional(
-            __S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited()),
-          ),
-          "filter[id]": S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[serialNumber]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[id]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           sort: S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[certificates]": S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[passTypeIds]": S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
@@ -806,28 +807,36 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(42, __c2, 10),
-          included: S.optional(S.NullOr(__S(161, __c10, 1))),
-          links: __S(128, __c8, 0),
+          included: S.optional(S.NullOr(__S(145, __c9, 1))),
+          links: __S(146, __c9, 2),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "CertificatesResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
     case 1:
       return S.Array(__S(37, __c2, 5));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          "filter[name]": S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[identifier]": S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[name]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[identifier]": S.optional(__S(144, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
           sort: S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[merchantIds]": S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[certificates]": S.optional(__S(96, __c6, 0).pipe(T.Query(), T.CommaDelimited())),
@@ -840,15 +849,15 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(161, __c10, 1),
+          data: __S(145, __c9, 1),
           included: S.optional(S.NullOr(__S(42, __c2, 10))),
-          links: __S(128, __c8, 0),
+          links: __S(146, __c9, 2),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "MerchantIdsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -861,14 +870,14 @@ function __c12(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(192, __c12, 0)),
+          attributes: S.optional(__S(176, __c11, 0)),
         }),
       ).annotate({ identifier: "UpdateMerchantIdRequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(193, __c12, 1),
+          data: __S(177, __c11, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/merchantIds/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateMerchantIdRequest" });
   }

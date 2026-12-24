@@ -482,14 +482,15 @@ export interface BuildUploadBuildUploadFilesLinkagesResponseDataItem {
 }
 export type BuildUploadBuildUploadFilesLinkagesResponseDataList =
   Array<BuildUploadBuildUploadFilesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface BuildUploadBuildUploadFilesLinkagesResponse {
   data: BuildUploadBuildUploadFilesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBuildUploadBuildUploadFilesRequestFieldsBuildUploadFilesItem =
@@ -517,6 +518,11 @@ export interface ListBuildUploadBuildUploadFilesRequest {
   cursor?: string | undefined;
 }
 export type BuildUploadFilesResponseDataList = Array<BuildUploadFile>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface BuildUploadFilesResponse {
   data: BuildUploadFilesResponseDataList;
   links: PagedDocumentLinks;
@@ -587,7 +593,7 @@ export const listBuildUploadBuildUploadFileLinkages: API.PaginatedOperationMetho
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(256, __c8, 0) as any as S.Schema<ListBuildUploadBuildUploadFileLinkagesRequest>,
-    output: __S(257, __c8, 1) as any as S.Schema<BuildUploadBuildUploadFilesLinkagesResponse>,
+    output: __S(258, __c8, 2) as any as S.Schema<BuildUploadBuildUploadFilesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -615,8 +621,8 @@ export const listBuildUploadBuildUploadFiles: API.PaginatedOperationMethod<
   BuildUploadFile
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c10, 0) as any as S.Schema<ListBuildUploadBuildUploadFilesRequest>,
-    output: __S(322, __c10, 2) as any as S.Schema<BuildUploadFilesResponse>,
+    input: __S(288, __c9, 0) as any as S.Schema<ListBuildUploadBuildUploadFilesRequest>,
+    output: __S(291, __c9, 3) as any as S.Schema<BuildUploadFilesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1001,26 +1007,23 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(65, __c2, 1),
-          links: __S(288, __c9, 0),
+          links: __S(257, __c8, 1),
           meta: S.optional(S.NullOr(__S(97, __c3, 1))),
         }),
       ).annotate({ identifier: "BuildUploadBuildUploadFilesLinkagesResponse" });
   }
 }
 function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1040,8 +1043,16 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(321, __c10, 1),
-          links: __S(288, __c9, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(289, __c9, 1),
+          links: __S(290, __c9, 2),
           meta: S.optional(S.NullOr(__S(97, __c3, 1))),
         }),
       ).annotate({ identifier: "BuildUploadFilesResponse" });

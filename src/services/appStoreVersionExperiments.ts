@@ -783,6 +783,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppStoreVersionRelationshipsCustomerReviews;
 export interface AppRelationships {
   accessibilityDeclarations?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -833,6 +835,10 @@ export interface AppRelationships {
   searchKeywords?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
   webhooks?: AppStoreVersionRelationshipsCustomerReviews | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppStoreVersionRelationshipsCustomerReviews
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -1027,14 +1033,15 @@ export interface AppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentsL
 }
 export type AppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentsLinkagesResponseDataList =
   Array<AppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentsLinkagesResponse {
   data: AppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentsRequestFieldsAppStoreVersionExperimentTreatmentsItem =
@@ -1268,6 +1275,11 @@ export type AppStoreVersionExperimentTreatmentsResponseIncludedItem =
   | AppStoreVersionExperiment;
 export type AppStoreVersionExperimentTreatmentsResponseIncludedList =
   Array<AppStoreVersionExperimentTreatmentsResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppStoreVersionExperimentTreatmentsResponse {
   data: AppStoreVersionExperimentTreatmentsResponseDataList;
   included?: AppStoreVersionExperimentTreatmentsResponseIncludedList | null | undefined;
@@ -1361,9 +1373,9 @@ export const listAppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentLi
       0,
     ) as any as S.Schema<ListAppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentLinkagesRequest>,
     output: __S(
-      113,
+      114,
       __c7,
-      1,
+      2,
     ) as any as S.Schema<AppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1394,11 +1406,11 @@ export const listAppStoreVersionExperimentV2AppStoreVersionExperimentTreatments:
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      144,
-      __c9,
+      128,
+      __c8,
       0,
     ) as any as S.Schema<ListAppStoreVersionExperimentV2AppStoreVersionExperimentTreatmentsRequest>,
-    output: __S(154, __c9, 10) as any as S.Schema<AppStoreVersionExperimentTreatmentsResponse>,
+    output: __S(139, __c8, 11) as any as S.Schema<AppStoreVersionExperimentTreatmentsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1424,7 +1436,7 @@ export const updateAppStoreVersionExperimentV2: API.OperationMethod<
   UpdateAppStoreVersionExperimentV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(162, __c10, 2) as any as S.Schema<UpdateAppStoreVersionExperimentV2Request>,
+  input: __S(146, __c9, 2) as any as S.Schema<UpdateAppStoreVersionExperimentV2Request>,
   output: __S(63, __c3, 15) as any as S.Schema<AppStoreVersionExperimentV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1734,6 +1746,7 @@ function __c3(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(54, __c3, 6))),
           webhooks: S.optional(S.NullOr(__S(54, __c3, 6))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(34, __c2, 2))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(54, __c3, 6))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 11:
@@ -1833,8 +1846,17 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(19, __c1, 3),
-          links: __S(128, __c8, 0),
+          links: __S(113, __c7, 1),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({
@@ -1844,18 +1866,6 @@ function __c7(j: number): any {
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1908,8 +1918,8 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(146, __c9, 2))),
-          relationships: S.optional(S.NullOr(__S(147, __c9, 3))),
+          attributes: S.optional(S.NullOr(__S(130, __c8, 2))),
+          relationships: S.optional(S.NullOr(__S(131, __c8, 3))),
           links: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentTreatmentLocalization" });
@@ -1936,27 +1946,35 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(149, __c9, 5))),
-          relationships: S.optional(S.NullOr(__S(150, __c9, 6))),
+          attributes: S.optional(S.NullOr(__S(133, __c8, 5))),
+          relationships: S.optional(S.NullOr(__S(134, __c8, 6))),
           links: S.optional(S.NullOr(__S(35, __c2, 3))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperiment" });
     case 8:
-      return S.Union([__S(148, __c9, 4), __S(151, __c9, 7)]);
+      return S.Union([__S(132, __c8, 4), __S(135, __c8, 7)]);
     case 9:
-      return S.Array(__S(152, __c9, 8));
+      return S.Array(__S(136, __c8, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(145, __c9, 1),
-          included: S.optional(S.NullOr(__S(153, __c9, 9))),
-          links: __S(128, __c8, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(129, __c8, 1),
+          included: S.optional(S.NullOr(__S(137, __c8, 9))),
+          links: __S(138, __c8, 10),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentTreatmentsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1971,14 +1989,14 @@ function __c10(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(160, __c10, 0)),
+          attributes: S.optional(__S(144, __c9, 0)),
         }),
       ).annotate({ identifier: "UpdateAppStoreVersionExperimentV2RequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(161, __c10, 1),
+          data: __S(145, __c9, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/appStoreVersionExperiments/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateAppStoreVersionExperimentV2Request" });
   }

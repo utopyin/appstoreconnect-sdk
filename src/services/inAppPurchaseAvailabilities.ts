@@ -208,9 +208,15 @@ export interface InAppPurchaseAvailabilityAvailableTerritoriesLinkagesResponseDa
 }
 export type InAppPurchaseAvailabilityAvailableTerritoriesLinkagesResponseDataList =
   Array<InAppPurchaseAvailabilityAvailableTerritoriesLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface InAppPurchaseAvailabilityAvailableTerritoriesLinkagesResponse {
   data: InAppPurchaseAvailabilityAvailableTerritoriesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type CreateInAppPurchaseAvailabilityError = AppStoreConnectOpError;
@@ -264,7 +270,7 @@ export const listInAppPurchaseAvailabilityAvailableTerritories: API.PaginatedOpe
       __c7,
       0,
     ) as any as S.Schema<ListInAppPurchaseAvailabilityAvailableTerritoriesRequest>,
-    output: __S(57, __c7, 1) as any as S.Schema<TerritoriesResponse>,
+    output: __S(58, __c7, 2) as any as S.Schema<TerritoriesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -293,14 +299,14 @@ export const listInAppPurchaseAvailabilityAvailableTerritoryLinkages: API.Pagina
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      72,
-      __c9,
+      64,
+      __c8,
       0,
     ) as any as S.Schema<ListInAppPurchaseAvailabilityAvailableTerritoryLinkagesRequest>,
     output: __S(
-      73,
-      __c9,
-      1,
+      66,
+      __c8,
+      2,
     ) as any as S.Schema<InAppPurchaseAvailabilityAvailableTerritoriesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -524,26 +530,22 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(19, __c2, 3),
-          links: __S(64, __c8, 0),
+          links: __S(57, __c7, 1),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "TerritoriesResponse" });
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -562,8 +564,17 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(33, __c4, 1),
-          links: __S(64, __c8, 0),
+          links: __S(65, __c8, 1),
           meta: S.optional(S.NullOr(__S(25, __c3, 1))),
         }),
       ).annotate({ identifier: "InAppPurchaseAvailabilityAvailableTerritoriesLinkagesResponse" });

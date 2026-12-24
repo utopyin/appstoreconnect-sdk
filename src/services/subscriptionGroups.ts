@@ -579,14 +579,15 @@ export interface SubscriptionGroupSubscriptionGroupLocalizationsLinkagesResponse
 }
 export type SubscriptionGroupSubscriptionGroupLocalizationsLinkagesResponseDataList =
   Array<SubscriptionGroupSubscriptionGroupLocalizationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface SubscriptionGroupSubscriptionGroupLocalizationsLinkagesResponse {
   data: SubscriptionGroupSubscriptionGroupLocalizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionGroupSubscriptionGroupLocalizationsRequestFieldsSubscriptionGroupLocalizationsItem =
@@ -635,6 +636,11 @@ export interface ListSubscriptionGroupSubscriptionGroupLocalizationsRequest {
 }
 export type SubscriptionGroupLocalizationsResponseDataList = Array<SubscriptionGroupLocalization>;
 export type SubscriptionGroupLocalizationsResponseIncludedList = Array<SubscriptionGroup>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface SubscriptionGroupLocalizationsResponse {
   data: SubscriptionGroupLocalizationsResponseDataList;
   included?: SubscriptionGroupLocalizationsResponseIncludedList | null | undefined;
@@ -658,7 +664,7 @@ export type SubscriptionGroupSubscriptionsLinkagesResponseDataList =
   Array<SubscriptionGroupSubscriptionsLinkagesResponseDataItem>;
 export interface SubscriptionGroupSubscriptionsLinkagesResponse {
   data: SubscriptionGroupSubscriptionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionGroupSubscriptionsRequestFilterProductIdList = Array<string>;
@@ -1728,7 +1734,7 @@ export type SubscriptionGroupVersionsLinkagesResponseDataList =
   Array<SubscriptionGroupVersionsLinkagesResponseDataItem>;
 export interface SubscriptionGroupVersionsLinkagesResponse {
   data: SubscriptionGroupVersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionGroupVersionsRequestFilterStateItem =
@@ -1918,9 +1924,9 @@ export const listSubscriptionGroupSubscriptionGroupLocalizationLinkages: API.Pag
       0,
     ) as any as S.Schema<ListSubscriptionGroupSubscriptionGroupLocalizationLinkagesRequest>,
     output: __S(
-      384,
-      __c12,
-      0,
+      353,
+      __c11,
+      1,
     ) as any as S.Schema<SubscriptionGroupSubscriptionGroupLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1950,11 +1956,11 @@ export const listSubscriptionGroupSubscriptionGroupLocalizations: API.PaginatedO
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      416,
-      __c13,
+      384,
+      __c12,
       0,
     ) as any as S.Schema<ListSubscriptionGroupSubscriptionGroupLocalizationsRequest>,
-    output: __S(419, __c13, 3) as any as S.Schema<SubscriptionGroupLocalizationsResponse>,
+    output: __S(387, __c12, 3) as any as S.Schema<SubscriptionGroupLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1983,7 +1989,7 @@ export const listSubscriptionGroupSubscriptionLinkages: API.PaginatedOperationMe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(448, __c14, 0) as any as S.Schema<ListSubscriptionGroupSubscriptionLinkagesRequest>,
-    output: __S(384, __c12, 0) as any as S.Schema<SubscriptionGroupSubscriptionsLinkagesResponse>,
+    output: __S(353, __c11, 1) as any as S.Schema<SubscriptionGroupSubscriptionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2041,7 +2047,7 @@ export const listSubscriptionGroupVersionLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(544, __c17, 0) as any as S.Schema<ListSubscriptionGroupVersionLinkagesRequest>,
-    output: __S(384, __c12, 0) as any as S.Schema<SubscriptionGroupVersionsLinkagesResponse>,
+    output: __S(353, __c11, 1) as any as S.Schema<SubscriptionGroupVersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2439,13 +2445,10 @@ function __c11(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(35, __c1, 3),
@@ -2455,7 +2458,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "SubscriptionGroupSubscriptionGroupLocalizationsLinkagesResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2485,12 +2488,24 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(417, __c13, 1),
-          included: S.optional(S.NullOr(__S(418, __c13, 2))),
-          links: __S(352, __c11, 0),
+          data: __S(385, __c12, 1),
+          included: S.optional(S.NullOr(__S(386, __c12, 2))),
+          links: __S(416, __c13, 0),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "SubscriptionGroupLocalizationsResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c14(j: number): any {
@@ -3040,7 +3055,7 @@ function __c16(j: number): any {
         S.Struct({
           data: __S(482, __c15, 2),
           included: S.optional(S.NullOr(__S(532, __c16, 20))),
-          links: __S(352, __c11, 0),
+          links: __S(416, __c13, 0),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "SubscriptionsResponse" });
@@ -3121,7 +3136,7 @@ function __c18(j: number): any {
         S.Struct({
           data: __S(577, __c18, 1),
           included: S.optional(S.NullOr(__S(582, __c18, 6))),
-          links: __S(352, __c11, 0),
+          links: __S(416, __c13, 0),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "SubscriptionGroupVersionsResponse" });

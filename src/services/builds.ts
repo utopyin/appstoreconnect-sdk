@@ -1165,6 +1165,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  BuildRelationshipsPerfPowerMetrics;
 export interface AppRelationships {
   accessibilityDeclarations?: BuildRelationshipsPerfPowerMetrics | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -1212,6 +1214,7 @@ export interface AppRelationships {
   searchKeywords?: BuildRelationshipsPerfPowerMetrics | null | undefined;
   webhooks?: BuildRelationshipsPerfPowerMetrics | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?: BuildRelationshipsPerfPowerMetrics | null | undefined;
 }
 export interface App {
   type: AppType;
@@ -1812,9 +1815,13 @@ export interface GetBuildAppEncryptionDeclarationLinkageResponseData {
   type: GetBuildAppEncryptionDeclarationLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetBuildAppEncryptionDeclarationLinkageResponse {
   data: GetBuildAppEncryptionDeclarationLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface GetBuildAppLinkageRequest {
   /** the id of the requested resource */
@@ -1827,7 +1834,7 @@ export interface GetBuildAppLinkageResponseData {
 }
 export interface GetBuildAppLinkageResponse {
   data: GetBuildAppLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetBuildAppStoreVersionRequestFieldsAppStoreVersionsItem =
   | "platform"
@@ -2554,7 +2561,7 @@ export interface GetBuildAppStoreVersionLinkageResponseData {
 }
 export interface GetBuildAppStoreVersionLinkageResponse {
   data: GetBuildAppStoreVersionLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetBuildBetaAppReviewSubmissionRequestFieldsBetaAppReviewSubmissionsItem =
   | "betaReviewState"
@@ -2586,7 +2593,7 @@ export interface GetBuildBetaAppReviewSubmissionLinkageResponseData {
 }
 export interface GetBuildBetaAppReviewSubmissionLinkageResponse {
   data: GetBuildBetaAppReviewSubmissionLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface GetBuildBetaBuildUsagesMetricsRequest {
   /** the id of the requested resource */
@@ -2694,7 +2701,7 @@ export interface GetBuildBuildBetaDetailLinkageResponseData {
 }
 export interface GetBuildBuildBetaDetailLinkageResponse {
   data: GetBuildBuildBetaDetailLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetBuildPreReleaseVersionRequestFieldsPreReleaseVersionsItem =
   | "version"
@@ -2727,7 +2734,7 @@ export interface GetBuildPreReleaseVersionLinkageResponseData {
 }
 export interface GetBuildPreReleaseVersionLinkageResponse {
   data: GetBuildPreReleaseVersionLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListBuildBetaBuildLocalizationLinkagesRequest {
   /** the id of the requested resource */
@@ -2744,9 +2751,15 @@ export interface BuildBetaBuildLocalizationsLinkagesResponseDataItem {
 }
 export type BuildBetaBuildLocalizationsLinkagesResponseDataList =
   Array<BuildBetaBuildLocalizationsLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface BuildBetaBuildLocalizationsLinkagesResponse {
   data: BuildBetaBuildLocalizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBuildBetaBuildLocalizationsRequestFieldsBetaBuildLocalizationsItem =
@@ -2791,7 +2804,7 @@ export type BuildDiagnosticSignaturesLinkagesResponseDataList =
   Array<BuildDiagnosticSignaturesLinkagesResponseDataItem>;
 export interface BuildDiagnosticSignaturesLinkagesResponse {
   data: BuildDiagnosticSignaturesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBuildDiagnosticSignaturesRequestFilterDiagnosticTypeItem =
@@ -2879,7 +2892,7 @@ export interface BuildIconsLinkagesResponseDataItem {
 export type BuildIconsLinkagesResponseDataList = Array<BuildIconsLinkagesResponseDataItem>;
 export interface BuildIconsLinkagesResponse {
   data: BuildIconsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBuildIconsRequestFieldsBuildIconsItem =
@@ -2923,7 +2936,7 @@ export type BuildIndividualTestersLinkagesResponseDataList =
   Array<BuildIndividualTestersLinkagesResponseDataItem>;
 export interface BuildIndividualTestersLinkagesResponse {
   data: BuildIndividualTestersLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBuildIndividualTestersRequestFieldsBetaTestersItem =
@@ -3683,7 +3696,7 @@ export const getBuildAppEncryptionDeclarationLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1760, __c55, 0) as any as S.Schema<GetBuildAppEncryptionDeclarationLinkageRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<GetBuildAppEncryptionDeclarationLinkageResponse>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetBuildAppEncryptionDeclarationLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3701,7 +3714,7 @@ export const getBuildAppLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1824, __c57, 0) as any as S.Schema<GetBuildAppLinkageRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<GetBuildAppLinkageResponse>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetBuildAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3737,7 +3750,7 @@ export const getBuildAppStoreVersionLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<GetBuildAppStoreVersionLinkageRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<GetBuildAppStoreVersionLinkageResponse>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetBuildAppStoreVersionLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3773,7 +3786,7 @@ export const getBuildBetaAppReviewSubmissionLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<GetBuildBetaAppReviewSubmissionLinkageRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<GetBuildBetaAppReviewSubmissionLinkageResponse>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetBuildBetaAppReviewSubmissionLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3838,7 +3851,7 @@ export const getBuildBuildBetaDetailLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetBuildBuildBetaDetailLinkageRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<GetBuildBuildBetaDetailLinkageResponse>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetBuildBuildBetaDetailLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3874,7 +3887,7 @@ export const getBuildPreReleaseVersionLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<GetBuildPreReleaseVersionLinkageRequest>,
-  output: __S(1792, __c56, 0) as any as S.Schema<GetBuildPreReleaseVersionLinkageResponse>,
+  output: __S(1793, __c56, 1) as any as S.Schema<GetBuildPreReleaseVersionLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -3894,7 +3907,7 @@ export const listBuildBetaBuildLocalizationLinkages: API.PaginatedOperationMetho
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(416, __c13, 0) as any as S.Schema<ListBuildBetaBuildLocalizationLinkagesRequest>,
-    output: __S(448, __c14, 0) as any as S.Schema<BuildBetaBuildLocalizationsLinkagesResponse>,
+    output: __S(449, __c14, 1) as any as S.Schema<BuildBetaBuildLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -3952,7 +3965,7 @@ export const listBuildDiagnosticSignatureLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(512, __c16, 0) as any as S.Schema<ListBuildDiagnosticSignatureLinkagesRequest>,
-    output: __S(448, __c14, 0) as any as S.Schema<BuildDiagnosticSignaturesLinkagesResponse>,
+    output: __S(449, __c14, 1) as any as S.Schema<BuildDiagnosticSignaturesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4010,7 +4023,7 @@ export const listBuildIconLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1376, __c43, 0) as any as S.Schema<ListBuildIconLinkagesRequest>,
-    output: __S(448, __c14, 0) as any as S.Schema<BuildIconsLinkagesResponse>,
+    output: __S(449, __c14, 1) as any as S.Schema<BuildIconsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4068,7 +4081,7 @@ export const listBuildIndividualTesterLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(1440, __c45, 0) as any as S.Schema<ListBuildIndividualTesterLinkagesRequest>,
-    output: __S(448, __c14, 0) as any as S.Schema<BuildIndividualTestersLinkagesResponse>,
+    output: __S(449, __c14, 1) as any as S.Schema<BuildIndividualTestersLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -4349,7 +4362,7 @@ function __c6(j: number): any {
         S.Struct({
           data: __S(197, __c6, 5),
           links: __S(224, __c7, 0),
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
         }),
       ).annotate({ identifier: "BetaBuildUsagesV1MetricResponse" });
   }
@@ -4373,10 +4386,10 @@ function __c8(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[buildBetaDetails]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
-          include: S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/builds/{id}/buildBetaDetail", code: 200 })),
       ).annotate({ identifier: "GetBuildBuildBetaDetailRequest" });
     case 1:
@@ -4384,7 +4397,7 @@ function __c8(j: number): any {
         S.Struct({
           data: S.NullOr(__S(609, __c19, 1)),
           included: S.optional(S.NullOr(__S(288, __c9, 0))),
-          links: __S(864, __c27, 0),
+          links: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "GetBuildBuildBetaDetailResponse" });
   }
@@ -4418,7 +4431,7 @@ function __c11(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[preReleaseVersions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(T.Http({ method: "GET", uri: "/v1/builds/{id}/preReleaseVersion", code: 200 })),
       ).annotate({ identifier: "GetBuildPreReleaseVersionRequest" });
@@ -4426,7 +4439,7 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(642, __c20, 2)),
-          links: __S(864, __c27, 0),
+          links: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "GetBuildPreReleaseVersionResponse" });
   }
@@ -4470,9 +4483,18 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(64, __c2, 0),
-          links: __S(224, __c7, 0),
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          links: __S(448, __c14, 0),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
         }),
       ).annotate({ identifier: "BuildBetaBuildLocalizationsLinkagesResponse" });
   }
@@ -4484,7 +4506,7 @@ function __c15(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaBuildLocalizations]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -4499,7 +4521,7 @@ function __c15(j: number): any {
         S.Struct({
           data: __S(481, __c15, 1),
           links: __S(224, __c7, 0),
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
         }),
       ).annotate({ identifier: "BetaBuildLocalizationsWithoutIncludesResponse" });
   }
@@ -4529,10 +4551,10 @@ function __c17(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "filter[diagnosticType]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[diagnosticSignatures]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -4577,7 +4599,7 @@ function __c17(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(548, __c17, 4))),
           relationships: S.optional(S.NullOr(__S(549, __c17, 5))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "DiagnosticSignature" });
     case 7:
@@ -4587,7 +4609,7 @@ function __c17(j: number): any {
         S.Struct({
           data: __S(551, __c17, 7),
           links: __S(224, __c7, 0),
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
         }),
       ).annotate({ identifier: "DiagnosticSignaturesResponse" });
   }
@@ -4598,36 +4620,36 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[builds]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[preReleaseVersions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[betaTesters]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[betaGroups]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaTesters]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaGroups]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[betaBuildLocalizations]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appEncryptionDeclarations]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[betaAppReviewSubmissions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[buildBetaDetails]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[buildIcons]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[buildIcons]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[buildBundles]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[buildUploads]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[betaBuildLocalizations]": S.optional(S.Number.pipe(T.Query())),
           "limit[betaGroups]": S.optional(S.Number.pipe(T.Query())),
           "limit[buildBundles]": S.optional(S.Number.pipe(T.Query())),
@@ -4654,7 +4676,7 @@ function __c19(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(608, __c19, 0))),
           relationships: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "BuildBetaDetail" });
   }
@@ -4671,8 +4693,8 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          builds: S.optional(S.NullOr(__S(928, __c29, 0))),
-          app: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          builds: S.optional(S.NullOr(__S(896, __c28, 0))),
+          app: S.optional(S.NullOr(__S(1024, __c32, 0))),
         }),
       ).annotate({ identifier: "PrereleaseVersionRelationships" });
     case 2:
@@ -4682,7 +4704,7 @@ function __c20(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(640, __c20, 0))),
           relationships: S.optional(S.NullOr(__S(641, __c20, 1))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "PrereleaseVersion" });
   }
@@ -4703,7 +4725,7 @@ function __c21(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(672, __c21, 0))),
           relationships: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "BetaBuildLocalization" });
   }
@@ -4725,7 +4747,7 @@ function __c22(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(704, __c22, 0))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "BuildIcon" });
   }
@@ -4757,9 +4779,9 @@ function __c23(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          apps: S.optional(S.NullOr(__S(928, __c29, 0))),
-          betaGroups: S.optional(S.NullOr(__S(928, __c29, 0))),
-          builds: S.optional(S.NullOr(__S(928, __c29, 0))),
+          apps: S.optional(S.NullOr(__S(896, __c28, 0))),
+          betaGroups: S.optional(S.NullOr(__S(896, __c28, 0))),
+          builds: S.optional(S.NullOr(__S(896, __c28, 0))),
         }),
       ).annotate({ identifier: "BetaTesterRelationships" });
     case 4:
@@ -4769,7 +4791,7 @@ function __c23(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(738, __c23, 2))),
           relationships: S.optional(S.NullOr(__S(739, __c23, 3))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "BetaTester" });
   }
@@ -4802,10 +4824,10 @@ function __c25(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          builds: S.optional(S.NullOr(__S(928, __c29, 0))),
-          betaTesters: S.optional(S.NullOr(__S(928, __c29, 0))),
-          betaRecruitmentCriteria: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          app: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          builds: S.optional(S.NullOr(__S(896, __c28, 0))),
+          betaTesters: S.optional(S.NullOr(__S(896, __c28, 0))),
+          betaRecruitmentCriteria: S.optional(S.NullOr(__S(1024, __c32, 0))),
           betaRecruitmentCriterionCompatibleBuildCheck: S.optional(S.NullOr(__S(1088, __c34, 0))),
         }),
       ).annotate({ identifier: "BetaGroupRelationships" });
@@ -4816,7 +4838,7 @@ function __c25(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(800, __c25, 0))),
           relationships: S.optional(S.NullOr(__S(801, __c25, 1))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "BetaGroup" });
     case 3:
@@ -4851,10 +4873,10 @@ function __c25(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          appClipDomainCacheStatus: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appClipDomainDebugStatus: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          betaAppClipInvocations: S.optional(S.NullOr(__S(928, __c29, 0))),
-          buildBundleFileSizes: S.optional(S.NullOr(__S(928, __c29, 0))),
+          appClipDomainCacheStatus: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appClipDomainDebugStatus: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          betaAppClipInvocations: S.optional(S.NullOr(__S(896, __c28, 0))),
+          buildBundleFileSizes: S.optional(S.NullOr(__S(896, __c28, 0))),
         }),
       ).annotate({ identifier: "BuildBundleRelationships" });
     case 7:
@@ -4864,7 +4886,7 @@ function __c25(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(805, __c25, 5))),
           relationships: S.optional(S.NullOr(__S(806, __c25, 6))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "BuildBundle" });
     case 8:
@@ -4904,7 +4926,7 @@ function __c25(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(809, __c25, 9))),
           relationships: S.optional(S.NullOr(__S(810, __c25, 10))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "BuildUpload" });
     case 12:
@@ -4933,22 +4955,12 @@ function __c26(j: number): any {
         S.Struct({
           data: __S(1251, __c39, 3),
           included: S.optional(S.NullOr(__S(813, __c25, 13))),
-          links: __S(864, __c27, 0),
+          links: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "BuildResponse" });
   }
 }
 function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
-  }
-}
-function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4961,30 +4973,30 @@ function __c28(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(896, __c28, 0),
+          paging: __S(864, __c27, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(1024, __c32, 0))),
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
           data: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BuildRelationshipsIndividualTesters" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4994,7 +5006,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "ResourceLinks" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5005,15 +5017,25 @@ function __c32(j: number): any {
       ).annotate({ identifier: "RelationshipLinks" });
   }
 }
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+        }),
+      ).annotate({ identifier: "BuildRelationshipsPreReleaseVersion" });
+  }
+}
 function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(1024, __c32, 0))),
-          data: S.optional(S.NullOr(__S(32, __c1, 0))),
+          self: S.String,
         }),
-      ).annotate({ identifier: "BuildRelationshipsPreReleaseVersion" });
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c34(j: number): any {
@@ -5021,7 +5043,7 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          links: S.optional(S.NullOr(__S(992, __c31, 0))),
         }),
       ).annotate({ identifier: "BuildRelationshipsPerfPowerMetrics" });
   }
@@ -5060,40 +5082,40 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accessibilityDeclarations: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          appEncryptionDeclarations: S.optional(S.NullOr(__S(928, __c29, 0))),
+          appEncryptionDeclarations: S.optional(S.NullOr(__S(896, __c28, 0))),
           appStoreIcon: S.optional(S.NullOr(__S(1120, __c35, 0))),
-          ciProduct: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          ciProduct: S.optional(S.NullOr(__S(1024, __c32, 0))),
           betaTesters: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          betaGroups: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appStoreVersions: S.optional(S.NullOr(__S(928, __c29, 0))),
+          betaGroups: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appStoreVersions: S.optional(S.NullOr(__S(896, __c28, 0))),
           appTags: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          preReleaseVersions: S.optional(S.NullOr(__S(928, __c29, 0))),
-          betaAppLocalizations: S.optional(S.NullOr(__S(928, __c29, 0))),
-          builds: S.optional(S.NullOr(__S(928, __c29, 0))),
-          betaLicenseAgreement: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          betaAppReviewDetail: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appInfos: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appClips: S.optional(S.NullOr(__S(928, __c29, 0))),
+          preReleaseVersions: S.optional(S.NullOr(__S(896, __c28, 0))),
+          betaAppLocalizations: S.optional(S.NullOr(__S(896, __c28, 0))),
+          builds: S.optional(S.NullOr(__S(896, __c28, 0))),
+          betaLicenseAgreement: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          betaAppReviewDetail: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appInfos: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appClips: S.optional(S.NullOr(__S(896, __c28, 0))),
           appPricePoints: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          endUserLicenseAgreement: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          endUserLicenseAgreement: S.optional(S.NullOr(__S(1024, __c32, 0))),
           appPriceSchedule: S.optional(S.NullOr(__S(1088, __c34, 0))),
           appAvailabilityV2: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          inAppPurchases: S.optional(S.NullOr(__S(928, __c29, 0))),
-          subscriptionGroups: S.optional(S.NullOr(__S(928, __c29, 0))),
-          retentionMessages: S.optional(S.NullOr(__S(928, __c29, 0))),
-          gameCenterEnabledVersions: S.optional(S.NullOr(__S(928, __c29, 0))),
+          inAppPurchases: S.optional(S.NullOr(__S(896, __c28, 0))),
+          subscriptionGroups: S.optional(S.NullOr(__S(896, __c28, 0))),
+          retentionMessages: S.optional(S.NullOr(__S(896, __c28, 0))),
+          gameCenterEnabledVersions: S.optional(S.NullOr(__S(896, __c28, 0))),
           performanceOverviews: S.optional(S.NullOr(__S(1088, __c34, 0))),
           perfPowerMetrics: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          appCustomProductPages: S.optional(S.NullOr(__S(928, __c29, 0))),
-          inAppPurchasesV2: S.optional(S.NullOr(__S(928, __c29, 0))),
-          promotedPurchases: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appEvents: S.optional(S.NullOr(__S(928, __c29, 0))),
-          reviewSubmissions: S.optional(S.NullOr(__S(928, __c29, 0))),
-          subscriptionGracePeriod: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          appCustomProductPages: S.optional(S.NullOr(__S(896, __c28, 0))),
+          inAppPurchasesV2: S.optional(S.NullOr(__S(896, __c28, 0))),
+          promotedPurchases: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appEvents: S.optional(S.NullOr(__S(896, __c28, 0))),
+          reviewSubmissions: S.optional(S.NullOr(__S(896, __c28, 0))),
+          subscriptionGracePeriod: S.optional(S.NullOr(__S(1024, __c32, 0))),
           customerReviews: S.optional(S.NullOr(__S(1088, __c34, 0))),
           customerReviewSummarizations: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          gameCenterDetail: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(928, __c29, 0))),
+          gameCenterDetail: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(896, __c28, 0))),
           alternativeDistributionKey: S.optional(S.NullOr(__S(1088, __c34, 0))),
           analyticsReportRequests: S.optional(S.NullOr(__S(1088, __c34, 0))),
           marketplaceSearchDetail: S.optional(S.NullOr(__S(1088, __c34, 0))),
@@ -5104,7 +5126,8 @@ function __c36(j: number): any {
           betaFeedbackCrashSubmissions: S.optional(S.NullOr(__S(1088, __c34, 0))),
           searchKeywords: S.optional(S.NullOr(__S(1088, __c34, 0))),
           webhooks: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(928, __c29, 0))),
+          androidToIosAppMappingDetails: S.optional(S.NullOr(__S(896, __c28, 0))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(1088, __c34, 0))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 2:
@@ -5114,7 +5137,7 @@ function __c36(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1152, __c36, 0))),
           relationships: S.optional(S.NullOr(__S(1153, __c36, 1))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "App" });
   }
@@ -5143,9 +5166,9 @@ function __c37(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          app: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          builds: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appEncryptionDeclarationDocument: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          app: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          builds: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appEncryptionDeclarationDocument: S.optional(S.NullOr(__S(1024, __c32, 0))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclarationRelationships" });
     case 2:
@@ -5155,7 +5178,7 @@ function __c37(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1184, __c37, 0))),
           relationships: S.optional(S.NullOr(__S(1185, __c37, 1))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppEncryptionDeclaration" });
   }
@@ -5194,23 +5217,23 @@ function __c39(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
           data: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "BuildRelationshipsBuildBundles" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          preReleaseVersion: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          individualTesters: S.optional(S.NullOr(__S(928, __c29, 0))),
-          betaGroups: S.optional(S.NullOr(__S(928, __c29, 0))),
-          betaBuildLocalizations: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appEncryptionDeclaration: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          betaAppReviewSubmission: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          app: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          buildBetaDetail: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appStoreVersion: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          icons: S.optional(S.NullOr(__S(928, __c29, 0))),
+          preReleaseVersion: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          individualTesters: S.optional(S.NullOr(__S(896, __c28, 0))),
+          betaGroups: S.optional(S.NullOr(__S(896, __c28, 0))),
+          betaBuildLocalizations: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appEncryptionDeclaration: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          betaAppReviewSubmission: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          app: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          buildBetaDetail: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appStoreVersion: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          icons: S.optional(S.NullOr(__S(896, __c28, 0))),
           buildBundles: S.optional(S.NullOr(__S(1249, __c39, 1))),
           buildUpload: S.optional(S.NullOr(__S(1120, __c35, 0))),
           perfPowerMetrics: S.optional(S.NullOr(__S(1088, __c34, 0))),
@@ -5224,7 +5247,7 @@ function __c39(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1248, __c39, 0))),
           relationships: S.optional(S.NullOr(__S(1250, __c39, 2))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "Build" });
   }
@@ -5251,18 +5274,18 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           app: S.optional(S.NullOr(__S(1120, __c35, 0))),
-          appStoreVersionLocalizations: S.optional(S.NullOr(__S(928, __c29, 0))),
-          build: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appStoreVersionPhasedRelease: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          gameCenterAppVersion: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          routingAppCoverage: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appStoreReviewDetail: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appStoreVersionSubmission: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appClipDefaultExperience: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appStoreVersionExperiments: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(928, __c29, 0))),
+          appStoreVersionLocalizations: S.optional(S.NullOr(__S(896, __c28, 0))),
+          build: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appStoreVersionPhasedRelease: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          gameCenterAppVersion: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          routingAppCoverage: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appStoreReviewDetail: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appStoreVersionSubmission: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appClipDefaultExperience: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appStoreVersionExperiments: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appStoreVersionExperimentsV2: S.optional(S.NullOr(__S(896, __c28, 0))),
           customerReviews: S.optional(S.NullOr(__S(1088, __c34, 0))),
-          alternativeDistributionPackage: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          alternativeDistributionPackage: S.optional(S.NullOr(__S(1024, __c32, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionRelationships" });
     case 2:
@@ -5272,7 +5295,7 @@ function __c40(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1280, __c40, 0))),
           relationships: S.optional(S.NullOr(__S(1281, __c40, 1))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersion" });
     case 3:
@@ -5291,7 +5314,7 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          build: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          build: S.optional(S.NullOr(__S(1024, __c32, 0))),
         }),
       ).annotate({ identifier: "BetaAppReviewSubmissionRelationships" });
   }
@@ -5312,7 +5335,7 @@ function __c42(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1344, __c42, 0))),
           relationships: S.optional(S.NullOr(__S(1312, __c41, 0))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "BetaAppReviewSubmission" });
   }
@@ -5335,7 +5358,7 @@ function __c44(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[buildIcons]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[buildIcons]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/builds/{id}/icons", code: 200 })),
@@ -5347,7 +5370,7 @@ function __c44(j: number): any {
         S.Struct({
           data: __S(1409, __c44, 1),
           links: __S(224, __c7, 0),
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
         }),
       ).annotate({ identifier: "BuildIconsWithoutIncludesResponse" });
   }
@@ -5376,7 +5399,7 @@ function __c46(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[betaTesters]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaTesters]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/builds/{id}/individualTesters", code: 200 })),
@@ -5388,7 +5411,7 @@ function __c46(j: number): any {
         S.Struct({
           data: __S(1473, __c46, 1),
           links: __S(224, __c7, 0),
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
         }),
       ).annotate({ identifier: "BetaTestersWithoutIncludesResponse" });
   }
@@ -5399,8 +5422,8 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[platform]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
-          "filter[metricType]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[platform]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[metricType]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[deviceType]": S.optional(__S(768, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
@@ -5573,10 +5596,10 @@ function __c48(j: number): any {
           "filter[version]": S.optional(__S(768, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[expired]": S.optional(__S(768, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
           "filter[processingState]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[betaAppReviewSubmission.betaReviewState]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[usesNonExemptEncryption]": S.optional(
             __S(768, __c24, 0).pipe(T.Query(), T.CommaDelimited()),
@@ -5585,10 +5608,10 @@ function __c48(j: number): any {
             __S(768, __c24, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[preReleaseVersion.platform]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[buildAudienceType]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "filter[preReleaseVersion]": S.optional(
             __S(768, __c24, 0).pipe(T.Query(), T.CommaDelimited()),
@@ -5600,38 +5623,38 @@ function __c48(j: number): any {
           ),
           "filter[id]": S.optional(__S(768, __c24, 0).pipe(T.Query(), T.CommaDelimited())),
           "exists[usesNonExemptEncryption]": S.optional(S.Boolean.pipe(T.Query())),
-          sort: S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[builds]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          sort: S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[preReleaseVersions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[betaTesters]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
-          "fields[betaGroups]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaTesters]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[betaGroups]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[betaBuildLocalizations]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appEncryptionDeclarations]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[betaAppReviewSubmissions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[buildBetaDetails]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[buildIcons]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[buildIcons]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[buildBundles]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[buildUploads]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[betaBuildLocalizations]": S.optional(S.Number.pipe(T.Query())),
           "limit[betaGroups]": S.optional(S.Number.pipe(T.Query())),
           "limit[buildBundles]": S.optional(S.Number.pipe(T.Query())),
@@ -5646,7 +5669,7 @@ function __c48(j: number): any {
           data: __S(288, __c9, 0),
           included: S.optional(S.NullOr(__S(813, __c25, 13))),
           links: __S(224, __c7, 0),
-          meta: S.optional(S.NullOr(__S(897, __c28, 1))),
+          meta: S.optional(S.NullOr(__S(865, __c27, 1))),
         }),
       ).annotate({ identifier: "BuildsResponse" });
   }
@@ -5743,14 +5766,14 @@ function __c53(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "fields[apps]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/builds/{id}/app", code: 200 })),
       ).annotate({ identifier: "GetBuildAppRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(1154, __c36, 2)),
-          links: __S(864, __c27, 0),
+          links: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "GetBuildAppResponse" });
   }
@@ -5762,7 +5785,7 @@ function __c54(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appEncryptionDeclarations]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/builds/{id}/appEncryptionDeclaration", code: 200 }),
@@ -5772,7 +5795,7 @@ function __c54(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(1186, __c37, 2)),
-          links: __S(864, __c27, 0),
+          links: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "GetBuildAppEncryptionDeclarationResponse" });
   }
@@ -5798,8 +5821,15 @@ function __c56(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(32, __c1, 0)),
-          links: __S(864, __c27, 0),
+          links: __S(1792, __c56, 0),
         }),
       ).annotate({ identifier: "GetBuildAppEncryptionDeclarationLinkageResponse" });
   }
@@ -5821,38 +5851,38 @@ function __c58(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appStoreVersions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[apps]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[apps]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionLocalizations]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[builds]": S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[builds]": S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appStoreVersionPhasedReleases]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAppVersions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[routingAppCoverages]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreReviewDetails]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionSubmissions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appClipDefaultExperiences]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[appStoreVersionExperiments]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[alternativeDistributionPackages]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[appStoreVersionLocalizations]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperiments]": S.optional(S.Number.pipe(T.Query())),
           "limit[appStoreVersionExperimentsV2]": S.optional(S.Number.pipe(T.Query())),
@@ -5881,7 +5911,7 @@ function __c58(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          versions: S.optional(S.NullOr(__S(928, __c29, 0))),
+          versions: S.optional(S.NullOr(__S(896, __c28, 0))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageRelationships" });
     case 5:
@@ -5891,7 +5921,7 @@ function __c58(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1859, __c58, 3))),
           relationships: S.optional(S.NullOr(__S(1860, __c58, 4))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackage" });
     case 6:
@@ -5904,9 +5934,9 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appClip: S.optional(S.NullOr(__S(1120, __c35, 0))),
-          releaseWithAppStoreVersion: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          appClipDefaultExperienceLocalizations: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appClipAppStoreReviewDetail: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          releaseWithAppStoreVersion: S.optional(S.NullOr(__S(1024, __c32, 0))),
+          appClipDefaultExperienceLocalizations: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appClipAppStoreReviewDetail: S.optional(S.NullOr(__S(1024, __c32, 0))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceRelationships" });
     case 8:
@@ -5916,7 +5946,7 @@ function __c58(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1862, __c58, 6))),
           relationships: S.optional(S.NullOr(__S(1863, __c58, 7))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperience" });
     case 9:
@@ -5936,7 +5966,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appStoreVersion: S.optional(S.NullOr(__S(1120, __c35, 0))),
-          appStoreReviewAttachments: S.optional(S.NullOr(__S(928, __c29, 0))),
+          appStoreReviewAttachments: S.optional(S.NullOr(__S(896, __c28, 0))),
         }),
       ).annotate({ identifier: "AppStoreReviewDetailRelationships" });
     case 11:
@@ -5946,7 +5976,7 @@ function __c58(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1865, __c58, 9))),
           relationships: S.optional(S.NullOr(__S(1866, __c58, 10))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppStoreReviewDetail" });
     case 12:
@@ -5964,7 +5994,7 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appStoreVersion: S.optional(S.NullOr(__S(1120, __c35, 0))),
-          appStoreVersionExperimentTreatments: S.optional(S.NullOr(__S(928, __c29, 0))),
+          appStoreVersionExperimentTreatments: S.optional(S.NullOr(__S(896, __c28, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperimentRelationships" });
     case 14:
@@ -5974,7 +6004,7 @@ function __c58(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1868, __c58, 12))),
           relationships: S.optional(S.NullOr(__S(1869, __c58, 13))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionExperiment" });
     case 15:
@@ -5993,10 +6023,10 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           appStoreVersion: S.optional(S.NullOr(__S(1120, __c35, 0))),
-          appScreenshotSets: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appPreviewSets: S.optional(S.NullOr(__S(928, __c29, 0))),
-          searchKeywords: S.optional(S.NullOr(__S(928, __c29, 0))),
-          placements: S.optional(S.NullOr(__S(928, __c29, 0))),
+          appScreenshotSets: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appPreviewSets: S.optional(S.NullOr(__S(896, __c28, 0))),
+          searchKeywords: S.optional(S.NullOr(__S(896, __c28, 0))),
+          placements: S.optional(S.NullOr(__S(896, __c28, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionLocalizationRelationships" });
     case 17:
@@ -6006,7 +6036,7 @@ function __c58(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1871, __c58, 15))),
           relationships: S.optional(S.NullOr(__S(1872, __c58, 16))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionLocalization" });
     case 18:
@@ -6024,7 +6054,7 @@ function __c58(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1874, __c58, 18))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionPhasedRelease" });
     case 20:
@@ -6039,7 +6069,7 @@ function __c58(j: number): any {
           type: S.String,
           id: S.String,
           relationships: S.optional(S.NullOr(__S(1876, __c58, 20))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "AppStoreVersionSubmission" });
     case 22:
@@ -6051,8 +6081,8 @@ function __c58(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          compatibilityVersions: S.optional(S.NullOr(__S(928, __c29, 0))),
-          appStoreVersion: S.optional(S.NullOr(__S(1056, __c33, 0))),
+          compatibilityVersions: S.optional(S.NullOr(__S(896, __c28, 0))),
+          appStoreVersion: S.optional(S.NullOr(__S(1024, __c32, 0))),
         }),
       ).annotate({ identifier: "GameCenterAppVersionRelationships" });
     case 24:
@@ -6062,7 +6092,7 @@ function __c58(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1878, __c58, 22))),
           relationships: S.optional(S.NullOr(__S(1879, __c58, 23))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "GameCenterAppVersion" });
     case 25:
@@ -6111,7 +6141,7 @@ function __c58(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(1886, __c58, 30))),
           relationships: S.optional(S.NullOr(__S(1876, __c58, 20))),
-          links: S.optional(S.NullOr(__S(992, __c31, 0))),
+          links: S.optional(S.NullOr(__S(960, __c30, 0))),
         }),
       ).annotate({ identifier: "RoutingAppCoverage" });
   }
@@ -6139,7 +6169,7 @@ function __c59(j: number): any {
         S.Struct({
           data: S.NullOr(__S(1282, __c40, 2)),
           included: S.optional(S.NullOr(__S(1889, __c59, 1))),
-          links: __S(864, __c27, 0),
+          links: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "GetBuildAppStoreVersionResponse" });
   }
@@ -6167,7 +6197,7 @@ function __c61(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaAppReviewSubmissions]": S.optional(
-            __S(960, __c30, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(928, __c29, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/builds/{id}/betaAppReviewSubmission", code: 200 }),
@@ -6177,7 +6207,7 @@ function __c61(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(1345, __c42, 1)),
-          links: __S(864, __c27, 0),
+          links: __S(1056, __c33, 0),
         }),
       ).annotate({ identifier: "GetBuildBetaAppReviewSubmissionResponse" });
   }

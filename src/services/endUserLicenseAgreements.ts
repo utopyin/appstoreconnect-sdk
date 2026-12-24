@@ -451,6 +451,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -498,6 +500,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -668,9 +674,15 @@ export interface EndUserLicenseAgreementTerritoriesLinkagesResponseDataItem {
 }
 export type EndUserLicenseAgreementTerritoriesLinkagesResponseDataList =
   Array<EndUserLicenseAgreementTerritoriesLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface EndUserLicenseAgreementTerritoriesLinkagesResponse {
   data: EndUserLicenseAgreementTerritoriesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type UpdateEndUserLicenseAgreementRequestDataType = "endUserLicenseAgreements";
@@ -767,7 +779,7 @@ export const listEndUserLicenseAgreementTerritories: API.PaginatedOperationMetho
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(128, __c8, 0) as any as S.Schema<ListEndUserLicenseAgreementTerritoriesRequest>,
-    output: __S(130, __c8, 2) as any as S.Schema<TerritoriesWithoutIncludesResponse>,
+    output: __S(131, __c8, 3) as any as S.Schema<TerritoriesWithoutIncludesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -796,14 +808,14 @@ export const listEndUserLicenseAgreementTerritoryLinkages: API.PaginatedOperatio
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      160,
-      __c10,
+      144,
+      __c9,
       0,
     ) as any as S.Schema<ListEndUserLicenseAgreementTerritoryLinkagesRequest>,
     output: __S(
-      161,
-      __c10,
-      1,
+      146,
+      __c9,
+      2,
     ) as any as S.Schema<EndUserLicenseAgreementTerritoriesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -830,7 +842,7 @@ export const updateEndUserLicenseAgreement: API.OperationMethod<
   UpdateEndUserLicenseAgreementError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(179, __c11, 3) as any as S.Schema<UpdateEndUserLicenseAgreementRequest>,
+  input: __S(163, __c10, 3) as any as S.Schema<UpdateEndUserLicenseAgreementRequest>,
   output: __S(78, __c4, 14) as any as S.Schema<EndUserLicenseAgreementResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1068,6 +1080,7 @@ function __c4(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(71, __c4, 7))),
           webhooks: S.optional(S.NullOr(__S(71, __c4, 7))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(67, __c4, 3))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(71, __c4, 7))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 10:
@@ -1159,26 +1172,22 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(129, __c8, 1),
-          links: __S(144, __c9, 0),
+          links: __S(130, __c8, 2),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "TerritoriesWithoutIncludesResponse" });
   }
 }
 function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1197,14 +1206,23 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(49, __c3, 1),
-          links: __S(144, __c9, 0),
+          links: __S(145, __c9, 1),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "EndUserLicenseAgreementTerritoriesLinkagesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1217,7 +1235,7 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          territories: S.optional(__S(176, __c11, 0)),
+          territories: S.optional(__S(160, __c10, 0)),
         }),
       ).annotate({ identifier: "UpdateEndUserLicenseAgreementRequestDataRelationships" });
     case 2:
@@ -1226,14 +1244,14 @@ function __c11(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(__S(64, __c4, 0)),
-          relationships: S.optional(__S(177, __c11, 1)),
+          relationships: S.optional(__S(161, __c10, 1)),
         }),
       ).annotate({ identifier: "UpdateEndUserLicenseAgreementRequestData" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(178, __c11, 2),
+          data: __S(162, __c10, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/v1/endUserLicenseAgreements/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateEndUserLicenseAgreementRequest" });
   }

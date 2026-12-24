@@ -104,9 +104,13 @@ export interface GetBuildBundleAppClipDomainCacheStatusLinkageResponseData {
   type: GetBuildBundleAppClipDomainCacheStatusLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetBuildBundleAppClipDomainCacheStatusLinkageResponse {
   data: GetBuildBundleAppClipDomainCacheStatusLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetBuildBundleAppClipDomainDebugStatusRequestFieldsAppClipDomainStatusesItem =
   | "domains"
@@ -137,7 +141,7 @@ export interface GetBuildBundleAppClipDomainDebugStatusLinkageResponseData {
 }
 export interface GetBuildBundleAppClipDomainDebugStatusLinkageResponse {
   data: GetBuildBundleAppClipDomainDebugStatusLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListBuildBundleBetaAppClipInvocationLinkagesRequest {
   /** the id of the requested resource */
@@ -155,10 +159,11 @@ export interface BuildBundleBetaAppClipInvocationsLinkagesResponseDataItem {
 }
 export type BuildBundleBetaAppClipInvocationsLinkagesResponseDataList =
   Array<BuildBundleBetaAppClipInvocationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface PagingInformationPaging {
   total?: number | null | undefined;
@@ -170,7 +175,7 @@ export interface PagingInformation {
 }
 export interface BuildBundleBetaAppClipInvocationsLinkagesResponse {
   data: BuildBundleBetaAppClipInvocationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBuildBundleBetaAppClipInvocationsRequestFieldsBetaAppClipInvocationsItem =
@@ -257,6 +262,11 @@ export interface BetaAppClipInvocationLocalization {
   links?: ResourceLinks | null | undefined;
 }
 export type BetaAppClipInvocationsResponseIncludedList = Array<BetaAppClipInvocationLocalization>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface BetaAppClipInvocationsResponse {
   data: BetaAppClipInvocationsResponseDataList;
   included?: BetaAppClipInvocationsResponseIncludedList | null | undefined;
@@ -280,7 +290,7 @@ export type BuildBundleBuildBundleFileSizesLinkagesResponseDataList =
   Array<BuildBundleBuildBundleFileSizesLinkagesResponseDataItem>;
 export interface BuildBundleBuildBundleFileSizesLinkagesResponse {
   data: BuildBundleBuildBundleFileSizesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBuildBundleBuildBundleFileSizesRequestFieldsBuildBundleFileSizesItem =
@@ -331,7 +341,7 @@ export const getBuildBundleAppClipDomainCacheStatus: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusRequest>,
-  output: __S(36, __c2, 4) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusResponse>,
+  output: __S(21, __c1, 5) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -348,11 +358,11 @@ export const getBuildBundleAppClipDomainCacheStatusLinkage: API.OperationMethod<
   GetBuildBundleAppClipDomainCacheStatusLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusLinkageRequest>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusLinkageRequest>,
   output: __S(
-    80,
-    __c5,
-    0,
+    65,
+    __c4,
+    1,
   ) as any as S.Schema<GetBuildBundleAppClipDomainCacheStatusLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -370,8 +380,8 @@ export const getBuildBundleAppClipDomainDebugStatus: API.OperationMethod<
   GetBuildBundleAppClipDomainDebugStatusError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusRequest>,
-  output: __S(36, __c2, 4) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusRequest>,
+  output: __S(21, __c1, 5) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -388,11 +398,11 @@ export const getBuildBundleAppClipDomainDebugStatusLinkage: API.OperationMethod<
   GetBuildBundleAppClipDomainDebugStatusLinkageError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusLinkageRequest>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusLinkageRequest>,
   output: __S(
-    80,
-    __c5,
-    0,
+    65,
+    __c4,
+    1,
   ) as any as S.Schema<GetBuildBundleAppClipDomainDebugStatusLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -413,14 +423,14 @@ export const listBuildBundleBetaAppClipInvocationLinkages: API.PaginatedOperatio
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      144,
-      __c9,
+      128,
+      __c8,
       0,
     ) as any as S.Schema<ListBuildBundleBetaAppClipInvocationLinkagesRequest>,
     output: __S(
-      192,
-      __c12,
-      0,
+      177,
+      __c11,
+      1,
     ) as any as S.Schema<BuildBundleBetaAppClipInvocationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -449,8 +459,8 @@ export const listBuildBundleBetaAppClipInvocations: API.PaginatedOperationMethod
   BetaAppClipInvocation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(208, __c13, 0) as any as S.Schema<ListBuildBundleBetaAppClipInvocationsRequest>,
-    output: __S(217, __c13, 9) as any as S.Schema<BetaAppClipInvocationsResponse>,
+    input: __S(192, __c12, 0) as any as S.Schema<ListBuildBundleBetaAppClipInvocationsRequest>,
+    output: __S(201, __c12, 9) as any as S.Schema<BetaAppClipInvocationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -479,7 +489,7 @@ export const listBuildBundleBuildBundleFileSizeLinkages: API.PaginatedOperationM
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(224, __c14, 0) as any as S.Schema<ListBuildBundleBuildBundleFileSizeLinkagesRequest>,
-    output: __S(192, __c12, 0) as any as S.Schema<BuildBundleBuildBundleFileSizesLinkagesResponse>,
+    output: __S(177, __c11, 1) as any as S.Schema<BuildBundleBuildBundleFileSizesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -534,7 +544,7 @@ function __c0(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appClipDomainStatuses]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({
@@ -551,16 +561,6 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-        }),
-      ).annotate({ identifier: "DocumentLinks" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           domain: S.optional(S.NullOr(S.String)),
           isValid: S.optional(S.NullOr(S.Boolean)),
           lastUpdatedDate: S.optional(S.NullOr(S.String)),
@@ -568,11 +568,11 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "AppClipDomainStatusAttributesDomainsItem" });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(16, __c1, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: S.optional(S.NullOr(__S(33, __c2, 1))),
+          domains: S.optional(S.NullOr(__S(17, __c1, 1))),
           lastUpdatedDate: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppClipDomainStatusAttributes" });
@@ -581,20 +581,26 @@ function __c2(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(34, __c2, 2))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          attributes: S.optional(S.NullOr(__S(18, __c1, 2))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "AppClipDomainStatus" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(35, __c2, 3)),
-          links: __S(16, __c1, 0),
+          self: S.String,
+        }),
+      ).annotate({ identifier: "DocumentLinks" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(19, __c1, 3)),
+          links: __S(20, __c1, 4),
         }),
       ).annotate({ identifier: "GetBuildBundleAppClipDomainCacheStatusResponse" });
   }
 }
-function __c3(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
@@ -606,7 +612,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ResourceLinks" });
   }
 }
-function __c4(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -622,18 +628,25 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetBuildBundleAppClipDomainCacheStatusLinkageRequest" });
   }
 }
-function __c5(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(96, __c6, 0)),
-          links: __S(16, __c1, 0),
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(80, __c5, 0)),
+          links: __S(64, __c4, 0),
         }),
       ).annotate({ identifier: "GetBuildBundleAppClipDomainCacheStatusLinkageResponse" });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -644,14 +657,14 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetBuildBundleAppClipDomainCacheStatusLinkageResponseData" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[appClipDomainStatuses]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
         }).pipe(
           T.Http({
@@ -663,7 +676,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetBuildBundleAppClipDomainDebugStatusRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -679,7 +692,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetBuildBundleAppClipDomainDebugStatusLinkageRequest" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -697,10 +710,28 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListBuildBundleBetaAppClipInvocationLinkagesRequest" });
   }
 }
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(80, __c5, 0));
+  }
+}
 function __c10(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(96, __c6, 0));
+      return S.suspend(() =>
+        S.Struct({
+          total: S.optional(S.NullOr(S.Number)),
+          limit: S.Number,
+          nextCursor: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagingInformationPaging" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          paging: __S(160, __c10, 0),
+        }),
+      ).annotate({ identifier: "PagingInformation" });
   }
 }
 function __c11(j: number): any {
@@ -711,22 +742,17 @@ function __c11(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          total: S.optional(S.NullOr(S.Number)),
-          limit: S.Number,
-          nextCursor: S.optional(S.NullOr(S.String)),
+          data: __S(144, __c9, 0),
+          links: __S(176, __c11, 0),
+          meta: S.optional(S.NullOr(__S(161, __c10, 1))),
         }),
-      ).annotate({ identifier: "PagingInformationPaging" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          paging: __S(177, __c11, 1),
-        }),
-      ).annotate({ identifier: "PagingInformation" });
+      ).annotate({ identifier: "BuildBundleBetaAppClipInvocationsLinkagesResponse" });
   }
 }
 function __c12(j: number): any {
@@ -734,27 +760,15 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(160, __c10, 0),
-          links: __S(176, __c11, 0),
-          meta: S.optional(S.NullOr(__S(178, __c11, 2))),
-        }),
-      ).annotate({ identifier: "BuildBundleBetaAppClipInvocationsLinkagesResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[betaAppClipInvocations]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[betaAppClipInvocationLocalizations]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[betaAppClipInvocationLocalizations]": S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -770,8 +784,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meta: S.optional(S.NullOr(__S(178, __c11, 2))),
-          data: S.optional(S.NullOr(__S(160, __c10, 0))),
+          meta: S.optional(S.NullOr(__S(161, __c10, 1))),
+          data: S.optional(S.NullOr(__S(144, __c9, 0))),
         }),
       ).annotate({
         identifier: "BetaAppClipInvocationRelationshipsBetaAppClipInvocationLocalizations",
@@ -779,7 +793,7 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          betaAppClipInvocationLocalizations: S.optional(S.NullOr(__S(210, __c13, 2))),
+          betaAppClipInvocationLocalizations: S.optional(S.NullOr(__S(194, __c12, 2))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationRelationships" });
     case 4:
@@ -787,13 +801,13 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(209, __c13, 1))),
-          relationships: S.optional(S.NullOr(__S(211, __c13, 3))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          attributes: S.optional(S.NullOr(__S(193, __c12, 1))),
+          relationships: S.optional(S.NullOr(__S(195, __c12, 3))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocation" });
     case 5:
-      return S.Array(__S(212, __c13, 4));
+      return S.Array(__S(196, __c12, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -806,21 +820,33 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(214, __c13, 6))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          attributes: S.optional(S.NullOr(__S(198, __c12, 6))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationLocalization" });
     case 8:
-      return S.Array(__S(215, __c13, 7));
+      return S.Array(__S(199, __c12, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          data: __S(213, __c13, 5),
-          included: S.optional(S.NullOr(__S(216, __c13, 8))),
-          links: __S(176, __c11, 0),
-          meta: S.optional(S.NullOr(__S(178, __c11, 2))),
+          data: __S(197, __c12, 5),
+          included: S.optional(S.NullOr(__S(200, __c12, 8))),
+          links: __S(208, __c13, 0),
+          meta: S.optional(S.NullOr(__S(161, __c10, 1))),
         }),
       ).annotate({ identifier: "BetaAppClipInvocationsResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c14(j: number): any {
@@ -848,7 +874,7 @@ function __c15(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[buildBundleFileSizes]": S.optional(
-            __S(48, __c3, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(32, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
@@ -871,7 +897,7 @@ function __c15(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(241, __c15, 1))),
-          links: S.optional(S.NullOr(__S(49, __c3, 1))),
+          links: S.optional(S.NullOr(__S(33, __c2, 1))),
         }),
       ).annotate({ identifier: "BuildBundleFileSize" });
     case 3:
@@ -880,8 +906,8 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(243, __c15, 3),
-          links: __S(176, __c11, 0),
-          meta: S.optional(S.NullOr(__S(178, __c11, 2))),
+          links: __S(208, __c13, 0),
+          meta: S.optional(S.NullOr(__S(161, __c10, 1))),
         }),
       ).annotate({ identifier: "BuildBundleFileSizesResponse" });
   }

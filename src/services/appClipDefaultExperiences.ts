@@ -680,9 +680,13 @@ export interface GetAppClipDefaultExperienceAppClipAppStoreReviewDetailLinkageRe
   type: GetAppClipDefaultExperienceAppClipAppStoreReviewDetailLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetAppClipDefaultExperienceAppClipAppStoreReviewDetailLinkageResponse {
   data: GetAppClipDefaultExperienceAppClipAppStoreReviewDetailLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetAppClipDefaultExperienceReleaseWithAppStoreVersionRequestFieldsAppStoreVersionsItem =
   | "platform"
@@ -1583,6 +1587,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppClipRelationshipsAppClipAdvancedExperiences;
 export interface AppRelationships {
   accessibilityDeclarations?: AppClipRelationshipsAppClipAdvancedExperiences | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -1633,6 +1639,10 @@ export interface AppRelationships {
   searchKeywords?: AppClipRelationshipsAppClipAdvancedExperiences | null | undefined;
   webhooks?: AppClipRelationshipsAppClipAdvancedExperiences | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppClipRelationshipsAppClipAdvancedExperiences
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -1928,7 +1938,7 @@ export interface GetAppClipDefaultExperienceReleaseWithAppStoreVersionLinkageRes
 }
 export interface GetAppClipDefaultExperienceReleaseWithAppStoreVersionLinkageResponse {
   data: GetAppClipDefaultExperienceReleaseWithAppStoreVersionLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListAppClipDefaultExperienceAppClipDefaultExperienceLocalizationLinkagesRequest {
   /** the id of the requested resource */
@@ -1946,14 +1956,15 @@ export interface AppClipDefaultExperienceAppClipDefaultExperienceLocalizationsLi
 }
 export type AppClipDefaultExperienceAppClipDefaultExperienceLocalizationsLinkagesResponseDataList =
   Array<AppClipDefaultExperienceAppClipDefaultExperienceLocalizationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppClipDefaultExperienceAppClipDefaultExperienceLocalizationsLinkagesResponse {
   data: AppClipDefaultExperienceAppClipDefaultExperienceLocalizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppClipDefaultExperienceAppClipDefaultExperienceLocalizationsRequestFilterLocaleList =
@@ -2067,6 +2078,11 @@ export type AppClipDefaultExperienceLocalizationsResponseIncludedItem =
   | AppClipHeaderImage;
 export type AppClipDefaultExperienceLocalizationsResponseIncludedList =
   Array<AppClipDefaultExperienceLocalizationsResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppClipDefaultExperienceLocalizationsResponse {
   data: AppClipDefaultExperienceLocalizationsResponseDataList;
   included?: AppClipDefaultExperienceLocalizationsResponseIncludedList | null | undefined;
@@ -2212,9 +2228,9 @@ export const getAppClipDefaultExperienceAppClipAppStoreReviewDetailLinkage: API.
     0,
   ) as any as S.Schema<GetAppClipDefaultExperienceAppClipAppStoreReviewDetailLinkageRequest>,
   output: __S(
-    576,
+    577,
     __c18,
-    0,
+    1,
   ) as any as S.Schema<GetAppClipDefaultExperienceAppClipAppStoreReviewDetailLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -2265,9 +2281,9 @@ export const getAppClipDefaultExperienceReleaseWithAppStoreVersionLinkage: API.O
     0,
   ) as any as S.Schema<GetAppClipDefaultExperienceReleaseWithAppStoreVersionLinkageRequest>,
   output: __S(
-    576,
+    577,
     __c18,
-    0,
+    1,
   ) as any as S.Schema<GetAppClipDefaultExperienceReleaseWithAppStoreVersionLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -2294,9 +2310,9 @@ export const listAppClipDefaultExperienceAppClipDefaultExperienceLocalizationLin
       0,
     ) as any as S.Schema<ListAppClipDefaultExperienceAppClipDefaultExperienceLocalizationLinkagesRequest>,
     output: __S(
-      737,
+      738,
       __c23,
-      1,
+      2,
     ) as any as S.Schema<AppClipDefaultExperienceAppClipDefaultExperienceLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -2327,11 +2343,11 @@ export const listAppClipDefaultExperienceAppClipDefaultExperienceLocalizations: 
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      800,
-      __c25,
+      768,
+      __c24,
       0,
     ) as any as S.Schema<ListAppClipDefaultExperienceAppClipDefaultExperienceLocalizationsRequest>,
-    output: __S(807, __c25, 7) as any as S.Schema<AppClipDefaultExperienceLocalizationsResponse>,
+    output: __S(776, __c24, 8) as any as S.Schema<AppClipDefaultExperienceLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2358,8 +2374,8 @@ export const setAppClipDefaultExperienceReleaseWithAppStoreVersion: API.Operatio
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    832,
-    __c26,
+    800,
+    __c25,
     0,
   ) as any as S.Schema<SetAppClipDefaultExperienceReleaseWithAppStoreVersionRequest>,
   output: __S(
@@ -2399,7 +2415,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(160, __c5, 0),
+          data: __S(128, __c4, 0),
         }),
       ).annotate({ identifier: "CreateAppClipDefaultExperienceRequestDataRelationshipsAppClip" });
     case 1:
@@ -2431,7 +2447,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(160, __c5, 0)),
+          data: S.optional(__S(128, __c4, 0)),
         }),
       ).annotate({
         identifier:
@@ -2474,7 +2490,7 @@ function __c2(j: number): any {
         S.Struct({
           data: __S(231, __c7, 7),
           included: S.optional(S.NullOr(__S(68, __c2, 4))),
-          links: __S(128, __c4, 0),
+          links: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceResponse" });
   }
@@ -2510,9 +2526,12 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
+          type: S.String,
+          id: S.String,
         }),
-      ).annotate({ identifier: "DocumentLinks" });
+      ).annotate({
+        identifier: "CreateAppClipDefaultExperienceRequestDataRelationshipsAppClipData",
+      });
   }
 }
 function __c5(j: number): any {
@@ -2520,12 +2539,9 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          id: S.String,
+          self: S.String,
         }),
-      ).annotate({
-        identifier: "CreateAppClipDefaultExperienceRequestDataRelationshipsAppClipData",
-      });
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c6(j: number): any {
@@ -2545,7 +2561,7 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 2:
-      return S.Array(__S(160, __c5, 0));
+      return S.Array(__S(128, __c4, 0));
   }
 }
 function __c7(j: number): any {
@@ -2559,7 +2575,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(160, __c5, 0))),
+          data: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceRelationshipsAppClip" });
     case 2:
@@ -2573,7 +2589,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           links: S.optional(S.NullOr(__S(226, __c7, 2))),
-          data: S.optional(S.NullOr(__S(160, __c5, 0))),
+          data: S.optional(S.NullOr(__S(128, __c4, 0))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceRelationshipsReleaseWithAppStoreVersion" });
     case 4:
@@ -2804,7 +2820,7 @@ function __c16(j: number): any {
         S.Struct({
           data: S.NullOr(__S(98, __c3, 2)),
           included: S.optional(S.NullOr(__S(513, __c16, 1))),
-          links: __S(128, __c4, 0),
+          links: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "GetAppClipDefaultExperienceAppClipAppStoreReviewDetailResponse" });
   }
@@ -2832,8 +2848,15 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: S.NullOr(__S(160, __c5, 0)),
-          links: __S(128, __c4, 0),
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: S.NullOr(__S(128, __c4, 0)),
+          links: __S(576, __c18, 0),
         }),
       ).annotate({
         identifier: "GetAppClipDefaultExperienceAppClipAppStoreReviewDetailLinkageResponse",
@@ -3116,6 +3139,7 @@ function __c19(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(288, __c9, 0))),
           webhooks: S.optional(S.NullOr(__S(288, __c9, 0))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(228, __c7, 4))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(288, __c9, 0))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 21:
@@ -3249,7 +3273,7 @@ function __c20(j: number): any {
         S.Struct({
           data: S.NullOr(__S(291, __c9, 3)),
           included: S.optional(S.NullOr(__S(640, __c20, 0))),
-          links: __S(128, __c4, 0),
+          links: __S(160, __c5, 0),
         }),
       ).annotate({ identifier: "GetAppClipDefaultExperienceReleaseWithAppStoreVersionResponse" });
   }
@@ -3344,8 +3368,17 @@ function __c23(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(194, __c6, 2),
-          links: __S(768, __c24, 0),
+          links: __S(737, __c23, 1),
           meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({
@@ -3354,18 +3387,6 @@ function __c23(j: number): any {
   }
 }
 function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3418,33 +3439,41 @@ function __c25(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(802, __c25, 2))),
-          relationships: S.optional(S.NullOr(__S(803, __c25, 3))),
+          attributes: S.optional(S.NullOr(__S(770, __c24, 2))),
+          relationships: S.optional(S.NullOr(__S(771, __c24, 3))),
           links: S.optional(S.NullOr(__S(230, __c7, 6))),
         }),
       ).annotate({ identifier: "AppClipHeaderImage" });
     case 5:
-      return S.Union([__S(231, __c7, 7), __S(804, __c25, 4)]);
+      return S.Union([__S(231, __c7, 7), __S(772, __c24, 4)]);
     case 6:
-      return S.Array(__S(805, __c25, 5));
+      return S.Array(__S(773, __c24, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(801, __c25, 1),
-          included: S.optional(S.NullOr(__S(806, __c25, 6))),
-          links: __S(768, __c24, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(769, __c24, 1),
+          included: S.optional(S.NullOr(__S(774, __c24, 6))),
+          links: __S(775, __c24, 7),
           meta: S.optional(S.NullOr(__S(193, __c6, 1))),
         }),
       ).annotate({ identifier: "AppClipDefaultExperienceLocalizationsResponse" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(160, __c5, 0),
+          data: __S(128, __c4, 0),
         }).pipe(
           T.Http({
             method: "PATCH",

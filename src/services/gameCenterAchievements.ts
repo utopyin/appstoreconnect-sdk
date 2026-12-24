@@ -947,14 +947,15 @@ export interface GameCenterAchievementV2VersionsLinkagesResponseDataItem {
 }
 export type GameCenterAchievementV2VersionsLinkagesResponseDataList =
   Array<GameCenterAchievementV2VersionsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface GameCenterAchievementV2VersionsLinkagesResponse {
   data: GameCenterAchievementV2VersionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterAchievementV2VersionsRequestFieldsGameCenterAchievementVersionsItem =
@@ -1065,6 +1066,11 @@ export type GameCenterAchievementVersionsV2ResponseIncludedItem =
   | GameCenterAchievementV2;
 export type GameCenterAchievementVersionsV2ResponseIncludedList =
   Array<GameCenterAchievementVersionsV2ResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface GameCenterAchievementVersionsV2Response {
   data: GameCenterAchievementVersionsV2ResponseDataList;
   included?: GameCenterAchievementVersionsV2ResponseIncludedList | null | undefined;
@@ -1166,7 +1172,7 @@ export const listGameCenterAchievementV2VersionLinkages: API.PaginatedOperationM
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(144, __c9, 0) as any as S.Schema<ListGameCenterAchievementV2VersionLinkagesRequest>,
-    output: __S(145, __c9, 1) as any as S.Schema<GameCenterAchievementV2VersionsLinkagesResponse>,
+    output: __S(146, __c9, 2) as any as S.Schema<GameCenterAchievementV2VersionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1194,8 +1200,8 @@ export const listGameCenterAchievementV2Versions: API.PaginatedOperationMethod<
   GameCenterAchievementVersionV2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(176, __c11, 0) as any as S.Schema<ListGameCenterAchievementV2VersionsRequest>,
-    output: __S(183, __c11, 7) as any as S.Schema<GameCenterAchievementVersionsV2Response>,
+    input: __S(160, __c10, 0) as any as S.Schema<ListGameCenterAchievementV2VersionsRequest>,
+    output: __S(168, __c10, 8) as any as S.Schema<GameCenterAchievementVersionsV2Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1221,7 +1227,7 @@ export const setGameCenterAchievementV2Activity: API.OperationMethod<
   SetGameCenterAchievementV2ActivityError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<SetGameCenterAchievementV2ActivityRequest>,
+  input: __S(176, __c11, 0) as any as S.Schema<SetGameCenterAchievementV2ActivityRequest>,
   output: __S(96, __c6, 0) as any as S.Schema<SetGameCenterAchievementV2ActivityResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1239,7 +1245,7 @@ export const updateGameCenterAchievementV2: API.OperationMethod<
   UpdateGameCenterAchievementV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(210, __c13, 2) as any as S.Schema<UpdateGameCenterAchievementV2Request>,
+  input: __S(194, __c12, 2) as any as S.Schema<UpdateGameCenterAchievementV2Request>,
   output: __S(77, __c4, 13) as any as S.Schema<GameCenterAchievementV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1653,26 +1659,23 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(32, __c2, 0),
-          links: __S(160, __c10, 0),
+          links: __S(145, __c9, 1),
           meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "GameCenterAchievementV2VersionsLinkagesResponse" });
   }
 }
 function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1718,27 +1721,35 @@ function __c11(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(178, __c11, 2))),
-          relationships: S.optional(S.NullOr(__S(179, __c11, 3))),
+          attributes: S.optional(S.NullOr(__S(162, __c10, 2))),
+          relationships: S.optional(S.NullOr(__S(163, __c10, 3))),
           links: S.optional(S.NullOr(__S(55, __c3, 7))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationV2" });
     case 5:
-      return S.Union([__S(180, __c11, 4), __S(56, __c3, 8)]);
+      return S.Union([__S(164, __c10, 4), __S(56, __c3, 8)]);
     case 6:
-      return S.Array(__S(181, __c11, 5));
+      return S.Array(__S(165, __c10, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(177, __c11, 1),
-          included: S.optional(S.NullOr(__S(182, __c11, 6))),
-          links: __S(160, __c10, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(161, __c10, 1),
+          included: S.optional(S.NullOr(__S(166, __c10, 6))),
+          links: __S(167, __c10, 7),
           meta: S.optional(S.NullOr(__S(34, __c2, 2))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionsV2Response" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1755,7 +1766,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "SetGameCenterAchievementV2ActivityRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1773,14 +1784,14 @@ function __c13(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(__S(208, __c13, 0)),
+          attributes: S.optional(__S(192, __c12, 0)),
         }),
       ).annotate({ identifier: "UpdateGameCenterAchievementV2RequestData" });
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(209, __c13, 1),
+          data: __S(193, __c12, 1),
         }).pipe(T.Http({ method: "PATCH", uri: "/v2/gameCenterAchievements/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateGameCenterAchievementV2Request" });
   }

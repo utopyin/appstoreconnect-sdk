@@ -545,6 +545,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  BetaGroupRelationshipsBetaRecruitmentCriterionCompatibleBuildCheck;
 export interface AppRelationships {
   accessibilityDeclarations?:
     | BetaGroupRelationshipsBetaRecruitmentCriterionCompatibleBuildCheck
@@ -646,6 +648,10 @@ export interface AppRelationships {
     | undefined;
   webhooks?: BetaGroupRelationshipsBetaRecruitmentCriterionCompatibleBuildCheck | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | BetaGroupRelationshipsBetaRecruitmentCriterionCompatibleBuildCheck
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -1177,9 +1183,13 @@ export interface GetBetaGroupAppLinkageResponseData {
   type: GetBetaGroupAppLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetBetaGroupAppLinkageResponse {
   data: GetBetaGroupAppLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetBetaGroupBetaRecruitmentCriteriaRequestFieldsBetaRecruitmentCriteriaItem =
   | "lastModifiedDate"
@@ -1210,7 +1220,7 @@ export interface GetBetaGroupBetaRecruitmentCriteriaLinkageResponseData {
 }
 export interface GetBetaGroupBetaRecruitmentCriteriaLinkageResponse {
   data: GetBetaGroupBetaRecruitmentCriteriaLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetBetaGroupBetaRecruitmentCriterionCompatibleBuildCheckRequestFieldsBetaRecruitmentCriterionCompatibleBuildChecksItem =
   "hasCompatibleBuild";
@@ -1254,7 +1264,7 @@ export interface GetBetaGroupBetaRecruitmentCriterionCompatibleBuildCheckLinkage
 }
 export interface GetBetaGroupBetaRecruitmentCriterionCompatibleBuildCheckLinkageResponse {
   data: GetBetaGroupBetaRecruitmentCriterionCompatibleBuildCheckLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type GetBetaGroupBetaTesterUsagesMetricsRequestPeriod = "P7D" | "P30D" | "P90D" | "P365D";
 export type GetBetaGroupBetaTesterUsagesMetricsRequestGroupByItem = "betaTesters";
@@ -1368,9 +1378,15 @@ export interface BetaGroupBetaTestersLinkagesResponseDataItem {
 }
 export type BetaGroupBetaTestersLinkagesResponseDataList =
   Array<BetaGroupBetaTestersLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface BetaGroupBetaTestersLinkagesResponse {
   data: BetaGroupBetaTestersLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBetaGroupBetaTestersRequestFieldsBetaTestersItem =
@@ -1419,7 +1435,7 @@ export type BetaGroupBuildsLinkagesResponseDataList =
   Array<BetaGroupBuildsLinkagesResponseDataItem>;
 export interface BetaGroupBuildsLinkagesResponse {
   data: BetaGroupBuildsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListBetaGroupBuildsRequestFieldsBuildsItem =
@@ -1842,7 +1858,7 @@ export const getBetaGroupAppLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<GetBetaGroupAppLinkageRequest>,
-  output: __S(576, __c36, 0) as any as S.Schema<GetBetaGroupAppLinkageResponse>,
+  output: __S(577, __c36, 1) as any as S.Schema<GetBetaGroupAppLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1878,7 +1894,7 @@ export const getBetaGroupBetaRecruitmentCriteriaLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(608, __c38, 0) as any as S.Schema<GetBetaGroupBetaRecruitmentCriteriaLinkageRequest>,
-  output: __S(576, __c36, 0) as any as S.Schema<GetBetaGroupBetaRecruitmentCriteriaLinkageResponse>,
+  output: __S(577, __c36, 1) as any as S.Schema<GetBetaGroupBetaRecruitmentCriteriaLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -1928,9 +1944,9 @@ export const getBetaGroupBetaRecruitmentCriterionCompatibleBuildCheckLinkage: AP
     0,
   ) as any as S.Schema<GetBetaGroupBetaRecruitmentCriterionCompatibleBuildCheckLinkageRequest>,
   output: __S(
-    576,
+    577,
     __c36,
-    0,
+    1,
   ) as any as S.Schema<GetBetaGroupBetaRecruitmentCriterionCompatibleBuildCheckLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -2009,7 +2025,7 @@ export const listBetaGroupBetaTesterLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(160, __c10, 0) as any as S.Schema<ListBetaGroupBetaTesterLinkagesRequest>,
-    output: __S(176, __c11, 0) as any as S.Schema<BetaGroupBetaTestersLinkagesResponse>,
+    output: __S(177, __c11, 1) as any as S.Schema<BetaGroupBetaTestersLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2067,7 +2083,7 @@ export const listBetaGroupBuildLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(208, __c13, 0) as any as S.Schema<ListBetaGroupBuildLinkagesRequest>,
-    output: __S(176, __c11, 0) as any as S.Schema<BetaGroupBuildsLinkagesResponse>,
+    output: __S(177, __c11, 1) as any as S.Schema<BetaGroupBuildsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2445,8 +2461,17 @@ function __c11(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(16, __c1, 0),
-          links: __S(112, __c7, 0),
+          links: __S(176, __c11, 0),
           meta: S.optional(S.NullOr(__S(369, __c23, 1))),
         }),
       ).annotate({ identifier: "BetaGroupBetaTestersLinkagesResponse" });
@@ -2678,7 +2703,7 @@ function __c19(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(306, __c19, 2))),
           relationships: S.optional(S.NullOr(__S(307, __c19, 3))),
-          links: S.optional(S.NullOr(__S(448, __c28, 0))),
+          links: S.optional(S.NullOr(__S(432, __c27, 0))),
         }),
       ).annotate({ identifier: "BetaTester" });
   }
@@ -2743,7 +2768,7 @@ function __c20(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(321, __c20, 1))),
           relationships: S.optional(S.NullOr(__S(323, __c20, 3))),
-          links: S.optional(S.NullOr(__S(448, __c28, 0))),
+          links: S.optional(S.NullOr(__S(432, __c27, 0))),
         }),
       ).annotate({ identifier: "Build" });
   }
@@ -2784,7 +2809,7 @@ function __c21(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(336, __c21, 0))),
           relationships: S.optional(S.NullOr(__S(337, __c21, 1))),
-          links: S.optional(S.NullOr(__S(448, __c28, 0))),
+          links: S.optional(S.NullOr(__S(432, __c27, 0))),
         }),
       ).annotate({ identifier: "BetaGroup" });
     case 3:
@@ -2805,7 +2830,7 @@ function __c22(j: number): any {
         S.Struct({
           data: __S(338, __c21, 2),
           included: S.optional(S.NullOr(__S(340, __c21, 4))),
-          links: __S(432, __c27, 0),
+          links: __S(448, __c28, 0),
         }),
       ).annotate({ identifier: "BetaGroupResponse" });
   }
@@ -2941,6 +2966,7 @@ function __c26(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(401, __c25, 1))),
           webhooks: S.optional(S.NullOr(__S(401, __c25, 1))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(385, __c24, 1))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(401, __c25, 1))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 2:
@@ -2950,7 +2976,7 @@ function __c26(j: number): any {
           id: S.String,
           attributes: S.optional(S.NullOr(__S(416, __c26, 0))),
           relationships: S.optional(S.NullOr(__S(417, __c26, 1))),
-          links: S.optional(S.NullOr(__S(448, __c28, 0))),
+          links: S.optional(S.NullOr(__S(432, __c27, 0))),
         }),
       ).annotate({ identifier: "App" });
   }
@@ -2960,9 +2986,9 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
+          self: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DocumentLinks" });
+      ).annotate({ identifier: "ResourceLinks" });
   }
 }
 function __c28(j: number): any {
@@ -2970,9 +2996,9 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.optional(S.NullOr(S.String)),
+          self: S.String,
         }),
-      ).annotate({ identifier: "ResourceLinks" });
+      ).annotate({ identifier: "DocumentLinks" });
   }
 }
 function __c29(j: number): any {
@@ -3000,7 +3026,7 @@ function __c29(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(466, __c29, 2))),
-          links: S.optional(S.NullOr(__S(448, __c28, 0))),
+          links: S.optional(S.NullOr(__S(432, __c27, 0))),
         }),
       ).annotate({ identifier: "BetaRecruitmentCriterion" });
   }
@@ -3085,7 +3111,7 @@ function __c34(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(418, __c26, 2)),
-          links: __S(432, __c27, 0),
+          links: __S(448, __c28, 0),
         }),
       ).annotate({ identifier: "GetBetaGroupAppResponse" });
   }
@@ -3105,8 +3131,15 @@ function __c36(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(32, __c2, 0)),
-          links: __S(432, __c27, 0),
+          links: __S(576, __c36, 0),
         }),
       ).annotate({ identifier: "GetBetaGroupAppLinkageResponse" });
   }
@@ -3128,7 +3161,7 @@ function __c37(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(467, __c29, 3)),
-          links: __S(432, __c27, 0),
+          links: __S(448, __c28, 0),
         }),
       ).annotate({ identifier: "GetBetaGroupBetaRecruitmentCriteriaResponse" });
   }
@@ -3178,14 +3211,14 @@ function __c39(j: number): any {
           type: S.String,
           id: S.String,
           attributes: S.optional(S.NullOr(__S(625, __c39, 1))),
-          links: S.optional(S.NullOr(__S(448, __c28, 0))),
+          links: S.optional(S.NullOr(__S(432, __c27, 0))),
         }),
       ).annotate({ identifier: "BetaRecruitmentCriterionCompatibleBuildCheck" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           data: S.NullOr(__S(626, __c39, 2)),
-          links: __S(432, __c27, 0),
+          links: __S(448, __c28, 0),
         }),
       ).annotate({
         identifier: "GetBetaGroupBetaRecruitmentCriterionCompatibleBuildCheckResponse",

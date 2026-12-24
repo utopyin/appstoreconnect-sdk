@@ -363,14 +363,15 @@ export interface AppCustomProductPageVersionAppCustomProductPageLocalizationsLin
 }
 export type AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponseDataList =
   Array<AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponse {
   data: AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppCustomProductPageVersionAppCustomProductPageLocalizationsRequestFilterLocaleList =
@@ -920,6 +921,11 @@ export type AppCustomProductPageLocalizationsResponseIncludedItem =
   | AppScreenshotSet;
 export type AppCustomProductPageLocalizationsResponseIncludedList =
   Array<AppCustomProductPageLocalizationsResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppCustomProductPageLocalizationsResponse {
   data: AppCustomProductPageLocalizationsResponseDataList;
   included?: AppCustomProductPageLocalizationsResponseIncludedList | null | undefined;
@@ -992,9 +998,9 @@ export const listAppCustomProductPageVersionAppCustomProductPageLocalizationLink
       0,
     ) as any as S.Schema<ListAppCustomProductPageVersionAppCustomProductPageLocalizationLinkagesRequest>,
     output: __S(
-      225,
+      226,
       __c7,
-      1,
+      2,
     ) as any as S.Schema<AppCustomProductPageVersionAppCustomProductPageLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1025,11 +1031,11 @@ export const listAppCustomProductPageVersionAppCustomProductPageLocalizations: A
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      289,
-      __c9,
+      257,
+      __c8,
       1,
     ) as any as S.Schema<ListAppCustomProductPageVersionAppCustomProductPageLocalizationsRequest>,
-    output: __S(307, __c9, 19) as any as S.Schema<AppCustomProductPageLocalizationsResponse>,
+    output: __S(276, __c8, 20) as any as S.Schema<AppCustomProductPageLocalizationsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1055,7 +1061,7 @@ export const updateAppCustomProductPageVersion: API.OperationMethod<
   UpdateAppCustomProductPageVersionError,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(321, __c10, 1) as any as S.Schema<UpdateAppCustomProductPageVersionRequest>,
+  input: __S(289, __c9, 1) as any as S.Schema<UpdateAppCustomProductPageVersionRequest>,
   output: __S(102, __c3, 6) as any as S.Schema<AppCustomProductPageVersionResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1329,8 +1335,17 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(33, __c1, 1),
-          links: __S(256, __c8, 0),
+          links: __S(225, __c7, 1),
           meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({
@@ -1341,24 +1356,12 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[locale]": S.optional(__S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[locale]": S.optional(__S(256, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appCustomProductPageLocalizations]": S.optional(
             __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
@@ -1371,7 +1374,7 @@ function __c9(j: number): any {
           "fields[appPreviewSets]": S.optional(
             __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          "fields[appKeywords]": S.optional(__S(288, __c9, 0).pipe(T.Query(), T.CommaDelimited())),
+          "fields[appKeywords]": S.optional(__S(256, __c8, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appAssetLibraryPlacements]": S.optional(
             __S(192, __c6, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
@@ -1402,7 +1405,7 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "StateDetail" });
     case 4:
-      return S.Array(__S(291, __c9, 3));
+      return S.Array(__S(259, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -1412,7 +1415,7 @@ function __c9(j: number): any {
           createdDate: S.optional(S.NullOr(S.String)),
           lastModifiedDate: S.optional(S.NullOr(S.String)),
           state: S.optional(S.NullOr(S.String)),
-          stateDetails: S.optional(S.NullOr(__S(292, __c9, 4))),
+          stateDetails: S.optional(S.NullOr(__S(260, __c8, 4))),
         }),
       ).annotate({ identifier: "AppAssetLibraryPlacementAttributes" });
     case 6:
@@ -1438,14 +1441,14 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "AppAssetLibraryPlacementVideoRelationships" });
     case 8:
-      return S.Union([__S(294, __c9, 6), __S(295, __c9, 7)]);
+      return S.Union([__S(262, __c8, 6), __S(263, __c8, 7)]);
     case 9:
       return S.suspend(() =>
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(293, __c9, 5))),
-          relationships: S.optional(S.NullOr(__S(296, __c9, 8))),
+          attributes: S.optional(S.NullOr(__S(261, __c8, 5))),
+          relationships: S.optional(S.NullOr(__S(264, __c8, 8))),
           links: S.optional(S.NullOr(__S(69, __c2, 5))),
         }),
       ).annotate({ identifier: "AppAssetLibraryPlacement" });
@@ -1477,8 +1480,8 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(299, __c9, 11))),
-          relationships: S.optional(S.NullOr(__S(300, __c9, 12))),
+          attributes: S.optional(S.NullOr(__S(267, __c8, 11))),
+          relationships: S.optional(S.NullOr(__S(268, __c8, 12))),
           links: S.optional(S.NullOr(__S(69, __c2, 5))),
         }),
       ).annotate({ identifier: "AppPreviewSet" });
@@ -1502,33 +1505,41 @@ function __c9(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(302, __c9, 14))),
-          relationships: S.optional(S.NullOr(__S(303, __c9, 15))),
+          attributes: S.optional(S.NullOr(__S(270, __c8, 14))),
+          relationships: S.optional(S.NullOr(__S(271, __c8, 15))),
           links: S.optional(S.NullOr(__S(69, __c2, 5))),
         }),
       ).annotate({ identifier: "AppScreenshotSet" });
     case 17:
       return S.Union([
-        __S(297, __c9, 9),
+        __S(265, __c8, 9),
         __S(70, __c2, 6),
-        __S(298, __c9, 10),
-        __S(301, __c9, 13),
-        __S(304, __c9, 16),
+        __S(266, __c8, 10),
+        __S(269, __c8, 13),
+        __S(272, __c8, 16),
       ]);
     case 18:
-      return S.Array(__S(305, __c9, 17));
+      return S.Array(__S(273, __c8, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
-          data: __S(290, __c9, 2),
-          included: S.optional(S.NullOr(__S(306, __c9, 18))),
-          links: __S(256, __c8, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(258, __c8, 2),
+          included: S.optional(S.NullOr(__S(274, __c8, 18))),
+          links: __S(275, __c8, 19),
           meta: S.optional(S.NullOr(__S(35, __c1, 3))),
         }),
       ).annotate({ identifier: "AppCustomProductPageLocalizationsResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1542,7 +1553,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          data: __S(320, __c10, 0),
+          data: __S(288, __c9, 0),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/v1/appCustomProductPageVersions/{id}", code: 200 }),
         ),

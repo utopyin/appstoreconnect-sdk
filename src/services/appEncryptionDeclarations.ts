@@ -524,6 +524,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -571,6 +573,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -945,9 +951,13 @@ export interface GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLink
   type: GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageResponse {
   data: GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type ListAppEncryptionDeclarationsRequestFilterPlatformItem =
   | "IOS"
@@ -1215,9 +1225,9 @@ export const getAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkage:
     0,
   ) as any as S.Schema<GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageRequest>,
   output: __S(
-    289,
+    290,
     __c9,
-    1,
+    2,
   ) as any as S.Schema<GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
@@ -1554,6 +1564,7 @@ function __c5(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(170, __c5, 10))),
           webhooks: S.optional(S.NullOr(__S(170, __c5, 10))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(166, __c5, 6))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(170, __c5, 10))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 13:
@@ -1708,8 +1719,15 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(128, __c4, 0)),
-          links: __S(64, __c2, 0),
+          links: __S(289, __c9, 1),
         }),
       ).annotate({
         identifier: "GetAppEncryptionDeclarationAppEncryptionDeclarationDocumentLinkageResponse",

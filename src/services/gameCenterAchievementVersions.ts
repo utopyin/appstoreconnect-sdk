@@ -307,14 +307,15 @@ export interface GameCenterAchievementVersionV2LocalizationsLinkagesResponseData
 }
 export type GameCenterAchievementVersionV2LocalizationsLinkagesResponseDataList =
   Array<GameCenterAchievementVersionV2LocalizationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface GameCenterAchievementVersionV2LocalizationsLinkagesResponse {
   data: GameCenterAchievementVersionV2LocalizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListGameCenterAchievementVersionV2LocalizationsRequestFieldsGameCenterAchievementLocalizationsItem =
@@ -441,6 +442,11 @@ export type GameCenterAchievementLocalizationsV2ResponseIncludedItem =
   | GameCenterAchievementVersionV2;
 export type GameCenterAchievementLocalizationsV2ResponseIncludedList =
   Array<GameCenterAchievementLocalizationsV2ResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface GameCenterAchievementLocalizationsV2Response {
   data: GameCenterAchievementLocalizationsV2ResponseDataList;
   included?: GameCenterAchievementLocalizationsV2ResponseIncludedList | null | undefined;
@@ -456,7 +462,7 @@ export const createGameCenterAchievementVersionV2: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3, __c0, 3) as any as S.Schema<CreateGameCenterAchievementVersionV2Request>,
-  output: __S(23, __c1, 7) as any as S.Schema<GameCenterAchievementVersionV2Response>,
+  output: __S(39, __c1, 7) as any as S.Schema<GameCenterAchievementVersionV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -473,8 +479,8 @@ export const getGameCenterAchievementVersionV2: API.OperationMethod<
   GetGameCenterAchievementVersionV2Error,
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<GetGameCenterAchievementVersionV2Request>,
-  output: __S(23, __c1, 7) as any as S.Schema<GameCenterAchievementVersionV2Response>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetGameCenterAchievementVersionV2Request>,
+  output: __S(39, __c1, 7) as any as S.Schema<GameCenterAchievementVersionV2Response>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -494,14 +500,14 @@ export const listGameCenterAchievementVersionV2LocalizationLinkages: API.Paginat
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      96,
+      192,
       __c6,
       0,
     ) as any as S.Schema<ListGameCenterAchievementVersionV2LocalizationLinkagesRequest>,
     output: __S(
-      97,
+      194,
       __c6,
-      1,
+      2,
     ) as any as S.Schema<GameCenterAchievementVersionV2LocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -531,11 +537,11 @@ export const listGameCenterAchievementVersionV2Localizations: API.PaginatedOpera
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      128,
-      __c8,
+      224,
+      __c7,
       0,
     ) as any as S.Schema<ListGameCenterAchievementVersionV2LocalizationsRequest>,
-    output: __S(143, __c8, 15) as any as S.Schema<GameCenterAchievementLocalizationsV2Response>,
+    output: __S(240, __c7, 16) as any as S.Schema<GameCenterAchievementLocalizationsV2Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -559,7 +565,7 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(32, __c2, 0),
+          data: __S(64, __c2, 0),
         }),
       ).annotate({
         identifier: "CreateGameCenterAchievementVersionV2RequestDataRelationshipsAchievement",
@@ -598,16 +604,16 @@ function __c1(j: number): any {
           showBeforeEarned: S.optional(S.NullOr(S.Boolean)),
           repeatable: S.optional(S.NullOr(S.Boolean)),
           archived: S.optional(S.NullOr(S.Boolean)),
-          activityProperties: S.optional(S.NullOr(__S(16, __c1, 0))),
+          activityProperties: S.optional(S.NullOr(__S(32, __c1, 0))),
         }),
       ).annotate({ identifier: "GameCenterAchievementV2Attributes" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          gameCenterDetail: S.optional(S.NullOr(__S(49, __c3, 1))),
-          gameCenterGroup: S.optional(S.NullOr(__S(49, __c3, 1))),
-          activity: S.optional(S.NullOr(__S(56, __c3, 8))),
-          versions: S.optional(S.NullOr(__S(51, __c3, 3))),
+          gameCenterDetail: S.optional(S.NullOr(__S(97, __c3, 1))),
+          gameCenterGroup: S.optional(S.NullOr(__S(97, __c3, 1))),
+          activity: S.optional(S.NullOr(__S(104, __c3, 8))),
+          versions: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "GameCenterAchievementV2Relationships" });
     case 3:
@@ -615,15 +621,15 @@ function __c1(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(17, __c1, 1))),
-          relationships: S.optional(S.NullOr(__S(18, __c1, 2))),
-          links: S.optional(S.NullOr(__S(53, __c3, 5))),
+          attributes: S.optional(S.NullOr(__S(33, __c1, 1))),
+          relationships: S.optional(S.NullOr(__S(34, __c1, 2))),
+          links: S.optional(S.NullOr(__S(101, __c3, 5))),
         }),
       ).annotate({ identifier: "GameCenterAchievementV2" });
     case 4:
-      return S.Union([__S(58, __c3, 10), __S(19, __c1, 3)]);
+      return S.Union([__S(106, __c3, 10), __S(35, __c1, 3)]);
     case 5:
-      return S.Array(__S(20, __c1, 4));
+      return S.Array(__S(36, __c1, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -633,9 +639,9 @@ function __c1(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          data: __S(54, __c3, 6),
-          included: S.optional(S.NullOr(__S(21, __c1, 5))),
-          links: __S(22, __c1, 6),
+          data: __S(102, __c3, 6),
+          included: S.optional(S.NullOr(__S(37, __c1, 5))),
+          links: __S(38, __c1, 6),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2Response" });
   }
@@ -662,11 +668,11 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(33, __c2, 1),
+          paging: __S(65, __c2, 1),
         }),
       ).annotate({ identifier: "PagingInformation" });
     case 3:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(64, __c2, 0));
   }
 }
 function __c3(j: number): any {
@@ -681,7 +687,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(S.NullOr(__S(32, __c2, 0))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2RelationshipsAchievement" });
     case 2:
@@ -694,16 +700,16 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(50, __c3, 2))),
-          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
-          data: S.optional(S.NullOr(__S(35, __c2, 3))),
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+          meta: S.optional(S.NullOr(__S(66, __c2, 2))),
+          data: S.optional(S.NullOr(__S(67, __c2, 3))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2RelationshipsLocalizations" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          achievement: S.optional(S.NullOr(__S(49, __c3, 1))),
-          localizations: S.optional(S.NullOr(__S(51, __c3, 3))),
+          achievement: S.optional(S.NullOr(__S(97, __c3, 1))),
+          localizations: S.optional(S.NullOr(__S(99, __c3, 3))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2Relationships" });
     case 5:
@@ -717,9 +723,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(48, __c3, 0))),
-          relationships: S.optional(S.NullOr(__S(52, __c3, 4))),
-          links: S.optional(S.NullOr(__S(53, __c3, 5))),
+          attributes: S.optional(S.NullOr(__S(96, __c3, 0))),
+          relationships: S.optional(S.NullOr(__S(100, __c3, 4))),
+          links: S.optional(S.NullOr(__S(101, __c3, 5))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2" });
     case 7:
@@ -734,15 +740,15 @@ function __c3(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          links: S.optional(S.NullOr(__S(50, __c3, 2))),
-          data: S.optional(S.NullOr(__S(32, __c2, 0))),
+          links: S.optional(S.NullOr(__S(98, __c3, 2))),
+          data: S.optional(S.NullOr(__S(64, __c2, 0))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationV2RelationshipsImage" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.NullOr(__S(49, __c3, 1))),
-          image: S.optional(S.NullOr(__S(56, __c3, 8))),
+          version: S.optional(S.NullOr(__S(97, __c3, 1))),
+          image: S.optional(S.NullOr(__S(104, __c3, 8))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationV2Relationships" });
     case 10:
@@ -750,9 +756,9 @@ function __c3(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(55, __c3, 7))),
-          relationships: S.optional(S.NullOr(__S(57, __c3, 9))),
-          links: S.optional(S.NullOr(__S(53, __c3, 5))),
+          attributes: S.optional(S.NullOr(__S(103, __c3, 7))),
+          relationships: S.optional(S.NullOr(__S(105, __c3, 9))),
+          links: S.optional(S.NullOr(__S(101, __c3, 5))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationV2" });
   }
@@ -764,15 +770,15 @@ function __c4(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterAchievementVersions]": S.optional(
-            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAchievements]": S.optional(
-            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAchievementLocalizations]": S.optional(
-            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
-          include: S.optional(__S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           "limit[localizations]": S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v2/gameCenterAchievementVersions/{id}", code: 200 }),
@@ -805,9 +811,18 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(35, __c2, 3),
-          links: __S(112, __c7, 0),
-          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(67, __c2, 3),
+          links: __S(193, __c6, 1),
+          meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "GameCenterAchievementVersionV2LocalizationsLinkagesResponse" });
   }
@@ -817,30 +832,18 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           id: S.String.pipe(T.Label()),
           "fields[gameCenterAchievementLocalizations]": S.optional(
-            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAchievementVersions]": S.optional(
-            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           "fields[gameCenterAchievementImages]": S.optional(
-            __S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
+            __S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
           limit: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(80, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          include: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -851,7 +854,7 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListGameCenterAchievementVersionV2LocalizationsRequest" });
     case 1:
-      return S.Array(__S(58, __c3, 10));
+      return S.Array(__S(106, __c3, 10));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -868,7 +871,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "HttpHeader" });
     case 4:
-      return S.Array(__S(131, __c8, 3));
+      return S.Array(__S(227, __c7, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -876,11 +879,11 @@ function __c8(j: number): any {
           url: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           length: S.optional(S.NullOr(S.Number)),
           offset: S.optional(S.NullOr(S.Number)),
-          requestHeaders: S.optional(S.NullOr(__S(132, __c8, 4))),
+          requestHeaders: S.optional(S.NullOr(__S(228, __c7, 4))),
         }),
       ).annotate({ identifier: "UploadOperation" });
     case 6:
-      return S.Array(__S(133, __c8, 5));
+      return S.Array(__S(229, __c7, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -889,12 +892,12 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "AppMediaStateError" });
     case 8:
-      return S.Array(__S(135, __c8, 7));
+      return S.Array(__S(231, __c7, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(S.NullOr(__S(136, __c8, 8))),
-          warnings: S.optional(S.NullOr(__S(136, __c8, 8))),
+          errors: S.optional(S.NullOr(__S(232, __c7, 8))),
+          warnings: S.optional(S.NullOr(__S(232, __c7, 8))),
           state: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "AppMediaAssetState" });
@@ -903,15 +906,15 @@ function __c8(j: number): any {
         S.Struct({
           fileSize: S.optional(S.NullOr(S.Number)),
           fileName: S.optional(S.NullOr(S.String)),
-          imageAsset: S.optional(S.NullOr(__S(130, __c8, 2))),
-          uploadOperations: S.optional(S.NullOr(__S(134, __c8, 6))),
-          assetDeliveryState: S.optional(S.NullOr(__S(137, __c8, 9))),
+          imageAsset: S.optional(S.NullOr(__S(226, __c7, 2))),
+          uploadOperations: S.optional(S.NullOr(__S(230, __c7, 6))),
+          assetDeliveryState: S.optional(S.NullOr(__S(233, __c7, 9))),
         }),
       ).annotate({ identifier: "GameCenterAchievementImageV2Attributes" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          localization: S.optional(S.NullOr(__S(49, __c3, 1))),
+          localization: S.optional(S.NullOr(__S(97, __c3, 1))),
         }),
       ).annotate({ identifier: "GameCenterAchievementImageV2Relationships" });
     case 12:
@@ -919,22 +922,30 @@ function __c8(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(138, __c8, 10))),
-          relationships: S.optional(S.NullOr(__S(139, __c8, 11))),
-          links: S.optional(S.NullOr(__S(53, __c3, 5))),
+          attributes: S.optional(S.NullOr(__S(234, __c7, 10))),
+          relationships: S.optional(S.NullOr(__S(235, __c7, 11))),
+          links: S.optional(S.NullOr(__S(101, __c3, 5))),
         }),
       ).annotate({ identifier: "GameCenterAchievementImageV2" });
     case 13:
-      return S.Union([__S(140, __c8, 12), __S(54, __c3, 6)]);
+      return S.Union([__S(236, __c7, 12), __S(102, __c3, 6)]);
     case 14:
-      return S.Array(__S(141, __c8, 13));
+      return S.Array(__S(237, __c7, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          data: __S(129, __c8, 1),
-          included: S.optional(S.NullOr(__S(142, __c8, 14))),
-          links: __S(112, __c7, 0),
-          meta: S.optional(S.NullOr(__S(34, __c2, 2))),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(225, __c7, 1),
+          included: S.optional(S.NullOr(__S(238, __c7, 14))),
+          links: __S(239, __c7, 15),
+          meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "GameCenterAchievementLocalizationsV2Response" });
   }

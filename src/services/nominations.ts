@@ -641,6 +641,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -688,6 +690,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -1544,6 +1550,7 @@ function __c1(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(54, __c1, 22))),
           webhooks: S.optional(S.NullOr(__S(54, __c1, 22))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(50, __c1, 18))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(54, __c1, 22))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 25:

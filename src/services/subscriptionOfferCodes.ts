@@ -703,14 +703,15 @@ export interface SubscriptionOfferCodeCustomCodesLinkagesResponseDataItem {
 }
 export type SubscriptionOfferCodeCustomCodesLinkagesResponseDataList =
   Array<SubscriptionOfferCodeCustomCodesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface SubscriptionOfferCodeCustomCodesLinkagesResponse {
   data: SubscriptionOfferCodeCustomCodesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionOfferCodeCustomCodesRequestFieldsSubscriptionOfferCodeCustomCodesItem =
@@ -770,6 +771,11 @@ export interface ListSubscriptionOfferCodeCustomCodesRequest {
 export type SubscriptionOfferCodeCustomCodesResponseDataList =
   Array<SubscriptionOfferCodeCustomCode>;
 export type SubscriptionOfferCodeCustomCodesResponseIncludedList = Array<SubscriptionOfferCode>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface SubscriptionOfferCodeCustomCodesResponse {
   data: SubscriptionOfferCodeCustomCodesResponseDataList;
   included?: SubscriptionOfferCodeCustomCodesResponseIncludedList | null | undefined;
@@ -794,7 +800,7 @@ export type SubscriptionOfferCodeOneTimeUseCodesLinkagesResponseDataList =
   Array<SubscriptionOfferCodeOneTimeUseCodesLinkagesResponseDataItem>;
 export interface SubscriptionOfferCodeOneTimeUseCodesLinkagesResponse {
   data: SubscriptionOfferCodeOneTimeUseCodesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionOfferCodeOneTimeUseCodesRequestFieldsSubscriptionOfferCodeOneTimeUseCodesItem =
@@ -878,7 +884,7 @@ export type SubscriptionOfferCodePricesLinkagesResponseDataList =
   Array<SubscriptionOfferCodePricesLinkagesResponseDataItem>;
 export interface SubscriptionOfferCodePricesLinkagesResponse {
   data: SubscriptionOfferCodePricesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionOfferCodePricesRequestFilterTerritoryList = Array<string>;
@@ -1045,7 +1051,7 @@ export const listSubscriptionOfferCodeCustomCodeLinkages: API.PaginatedOperation
       __c11,
       0,
     ) as any as S.Schema<ListSubscriptionOfferCodeCustomCodeLinkagesRequest>,
-    output: __S(208, __c13, 0) as any as S.Schema<SubscriptionOfferCodeCustomCodesLinkagesResponse>,
+    output: __S(193, __c12, 1) as any as S.Schema<SubscriptionOfferCodeCustomCodesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1073,8 +1079,8 @@ export const listSubscriptionOfferCodeCustomCodes: API.PaginatedOperationMethod<
   SubscriptionOfferCodeCustomCode
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(224, __c14, 0) as any as S.Schema<ListSubscriptionOfferCodeCustomCodesRequest>,
-    output: __S(226, __c14, 2) as any as S.Schema<SubscriptionOfferCodeCustomCodesResponse>,
+    input: __S(208, __c13, 0) as any as S.Schema<ListSubscriptionOfferCodeCustomCodesRequest>,
+    output: __S(210, __c13, 2) as any as S.Schema<SubscriptionOfferCodeCustomCodesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1108,9 +1114,9 @@ export const listSubscriptionOfferCodeOneTimeUseCodeLinkages: API.PaginatedOpera
       0,
     ) as any as S.Schema<ListSubscriptionOfferCodeOneTimeUseCodeLinkagesRequest>,
     output: __S(
-      208,
-      __c13,
-      0,
+      193,
+      __c12,
+      1,
     ) as any as S.Schema<SubscriptionOfferCodeOneTimeUseCodesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1169,7 +1175,7 @@ export const listSubscriptionOfferCodePriceLinkages: API.PaginatedOperationMetho
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(288, __c18, 0) as any as S.Schema<ListSubscriptionOfferCodePriceLinkagesRequest>,
-    output: __S(208, __c13, 0) as any as S.Schema<SubscriptionOfferCodePricesLinkagesResponse>,
+    output: __S(193, __c12, 1) as any as S.Schema<SubscriptionOfferCodePricesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1634,13 +1640,10 @@ function __c12(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(32, __c2, 0),
@@ -1650,7 +1653,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "SubscriptionOfferCodeCustomCodesLinkagesResponse" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1674,18 +1677,30 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(225, __c14, 1),
-          included: S.optional(S.NullOr(__S(240, __c15, 0))),
-          links: __S(192, __c12, 0),
+          data: __S(209, __c13, 1),
+          included: S.optional(S.NullOr(__S(224, __c14, 0))),
+          links: __S(240, __c15, 0),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeCustomCodesResponse" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(67, __c4, 3));
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c16(j: number): any {
@@ -1735,8 +1750,8 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(273, __c17, 1),
-          included: S.optional(S.NullOr(__S(240, __c15, 0))),
-          links: __S(192, __c12, 0),
+          included: S.optional(S.NullOr(__S(224, __c14, 0))),
+          links: __S(240, __c15, 0),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodeOneTimeUseCodesResponse" });
@@ -1835,7 +1850,7 @@ function __c19(j: number): any {
         S.Struct({
           data: __S(306, __c19, 2),
           included: S.optional(S.NullOr(__S(313, __c19, 9))),
-          links: __S(192, __c12, 0),
+          links: __S(240, __c15, 0),
           meta: S.optional(S.NullOr(__S(18, __c1, 2))),
         }),
       ).annotate({ identifier: "SubscriptionOfferCodePricesResponse" });

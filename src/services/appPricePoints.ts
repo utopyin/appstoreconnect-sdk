@@ -505,6 +505,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppPricePointV3RelationshipsEqualizations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppPricePointV3RelationshipsEqualizations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -552,6 +554,10 @@ export interface AppRelationships {
   searchKeywords?: AppPricePointV3RelationshipsEqualizations | null | undefined;
   webhooks?: AppPricePointV3RelationshipsEqualizations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppPricePointV3RelationshipsEqualizations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -595,14 +601,15 @@ export interface AppPricePointV3EqualizationsLinkagesResponseDataItem {
 }
 export type AppPricePointV3EqualizationsLinkagesResponseDataList =
   Array<AppPricePointV3EqualizationsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AppPricePointV3EqualizationsLinkagesResponse {
   data: AppPricePointV3EqualizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAppPricePointV3EqualizationsRequestFilterTerritoryList = Array<string>;
@@ -709,6 +716,11 @@ export interface ListAppPricePointV3EqualizationsRequest {
 export type AppPricePointsV3ResponseDataList = Array<AppPricePointV3>;
 export type AppPricePointsV3ResponseIncludedItem = App | Territory;
 export type AppPricePointsV3ResponseIncludedList = Array<AppPricePointsV3ResponseIncludedItem>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AppPricePointsV3Response {
   data: AppPricePointsV3ResponseDataList;
   included?: AppPricePointsV3ResponseIncludedList | null | undefined;
@@ -744,7 +756,7 @@ export const listAppPricePointV3EqualizationLinkages: API.PaginatedOperationMeth
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(96, __c3, 0) as any as S.Schema<ListAppPricePointV3EqualizationLinkagesRequest>,
-    output: __S(97, __c3, 1) as any as S.Schema<AppPricePointV3EqualizationsLinkagesResponse>,
+    output: __S(98, __c3, 2) as any as S.Schema<AppPricePointV3EqualizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -772,8 +784,8 @@ export const listAppPricePointV3Equalizations: API.PaginatedOperationMethod<
   AppPricePointV3
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(161, __c5, 1) as any as S.Schema<ListAppPricePointV3EqualizationsRequest>,
-    output: __S(163, __c5, 3) as any as S.Schema<AppPricePointsV3Response>,
+    input: __S(129, __c4, 1) as any as S.Schema<ListAppPricePointV3EqualizationsRequest>,
+    output: __S(132, __c4, 4) as any as S.Schema<AppPricePointsV3Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -985,6 +997,7 @@ function __c2(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(68, __c2, 4))),
           webhooks: S.optional(S.NullOr(__S(68, __c2, 4))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(73, __c2, 9))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(68, __c2, 4))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 12:
@@ -1037,8 +1050,17 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(35, __c1, 3),
-          links: __S(128, __c4, 0),
+          links: __S(97, __c3, 1),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "AppPricePointV3EqualizationsLinkagesResponse" });
@@ -1047,24 +1069,12 @@ function __c3(j: number): any {
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          "filter[territory]": S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          "filter[territory]": S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           "fields[appPricePoints]": S.optional(
             __S(64, __c2, 0).pipe(T.Query(), T.CommaDelimited()),
           ),
@@ -1080,9 +1090,17 @@ function __c5(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(162, __c5, 2),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(130, __c4, 2),
           included: S.optional(S.NullOr(__S(80, __c2, 16))),
-          links: __S(128, __c4, 0),
+          links: __S(131, __c4, 3),
           meta: S.optional(S.NullOr(__S(34, __c1, 2))),
         }),
       ).annotate({ identifier: "AppPricePointsV3Response" });

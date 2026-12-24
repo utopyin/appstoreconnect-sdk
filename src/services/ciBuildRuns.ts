@@ -844,14 +844,15 @@ export interface CiBuildRunActionsLinkagesResponseDataItem {
 }
 export type CiBuildRunActionsLinkagesResponseDataList =
   Array<CiBuildRunActionsLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface CiBuildRunActionsLinkagesResponse {
   data: CiBuildRunActionsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListCiBuildRunActionsRequestFieldsCiBuildActionsItem =
@@ -949,6 +950,11 @@ export interface CiBuildAction {
 }
 export type CiBuildActionsResponseDataList = Array<CiBuildAction>;
 export type CiBuildActionsResponseIncludedList = Array<CiBuildRun>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface CiBuildActionsResponse {
   data: CiBuildActionsResponseDataList;
   included?: CiBuildActionsResponseIncludedList | null | undefined;
@@ -972,7 +978,7 @@ export type CiBuildRunBuildsLinkagesResponseDataList =
   Array<CiBuildRunBuildsLinkagesResponseDataItem>;
 export interface CiBuildRunBuildsLinkagesResponse {
   data: CiBuildRunBuildsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListCiBuildRunBuildsRequestFilterVersionList = Array<string>;
@@ -2010,6 +2016,7 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions = CiBuildRunRelationshipsActions;
 export interface AppRelationships {
   accessibilityDeclarations?: CiBuildRunRelationshipsActions | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -2057,6 +2064,7 @@ export interface AppRelationships {
   searchKeywords?: CiBuildRunRelationshipsActions | null | undefined;
   webhooks?: CiBuildRunRelationshipsActions | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?: CiBuildRunRelationshipsActions | null | undefined;
 }
 export interface App {
   type: AppType;
@@ -2584,7 +2592,7 @@ export const listCiBuildRunActionLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(224, __c7, 0) as any as S.Schema<ListCiBuildRunActionLinkagesRequest>,
-    output: __S(288, __c9, 0) as any as S.Schema<CiBuildRunActionsLinkagesResponse>,
+    output: __S(257, __c8, 1) as any as S.Schema<CiBuildRunActionsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2612,8 +2620,8 @@ export const listCiBuildRunActions: API.PaginatedOperationMethod<
   CiBuildAction
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c10, 0) as any as S.Schema<ListCiBuildRunActionsRequest>,
-    output: __S(326, __c10, 6) as any as S.Schema<CiBuildActionsResponse>,
+    input: __S(288, __c9, 0) as any as S.Schema<ListCiBuildRunActionsRequest>,
+    output: __S(294, __c9, 6) as any as S.Schema<CiBuildActionsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -2642,7 +2650,7 @@ export const listCiBuildRunBuildLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(352, __c11, 0) as any as S.Schema<ListCiBuildRunBuildLinkagesRequest>,
-    output: __S(288, __c9, 0) as any as S.Schema<CiBuildRunBuildsLinkagesResponse>,
+    output: __S(257, __c8, 1) as any as S.Schema<CiBuildRunBuildsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -3243,13 +3251,10 @@ function __c8(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(67, __c2, 3),
@@ -3259,7 +3264,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CiBuildRunActionsLinkagesResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3301,24 +3306,36 @@ function __c10(j: number): any {
         S.Struct({
           type: S.String,
           id: S.String,
-          attributes: S.optional(S.NullOr(__S(321, __c10, 1))),
-          relationships: S.optional(S.NullOr(__S(322, __c10, 2))),
+          attributes: S.optional(S.NullOr(__S(289, __c9, 1))),
+          relationships: S.optional(S.NullOr(__S(290, __c9, 2))),
           links: S.optional(S.NullOr(__S(132, __c4, 4))),
         }),
       ).annotate({ identifier: "CiBuildAction" });
     case 4:
-      return S.Array(__S(323, __c10, 3));
+      return S.Array(__S(291, __c9, 3));
     case 5:
       return S.Array(__S(101, __c3, 5));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(324, __c10, 4),
-          included: S.optional(S.NullOr(__S(325, __c10, 5))),
-          links: __S(256, __c8, 0),
+          data: __S(292, __c9, 4),
+          included: S.optional(S.NullOr(__S(293, __c9, 5))),
+          links: __S(320, __c10, 0),
           meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "CiBuildActionsResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c11(j: number): any {
@@ -3559,6 +3576,7 @@ function __c12(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(131, __c4, 3))),
           webhooks: S.optional(S.NullOr(__S(131, __c4, 3))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(129, __c4, 1))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(131, __c4, 3))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 11:
@@ -3871,7 +3889,7 @@ function __c13(j: number): any {
         S.Struct({
           data: __S(386, __c12, 2),
           included: S.optional(S.NullOr(__S(428, __c13, 12))),
-          links: __S(256, __c8, 0),
+          links: __S(320, __c10, 0),
           meta: S.optional(S.NullOr(__S(66, __c2, 2))),
         }),
       ).annotate({ identifier: "BuildsResponse" });

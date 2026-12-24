@@ -9,9 +9,9 @@
  * its resource (`Apps`, `BetaGroups`), and each one becomes one module, so a
  * program loads the types of the resources it uses and not all 1500 schemas.
  *
- * The rules below read the document's structure and never name an operation
- * or a schema. A correction to one shape is a patch in patches/ (RFC 6902 on
- * the converted model).
+ * The rules below read the document's structure and do not name an operation
+ * or a schema, but for `App`, which most models have a copy of. A correction
+ * to any other shape is a patch in patches/ (RFC 6902 on the converted model).
  */
 
 import * as fs from "node:fs";
@@ -63,6 +63,20 @@ const dropRefinements = (node: any): void => {
   for (const child of Object.values(node)) dropRefinements(child);
 };
 dropRefinements(spec.components.schemas);
+
+/**
+ * An app comes with this relationship, which the document does not have. It
+ * holds only links (live responses of 9 operations, 2026-12-24).
+ */
+const addAppRelationship = (name: string): void => {
+  const { properties } = spec.components.schemas.App.properties.relationships;
+  if (name in properties) throw new Error(`Apple's document has App.${name} now: remove it here`);
+  properties[name] = {
+    type: "object",
+    properties: { links: { $ref: "#/components/schemas/RelationshipLinks" } },
+  };
+};
+addAppRelationship("betaBackgroundAssetReviewSubmissions");
 
 /** `GET /v1/apps/{id}/builds` is documented at `.../get-v1-apps-_id_-builds`. */
 const docsUrl = (method: Method, route: string): string =>
@@ -120,9 +134,36 @@ const allowNoData = (response: any): void => {
   };
 };
 
-/** Whether a success response is a page: its `links` are `PagedDocumentLinks`. */
+/** The links of a relationship: those of a document, and the resource it leads to. */
+for (const name of ["DocumentLinks", "PagedDocumentLinks"]) {
+  const links = spec.components.schemas[name];
+  spec.components.schemas[`Relationship${name}`] = {
+    ...links,
+    properties: {
+      ...links.properties,
+      related: { type: "string", format: "uri-reference" },
+    },
+  };
+}
+
+/**
+ * `GET .../relationships/builds` also links to the builds themselves, as
+ * `links.related`, which the document leaves out. Live responses have it
+ * unless `data` is null (2026-12-24, 56 of 74 responses).
+ */
+const allowRelatedLink = (response: any): void => {
+  const properties = responseSchema(response)?.properties;
+  if (properties?.links === undefined) throw new Error("a relationship response has no `links`");
+  properties.links = {
+    $ref: properties.links.$ref.replace(/schemas\/(?!Relationship)/, "schemas/Relationship"),
+  };
+};
+
+/** Whether a success response is a page: its `links` have a `next`. */
 const isPage = (response: any): boolean =>
-  responseSchema(response)?.properties?.links?.$ref === "#/components/schemas/PagedDocumentLinks";
+  /\/(Relationship)?PagedDocumentLinks$/.test(
+    responseSchema(response)?.properties?.links?.$ref ?? "",
+  );
 
 /** `"GET /v1/apps"` -> the `Accept` header, for operations that need one. */
 const accepts = new Map<string, string>();
@@ -140,6 +181,7 @@ for (const [route, item] of Object.entries<any>(spec.paths)) {
       if (!status.startsWith("2")) continue;
       const accept = normalizeResponse(response);
       if (accept !== undefined) accepts.set(id, accept);
+      if (method === "get" && route.includes("/relationships/")) allowRelatedLink(response);
       if (/_getToOne(Related|Relationship)$/.test(op.operationId) && accept === undefined) {
         allowNoData(response);
       }

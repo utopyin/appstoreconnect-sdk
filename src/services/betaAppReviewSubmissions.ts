@@ -370,9 +370,13 @@ export interface GetBetaAppReviewSubmissionBuildLinkageResponseData {
   type: GetBetaAppReviewSubmissionBuildLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetBetaAppReviewSubmissionBuildLinkageResponse {
   data: GetBetaAppReviewSubmissionBuildLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export type ListBetaAppReviewSubmissionsRequestFilterBetaReviewStateItem =
   | "WAITING_FOR_REVIEW"
@@ -520,7 +524,7 @@ export const getBetaAppReviewSubmissionBuildLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<GetBetaAppReviewSubmissionBuildLinkageRequest>,
-  output: __S(145, __c9, 1) as any as S.Schema<GetBetaAppReviewSubmissionBuildLinkageResponse>,
+  output: __S(146, __c9, 2) as any as S.Schema<GetBetaAppReviewSubmissionBuildLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -829,8 +833,15 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(48, __c3, 0)),
-          links: __S(32, __c2, 0),
+          links: __S(145, __c9, 1),
         }),
       ).annotate({ identifier: "GetBetaAppReviewSubmissionBuildLinkageResponse" });
   }

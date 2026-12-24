@@ -494,9 +494,13 @@ export interface GetInAppPurchaseVersionImageLinkageResponseData {
   type: GetInAppPurchaseVersionImageLinkageResponseDataType;
   id: string;
 }
+export interface RelationshipDocumentLinks {
+  self: string;
+  related?: string | null | undefined;
+}
 export interface GetInAppPurchaseVersionImageLinkageResponse {
   data: GetInAppPurchaseVersionImageLinkageResponseData | null;
-  links: DocumentLinks;
+  links: RelationshipDocumentLinks;
 }
 export interface ListInAppPurchaseVersionImageLinkagesRequest {
   /** the id of the requested resource */
@@ -513,14 +517,15 @@ export interface InAppPurchaseVersionImagesLinkagesResponseDataItem {
 }
 export type InAppPurchaseVersionImagesLinkagesResponseDataList =
   Array<InAppPurchaseVersionImagesLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface InAppPurchaseVersionImagesLinkagesResponse {
   data: InAppPurchaseVersionImagesLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchaseVersionImagesRequestFieldsInAppPurchaseImagesItem =
@@ -546,6 +551,11 @@ export interface ListInAppPurchaseVersionImagesRequest {
   cursor?: string | undefined;
 }
 export type InAppPurchaseImagesV2ResponseDataList = Array<InAppPurchaseImageV2>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface InAppPurchaseImagesV2Response {
   data: InAppPurchaseImagesV2ResponseDataList;
   links: PagedDocumentLinks;
@@ -569,7 +579,7 @@ export type InAppPurchaseVersionLocalizationsLinkagesResponseDataList =
   Array<InAppPurchaseVersionLocalizationsLinkagesResponseDataItem>;
 export interface InAppPurchaseVersionLocalizationsLinkagesResponse {
   data: InAppPurchaseVersionLocalizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListInAppPurchaseVersionLocalizationsRequestFieldsInAppPurchaseLocalizationsItem =
@@ -684,7 +694,7 @@ export const getInAppPurchaseVersionImageLinkage: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c12, 0) as any as S.Schema<GetInAppPurchaseVersionImageLinkageRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<GetInAppPurchaseVersionImageLinkageResponse>,
+  output: __S(194, __c12, 2) as any as S.Schema<GetInAppPurchaseVersionImageLinkageResponse>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -704,7 +714,7 @@ export const listInAppPurchaseVersionImageLinkages: API.PaginatedOperationMethod
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(208, __c13, 0) as any as S.Schema<ListInAppPurchaseVersionImageLinkagesRequest>,
-    output: __S(240, __c15, 0) as any as S.Schema<InAppPurchaseVersionImagesLinkagesResponse>,
+    output: __S(225, __c14, 1) as any as S.Schema<InAppPurchaseVersionImagesLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -732,8 +742,8 @@ export const listInAppPurchaseVersionImages: API.PaginatedOperationMethod<
   InAppPurchaseImageV2
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c16, 0) as any as S.Schema<ListInAppPurchaseVersionImagesRequest>,
-    output: __S(258, __c16, 2) as any as S.Schema<InAppPurchaseImagesV2Response>,
+    input: __S(240, __c15, 0) as any as S.Schema<ListInAppPurchaseVersionImagesRequest>,
+    output: __S(242, __c15, 2) as any as S.Schema<InAppPurchaseImagesV2Response>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -767,9 +777,9 @@ export const listInAppPurchaseVersionLocalizationLinkages: API.PaginatedOperatio
       0,
     ) as any as S.Schema<ListInAppPurchaseVersionLocalizationLinkagesRequest>,
     output: __S(
-      240,
-      __c15,
-      0,
+      225,
+      __c14,
+      1,
     ) as any as S.Schema<InAppPurchaseVersionLocalizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -1177,8 +1187,15 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: S.NullOr(__S(80, __c5, 0)),
-          links: __S(32, __c2, 0),
+          links: __S(193, __c12, 1),
         }),
       ).annotate({ identifier: "GetInAppPurchaseVersionImageLinkageResponse" });
   }
@@ -1209,13 +1226,10 @@ function __c14(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(112, __c7, 0),
@@ -1225,7 +1239,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "InAppPurchaseVersionImagesLinkagesResponse" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1243,11 +1257,23 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(257, __c16, 1),
-          links: __S(224, __c14, 0),
+          data: __S(241, __c15, 1),
+          links: __S(256, __c16, 0),
           meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "InAppPurchaseImagesV2Response" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
   }
 }
 function __c17(j: number): any {
@@ -1296,7 +1322,7 @@ function __c18(j: number): any {
         S.Struct({
           data: __S(289, __c18, 1),
           included: S.optional(S.NullOr(__S(290, __c18, 2))),
-          links: __S(224, __c14, 0),
+          links: __S(256, __c16, 0),
           meta: S.optional(S.NullOr(__S(97, __c6, 1))),
         }),
       ).annotate({ identifier: "InAppPurchaseLocalizationsV2Response" });

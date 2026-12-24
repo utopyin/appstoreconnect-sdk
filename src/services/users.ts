@@ -525,6 +525,8 @@ export interface AppRelationshipsAndroidToIosAppMappingDetails {
   meta?: PagingInformation | null | undefined;
   data?: AppRelationshipsAndroidToIosAppMappingDetailsDataList | null | undefined;
 }
+export type AppRelationshipsBetaBackgroundAssetReviewSubmissions =
+  AppRelationshipsAccessibilityDeclarations;
 export interface AppRelationships {
   accessibilityDeclarations?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   appEncryptionDeclarations?: AppRelationshipsAppEncryptionDeclarations | null | undefined;
@@ -572,6 +574,10 @@ export interface AppRelationships {
   searchKeywords?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   webhooks?: AppRelationshipsAccessibilityDeclarations | null | undefined;
   androidToIosAppMappingDetails?: AppRelationshipsAndroidToIosAppMappingDetails | null | undefined;
+  betaBackgroundAssetReviewSubmissions?:
+    | AppRelationshipsAccessibilityDeclarations
+    | null
+    | undefined;
 }
 export interface App {
   type: AppType;
@@ -734,9 +740,15 @@ export interface UserVisibleAppsLinkagesResponseDataItem {
 }
 export type UserVisibleAppsLinkagesResponseDataList =
   Array<UserVisibleAppsLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface UserVisibleAppsLinkagesResponse {
   data: UserVisibleAppsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListUserVisibleAppsRequestFieldsAppsItem =
@@ -967,7 +979,7 @@ export const listUserVisibleAppLinkages: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(176, __c11, 0) as any as S.Schema<ListUserVisibleAppLinkagesRequest>,
-    output: __S(177, __c11, 1) as any as S.Schema<UserVisibleAppsLinkagesResponse>,
+    output: __S(178, __c11, 2) as any as S.Schema<UserVisibleAppsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -1254,6 +1266,7 @@ function __c6(j: number): any {
           searchKeywords: S.optional(S.NullOr(__S(101, __c6, 5))),
           webhooks: S.optional(S.NullOr(__S(101, __c6, 5))),
           androidToIosAppMappingDetails: S.optional(S.NullOr(__S(98, __c6, 2))),
+          betaBackgroundAssetReviewSubmissions: S.optional(S.NullOr(__S(101, __c6, 5))),
         }),
       ).annotate({ identifier: "AppRelationships" });
     case 9:
@@ -1378,8 +1391,17 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(33, __c2, 1),
-          links: __S(160, __c10, 0),
+          links: __S(177, __c11, 1),
           meta: S.optional(S.NullOr(__S(81, __c5, 1))),
         }),
       ).annotate({ identifier: "UserVisibleAppsLinkagesResponse" });

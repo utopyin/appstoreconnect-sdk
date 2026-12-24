@@ -218,9 +218,15 @@ export interface SubscriptionPricePointEqualizationsLinkagesResponseDataItem {
 }
 export type SubscriptionPricePointEqualizationsLinkagesResponseDataList =
   Array<SubscriptionPricePointEqualizationsLinkagesResponseDataItem>;
+export interface RelationshipPagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+  related?: string | null | undefined;
+}
 export interface SubscriptionPricePointEqualizationsLinkagesResponse {
   data: SubscriptionPricePointEqualizationsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListSubscriptionPricePointEqualizationsRequestFilterTerritoryList = Array<string>;
@@ -311,7 +317,7 @@ export const listSubscriptionPricePointAdjustedEqualizations: API.PaginatedOpera
       __c3,
       0,
     ) as any as S.Schema<ListSubscriptionPricePointAdjustedEqualizationsRequest>,
-    output: __S(82, __c5, 2) as any as S.Schema<SubscriptionPricePointsResponse>,
+    output: __S(83, __c5, 3) as any as S.Schema<SubscriptionPricePointsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -345,9 +351,9 @@ export const listSubscriptionPricePointEqualizationLinkages: API.PaginatedOperat
       0,
     ) as any as S.Schema<ListSubscriptionPricePointEqualizationLinkagesRequest>,
     output: __S(
-      98,
+      99,
       __c6,
-      2,
+      3,
     ) as any as S.Schema<SubscriptionPricePointEqualizationsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -377,7 +383,7 @@ export const listSubscriptionPricePointEqualizations: API.PaginatedOperationMeth
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(112, __c7, 0) as any as S.Schema<ListSubscriptionPricePointEqualizationsRequest>,
-    output: __S(82, __c5, 2) as any as S.Schema<SubscriptionPricePointsResponse>,
+    output: __S(83, __c5, 3) as any as S.Schema<SubscriptionPricePointsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -544,23 +550,15 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          self: S.String,
-          first: S.optional(S.NullOr(S.String)),
-          next: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           total: S.optional(S.NullOr(S.Number)),
           limit: S.Number,
           nextCursor: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PagingInformationPaging" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          paging: __S(65, __c4, 1),
+          paging: __S(64, __c4, 0),
         }),
       ).annotate({ identifier: "PagingInformation" });
   }
@@ -574,10 +572,18 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(81, __c5, 1),
           included: S.optional(S.NullOr(__S(42, __c2, 10))),
-          links: __S(64, __c4, 0),
-          meta: S.optional(S.NullOr(__S(66, __c4, 2))),
+          links: __S(82, __c5, 2),
+          meta: S.optional(S.NullOr(__S(65, __c4, 1))),
         }),
       ).annotate({ identifier: "SubscriptionPricePointsResponse" });
   }
@@ -603,9 +609,18 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           data: __S(97, __c6, 1),
-          links: __S(64, __c4, 0),
-          meta: S.optional(S.NullOr(__S(66, __c4, 2))),
+          links: __S(98, __c6, 2),
+          meta: S.optional(S.NullOr(__S(65, __c4, 1))),
         }),
       ).annotate({ identifier: "SubscriptionPricePointEqualizationsLinkagesResponse" });
   }

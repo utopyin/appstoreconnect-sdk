@@ -278,14 +278,15 @@ export interface AlternativeDistributionPackageVersionDeltasLinkagesResponseData
 }
 export type AlternativeDistributionPackageVersionDeltasLinkagesResponseDataList =
   Array<AlternativeDistributionPackageVersionDeltasLinkagesResponseDataItem>;
-export interface PagedDocumentLinks {
+export interface RelationshipPagedDocumentLinks {
   self: string;
   first?: string | null | undefined;
   next?: string | null | undefined;
+  related?: string | null | undefined;
 }
 export interface AlternativeDistributionPackageVersionDeltasLinkagesResponse {
   data: AlternativeDistributionPackageVersionDeltasLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAlternativeDistributionPackageVersionDeltasRequestFieldsAlternativeDistributionPackageDeltasItem =
@@ -312,6 +313,11 @@ export interface ListAlternativeDistributionPackageVersionDeltasRequest {
 }
 export type AlternativeDistributionPackageDeltasResponseDataList =
   Array<AlternativeDistributionPackageDelta>;
+export interface PagedDocumentLinks {
+  self: string;
+  first?: string | null | undefined;
+  next?: string | null | undefined;
+}
 export interface AlternativeDistributionPackageDeltasResponse {
   data: AlternativeDistributionPackageDeltasResponseDataList;
   links: PagedDocumentLinks;
@@ -335,7 +341,7 @@ export type AlternativeDistributionPackageVersionVariantsLinkagesResponseDataLis
   Array<AlternativeDistributionPackageVersionVariantsLinkagesResponseDataItem>;
 export interface AlternativeDistributionPackageVersionVariantsLinkagesResponse {
   data: AlternativeDistributionPackageVersionVariantsLinkagesResponseDataList;
-  links: PagedDocumentLinks;
+  links: RelationshipPagedDocumentLinks;
   meta?: PagingInformation | null | undefined;
 }
 export type ListAlternativeDistributionPackageVersionVariantsRequestFieldsAlternativeDistributionPackageVariantsItem =
@@ -401,9 +407,9 @@ export const listAlternativeDistributionPackageVersionDeltaLinkages: API.Paginat
       0,
     ) as any as S.Schema<ListAlternativeDistributionPackageVersionDeltaLinkagesRequest>,
     output: __S(
-      96,
-      __c6,
-      0,
+      81,
+      __c5,
+      1,
     ) as any as S.Schema<AlternativeDistributionPackageVersionDeltasLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -433,11 +439,11 @@ export const listAlternativeDistributionPackageVersionDeltas: API.PaginatedOpera
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      112,
-      __c7,
+      96,
+      __c6,
       0,
     ) as any as S.Schema<ListAlternativeDistributionPackageVersionDeltasRequest>,
-    output: __S(129, __c8, 1) as any as S.Schema<AlternativeDistributionPackageDeltasResponse>,
+    output: __S(114, __c7, 2) as any as S.Schema<AlternativeDistributionPackageDeltasResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -466,14 +472,14 @@ export const listAlternativeDistributionPackageVersionVariantLinkages: API.Pagin
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      144,
-      __c9,
+      128,
+      __c8,
       0,
     ) as any as S.Schema<ListAlternativeDistributionPackageVersionVariantLinkagesRequest>,
     output: __S(
-      96,
-      __c6,
-      0,
+      81,
+      __c5,
+      1,
     ) as any as S.Schema<AlternativeDistributionPackageVersionVariantsLinkagesResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
@@ -503,11 +509,11 @@ export const listAlternativeDistributionPackageVersionVariants: API.PaginatedOpe
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(
-      160,
-      __c10,
+      144,
+      __c9,
       0,
     ) as any as S.Schema<ListAlternativeDistributionPackageVersionVariantsRequest>,
-    output: __S(129, __c8, 1) as any as S.Schema<AlternativeDistributionPackageVariantsResponse>,
+    output: __S(114, __c7, 2) as any as S.Schema<AlternativeDistributionPackageVariantsResponse>,
     errors: [],
     serviceErrors: AppStoreConnectServiceErrors,
     protocol: AppStoreConnectProtocol,
@@ -752,13 +758,10 @@ function __c5(j: number): any {
           self: S.String,
           first: S.optional(S.NullOr(S.String)),
           next: S.optional(S.NullOr(S.String)),
+          related: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PagedDocumentLinks" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "RelationshipPagedDocumentLinks" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           data: __S(33, __c2, 1),
@@ -768,7 +771,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "AlternativeDistributionPackageVersionDeltasLinkagesResponse" });
   }
 }
-function __c7(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -789,21 +792,29 @@ function __c7(j: number): any {
       ).annotate({ identifier: "ListAlternativeDistributionPackageVersionDeltasRequest" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(51, __c3, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(128, __c8, 0),
-          links: __S(80, __c5, 0),
+          self: S.String,
+          first: S.optional(S.NullOr(S.String)),
+          next: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PagedDocumentLinks" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(112, __c7, 0),
+          links: __S(113, __c7, 1),
           meta: S.optional(S.NullOr(__S(17, __c1, 1))),
         }),
       ).annotate({ identifier: "AlternativeDistributionPackageDeltasResponse" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -821,7 +832,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListAlternativeDistributionPackageVersionVariantLinkagesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
