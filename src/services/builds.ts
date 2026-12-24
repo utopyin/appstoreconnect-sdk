@@ -26,6 +26,7 @@ const TELEMETRY = {
       name: "http.response.header.x-apple-jingle-correlation-key",
       transform: "list",
     },
+    { header: "x-request-id", name: "http.response.header.x-request-id", transform: "list" },
   ],
   prefix: "AppStoreConnect",
   service: "Builds",
@@ -2990,6 +2991,7 @@ export type MetricCategory =
   | "TERMINATION"
   | "ANIMATION"
   | "STORAGE";
+export type MetricsInsightReferenceVersionsList = Array<string>;
 export interface MetricsInsightPopulationsItem {
   deltaPercentage?: number | null | undefined;
   percentile?: string | null | undefined;
@@ -3004,7 +3006,7 @@ export interface MetricsInsight {
   latestVersion?: string | null | undefined;
   metric?: string | null | undefined;
   summaryString?: string | null | undefined;
-  referenceVersions?: string | null | undefined;
+  referenceVersions?: MetricsInsightReferenceVersionsList | null | undefined;
   maxLatestVersionValue?: number | null | undefined;
   subSystemLabel?: string | null | undefined;
   highImpact?: boolean | null | undefined;
@@ -3036,12 +3038,14 @@ export interface XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatas
   value?: number | null | undefined;
   subSystemLabel?: string | null | undefined;
 }
+export type XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItemPercentageBreakdownList =
+  Array<XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItemPercentageBreakdown>;
 export interface XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItem {
   version?: string | null | undefined;
   value?: number | null | undefined;
   errorMargin?: number | null | undefined;
   percentageBreakdown?:
-    | XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItemPercentageBreakdown
+    | XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItemPercentageBreakdownList
     | null
     | undefined;
   goal?: string | null | undefined;
@@ -4120,7 +4124,7 @@ export const listBuildPerfPowerMetrics: API.OperationMethod<
   AppStoreConnectOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1504, __c47, 0) as any as S.Schema<ListBuildPerfPowerMetricsRequest>,
-  output: __S(1526, __c47, 22) as any as S.Schema<XcodeMetrics>,
+  output: __S(1527, __c47, 23) as any as S.Schema<XcodeMetrics>,
   errors: [],
   serviceErrors: AppStoreConnectServiceErrors,
   protocol: AppStoreConnectProtocol,
@@ -5427,7 +5431,7 @@ function __c47(j: number): any {
           latestVersion: S.optional(S.NullOr(S.String)),
           metric: S.optional(S.NullOr(S.String)),
           summaryString: S.optional(S.NullOr(S.String)),
-          referenceVersions: S.optional(S.NullOr(S.String)),
+          referenceVersions: S.optional(S.NullOr(__S(768, __c24, 0))),
           maxLatestVersionValue: S.optional(S.NullOr(S.Number)),
           subSystemLabel: S.optional(S.NullOr(S.String)),
           highImpact: S.optional(S.NullOr(S.Boolean)),
@@ -5484,21 +5488,23 @@ function __c47(j: number): any {
           "XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItemPercentageBreakdown",
       });
     case 11:
+      return S.Array(__S(1514, __c47, 10));
+    case 12:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.Number)),
           errorMargin: S.optional(S.NullOr(S.Number)),
-          percentageBreakdown: S.optional(S.NullOr(__S(1514, __c47, 10))),
+          percentageBreakdown: S.optional(S.NullOr(__S(1515, __c47, 11))),
           goal: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({
         identifier:
           "XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemPointsItem",
       });
-    case 12:
-      return S.Array(__S(1515, __c47, 11));
     case 13:
+      return S.Array(__S(1516, __c47, 12));
+    case 14:
       return S.suspend(() =>
         S.Struct({
           value: S.optional(S.NullOr(S.Number)),
@@ -5508,53 +5514,53 @@ function __c47(j: number): any {
         identifier:
           "XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItemRecommendedMetricGoal",
       });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
           filterCriteria: S.optional(S.NullOr(__S(1513, __c47, 9))),
-          points: S.optional(S.NullOr(__S(1516, __c47, 12))),
-          recommendedMetricGoal: S.optional(S.NullOr(__S(1517, __c47, 13))),
+          points: S.optional(S.NullOr(__S(1517, __c47, 13))),
+          recommendedMetricGoal: S.optional(S.NullOr(__S(1518, __c47, 14))),
         }),
       ).annotate({
         identifier: "XcodeMetricsProductDataItemMetricCategoriesItemMetricsItemDatasetsItem",
       });
-    case 15:
-      return S.Array(__S(1518, __c47, 14));
     case 16:
+      return S.Array(__S(1519, __c47, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
           identifier: S.optional(S.NullOr(S.String)),
           goalKeys: S.optional(S.NullOr(__S(1511, __c47, 7))),
           unit: S.optional(S.NullOr(__S(1512, __c47, 8))),
-          datasets: S.optional(S.NullOr(__S(1519, __c47, 15))),
+          datasets: S.optional(S.NullOr(__S(1520, __c47, 16))),
         }),
       ).annotate({ identifier: "XcodeMetricsProductDataItemMetricCategoriesItemMetricsItem" });
-    case 17:
-      return S.Array(__S(1520, __c47, 16));
     case 18:
+      return S.Array(__S(1521, __c47, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
           identifier: S.optional(S.NullOr(S.String)),
-          metrics: S.optional(S.NullOr(__S(1521, __c47, 17))),
+          metrics: S.optional(S.NullOr(__S(1522, __c47, 18))),
         }),
       ).annotate({ identifier: "XcodeMetricsProductDataItemMetricCategoriesItem" });
-    case 19:
-      return S.Array(__S(1522, __c47, 18));
     case 20:
+      return S.Array(__S(1523, __c47, 19));
+    case 21:
       return S.suspend(() =>
         S.Struct({
           platform: S.optional(S.NullOr(S.String)),
-          metricCategories: S.optional(S.NullOr(__S(1523, __c47, 19))),
+          metricCategories: S.optional(S.NullOr(__S(1524, __c47, 20))),
         }),
       ).annotate({ identifier: "XcodeMetricsProductDataItem" });
-    case 21:
-      return S.Array(__S(1524, __c47, 20));
     case 22:
+      return S.Array(__S(1525, __c47, 21));
+    case 23:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.NullOr(S.String)),
           insights: S.optional(S.NullOr(__S(1509, __c47, 5))),
-          productData: S.optional(S.NullOr(__S(1525, __c47, 21))),
+          productData: S.optional(S.NullOr(__S(1526, __c47, 22))),
         }),
       ).annotate({ identifier: "XcodeMetrics" });
   }

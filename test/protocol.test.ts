@@ -63,11 +63,29 @@ test("follows links.next with the cursor and the same filters, on the configured
 
 test("stops when links.next repeats the cursor it was given", async () => {
   await using server = await serve((_, url) =>
-    Response.json({ data: [], links: { self: url.href, next: `${url.origin}/v1/apps?cursor=A` } }),
+    Response.json({
+      data: [app("1")],
+      links: { self: url.href, next: `${url.origin}/v1/apps?cursor=A` },
+    }),
   );
   await Apps.listApps
     .pages({})
     .pipe(Stream.runDrain, Effect.provide(server.layer), Effect.runPromise);
+  expect(server.requests).toHaveLength(2);
+});
+
+test("stops at an empty page that still links to a next one", async () => {
+  await using server = await serve((_, url) => {
+    const page = Number(url.searchParams.get("cursor") ?? 0);
+    return Response.json({
+      data: page === 0 ? [app("1")] : [],
+      links: { self: url.href, next: `${url.origin}/v1/apps?cursor=${page + 1}` },
+    });
+  });
+  const items = await Apps.listApps
+    .items({})
+    .pipe(Stream.take(5), Stream.runCollect, Effect.provide(server.layer), Effect.runPromise);
+  expect(items).toHaveLength(1);
   expect(server.requests).toHaveLength(2);
 });
 

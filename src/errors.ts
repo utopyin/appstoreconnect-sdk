@@ -37,7 +37,8 @@ export const ApiError = /*@__PURE__*/ Schema.Struct({
   /** Machine-readable and hierarchical, e.g. `ENTITY_ERROR.ATTRIBUTE.INVALID`. */
   code: Schema.String,
   title: Schema.String,
-  detail: Schema.String,
+  /** Apple documents it as always there, but some entries come without it. */
+  detail: /*@__PURE__*/ Schema.optional(Schema.String),
   /** What caused the error: a query `parameter`, or a JSON `pointer` into the request body. */
   source: /*@__PURE__*/ Schema.optional(
     /*@__PURE__*/ Schema.Struct({
@@ -46,12 +47,16 @@ export const ApiError = /*@__PURE__*/ Schema.Struct({
     }),
   ),
   links: /*@__PURE__*/ Schema.optional(Schema.Unknown),
+  /**
+   * On a 409, `associatedErrors` maps the path of each resource at fault to its
+   * own entries, which say what a general `STATE_ERROR` is about.
+   */
   meta: /*@__PURE__*/ Schema.optional(/*@__PURE__*/ Schema.Record(Schema.String, Schema.Unknown)),
 });
 export type ApiError = typeof ApiError.Type;
 
 const StatusErrorFields = {
-  /** The first entry's `detail`. */
+  /** The first entry's `detail`, or its `title` when it has none. */
   message: Schema.String,
   /** Every entry of the response body; absent when the body was not Apple's JSON. */
   errors: /*@__PURE__*/ Schema.optional(/*@__PURE__*/ Schema.Array(ApiError)),

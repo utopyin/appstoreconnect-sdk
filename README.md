@@ -112,7 +112,7 @@ const group = BetaGroups.createBetaGroup({
   },
 }).pipe(
   Effect.tapErrorTag("Conflict", (error) =>
-    Effect.logError(error.errors?.map((entry) => `${entry.code}: ${entry.detail}`)),
+    Effect.logError(error.errors?.map((entry) => `${entry.code}: ${entry.detail ?? entry.title}`)),
   ),
 );
 ```

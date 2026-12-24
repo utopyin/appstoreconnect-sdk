@@ -215,13 +215,11 @@ await finalizeConvert({
     system: "appstoreconnect-api",
     prefix: "AppStoreConnect",
     labelNamespace: "appstoreconnect",
-    // Apple's request ID; it sends no `x-request-id`.
-    responseHeaders: [
-      {
-        header: "x-apple-jingle-correlation-key",
-        name: "http.response.header.x-apple-jingle-correlation-key",
-        transform: "list",
-      },
-    ],
+    // Apple's request ID. An older response had it as `x-request-id`.
+    responseHeaders: ["x-apple-jingle-correlation-key", "x-request-id"].map((header) => ({
+      header,
+      name: `http.response.header.${header}`,
+      transform: "list",
+    })),
   },
 });

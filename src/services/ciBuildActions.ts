@@ -25,6 +25,7 @@ const TELEMETRY = {
       name: "http.response.header.x-apple-jingle-correlation-key",
       transform: "list",
     },
+    { header: "x-request-id", name: "http.response.header.x-request-id", transform: "list" },
   ],
   prefix: "AppStoreConnect",
   service: "CiBuildActions",
